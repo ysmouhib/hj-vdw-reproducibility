@@ -45,7 +45,7 @@ This document maps twelve prioritized open problems emerging from this monograph
 
 ## Part III: Algebraic & Asymptotic Lower Bounds
 
-### Problem 7: Symmetric Extremality vs.\ JLLOS Quasipolynomiality
+### Problem 7: Symmetric Extremality vs. JLLOS Quasipolynomiality
 - **Question:** Does $\mathrm{HJ}(t, r) = \mathrm{HJ}_{\mathrm{sym}}(t, r)$ hold for all $t, r$ (or even for $(3, 3)$ and $(4, 2)$)?
 - **Why this is dramatic:** For $t = 3$, Theorem 6.3 shows $\mathrm{HJ}_{\mathrm{sym}}(3, r) \le \exp(O((\log r)^{1200}))$ via JLLOS (2025). Therefore, **either** $\mathrm{HJ}(3, r)$ is genuinely quasipolynomial in $r$ (an extraordinary collapse of the Shelah/Conlon tower!), **or** non-symmetric colourings strictly beat symmetric colourings for $t = 3$ as $r \to \infty$! Determining whether $\mathrm{HJ}(3, 3) > \mathrm{HJ}_{\mathrm{sym}}(3, 3)$ or $\mathrm{HJ}(4, 2) > \mathrm{HJ}_{\mathrm{sym}}(4, 2)$ is a flagship structural question.
 
@@ -65,7 +65,7 @@ This document maps twelve prioritized open problems emerging from this monograph
 - **Status:** We established $\mathrm{PHJ}(1,2;2) = 3$ and cyclic $d$-th power subgroup bounds up to $\mathrm{PHJ}(2,2;4) \ge 98$, $\mathrm{PHJ}(2,3;3) \ge 74$.
 - **Open questions:** Compute exact $\mathrm{PHJ}(2, 2; 2)$ (currently $\ge 14$), extend cyclic $d$-th power zippers to $q \ge 3$ and $d \ge 3$, and investigate quantitative upper bounds on $\mathrm{PHJ}(1, 2; r)$ via frame disjointness adapted to quadratic sets $\gamma \times \gamma$.
 
-### Problem 11: Sharp Bracket Ceilings $\kappa_{\mathrm{ow}}(t, r)$ vs.\ $\mathrm{HJ}_{\mathrm{ow}}(t, r)$
+### Problem 11: Sharp Bracket Ceilings $\kappa_{\mathrm{ow}}(t, r)$ vs. $\mathrm{HJ}_{\mathrm{ow}}(t, r)$
 - **Question:** Every periodic one-weight certificate of period $M$ gives $\kappa_{\mathrm{ow}}(t,r) \ge M-1$ and $\mathrm{HJ}_{\mathrm{ow}}(t,r) \ge M+1$. Does $\kappa_{\mathrm{ow}}(t,r) < \mathrm{HJ}_{\mathrm{ow}}(t,r)$ always hold, and how close is $\kappa_{\mathrm{ow}}(3,3)$ to $\mathrm{HJ}_{\mathrm{ow}}(3,3)$? Determine exact $\kappa_{\mathrm{ow}}(3,3)$ (currently $\ge 12$) and $\kappa_{\mathrm{ow}}(4,2)$ (currently $\ge 12$).
 
 ### Problem 12: 4-Clique-Coherent Star-Forcing and Ramsey Colourings on $G([t]^n)$

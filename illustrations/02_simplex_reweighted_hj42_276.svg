@@ -6,30 +6,28 @@
     .card-gold { fill: #171f2c; stroke: #f0a52b; stroke-width: 1.8; rx: 10; }
     .card-cyan { fill: #131e2d; stroke: #56b4e9; stroke-width: 1.8; rx: 10; }
     .card-green { fill: #122123; stroke: #3dd697; stroke-width: 1.8; rx: 10; }
-    .title { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #f4f1e8; }
-    .subtitle { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #9bb0c9; }
-    .h2 { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #f0a52b; }
-    .h2-cyan { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #56b4e9; }
-    .h2-green { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #3dd697; }
-    .body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 12.5px; fill: #dce4ef; }
-    .mono { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 12px; fill: #f4f1e8; }
-    .math { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 14px; font-style: italic; fill: #f7d969; }
-    .badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #0d131c; }
+    .title { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; font-size: 19px; font-weight: 700; fill: #f4f1e8; }
+    .subtitle { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; font-size: 12.5px; fill: #9bb0c9; }
+    .h2 { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; font-size: 14.5px; font-weight: 700; fill: #f0a52b; }
+    .h2-cyan { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; font-size: 14.5px; font-weight: 700; fill: #56b4e9; }
+    .h2-green { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; font-size: 14.5px; font-weight: 700; fill: #3dd697; }
+    .body { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; font-size: 12.5px; fill: #dce4ef; }
+    .mono { font-family: 'Consolas', 'JetBrains Mono', monospace; font-size: 12px; fill: #f4f1e8; }
+    .math { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 14.5px; font-style: italic; fill: #f7d969; }
   </style>
 
   <rect class="bg" width="960" height="390" rx="14"/>
-
   <text x="32" y="38" class="title">2. Simplex-Reweighted 3D Gaussian Collapse: HJ(4, 2) ≤ 276 (340 Pure JSON / 6,931 Multinomial)</text>
   <text x="32" y="60" class="subtitle">Breaking the O(√n) multinomial standard-deviation barrier via macroscopic σ = Θ(n) simplex reweighting and exact orthogonal decoupling.</text>
 
   <rect x="28" y="80" width="415" height="285" class="card-gold"/>
   <text x="46" y="108" class="h2">Why Simplex Reweighting Breaks the √n Barrier</text>
-  <text x="46" y="134" class="body">1. On [4]^4, Lavrov's parity graph forces ≤ 14/15 odd lines (gap 1/90).</text>
+  <text x="46" y="134" class="body">1. On [4]⁴, Lavrov's parity graph forces ≤ 14/15 odd lines (gap 1/90).</text>
   <text x="46" y="156" class="body">2. Uniform root sampling has σ = √(3n)/4, forcing n ≥ 3,300.</text>
-  <text x="46" y="178" class="body">3. Reweighting passive counts u ∈ T_{n-k}^(4) by a 3D Simplex Gaussian</text>
-  <text x="62" y="198" class="body">of width σ = Θ(n) keeps EVERY line shift in S_4 at constant norm² = 2!</text>
+  <text x="46" y="178" class="body">3. Reweighting passive counts u ∈ T_{n-k}⁽⁴⁾ by a 3D Simplex Gaussian</text>
+  <text x="62" y="198" class="body">of width σ = Θ(n) keeps EVERY line shift in S₄ at constant norm² = 2!</text>
   <rect x="46" y="212" width="378" height="44" fill="#0d131c" rx="6" stroke="#3dd697" stroke-width="1.3"/>
-  <text x="235" y="231" text-anchor="middle" class="math">∑ (u_j - M/4)² = ½(u_0 - u_1)² + ½(u_2 - u_3)² + ¼(m - M/2)²</text>
+  <text x="235" y="231" text-anchor="middle" class="math">Σ (uⱼ - M/4)² = ½(u₀ - u₁)² + ½(u₂ - u₃)² + ¼(m - M/2)²</text>
   <text x="235" y="249" text-anchor="middle" class="mono" font-size="10">Lean 4: HJBounds.simplex4_orthogonal_decomp (exact decoupling!)</text>
   <text x="46" y="280" class="body">4. Exact finite-simplex pooled TV (factor 1/6, Lean 4: tv_bounded_range)</text>
   <text x="62" y="300" class="body">+ slice-by-slice full-dense Cholesky–Gershgorin certification</text>
@@ -40,11 +38,11 @@
   <text x="475" y="106" class="h2-cyan">Quantitative Upper-Bound Waterfall for HJ(4, 2) (Log Scale)</text>
   <text x="475" y="133" class="body">Lavrov (2016) Equal-Block</text>
   <rect x="690" y="118" width="235.6" height="22" rx="4" fill="#6c7d93" fill-opacity="0.85"/>
-  <text x="933.6" y="133" class="mono" font-size="11">10^11 (7.55×10^10)</text>
+  <text x="933.6" y="133" class="mono" font-size="11">10¹¹ (7.55 × 10¹⁰)</text>
   <text x="475" y="167" class="body">Analytic Zero-LP Gaussian (2026)</text>
   <rect x="690" y="152" width="155.0" height="22" rx="4" fill="#56b4e9" fill-opacity="0.85"/>
   <text x="853.0" y="167" class="mono" font-size="11">90,000</text>
-  <text x="475" y="201" class="body">Multinomial RD17 + SOS Q0/Q1</text>
+  <text x="475" y="201" class="body">Multinomial RD17 + SOS Q₀/Q₁</text>
   <rect x="690" y="186" width="114.7" height="22" rx="4" fill="#56b4e9" fill-opacity="0.85"/>
   <text x="812.7" y="201" class="mono" font-size="11">6,931 ★</text>
   <text x="475" y="235" class="body">Multinomial Flat-Toeplitz Floor</text>
@@ -56,8 +54,7 @@
   <text x="475" y="303" class="body">Simplex Chev10 (18 KB Pure JSON)</text>
   <rect x="690" y="288" width="57.0" height="22" rx="4" fill="#f0a52b" fill-opacity="0.85"/>
   <text x="755.0" y="303" class="mono" font-size="11">340 ★</text>
-  <text x="475" y="337" class="body">Simplex Nonparametric S4-Free</text>
+  <text x="475" y="337" class="body">Simplex Nonparametric S₄-Free</text>
   <rect x="690" y="322" width="48.4" height="22" rx="4" fill="#f0a52b" fill-opacity="0.85"/>
-  <text x="746.4" y="337" class="mono" font-size="11">276 ★ (3.62×10^8× drop!)</text>
-
+  <text x="746.4" y="337" class="mono" font-size="11">276 ★ (3.62 × 10⁸× drop!)</text>
 </svg>

@@ -6,24 +6,22 @@
     .card-gold { fill: #171f2c; stroke: #f0a52b; stroke-width: 1.8; rx: 10; }
     .card-cyan { fill: #131e2d; stroke: #56b4e9; stroke-width: 1.8; rx: 10; }
     .card-green { fill: #122123; stroke: #3dd697; stroke-width: 1.8; rx: 10; }
-    .title { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #f4f1e8; }
-    .subtitle { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #9bb0c9; }
-    .h2 { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #f0a52b; }
-    .h2-cyan { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #56b4e9; }
-    .h2-green { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #3dd697; }
-    .body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 12.5px; fill: #dce4ef; }
-    .mono { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 12px; fill: #f4f1e8; }
-    .math { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 14px; font-style: italic; fill: #f7d969; }
-    .badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #0d131c; }
+    .title { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; font-size: 19px; font-weight: 700; fill: #f4f1e8; }
+    .subtitle { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; font-size: 12.5px; fill: #9bb0c9; }
+    .h2 { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; font-size: 14.5px; font-weight: 700; fill: #f0a52b; }
+    .h2-cyan { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; font-size: 14.5px; font-weight: 700; fill: #56b4e9; }
+    .h2-green { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; font-size: 14.5px; font-weight: 700; fill: #3dd697; }
+    .body { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; font-size: 12.5px; fill: #dce4ef; }
+    .mono { font-family: 'Consolas', 'JetBrains Mono', monospace; font-size: 12px; fill: #f4f1e8; }
+    .math { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 14.5px; font-style: italic; fill: #f7d969; }
   </style>
 
   <rect class="bg" width="960" height="380" rx="14"/>
-
-  <text x="32" y="38" class="title">1. The Type Simplex T_n^(t) &amp; Base-(n+1) Radix Equivalence</text>
-  <text x="32" y="60" class="subtitle">Coordinate-symmetric colourings descend from t^n words to C(n+t-1, t-1) simplex cells; base B = n+1 unifies one-weight &amp; symmetric classes.</text>
+  <text x="32" y="38" class="title">1. The Type Simplex Tₙ⁽ᵗ⁾ &amp; Base-(n+1) Radix Equivalence</text>
+  <text x="32" y="60" class="subtitle">Coordinate-symmetric colourings descend from tⁿ words to C(n+t-1, t-1) simplex cells; base B = n+1 unifies one-weight &amp; symmetric classes.</text>
 
   <rect x="28" y="80" width="410" height="275" class="card-cyan"/>
-  <text x="48" y="106" class="h2-cyan">Bosonic Type Projection: [3]^4 (81 words) → T_4^(3) (15 cells)</text>
+  <text x="48" y="106" class="h2-cyan">Bosonic Type Projection: [3]⁴ (81 words) → T₄⁽³⁾ (15 cells)</text>
   <polygon points="206.0,162 254.0,246 158.0,246" fill="#3dd697" fill-opacity="0.12" stroke="#3dd697" stroke-width="2.5" stroke-dasharray="5,3"/>
   <circle cx="230.0" cy="120.0" r="14" fill="#f0a52b" fill-opacity="0.25" stroke="#f0a52b" stroke-width="2"/>
   <text x="230.0" y="124.0" text-anchor="middle" class="mono" font-size="10">400</text>
@@ -55,18 +53,17 @@
   <text x="278.0" y="292.0" text-anchor="middle" class="mono" font-size="10">031</text>
   <circle cx="326.0" cy="288.0" r="14" fill="#3dd697" fill-opacity="0.25" stroke="#3dd697" stroke-width="2"/>
   <text x="326.0" y="292.0" text-anchor="middle" class="mono" font-size="10">040</text>
-  <text x="230" y="335" text-anchor="middle" class="body">Upward Corner C_{k,v} = {v + k e_1, v + k e_2, v + k e_3} (green dashed)</text>
+  <text x="230" y="335" text-anchor="middle" class="body">Upward Corner C_{k,v} = {v + k e₁, v + k e₂, v + k e₃} (green dashed)</text>
 
   <rect x="458" y="80" width="474" height="275" class="card-gold"/>
   <text x="478" y="108" class="h2">Theorem (Radix Collapse: HJ_ow(t, r) = HJ_sym(t, r))</text>
   <text x="478" y="136" class="body">Choose base B = n + 1 and radix weight vector:</text>
   <rect x="478" y="148" width="434" height="36" fill="#0d131c" rx="6" stroke="#f0a52b" stroke-width="1.2"/>
   <text x="695" y="171" text-anchor="middle" class="math">ω^rad = (0, 1, B, B², …, B^(t-2)),   B = n + 1</text>
-  <text x="478" y="208" class="body">• Every cell a = (a_1,…,a_t) ∈ T_n^(t) has digits 0 ≤ a_j &lt; B.</text>
+  <text x="478" y="208" class="body">• Every cell a = (a₁, …, aₜ) ∈ Tₙ⁽ᵗ⁾ has digits 0 ≤ aⱼ &lt; B.</text>
   <text x="478" y="232" class="body">• By uniqueness of base-B expansion (Lean 4: radix_encoding_injective):</text>
-  <text x="498" y="256" class="mono">⟨ω^rad, a⟩ = ∑_{j=2}^t a_j (n+1)^(j-2)  is 100% INJECTIVE on T_n^(t)!</text>
+  <text x="498" y="256" class="mono">⟨ω^rad, a⟩ = Σ aⱼ (n+1)^(j-2)  is 100% INJECTIVE on Tₙ⁽ᵗ⁾!</text>
   <text x="478" y="284" class="body">• Zero carries occur at any scale 1 ≤ k ≤ n, so EVERY symmetric</text>
-  <text x="498" y="304" class="body">colouring on T_n^(t) is realized by a single one-weight palette f : Z → [r].</text>
-  <text x="478" y="334" class="h2-green">Compression at T_21^(3): 3^21 = 10.46 Billion words → 253 cells!</text>
-
+  <text x="498" y="304" class="body">colouring on Tₙ⁽ᵗ⁾ is realized by a single one-weight palette f : ℤ → [r].</text>
+  <text x="478" y="334" class="h2-green">Compression at T₂₁⁽³⁾: 3²¹ = 10.46 Billion words → 253 cells!</text>
 </svg>
