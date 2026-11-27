@@ -1,0 +1,40 @@
+name: Formal & Certificate Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Lean 4.35.0 Kernel + Python Certificate Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install NumPy & SciPy
+        run: pip install numpy scipy
+
+      - name: Install elan (Lean 4.35.0 toolchain)
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Run Master Verification Suite (Lean 4 + 48 Certificates)
+        run: python code/verify_all.py --skip-upper
+
+      - name: Verify Exact Simplex-Reweighted Identities on [4]^6
+        run: python code/verify_simplex_identities_4_6.py
+
+      - name: Full-Dense Gershgorin Audit of HJ(4,2) <= 340 & <= 276
+        run: |
+          python code/independent_audit_simplex_hj42.py certificates/hj42_upper/CERT_HJ42_CHEV10_n340.json
+          python code/independent_audit_simplex_hj42.py certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json

@@ -1,0 +1,26 @@
+{
+  "title": "Hales-Jewett and Van der Waerden Bounds: Lean 4 Formal Proofs, Certificates, and Algorithms (v2.0.0)",
+  "upload_type": "software",
+  "description": "<p>Pure-kernel <strong>Lean 4.35.0</strong> formal verification library (<code>HJBounds</code>, 9 modules, zero <code>sorry</code>, zero <code>native_decide</code> in Tier 1), 49 machine-verified certificates, zero-shared-code pure-NumPy audit suite, and C++/Python search algorithms for upper and lower bounds on Hales–Jewett and van der Waerden numbers.</p><ul><li><strong>HJ(4, 2) &le; 276</strong> via Simplex-Reweighted 3D Gaussian collapse (plus 18 KB pure-JSON certificate for &le; 340 and Multinomial SOS certificate for &le; 6,931).</li><li><strong>HJ(3, 3) &le; 571</strong> and tightened bounds for HJ(3, r) (r = 3..6) via Frame Valid-Pair Disjointness and Sunflower Diagonal Witnesses.</li><li><strong>36 Generalized Rabung certificates</strong> (up to HJ(18, 2) &ge; 8,525,262), <strong>16 Subgroup m-Fold Cyclic Zipper certificates</strong>, and <strong>10 Decoupled Simplex Polychromatic Blow-Up records</strong> up to HJ(8, 6) &ge; 1,745,308,218.</li><li><strong>13 Simplex &amp; One-Weight SAT witnesses</strong>, 64-cube C4-flip UNSAT certificate on T_14^(4), Van der Waerden tabu certificates, and Polynomial Hales–Jewett certificates.</li></ul>",
+  "creators": [
+    {
+      "name": "Mouhib, Younes",
+      "affiliation": "Department of Mathematics, ETH Zürich"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "Hales-Jewett theorem",
+    "Ramsey theory",
+    "Lean 4",
+    "formal verification",
+    "combinatorial lines",
+    "Van der Waerden numbers",
+    "Graham-Rothschild theorem",
+    "polynomial Hales-Jewett",
+    "SAT certificates"
+  ],
+  "version": "2.0.0",
+  "publication_date": "2026-11-27"
+}

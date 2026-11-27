@@ -1,3 +1,8 @@
-# Exact-search dependencies only. Certificate verification uses the standard library.
-pycryptosat==5.18.0
-python-sat
+# Core verification & interactive pedagogy requirements
+# `code/verify_all.py` and `code/independent_audit_hj42.py` require ONLY numpy (stdlib for all other checks)!
+numpy>=1.24.0
+
+# Optional acceleration & search-script dependencies (not needed for verification):
+# scipy>=1.11.0      # Accelerates banded Cholesky in independent_audit_hj42.py and LP solvers in code/upper_hj42/
+# python-sat>=1.8.2  # Required to re-run SAT/MaxSAT search scripts in code/sat_equivariant/ and code/upper_hj42/
+# numba>=0.58.0      # Optional JIT acceleration in code/upper_hj42/bochner_L1_hj42.py

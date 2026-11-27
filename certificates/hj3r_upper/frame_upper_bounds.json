@@ -1,0 +1,66 @@
+{
+  "schema": "hj3r-frame-upper-bounds-v2",
+  "description": "Exact integer block decompositions certified by the frame valid-pair disjointness recursion (all verified in Python exact arithmetic and Lean 4.35.0 kernel decide).",
+  "records": [
+    {
+      "r": 2,
+      "blocks": [
+        6,
+        2
+      ],
+      "upper_bound": 8,
+      "previous_best": 66,
+      "note": "Frame scheme gives 8; exact value is HJ(3,2)=4 (Hindman-Tressler 2014)."
+    },
+    {
+      "r": 3,
+      "blocks": [
+        446,
+        85,
+        40
+      ],
+      "upper_bound": 571,
+      "previous_best": 150094635296999853,
+      "note": "Exact global minimum of the 3-block frame recursion (attained by 46 triples including (446,85,40) with E2=17,982,600, s2=40,240; 447*40240=17,987,280 > E2). Replaces Conlon 3^36 + 732."
+    },
+    {
+      "r": 4,
+      "blocks": [
+        21607805,
+        316101,
+        45296,
+        16170
+      ],
+      "upper_bound": 21985372,
+      "previous_best": 21985395,
+      "note": "Tightened by 23 over initial frame bound 21,985,395 (Conlon was ~1.1e130)."
+    },
+    {
+      "r": 5,
+      "blocks": [
+        3240076884632112528,
+        76338741782769,
+        440888111201,
+        35819949496,
+        10182231526
+      ],
+      "upper_bound": 3240153710264187520,
+      "previous_best": 3466706917208088378,
+      "note": "Tightened by 2.2655e17 over initial frame bound (and by 4.52e11 over intermediate draft)."
+    },
+    {
+      "r": 6,
+      "blocks": [
+        25786061996588247158087104866197352873198132,
+        361810309491278068314343603175424,
+        1612681534699292770334408704,
+        3654797978863254059876352,
+        192228108062814856282112,
+        45409551328959143084032
+      ],
+      "upper_bound": 25786061996950059084152353272059494870024756,
+      "previous_best": 25786062074832247708757764091307598569625884,
+      "note": "Tightened by 7.79e34 via exact coordinate optimization; sum verified identically."
+    }
+  ]
+}

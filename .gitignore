@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Lean 4 build cache
+lean/.lake/
+lean/build/
+
+# C++ build binaries
+build/
+*.o
+*.exe
+
+# Never include PDF or LaTeX manuscripts in this repository
+*.pdf
+*.tex
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.toc
+paper/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~

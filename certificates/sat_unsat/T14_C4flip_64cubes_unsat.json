@@ -1,0 +1,21 @@
+{
+  "t": 4,
+  "r": 2,
+  "n": 14,
+  "symmetry": "C_4 = <(1234)> with colour flip c(sigma v) = 1 - c(v)",
+  "n_cells_T14": 680,
+  "n_corners_T14": 2380,
+  "n_orbits": 172,
+  "n_period2_orbits": 4,
+  "n_period4_orbits": 168,
+  "n_clauses": 1190,
+  "n_cube_vars": 6,
+  "n_cubes": 64,
+  "solver": "CaDiCaL 1.9.5 (16 parallel threads)",
+  "wall_clock_seconds": 192.43,
+  "total_cpu_seconds": 2494.8,
+  "min_cube_seconds": 2.82,
+  "max_cube_seconds": 145.28,
+  "all_cubes_unsat": true,
+  "conclusion": "No C_4-flip corner-free 2-colouring exists on T_14^(4); combined with fixed-cell parity obstruction and colour-preserving subgroup UNSAT, no non-trivial (G,phi)-equivariant corner-free 2-colouring exists on T_14^(4) across S_4 x Z_2."
+}

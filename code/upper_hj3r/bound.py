@@ -1,0 +1,36 @@
+"""Explicit upper bounds for HJ(3,r) from the level-counting argument (exact integer arithmetic).
+
+Blocks 1..r of sizes n_1 (top) ... n_r (bottom).  With R = n+1 split positions per block:
+  bottom level : E_1 = C(n_r+1,2) * r*(r-1),  s_1 = min #monochromatic pairs among n_r+1 points in r colours
+  level k -> k+1 (next block up, R rows):  s_{k+1} = min sum C(a_i,2) over E_k parts with sum a_i = s_k*R,
+                                           E_{k+1} = C(R,2) * E_k * (r-k-1)
+  top block: a monochromatic line is forced as soon as (n_1+1)*s_{r-1} > E_{r-1}.
+So HJ(3,r) <= n_1 + ... + n_r with n_1 = floor(E_{r-1}/s_{r-1}).
+Usage: python3 bound.py            (prints the certified values)
+       python3 bound.py r n_2 ... n_r   (evaluate a configuration)"""
+import sys
+from math import comb, log10
+def bp(total, parts):
+    q, rem = divmod(total, parts)
+    return rem * comb(q + 1, 2) + (parts - rem) * comb(q, 2)
+def top_block(r, inner):
+    """inner = [n_2, ..., n_r]; returns (n_1, trace) or (None, trace) if the counting gives nothing."""
+    nb = inner[-1]; E = comb(nb + 1, 2) * r * (r - 1); s = bp(nb + 1, r)
+    trace = [("level 1 (block %d, n=%d)" % (r, nb), E, s)]
+    k = 1
+    for idx, n in zip(range(r - 1, 1, -1), reversed(inner[:-1])):
+        R = n + 1; s, E = bp(s * R, E), comb(R, 2) * E * (r - k - 1); k += 1
+        trace.append(("level %d (block %d, n=%d)" % (k, idx, n), E, s))
+        if s == 0: return None, trace
+    if s == 0: return None, trace
+    return E // s, trace
+CERTIFIED = {2: [2], 3: [85, 40], 4: [316101, 45296, 15570], 5: [3000000000000, 30000000, 16000, 800]}
+if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        r = int(sys.argv[1]); inner = list(map(int, sys.argv[2:])); runs = {r: inner}
+    else: runs = CERTIFIED
+    for r, inner in runs.items():
+        n1, trace = top_block(r, inner)
+        for name, E, s in trace: print(f"  r={r} {name}: element types E = {E}, min elements per row s = {s}")
+        N = n1 + sum(inner)
+        print(f"HJ(3,{r}) <= {N}  (sizes n_1..n_{r} = {[n1] + inner}; log10 = {log10(N):.3f})\n")

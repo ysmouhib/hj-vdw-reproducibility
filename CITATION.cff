@@ -1,17 +1,38 @@
 cff-version: 1.2.0
-title: "Hales–Jewett and van der Waerden certificates and search code"
-message: "If you use these certificates or programs, please cite the associated article and this repository."
+title: "Hales-Jewett and Van der Waerden Bounds: Lean 4 Formal Proofs, Certificates, and Algorithms"
+message: "If you use the Lean 4 proofs, certificates, auditors, or search algorithms from this repository, please cite this work."
 type: software
 authors:
   - family-names: Mouhib
     given-names: Younes
+    affiliation: "Department of Mathematics, ETH Zürich"
+    email: "ymouhib@ethz.ch"
 repository-code: "https://github.com/ysmouhib/hj-vdw-reproducibility"
+version: "2.0.0"
+date-released: "2026-11-27"
 license: MIT
-version: 1.0.1
-date-released: 2026-11-17
 keywords:
-  - Hales-Jewett numbers
+  - Hales-Jewett theorem
+  - Ramsey theory
   - van der Waerden numbers
-  - combinatorial colourings
-  - CryptoMiniSat
-  - certificates
+  - combinatorial lines
+  - type simplex
+  - Lavrov parity
+  - simplex-reweighted Gaussian collapse
+  - sum-of-squares quartic
+  - Gershgorin certification
+  - frame valid-pair disjointness
+  - sunflower diagonal witnesses
+  - cyclic zippers
+  - polychromatic blow-up
+  - Weil character sums
+  - Graham-Rothschild theorem
+  - polynomial Hales-Jewett
+  - Lean 4
+abstract: >-
+  Pure-kernel Lean 4.35.0 formal proof library (HJBounds, 9 modules, zero sorry, zero native_decide
+  in Tier 1), 49 machine-verified certificates, zero-shared-code pure-NumPy full-dense Gershgorin
+  auditors, and C++/Python search algorithms for upper and lower bounds on Hales-Jewett numbers
+  HJ(t, r), Van der Waerden numbers, Graham-Rothschild numbers, and Polynomial Hales-Jewett numbers,
+  including HJ(4, 2) <= 276 (340 pure JSON / 6,931 Multinomial), HJ(3, 3) <= 571, subgroup m-fold
+  cyclic zippers, and decoupled simplex polychromatic blow-ups up to HJ(8, 6) >= 1,745,308,218.

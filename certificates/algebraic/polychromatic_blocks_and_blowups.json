@@ -1,0 +1,187 @@
+{
+  "polychromatic_blocks": [
+    {
+      "t": 6,
+      "h": 3,
+      "q": 13,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        10
+      ]
+    },
+    {
+      "t": 7,
+      "h": 3,
+      "q": 37,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        4,
+        9,
+        24,
+        29,
+        33
+      ]
+    },
+    {
+      "t": 8,
+      "h": 3,
+      "q": 109,
+      "g": 6,
+      "S": [
+        0,
+        1,
+        6,
+        12,
+        21,
+        81,
+        92,
+        94
+      ]
+    },
+    {
+      "t": 8,
+      "h": 4,
+      "q": 13,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        10
+      ]
+    }
+  ],
+  "blowup_records": [
+    {
+      "t": 5,
+      "r": 5,
+      "h": 5,
+      "q": 5,
+      "s_base_colours": 4,
+      "base_HJ": 7418,
+      "base_kappa_ow": 7416,
+      "HJ_lower_bound": 37090,
+      "kappa_ow_lower_bound": 37084,
+      "block_type": "pigeonhole_prime_5"
+    },
+    {
+      "t": 5,
+      "r": 6,
+      "h": 2,
+      "q": 83,
+      "s_base_colours": 3,
+      "base_HJ": 1292,
+      "base_kappa_ow": 1290,
+      "HJ_lower_bound": 107236,
+      "kappa_ow_lower_bound": 107152,
+      "block_type": "rabung_p83"
+    },
+    {
+      "t": 6,
+      "r": 4,
+      "h": 2,
+      "q": 503,
+      "s_base_colours": 2,
+      "base_HJ": 504,
+      "base_kappa_ow": 502,
+      "HJ_lower_bound": 253512,
+      "kappa_ow_lower_bound": 253008,
+      "block_type": "rabung_p503"
+    },
+    {
+      "t": 6,
+      "r": 5,
+      "h": 5,
+      "q": 5,
+      "s_base_colours": 4,
+      "base_HJ": 253512,
+      "base_kappa_ow": 253008,
+      "HJ_lower_bound": 1267560,
+      "kappa_ow_lower_bound": 1265044,
+      "block_type": "pigeonhole_prime_5"
+    },
+    {
+      "t": 6,
+      "r": 6,
+      "h": 3,
+      "q": 13,
+      "s_base_colours": 4,
+      "base_HJ": 253512,
+      "base_kappa_ow": 253008,
+      "HJ_lower_bound": 3295656,
+      "kappa_ow_lower_bound": 3289116,
+      "block_type": "power_residue_h3_q13"
+    },
+    {
+      "t": 7,
+      "r": 4,
+      "h": 2,
+      "q": 1361,
+      "s_base_colours": 2,
+      "base_HJ": 1362,
+      "base_kappa_ow": 1360,
+      "HJ_lower_bound": 1853682,
+      "kappa_ow_lower_bound": 1852320,
+      "block_type": "rabung_p1361"
+    },
+    {
+      "t": 7,
+      "r": 5,
+      "h": 7,
+      "q": 7,
+      "s_base_colours": 4,
+      "base_HJ": 1853682,
+      "base_kappa_ow": 1852320,
+      "HJ_lower_bound": 12975774,
+      "kappa_ow_lower_bound": 12966246,
+      "block_type": "pigeonhole_prime_7"
+    },
+    {
+      "t": 7,
+      "r": 6,
+      "h": 3,
+      "q": 37,
+      "s_base_colours": 4,
+      "base_HJ": 1853682,
+      "base_kappa_ow": 1852320,
+      "HJ_lower_bound": 68586234,
+      "kappa_ow_lower_bound": 68535876,
+      "block_type": "power_residue_h3_q37"
+    },
+    {
+      "t": 8,
+      "r": 4,
+      "h": 2,
+      "q": 4001,
+      "s_base_colours": 2,
+      "base_HJ": 4002,
+      "base_kappa_ow": 4000,
+      "HJ_lower_bound": 16012002,
+      "kappa_ow_lower_bound": 16008000,
+      "block_type": "rabung_p4001"
+    },
+    {
+      "t": 8,
+      "r": 6,
+      "h": 3,
+      "q": 109,
+      "s_base_colours": 4,
+      "base_HJ": 16012002,
+      "base_kappa_ow": 16008000,
+      "HJ_lower_bound": 1745308218,
+      "kappa_ow_lower_bound": 1744872108,
+      "block_type": "power_residue_h3_q109"
+    }
+  ]
+}

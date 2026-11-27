@@ -1,0 +1,157 @@
+import HJBounds.RadixAndBlowUp
+
+/-!
+# HJBounds.AlgebraicCertificates
+
+Executable Lean 4.35.0 certificate verifiers for:
+  1. All 16 Subgroup `m`-Fold Cyclic Zipper certificates (`verifyMfoldZipper`), including the new
+     direct algebraic world records `HJ(4, 5) ≥ 1,556`, `HJ(4, 6) ≥ 3,838`, `HJ_ow(5, 5) ≥ 15,512`,
+     and `HJ_ow(5, 6) ≥ 39,015`.
+  2. All 4 Higher Power-Residue Polychromatic Blocks (`h = 3, 4`) underlying the Decoupled Simplex
+     Blow-Up records (`verifyPolychromaticBlock`).
+
+Note on axiom hygiene: This optional module uses `native_decide` for fast evaluation over primes up
+to `p = 19,507`. All core theoretical and witness modules imported by `HJBounds.lean` use strictly
+pure kernel `decide` (ZERO `sorry`, ZERO `native_decide`, ZERO custom axioms).
+-/
+
+namespace HJBounds.AlgebraicCertificates
+
+/-- Modular exponentiation `(base ^ exp) % mod`. -/
+def powMod (base exp mod : Nat) : Nat :=
+  if mod <= 1 then 0
+  else
+    let rec loop (fuel b e acc : Nat) : Nat :=
+      match fuel with
+      | 0 => acc
+      | fuel' + 1 =>
+        if e == 0 then acc
+        else
+          let acc' := if e % 2 == 1 then (acc * b) % mod else acc
+          loop fuel' ((b * b) % mod) (e / 2) acc'
+    loop (exp + 1) (base % mod) exp 1
+
+/-- Trial-division primality test up to `√n`. -/
+def isPrime (n : Nat) : Bool :=
+  if n < 2 then false
+  else if n == 2 then true
+  else if n % 2 == 0 then false
+  else
+    let rec check (fuel d : Nat) : Bool :=
+      match fuel with
+      | 0 => true
+      | fuel' + 1 =>
+        if d * d > n then true
+        else if n % d == 0 then false
+        else check fuel' (d + 2)
+    check n 3
+
+/-- Extract distinct prime factors of `n`. -/
+def primeFactors (n : Nat) : List Nat :=
+  let rec loop (fuel m d : Nat) (acc : List Nat) : List Nat :=
+    match fuel with
+    | 0 => acc
+    | fuel' + 1 =>
+      if m <= 1 then acc
+      else if d * d > m then
+        if acc.contains m then acc else m :: acc
+      else if m % d == 0 then
+        let acc' := if acc.contains d then acc else d :: acc
+        loop fuel' (m / d) d acc'
+      else
+        loop fuel' m (if d == 2 then 3 else d + 2) acc
+  loop (n + 1) n 2 []
+
+/-- Check whether `g` is a primitive root modulo prime `p`. -/
+def isPrimitiveRoot (p g : Nat) : Bool :=
+  if g < 1 || g >= p then false
+  else
+    let pfs := primeFactors (p - 1)
+    pfs.all (fun q => powMod g ((p - 1) / q) p != 1)
+
+/-- Build the `r`-th power character table `χ[x] = ind_g(x) % r` for `x ∈ F_p`. -/
+def buildChiTable (p r g : Nat) : Array Nat :=
+  let init := Array.replicate p r
+  let rec fill (fuel exp x : Nat) (arr : Array Nat) : Array Nat :=
+    match fuel with
+    | 0 => arr
+    | fuel' + 1 =>
+      let arr' := arr.set! x (exp % r)
+      fill fuel' (exp + 1) ((x * g) % p) arr'
+  fill (p - 1) 0 1 init
+
+/-- Check if a list has at least `k` distinct elements. -/
+def hasAtLeastKDistinct (xs : List Nat) (k : Nat) : Bool :=
+  let distinct := xs.foldl (fun acc x => if acc.contains x then acc else x :: acc) []
+  distinct.length >= k
+
+/-- Full executable verifier for Condition `(Z_{p,r}^{(m)})` and CRT lift congruences. -/
+def verifyMfoldZipper (t r m p g : Nat) (S eps : List Nat) : Bool :=
+  if !(isPrime p) then false
+  else if (p - 1) % r != 0 || r % m != 0 || m == 0 then false
+  else if !(isPrimitiveRoot p g) then false
+  else if S.length != t || eps.length != t then false
+  else if !(hasAtLeastKDistinct S t) || !(S.all (· < p)) || !(eps.all (· < m)) then false
+  else
+    let parityOrPrimOk : Bool :=
+      if m == 1 then
+        hasAtLeastKDistinct (S.map (· % 2)) 2
+      else
+        let e0 := eps.headD 0
+        let gEps := eps.foldl (fun acc e => Nat.gcd acc (if e >= e0 then e - e0 else e0 - e)) m
+        gEps == 1
+    if !parityOrPrimOk then false
+    else
+      let chi := buildChiTable p r g
+      let step := r / m
+      let pairs := List.zip S eps
+      let translatesOk := (List.range p).all fun y =>
+        (List.range m).all fun q =>
+          let cols := pairs.filterMap fun (s, e) =>
+            let z := (y + s) % p
+            if z == 0 then none
+            else some ((chi.getD z 0 + step * q * e) % r)
+          hasAtLeastKDistinct cols 2
+      let crtOk : Bool :=
+        if m == 1 then true
+        else
+          pairs.all fun (s, e) =>
+            let w := HJBounds.crtLift p m s e
+            w < m * p && w % p == s && w % m == e
+      translatesOk && crtOk
+
+/-- Verify that `S ⊆ F_q` meets all `h` power-residue classes under every shift `y ∈ F_q`. -/
+def verifyPolychromaticBlock (t h q g : Nat) (S : List Nat) : Bool :=
+  if !(isPrime q) || (q - 1) % h != 0 || !(isPrimitiveRoot q g) then false
+  else if S.length != t || !(hasAtLeastKDistinct S t) || !(S.all (· < q)) then false
+  else
+    let chi := buildChiTable q h g
+    (List.range q).all fun y =>
+      let cols := S.filterMap fun s =>
+        let z := (y + s) % q
+        if z == 0 then none else some (chi.getD z 0)
+      hasAtLeastKDistinct cols h
+
+theorem thm_HJ_4_5_ge_1556 : verifyMfoldZipper 4 5 5 311 17 [0, 1, 22, 23] [0, 1, 2, 3] = true := by native_decide
+theorem thm_HJ_4_6_ge_3838 : verifyMfoldZipper 4 6 3 1279 3 [0, 1, 23, 24] [0, 1, 1, 2] = true := by native_decide
+theorem thm_HJ_4_3_m3_ge_112 : verifyMfoldZipper 4 3 3 37 2 [0, 1, 2, 36] [0, 0, 1, 2] = true := by native_decide
+theorem thm_HJ_4_4_m2_ge_483 : verifyMfoldZipper 4 4 2 241 7 [0, 1, 108, 109] [0, 0, 1, 1] = true := by native_decide
+theorem thm_HJ_4_4_m4_ge_405 : verifyMfoldZipper 4 4 4 101 2 [0, 1, 41, 19] [0, 0, 1, 2] = true := by native_decide
+theorem thm_HJ_4_6_m2_ge_3495 : verifyMfoldZipper 4 6 2 1747 2 [0, 1, 189, 1559] [0, 0, 1, 1] = true := by native_decide
+theorem thm_HJ_4_6_m6_ge_2923 : verifyMfoldZipper 4 6 6 487 3 [0, 1, 358, 359] [0, 1, 2, 3] = true := by native_decide
+theorem thm_HJ_5_2_m2_ge_75 : verifyMfoldZipper 5 2 2 37 2 [0, 1, 2, 13, 18] [0, 0, 0, 1, 1] = true := by native_decide
+theorem thm_HJ_5_3_m3_ge_1120 : verifyMfoldZipper 5 3 3 373 2 [0, 1, 147, 227, 187] [0, 1, 1, 0, 2] = true := by native_decide
+theorem thm_HJ_5_4_m2_ge_4683 : verifyMfoldZipper 5 4 2 2341 7 [0, 1, 680, 1662, 1171] [0, 0, 1, 1, 0] = true := by native_decide
+theorem thm_HJ_5_4_m4_ge_4853 : verifyMfoldZipper 5 4 4 1213 2 [0, 1, 268, 946, 607] [0, 0, 1, 3, 0] = true := by native_decide
+theorem thm_HJ_5_5_m1_ge_15512 : verifyMfoldZipper 5 5 1 15511 3 [0, 1, 277, 15235, 7756] [0, 0, 0, 0, 0] = true := by native_decide
+theorem thm_HJ_5_5_m5_ge_11906 : verifyMfoldZipper 5 5 5 2381 3 [0, 1, 611, 1771, 1191] [0, 1, 0, 1, 3] = true := by native_decide
+theorem thm_HJ_5_6_m3_ge_35194 : verifyMfoldZipper 5 6 3 11731 3 [0, 1, 3740, 7992, 5866] [0, 0, 1, 2, 0] = true := by native_decide
+theorem thm_HJ_5_6_m6_ge_36439 : verifyMfoldZipper 5 6 6 6073 10 [0, 1, 817, 5257, 3037] [0, 2, 3, 5, 1] = true := by native_decide
+theorem thm_HJ_5_6_m2_ge_39015 : verifyMfoldZipper 5 6 2 19507 2 [0, 1, 8253, 11255, 9754] [0, 0, 1, 1, 0] = true := by native_decide
+
+theorem thm_poly_block_6_3_13 : verifyPolychromaticBlock 6 3 13 2 [0, 1, 2, 3, 6, 10] = true := by native_decide
+theorem thm_poly_block_7_3_37 : verifyPolychromaticBlock 7 3 37 2 [0, 1, 4, 9, 24, 29, 33] = true := by native_decide
+theorem thm_poly_block_8_3_109 : verifyPolychromaticBlock 8 3 109 6 [0, 1, 6, 12, 21, 81, 92, 94] = true := by native_decide
+theorem thm_poly_block_8_4_13 : verifyPolychromaticBlock 8 4 13 2 [0, 1, 2, 3, 4, 5, 8, 10] = true := by native_decide
+
+end HJBounds.AlgebraicCertificates
