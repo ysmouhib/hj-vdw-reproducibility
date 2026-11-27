@@ -26,7 +26,7 @@ Every bound in these tables is tied directly to an archived certificate or forma
 
 ### 1B. Frame Valid-Pair Upper Bounds for `HJ(3, r)`
 
-All frame partitions below are archived in [`certificates/hj3r_upper/frame_upper_bounds.json`](../certificates/hj3r_upper/frame_upper_bounds.json) and checked both in [`code/verify_all.py`](../code/verify_all.py) and by the Lean 4 kernel in [`lean/HJBounds/HJ3rRecursion.lean`](../lean/HJBounds/HJ3rRecursion.lean).
+All frame partitions below are archived in [`certificates/hj3r_upper/frame_upper_bounds.json`](../certificates/hj3r_upper/frame_upper_bounds.json) and checked in [`code/verify_all.py`](../code/verify_all.py); in [`lean/HJBounds/HJ3rRecursion.lean`](../lean/HJBounds/HJ3rRecursion.lean), Lean 4 checks the integer recursion arithmetic (`levelCount` / `hj3rBound`) and `top_block_pigeonhole`, while the combinatorial frame-forcing criterion itself is a paper proof.
 
 | `r` | Upper Bound | Previous (Conlon scheme, `arXiv:1810.09767` / exact) | Block Sizes `(n₁, …, n_r)` | Lean 4 Theorem |
 | :--- | :--- | :--- | :--- | :--- |

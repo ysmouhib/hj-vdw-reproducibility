@@ -38,7 +38,7 @@ $$
 \sum_{j=0}^{3} \left(u_j - \frac{M}{4}\right)^2 = \frac{1}{2}(u_0 - u_1)^2 + \frac{1}{2}(u_2 - u_3)^2 + \frac{1}{4}\left(2(u_0 + u_1) - M\right)^2.
 $$
 
-Holding `m = u₀ + u₁ ∈ {0, …, M}` fixed separates `(u₀ - u₁)` from `(u₂ - u₃)`, turning each slice `m ∈ {1, …, n}` into a coupled 1D quadratic form along maximal chains (`HJBounds.chain_spin_pair_eq`). Combining the finite-sum total-variation `1/6` bound (`HJBounds.tv_bounded_range`) with dense `N × N` Cholesky residuals `ε_m = ‖L_m L_mᵀ - A^(m)‖_∞` (`HJBounds.cholesky_gershgorin_psd`) yields the contradiction inequality (`HJBounds.simplex_reweight_master_bridge`):
+Holding `m = u₀ + u₁ ∈ {0, …, M}` fixed separates `(u₀ - u₁)` from `(u₂ - u₃)`, turning each slice `m ∈ {1, …, n}` into a coupled 1D quadratic form along maximal chains (`HJBounds.chain_spin_pair_eq`). Combining the finite-sum total-variation bound (`tv_bounded_range`) with dense `N × N` Cholesky residuals `ε_m = ‖L_m L_mᵀ - A^(m)‖_∞` (`cholesky_gershgorin_psd`) yields the contradiction inequality checked arithmetically (given its hypotheses) by `simplex_reweight_master_bridge`; the reduction from a line-free colouring to those hypotheses is a paper proof checked numerically on `[4]⁶` by [`code/verify_simplex_identities_4_6.py`](../code/verify_simplex_identities_4_6.py):
 
 $$
 \sum_{m=1}^{n} \max\left(0,\; \frac{1}{2}\sum_{i < j} W_{ij}^{(m)} - \frac{1}{4}(\Lambda_m + \varepsilon_m)\right) - \frac{1}{2}\sum_k (t_k - p_k) > \frac{44}{90} + \frac{1}{6}\sum_k \sum_{u \in T_{n-k}^{(4)}} \max\big(0,\; p_k h_{n-k}(u) - \bar{\mu}_k(u)\big).
@@ -66,7 +66,7 @@ $$
 E_1 = \binom{n_r + 1}{2} r(r-1), \quad s_1 = \mathrm{bp}(n_r + 1, r), \qquad s_{k+1} = \mathrm{bp}\big(s_k(n_{r-k}+1), E_k\big), \quad E_{k+1} = \binom{n_{r-k}+1}{2} E_k(r-k-1).
 $$
 
-When `(n₁ + 1) s_{r-1} > E_{r-1}`, the pigeonhole step on the top block forces a monochromatic line (`HJBounds.top_block_pigeonhole`). For `r = 3`, the optimal partition `[446, 85, 40]` establishes `HJ(3, 3) ≤ 571` (`447 × 40,240 > 17,982,600`), verified exhaustively in Python over all `n₂, n₃ ≥ 1` with `n₂ + n₃ < 571` and checked in Lean 4 (`HJBounds.hj33_level_bound`). Block partitions up to `r = 6` appear in [`certificates/hj3r_upper/frame_upper_bounds.json`](../certificates/hj3r_upper/frame_upper_bounds.json).
+When `(n₁ + 1) s_{r-1} > E_{r-1}`, the pigeonhole step on the top block forces a monochromatic line (paper proof; the integer inequality `top_block_pigeonhole` and recursion arithmetic `hj3rBound` / `hj33_level_bound` are checked in [`lean/HJBounds/HJ3rRecursion.lean`](../lean/HJBounds/HJ3rRecursion.lean)). For `r = 3`, the optimal partition `[446, 85, 40]` establishes `HJ(3, 3) ≤ 571` (`447 × 40,240 > 17,982,600`), verified exhaustively in Python over all `n₂, n₃ ≥ 1` with `n₂ + n₃ < 571` and checked arithmetically in Lean 4 (`HJBounds.hj33_level_bound`). Block partitions up to `r = 6` appear in [`certificates/hj3r_upper/frame_upper_bounds.json`](../certificates/hj3r_upper/frame_upper_bounds.json).
 
 Setting `λ = r³` in the block-size scaling yields `2⁻ʳ log(α_{r-1}⁻¹) = log r - 1/r - 3/(2r²) + O(r⁻³)`, giving `(HJ(3, r))^{2⁻ʳ} ≤ r - 1 - 1/r + O(r⁻²)` for all sufficiently large `r`. Diagonal-interval relaxations (`diagActive_disjoint` in `HJBounds/HJ3rRecursion.lean`) generalize valid pairs via two opposite corners without reducing the `571` bound.
 
