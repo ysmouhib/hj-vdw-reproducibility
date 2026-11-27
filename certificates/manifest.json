@@ -1,7 +1,7 @@
 {
   "schema": "hj-vdw-reproducibility-manifest/v2.0",
-  "file_count": 49,
-  "total_bytes": 15030085,
+  "file_count": 41,
+  "total_bytes": 15007354,
   "files": [
     {
       "path": "algebraic/algebraic.json",
@@ -32,21 +32,6 @@
       "path": "hj3r_upper/frame_upper_bounds.json",
       "size_bytes": 2047,
       "sha256": "cdf835712d4a4b16a73cacb8dff5024a5611b8b0264d46228f7e7332b0253a9b"
-    },
-    {
-      "path": "hj42_upper/AUDIT_CHEV10_n340_FULLDENSE.log",
-      "size_bytes": 3566,
-      "sha256": "f3b74f111b8028d1376e367f477bc4815dee9739b347d3d0ad101fe32d3ea0c3"
-    },
-    {
-      "path": "hj42_upper/AUDIT_n6931_FULLDENSE.log",
-      "size_bytes": 943,
-      "sha256": "9b29bc808bcad2dd1c27e6d0647b40d76a97e4c34a78e89dd2dd1853161a262e"
-    },
-    {
-      "path": "hj42_upper/AUDIT_SIMPLEX_n276_FULLDENSE.log",
-      "size_bytes": 3472,
-      "sha256": "02f9bbb94d40d850e5c98799117dfbfff5c7e1c0c800c341da664fdc9ade5f7e"
     },
     {
       "path": "hj42_upper/CERT_HJ42_7000_KR135_cd8.json",
@@ -119,24 +104,9 @@
       "sha256": "efe2a3c02bda5b1c8e429860f74d3b1ce4f2b20cc29a1042e6cbd753432963b0"
     },
     {
-      "path": "sat_unsat/equivariant_atlas.log",
-      "size_bytes": 9962,
-      "sha256": "f233472b5126962bd576b19137eb9d0556a867f99099cf47817847ced7a41a7f"
-    },
-    {
-      "path": "sat_unsat/resolve_v4_flip.log",
-      "size_bytes": 546,
-      "sha256": "532ad4fd0e9032462e91c60922706112fc76e60398cffc753939730b112b3d05"
-    },
-    {
       "path": "sat_unsat/T14_C4flip_64cubes_unsat.json",
       "size_bytes": 752,
       "sha256": "3e91143bf41244cd28d3161656e1cd42d49e3997b27446cf4eec82093e53ab2a"
-    },
-    {
-      "path": "sat_unsat/t14c4_cadical300_proof.log",
-      "size_bytes": 578,
-      "sha256": "b56388a14bc6204e001ecbc0a13042cfa58f830d10134ea65996a4aa183e904d"
     },
     {
       "path": "sat_unsat/t14c4_independent.cnf",
@@ -144,19 +114,9 @@
       "sha256": "c014b49baee143594ff5167a8c8f89fcb59227883d583d1308d527bfa9b2a42e"
     },
     {
-      "path": "sat_unsat/t22rot_cadical300_proof.log",
-      "size_bytes": 288,
-      "sha256": "d1199d2827648afe7f93a30bb350c2f2e038e2239917e3cbbc6591cf3f8c48f1"
-    },
-    {
       "path": "sat_unsat/t22rot_independent.cnf",
       "size_bytes": 106833,
       "sha256": "21510daab4d8a5f73f7e3d9c59e049b6f32b6e3079ab137e7d516088a61e7a61"
-    },
-    {
-      "path": "sat_unsat/wscan_finish_D11_12.log",
-      "size_bytes": 3376,
-      "sha256": "353c9225053280cf1f38385a9e4408a0f85700d77c31282dde422520b1603937"
     },
     {
       "path": "simplex/CERT_t13_C4_flip_cadical195.json",

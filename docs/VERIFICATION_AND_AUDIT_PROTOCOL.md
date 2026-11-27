@@ -1,65 +1,56 @@
-# Verification Architecture and Epistemic Hygiene Protocol
+# Verification and Audit Protocol
 
-This monograph enforces a strict separation between **formal kernel-checked theorems**, **independently audited computer-assisted certificates**, **multi-solver SAT proofs**, and **open problems**. Every quantitative claim in the companion articles maps directly to a reproducible artifact in this repository.
+This document specifies how every certificate and mathematical claim in this repository is checked, what each check proves, and what remains outside formal kernel verification.
 
 ---
 
-## 1. Two-Layer Verification Architecture
+## 1. Four Verification Levels
 
-### Layer A: Pure-Kernel Lean 4.35.0 Formal Proof Library (`lean/HJBounds/`)
-- **Toolchain:** `leanprover/lean4:v4.35.0` (zero Mathlib dependency; builds in `< 15s` via `cd lean && lake build HJBounds`).
-- **Tier 1 Policy (Default Root `HJBounds.lean`, 9 modules):**
-  - **ZERO `sorry`**
-  - **ZERO `native_decide`** (never trusts the Lean compiler/runtime to evaluate decision procedures)
-  - **ZERO custom axioms** (audited via `#print axioms` to depend solely on standard Lean core axioms `propext`, `Quot.sound`, `Classical.choice` or zero axioms for pure `decide` theorems).
-- **Tier 2 Optional Module (`HJBounds/AlgebraicCertificates.lean`):**
-  - Uses `native_decide` solely for large finite-field prime loops ($p$ up to $19\,507$) across all 16 $m$-fold zipper certificates and 4 polychromatic blocks; strictly segregated from the Tier 1 pure-kernel root `HJBounds.lean`.
+Every entry in [`README.md`](../README.md) and [`docs/RESULTS_AND_TABLES.md`](RESULTS_AND_TABLES.md) is tagged with one of four levels:
 
-| Lean 4 Module | Key Theorems | Verification Tier |
+1. **Lean kernel:** Verified inside pure core Lean 4.35.0 (`lean/HJBounds.lean`, 9 modules: zero Mathlib, zero `sorry`, zero `native_decide`). All finite `decide` theorems are reduced inside the Lean kernel.
+2. **Exact:** Verified deterministically in pure arbitrary-precision Python (`int`, `fractions.Fraction`, `decimal.Decimal` at `110` digits, exhaustive simplex/word/AP checks) via [`code/verify_all.py`](../code/verify_all.py), [`code/verify_simplex_identities_4_6.py`](../code/verify_simplex_identities_4_6.py), [`code/phj_and_vdw/verify_phj.py`](../code/phj_and_vdw/verify_phj.py), or Tier-2 Lean `native_decide` (`lean/HJBounds/AlgebraicCertificates.lean`).
+3. **Numerical:** Verified by standalone zero-shared-code NumPy scripts ([`code/independent_audit_simplex_hj42.py`](../code/independent_audit_simplex_hj42.py), [`code/independent_audit_hj42.py`](../code/independent_audit_hj42.py)) in IEEE-754 `float64` arithmetic with explicit a-posteriori Cholesky–Gershgorin residuals `ε_m = ‖L_m L_mᵀ - A^(m)‖_∞` and `110`-digit `Decimal` multinomial moment checks (for `n = 6,931`).
+4. **SAT solver:** Settled by external CDCL solvers (`CaDiCaL 1.9.5` / `CaDiCaL 3.0.0`). UNSAT claims whose DRUP/LRAT proof trace is not archived in the repository (`T14_C4flip_64cubes_unsat.json`) are reported explicitly as *SAT solver (no checked proof file)*.
+
+---
+
+## 2. Manifest Integrity (`41` Indexed Files)
+
+[`certificates/manifest.json`](../certificates/manifest.json) tracks `41` certificate, array, and CNF files (total `15,007,354` bytes) with per-file `size_bytes` and `sha256` digests matching `git ls-files certificates/` one-to-one (excluding `manifest.json` itself).
+
+| Directory | File Count | Contents |
 | :--- | :--- | :--- |
-| `HJBounds/Basic.lean` | `lavrov_exact_identity`, `simplex_lift`, `oneWeight_lift` | Tier 1 (pure kernel) |
-| `HJBounds/LavrovParity.lean` | `card_perm4`, `lavrovDegree_even`, `lavrov_at_most_14_odd` (all $24$ $\pi\in S_4$) | Tier 1 (pure kernel) |
-| `HJBounds/SOSQuartic.lean` | `q0_nonneg`, `q0_ge_neg`, `q1_nonneg`, `q1_ge_neg` | Tier 1 (pure kernel) |
-| `HJBounds/SpectralBridge.lean` | `cholesky_gershgorin_psd`, `chain_pair_lower_bound`, `hj42_contradiction_bridge` | Tier 1 (pure kernel) |
-| `HJBounds/SimplexReweight.lean` | `simplex4_orthogonal_decomp`, `tv_bounded_range`, `chain_spin_pair_eq`, `simplex_reweight_master_bridge` | Tier 1 (pure kernel) |
-| `HJBounds/EquivariantAlgebra.lean` | `no_transposition_flip`, `no_double_transposition_flip_even`, `t14_no_C2d_flip` | Tier 1 (pure kernel) |
-| `HJBounds/Witnesses.lean` | `hj42_ge_14_oneweight`, `hj42_c4flip_ge_14`, `checkT13C4Equiv_true`, `hj33_sym_ge_22` | Tier 1 (pure kernel `decide`) |
-| `HJBounds/HJ3rRecursion.lean` | `top_block_pigeonhole`, `hj32..hj36_level_bound`, `diagLineEval_at_one`, `diagLineEval_at_two`, `diagActive_disjoint` | Tier 1 (pure kernel) |
-| `HJBounds/RadixAndBlowUp.lean` | `radix_encoding_injective`, `simplex_quotient_step`, `blowup_scale_multiple_level_invariant`, `crt_lift_mod_p/m/lt_mp`, `gr_divisible_scales_tight`, `pencil_size_ge_4_all` | Tier 1 (pure kernel) |
-| `HJBounds/AlgebraicCertificates.lean` | All 16 $m$-fold zippers + 4 polychromatic blocks | Tier 2 (`native_decide`, optional) |
+| `certificates/` | `1` | `algebraic.json` (backward-compatible mirror of `algebraic/algebraic.json`) |
+| `certificates/algebraic/` | `4` | `algebraic.json` (36 Rabung), `mfold_zipper_certificates.json` (16 zippers), `polychromatic_blocks_and_blowups.json` (4 blocks, 10 blow-ups), `recursion.txt` |
+| `certificates/hj3r_upper/` | `1` | `frame_upper_bounds.json` (`r = 2..6`) |
+| `certificates/hj42_upper/` | `13` | `CERT_HJ42_NONPARAM_n276.json` + `_g.npz`, `CERT_HJ42_CHEV10_n340.json`, `DECONV_n380`, `SIMPLEX_n420`, `FINAL_BEST_n6931`, `HALO_BEST_n7885`, `GENA_BETA_n10000`, `EXACTLP_n20500`, and `SUB7K`/`7000` variants |
+| `certificates/phj/` | `1` | `phj_certificates.json` |
+| `certificates/sat_unsat/` | `3` | `T14_C4flip_64cubes_unsat.json`, `t14c4_independent.cnf`, `t22rot_independent.cnf` |
+| `certificates/simplex/` | `13` | `HJ33_T21`, `LSCERT_t21sym_1`, `HJ34..HJ37`, `CERT_t13*`, `WCERT_t4r2n13_*` |
+| `certificates/vdw/` | `5` | `W_8_3_N517`, `W_8_3_N522`, `W_10_3_N893`, `W_11_3_N1193`, `W_17_3_N3620` |
 
 ---
 
-### Layer B: Zero-Shared-Code Python Verification Suite (`code/verify_all.py` & `code/independent_audit_hj42.py`)
-Running `python code/verify_all.py` (or `python code/verify_all.py --skip-lean` when Lean is not installed) executes 11 end-to-end checks:
-1. **Lean 4 build & axiom audit** (`lake build HJBounds` + `#print axioms`).
-2. **Zero-shared-code full-dense $N\times N$ Gershgorin audit of $\mathrm{HJ}(4, 2) \le 6\,931$:**
-   - Imports **nothing** from any solver script; runs on pure Python stdlib + NumPy (no SciPy required!).
-   - Verifies Lavrov's 15-line parity on all 24 permutations $\pi \in S_4$.
-   - Verifies both SOS quartics `Q0` and `Q1` in exact `fractions.Fraction` arithmetic (`0` identity error).
-   - Evaluates all 495 unique multinomial passive moment subsets in **110-digit `decimal.Decimal` arithmetic**.
-   - Iterates over **every single integer** $m \in [3\,232, 3\,698]$ (all 467 integers, zero interpolation!), computes a Cholesky factor $L$, explicitly reconstructs full dense $N\times N$ matrices $LL^T$ and $A^{(m)} = \Lambda_m I + H^{(m)}$ (zero trust in LAPACK!), computes exact $\epsilon_m = \|LL^T - A^{(m)}\|_\infty$, tracks $|\sum d_i - 1|$, and confirms `STRICT MARGIN = +1.041e-7 > 0` (`1.48e9 x` above total Gershgorin pad `7.04e-17`).
-3. **$\mathrm{HJ}(3, r)$ exact arbitrary-precision integer recursion ($r = 2 \dots 6$)** + exhaustive uniqueness check for $(446, 85, 40)$.
-4. **All 16 Subgroup $m$-Fold Cyclic Zipper certificates** (verifying Condition ($\mathrm{Z}_{p,r}^{(m)}$) on every shift $y\in\mathbb{F}_p$ and slope $q\in\mathbb{Z}_m$, CRT lifts, and $\gcd$ condition).
-5. **All 4 Polychromatic Blocks & 10 Decoupled Simplex Blow-Up records** + concrete $\pi_q$ corner-homomorphism check on $T_{11}^{(4)}$ ($q=3$).
-6. **All 36 Generalized Rabung baseline certificates** (direct power-residue translate checks).
-7. **All 13 Simplex & One-Weight SAT witnesses** (checking every corner/homothet + exact $C_4$-flip equivariance).
-8. **All 5 Van der Waerden certificates** (checking every 3-AP).
-9. **Sharpened Weil Greedy Recursion** ($t = 8, 10, 12, 14, 16, 20$) & **Corrected Fourier-$L^1$ Optimality** ($M=2..5, r=2..5$).
-10. **Non-Pencil Triangle Classification & 4-Clique-Coherence on $G([t]^n)$** (exhaustive graph enumeration on $[2]^3, [2]^4, [3]^2, [3]^3, [3]^4$).
-11. **$S_4 \times \mathbb{Z}_2$ fixed-cell obstructions on $T_{14}^{(4)}$ + all PHJ cyclic, interval, and exact odd-7-cycle certificates.**
+## 3. Automated Checks and CI Pipeline
+
+GitHub Actions ([`.github/workflows/verify.yml`](../.github/workflows/verify.yml)) executes:
+
+1. `python code/verify_all.py --skip-upper` (checking `manifest.json` SHA-256 checksums, Lean `lake build HJBounds` + `#print axioms` audit, `HJ(3, r)` frame bounds, `16` `m`-fold zippers, `4` polychromatic blocks, `10` blow-ups, `36` Rabung bounds, `13` simplex/one-weight witnesses, `5` vdW colourings, Weil/Fourier-L1 asymptotics, `G([t]ⁿ)` & GR checks, `T₁₄⁽⁴⁾` metadata consistency, and PHJ verification);
+2. `python code/verify_simplex_identities_4_6.py` (exhaustive brute-force verification on `[4]⁶` of Lavrov's 15-line cap and both simplex-reweighting slice identities);
+3. `python code/independent_audit_simplex_hj42.py certificates/hj42_upper/CERT_HJ42_CHEV10_n340.json`;
+4. `python code/independent_audit_simplex_hj42.py certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json`.
+
+To additionally run the full `110`-digit `Decimal` + dense Cholesky audit on `n = 6,931` (`CERT_HJ42_FINAL_BEST_n6931.json`, `~110s` in pure NumPy), run `python code/verify_all.py` without `--skip-upper` or call [`code/independent_audit_hj42.py`](../code/independent_audit_hj42.py) directly.
 
 ---
 
-## 2. Independent Audit Log: Errors Caught and Corrected from Prior Drafts
+## 4. IEEE-754 Double-Precision Disclosure for Spectral Upper Bounds
 
-In accordance with strict epistemic hygiene, every claim from earlier working notes and preprints was re-derived from first principles and computationally stress-tested before inclusion in this monograph. Four substantive issues were caught and resolved:
+The dense audits in [`code/independent_audit_simplex_hj42.py`](../code/independent_audit_simplex_hj42.py) and [`code/independent_audit_hj42.py`](../code/independent_audit_hj42.py) execute in hardware IEEE-754 `float64` (not certified interval arithmetic). To guard against floating-point drift, each slice factorization checks `ε_m = ‖L_m L_mᵀ - A^(m)‖_∞` and subtracts `0.25 · (hi_l + ε_m) · d_sum · scale` explicitly:
 
-| Prior Draft / Artifact | Discrepancy Found During Audit | Resolution in This Monograph |
-| :--- | :--- | :--- |
-| `HJ_New_Bounds_and_Theory.tex` (Thm 3.2, Fourier-$L^1$) | Stated $\mathrm{SNR}(P) \le ((M-1)r^M - Mr^{M-1} + 1)^{-1}$ with unique equality iff $P = c_0\mathbf{1}_\Omega$. False for $r\ge 3$ (at $M=2, r=3$, $\mathrm{SNR}(\mathbf{1}_\Omega) = 1 \neq 1/4$, and non-proportional optimal detectors exist). | Proved and verified the exact sharp theorem $\mathrm{SNR}(P) \le ((M-2)2^{M-1}+1)^{-1}$ for all $M, r \ge 2$, matching $N_M^{\mathrm{sharp}}$ identically, with exact equality characterization ($L_P(K)=\widehat{P}(0)$, unique iff $r=2$). |
-| `HJ_New_Bounds_and_Theory.tex` (Thm 4.1, Euler Zigzag) | Claimed carry-free volume $\frac{1}{2}(1+E_{t-1}/(t-1)!)$ via Euler zigzag numbers and wrote density exponent $1 - 1/s$ instead of $1/s$. Exact Irwin–Hall integration proved $\Pr[|\sum_{i=1}^{t-1}(X_i-1/2)|\le 1/2]$ is $115/192$ at $t=5$ (not $116/192$) and decays as $\sqrt{6/(\pi(t-1))} \to 0$. | Completely removed the erroneous Euler-zigzag formula; retained only the 100% rigorous $t=3$ Green + JLLOS bracket and general-$t$ Rankin/HPSSS corner-covering transfer $\Omega_t((\log_2 r)^{\lceil\log_2 t\rceil})$. |
-| `HJ_New_Bounds_and_Theory.tex` (Thm 6.6c) & `T14_C4flip_64cubes_unsat.json` | Claimed `C2d_inv` $=\langle(12)(34)\rangle$-invariant on $T_{14}^{(4)}$ was UNSAT in `1.90s`. Verified log `equivariant_atlas.log` shows `C2s_inv` $=\langle(12)\rangle$ (372 orb) is UNSAT in `0.38s`, whereas `C2d_inv` (344 orb) timed out (`UNKNOWN` at 3h limit). | Reported `C2d_inv` on $T_{14}^{(4)}$ strictly as **`OPEN` / `UNKNOWN`** everywhere in the paper, tables, and Open Problem 4. |
-| `HJ_Formal_Repo/certificates/frame_upper_bounds.json` (`r=6`) | Sum typo in `upper_bound` (`...475534` vs exact sum `...9625884`). | Recomputed exact integer sum AND optimized `r=6` down by $7.79\times 10^{34}$ to `25786061996950059084152353272059494870024756`, now formally Lean 4 `decide`-verified as `hj36_level_bound`. |
+* `CERT_HJ42_NONPARAM_n276.json`: certified margin `+7.921458 × 10⁻⁶`, maximum Gershgorin `ε_m = 3.126 × 10⁻¹⁸`, accumulated Gershgorin pad `6.771 × 10⁻¹⁷`, normalization check `< 10⁻¹⁵`.
+* `CERT_HJ42_CHEV10_n340.json`: certified margin `+2.687895 × 10⁻⁴`, maximum Gershgorin `ε_m = 3.203 × 10⁻¹⁸`, accumulated Gershgorin pad `7.039 × 10⁻¹⁷`.
+* `CERT_HJ42_FINAL_BEST_n6931.json`: certified margin `+1.041 × 10⁻⁷`, total Gershgorin pad `7.04 × 10⁻¹⁷`, coupled with `110`-digit `Decimal` multinomial moment evaluation (`495` subsets across `467` slices).
 
-Additionally, in the $\mathrm{HJ}(4, 2) \le 6\,931$ spectral lower-bound proof, we made explicit the **maximal-chain conditioning** $C_0 \subsetneq \dots \subsetneq C_m$ in $\{u,v\}^M \cong [2]^m$ so that $x_i = 2c(C_i)-1 \in \{-1, +1\}$ satisfies $x_i^2 = 1$ deterministically (eliminating an imprecise layer-average phrasing in earlier notes).
+Although the positive margins exceed floating-point residuals by more than ten orders of magnitude (and for `n = 276` by more than `10¹⁰`), formal interval-arithmetic replay remains a future enhancement.

@@ -1,125 +1,120 @@
-# Complete Master Tables of Verified Results
+# Results and Certificate Tables
 
-Every numerical bound, certificate, and classification below is independently checked by `python code/verify_all.py` and (where indicated) formally machine-checked in Lean 4.35.0 (`lean/HJBounds/`).
-
----
-
-## Table 1: Upper Bounds on $\mathrm{HJ}(4, 2)$ and $\mathrm{HJ}(3, r)$
-
-### 1A. $\mathrm{HJ}(4, 2)$ Upper-Bound Progression
-
-| Stage / Method | $\mathrm{HJ}(4,2) \le$ | Improvement vs. $10^{11}$ | Verification Status |
-| :--- | ---: | ---: | :--- |
-| Lavrov (2016), *SIAM J. Discrete Math.* | $10^{11}$ | $1\times$ | Literature baseline |
-| Analytic zero-LP quadratic kernel ($M=90, R\equiv 0$) | $95\,000$ | $1.05\times 10^6\times$ | Exact verifier (`MARGIN = +2.57e-4`) |
-| Analytic zero-LP Gaussian kernel ($M=90, R\equiv 0$) | **$90\,000$** | $1.11\times 10^6\times$ | Exact verifier (`MARGIN = +1.32e-4`) |
-| Equal-block $L^1$-residual Bochner–Toeplitz LP | $20\,500$ | $4.88\times 10^6\times$ | `CERT_HJ42_EXACTLP_n20500_M80_K320.json` |
-| Equal-block direct banded Cholesky + Gershgorin | $18\,000$ | $5.56\times 10^6\times$ | `push_cholesky_hj42.py` |
-| General $\mathbf{a}=(a_1,a_2,a_3,a_4)$ + $\beta_m$-Cholesky | $10\,000$ | $1.00\times 10^7\times$ | `CERT_HJ42_GENA_BETA_n10000_K110.json` |
-| General **$a$** + 7-basis Halo + Cauchy–Schwarz TV | $7\,885$ | $1.27\times 10^7\times$ | `CERT_HJ42_HALO_BEST_n7885.json` (dense audited) |
-| General **$a$** + 10-basis Halo + SOS `Q0, Q1` | $7\,100$ | $1.41\times 10^7\times$ | `CERT_HJ42_SUB7K_n7100_KR138.json` (dense audited) |
-| General **$a$** + `RD17` ($c_d=0.12$) + `Halo10b` + SOS | $7\,000$ | $1.43\times 10^7\times$ | `CERT_HJ42_7000_KR140_cd12.json` |
-| **Multinomial Polished `RD17` + `Halo10b` + SOS `Q0, Q1`** | **$6\,931$** | **$1.443\times 10^7\times$** | **`CERT_HJ42_FINAL_BEST_n6931.json` + Lean 4 + Pure-NumPy Full-Dense Audit (`MARGIN = +1.041e-7`, pad `7.04e-17`)** |
-| Simplex-Reweighted 3D Gaussian ($T_{n-k}^{(4)}$ exact TV) | $420$ | $2.38\times 10^8\times$ | `CERT_HJ42_SIMPLEX_n420.json` |
-| Simplex-Reweighted Deconvolved Background | $380$ | $2.63\times 10^8\times$ | `CERT_HJ42_DECONV_n380.json` |
-| **Simplex-Reweighted `Chev10` (18 KB Pure JSON)** | **$340$** | **$2.941\times 10^8\times$** | **`CERT_HJ42_CHEV10_n340.json` + Lean 4 `SimplexReweight` (`MARGIN = +2.688e-4`, pad `1.01e-16`)** |
-| **Simplex-Reweighted Joint Nonparametric $S_4$-Orbit** | **$276$** | **$3.623\times 10^8\times$** | **`CERT_HJ42_NONPARAM_n276.json` + `CERT_HJ42_NONPARAM_n276_g.npz` + Lean 4 `SimplexReweight` (`MARGIN = +7.921e-6`, pad `9.45e-17`)** |
-
-*Theoretical Floors:* The multinomial Lavrov paradigm has an idealized flat-Toeplitz floor at $n \approx 3\,300$ (`6,931` is within $2.10\times$); the Simplex-Reweighted 3D Gaussian paradigm bypasses the $O(\sqrt{n})$ multinomial standard deviation by choosing $\sigma = \Theta(n)$ directly on $T_{n-k}^{(4)}$, collapsing the upper bound to **$276$**.
-
-### 1B. $\mathrm{HJ}(3, r)$ Frame Valid-Pair Disjointness Upper Bounds ($r = 2 \dots 6$)
-
-| $r$ | Previous Best (Conlon 2022) | **Verified Bound (This Work)** | Certified Block Decomposition $[n_1, \dots, n_r]$ | Lean 4 Theorem |
-| :---: | :--- | :--- | :--- | :--- |
-| $2$ | $66$ (frame baseline; exact $=4$) | **$8$** | `[6, 2]` | `hj32_level_bound` |
-| $3$ | $3^{36}+732 \approx 1.50\times 10^{17}$ | **$571$** (exact global min) | `[446, 85, 40]` | `hj33_level_bound` |
-| $4$ | $\approx 1.1\times 10^{130}$ | **$21\,985\,372$** | `[21607805, 316101, 45296, 16170]` | `hj34_level_bound` |
-| $5$ | double-exp | **$3\,240\,153\,710\,264\,187\,520$** | `[3240076884632112528, 76338741782769, 440888111201, 35819949496, 10182231526]` | `hj35_level_bound` |
-| $6$ | double-exp | **$25\,786\,061\,996\,950\,059\,084\,152\,353\,272\,059\,494\,870\,024\,756$** | `[25786061996588247158087104866197352873198132, 361810309491278068314343603175424, 1612681534699292770334408704, 3654797978863254059876352, 192228108062814856282112, 45409551328959143084032]` | `hj36_level_bound` |
+Every bound in these tables is tied directly to an archived certificate or formal proof in the repository, together with its verification level (`Lean kernel`, `Exact`, `Numerical`, or `SAT solver`).
 
 ---
 
-## Table 2: Lower Bounds on $\mathrm{HJ}(t, r)$ and $\kappa_{\mathrm{ow}}(t, r)$
+## 1. Upper Bounds
 
-### 2A. Small $t$ Simplex SAT & One-Weight Records
+### 1A. Progression of `HJ(4, 2)` Upper Bounds
 
-| $(t, r)$ | Best Verified Lower Bound | Upper Bound | Method / Witness |
-| :---: | :---: | :---: | :--- |
-| $(3, 2)$ | **$4$ (exact)** | $4$ | Hindman–Tressler (2014) |
-| $(3, 3)$ | **$\ge 22$** ($T_{22}^{(3)}$ rot-UNSAT) | **$\le 571$** | $T_{21}^{(3)}$ (`HJ33_T21_calibration.json`, Lean 4 `hj33_sym_ge_22`) |
-| $(3, 4)$ | **$\ge 54$** | **$\le 21\,985\,372$** | $T_{53}^{(3)}$ rot-equivariant (`HJ34_T53_rot.json`) |
-| $(3, 5)$ | **$\ge 86$** | **$\le 3.2402\times 10^{18}$** | $T_{85}^{(3)}$ rot-equivariant (`HJ35_T85_rot.json`) |
-| $(3, 6)$ | **$\ge 120$** | **$\le 2.5786\times 10^{43}$** | $T_{119}^{(3)}$ rot-equivariant (`HJ36_T119_rot.json`) |
-| $(3, 7)$ | **$\ge 174$** | $< 7^{128}$ | $T_{173}^{(3)}$ rot-equivariant (`HJ37_T173_rot.json`) |
-| $(4, 2)$ | **$\ge 14$** (ow $D\le 13$ UNSAT at 14) | **$\le 276$** ($\le 340$ JSON / $\le 6\,931$ Multinomial) | `WCERT_t4r2n13_0-1-5-6.json` & `T_13^(4)` $C_4$-flip (Lean 4) |
+| Bound | Method | Verification | Certificate | Auditor |
+| :--- | :--- | :--- | :--- | :--- |
+| `HJ(4, 2) < 10¹¹` | Equal-block Lavrov (2016) | Literature ([arXiv:1504.02753](https://arxiv.org/abs/1504.02753)) | `—` | `—` |
+| `HJ(4, 2) ≤ 20,500` | Multinomial Exact LP | Archived (superseded by `n = 6,931`) | [`CERT_HJ42_EXACTLP_n20500_M80_K320.json`](../certificates/hj42_upper/CERT_HJ42_EXACTLP_n20500_M80_K320.json) | `—` |
+| `HJ(4, 2) ≤ 10,000` | Multinomial Gena-Beta | Archived (superseded by `n = 6,931`) | [`CERT_HJ42_GENA_BETA_n10000_K110.json`](../certificates/hj42_upper/CERT_HJ42_GENA_BETA_n10000_K110.json) | `—` |
+| `HJ(4, 2) ≤ 7,885` | Multinomial Halo | Archived (superseded by `n = 6,931`) | [`CERT_HJ42_HALO_BEST_n7885.json`](../certificates/hj42_upper/CERT_HJ42_HALO_BEST_n7885.json) | `—` |
+| `HJ(4, 2) ≤ 7,300` | Multinomial Halo10 (`K_R=145`) | Archived (superseded by `n = 6,931`) | [`CERT_HJ42_SUB7K_n7300_KR145.json`](../certificates/hj42_upper/CERT_HJ42_SUB7K_n7300_KR145.json) | `—` |
+| `HJ(4, 2) ≤ 7,100` | Multinomial Halo10 (`K_R=138`) | Archived (superseded by `n = 6,931`) | [`CERT_HJ42_SUB7K_n7100_KR138.json`](../certificates/hj42_upper/CERT_HJ42_SUB7K_n7100_KR138.json) | `—` |
+| `HJ(4, 2) ≤ 7,000` | Multinomial Halo10b (`K_R=135`) | Archived (superseded by `n = 6,931`) | [`CERT_HJ42_7000_KR135_cd8.json`](../certificates/hj42_upper/CERT_HJ42_7000_KR135_cd8.json) | `—` |
+| `HJ(4, 2) ≤ 7,000` | Multinomial Halo10b (`K_R=140`) | Archived (superseded by `n = 6,931`) | [`CERT_HJ42_7000_KR140_cd12.json`](../certificates/hj42_upper/CERT_HJ42_7000_KR140_cd12.json) | `—` |
+| `HJ(4, 2) ≤ 6,931` | Multinomial Halo10b + SOS `Q₀, Q₁` | Numerical (`110`-digit `Decimal` + dense Cholesky) | [`CERT_HJ42_FINAL_BEST_n6931.json`](../certificates/hj42_upper/CERT_HJ42_FINAL_BEST_n6931.json) | [`code/independent_audit_hj42.py`](../code/independent_audit_hj42.py) |
+| `HJ(4, 2) ≤ 420` | Simplex-Reweighted Gaussian (`K_R=130`) | Archived (superseded by `n = 340, 276`) | [`CERT_HJ42_SIMPLEX_n420.json`](../certificates/hj42_upper/CERT_HJ42_SIMPLEX_n420.json) | `—` |
+| `HJ(4, 2) ≤ 380` | Simplex-Reweighted Deconvolved (`K_R=145`) | Archived (superseded by `n = 340, 276`) | [`CERT_HJ42_DECONV_n380.json`](../certificates/hj42_upper/CERT_HJ42_DECONV_n380.json) | `—` |
+| `HJ(4, 2) ≤ 340` | Simplex-Reweighted Chev10 (`17.6 KB` pure JSON) | Numerical (margin `+2.687895 × 10⁻⁴`) | [`CERT_HJ42_CHEV10_n340.json`](../certificates/hj42_upper/CERT_HJ42_CHEV10_n340.json) | [`code/independent_audit_simplex_hj42.py`](../code/independent_audit_simplex_hj42.py) |
+| `HJ(4, 2) ≤ 276` | Simplex-Reweighted Nonparametric `S₄`-orbit | Numerical (margin `+7.921458 × 10⁻⁶`) | [`CERT_HJ42_NONPARAM_n276.json`](../certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json) + [`.npz`](../certificates/hj42_upper/CERT_HJ42_NONPARAM_n276_g.npz) | [`code/independent_audit_simplex_hj42.py`](../code/independent_audit_simplex_hj42.py) |
 
-### 2B. Algebraic Lower-Bound Records ($4 \le t \le 18$, $2 \le r \le 6$)
+### 1B. Frame Valid-Pair Upper Bounds for `HJ(3, r)`
 
-| $(t, r)$ | Previous Best | **New $\mathrm{HJ}(t, r) \ge$** | **New $\kappa_{\mathrm{ow}}(t, r) \ge$** | Method & Parameters |
-| :---: | ---: | ---: | ---: | :--- |
-| $(4, 3)$ | $98$ | **$164$** | $162$ | Rabung ($p=163, g=2$) |
-| $(4, 4)$ | $350$ | **$762$** | $760$ | Rabung ($p=761, g=6$) |
-| $(4, 5)$ | $752$ | **$1\,556$** | **$1\,554$** | $m=5$ Zipper ($p=311, g=17, S=\{0,1,22,23\}$) |
-| $(4, 6)$ | $3\,260$ | **$3\,838$** | **$3\,836$** | $m=3$ Zipper ($p=1\,279, g=3, S=\{0,1,23,24\}$) |
-| $(5, 2)$ | $45$ | **$84$** | $82$ | Rabung ($p=83, g=2$) |
-| $(5, 3)$ | $544$ | **$1\,292$** | $1\,290$ | Rabung ($p=1\,291, g=2$) |
-| $(5, 4)$ | $4\,427$ | **$7\,418$** | $7\,416$ | Rabung ($p=7\,417, g=5$) |
-| $(5, 5)$ | $3\,064$ | **$37\,090$** (direct: $15\,512$) | **$37\,084$** | Decoupled Blow-Up $(h=5, q=5) \times 7\,418$ |
-| $(5, 6)$ | $24\,687$ | **$107\,236$** (direct: $39\,015$) | **$107\,152$** | Decoupled Blow-Up $(h=2, q=83) \times 1\,292$ |
-| $(6, 2)$ | $227$ | **$504$** | $502$ | Rabung ($p=503, g=5$) |
-| $(6, 3)$ | $2\,239$ | **$6\,248$** | $6\,246$ | Rabung ($p=6\,247, g=5$) |
-| $(6, 4)$ | $51\,122$ | **$253\,512$** | **$253\,008$** | Decoupled Blow-Up $(h=2, q=503) \times 504$ |
-| $(6, 5)$ | $63\,902$ | **$1\,267\,560$** | **$1\,265\,044$** | Decoupled Blow-Up $(h=5, q=5) \times 253\,512$ |
-| $(6, 6)$ | $223\,832$ | **$3\,295\,656$** | **$3\,289\,116$** | Decoupled Blow-Up $(h=3, q=13) \times 253\,512$ |
-| $(7, 2)$ | $618$ | **$1\,362$** | $1\,360$ | Rabung ($p=1\,361, g=3$) |
-| $(7, 3)$ | $8\,136$ | **$22\,622$** | $22\,620$ | Rabung ($p=22\,621, g=2$) |
-| $(7, 4)$ | $14\,916$ | **$1\,853\,682$** | **$1\,852\,320$** | Decoupled Blow-Up $(h=2, q=1\,361) \times 1\,362$ |
-| $(7, 5)$ | $180\,352$ | **$12\,975\,774$** | **$12\,966\,246$** | Decoupled Blow-Up $(h=7, q=7) \times 1\,853\,682$ |
-| $(7, 6)$ | $326\,090$ | **$68\,586\,234$** | **$68\,535\,876$** | Decoupled Blow-Up $(h=3, q=37) \times 1\,853\,682$ |
-| $(8, 2)$ | $1\,643$ | **$4\,002$** | $4\,000$ | Rabung ($p=4\,001, g=3$) |
-| $(8, 3)$ | $34\,058$ | **$72\,020$** | $72\,018$ | Rabung ($p=72\,019, g=2$) |
-| $(8, 4)$ | $322\,337$ | **$16\,012\,002$** | **$16\,008\,000$** | Decoupled Blow-Up $(h=2, q=4\,001) \times 4\,002$ |
-| $(8, 6)$ | --- | **$1\,745\,308\,218$** | **$1\,744\,872\,108$** | Decoupled Blow-Up $(h=3, q=109) \times 16\,012\,002$ |
-| $(9, 2)$ | $5\,159$ | **$9\,110$** | $9\,108$ | Rabung ($p=9\,109, g=10$) |
-| $(10, 2)$ | $11\,498$ | **$18\,434$** | $18\,432$ | Rabung ($p=18\,433, g=5$) |
-| $(11, 2)$ | $19\,395$ | **$36\,872$** | $36\,870$ | Rabung ($p=36\,871, g=15$) |
-| $(12, 2)$ | $58\,067$ | **$93\,188$** | $93\,186$ | Rabung ($p=93\,187, g=3$) |
-| $(13, 2)$ | $136\,860$ | **$189\,188$** | $189\,186$ | Rabung ($p=189\,187, g=2$) |
-| $(14, 2)$ | $239\,874$ | **$447\,944$** | $447\,942$ | Rabung ($p=447\,943, g=3$) |
-| $(15, 2)$ | $608\,790$ | **$914\,778$** | $914\,776$ | Rabung ($p=914\,777, g=3$) |
-| $(16, 2)$ | $1\,091\,340$ | **$2\,079\,072$** | $2\,079\,070$ | Rabung ($p=2\,079\,071, g=7$) |
-| $(17, 2)$ | $2\,899\,862$ | **$4\,363\,244$** | $4\,363\,242$ | Rabung ($p=4\,363\,243, g=3$) |
-| $(18, 2)$ | $5\,357\,604$ | **$8\,525\,262$** | $8\,525\,260$ | Rabung ($p=8\,525\,261, g=2$) |
+All frame partitions below are archived in [`certificates/hj3r_upper/frame_upper_bounds.json`](../certificates/hj3r_upper/frame_upper_bounds.json) and checked both in [`code/verify_all.py`](../code/verify_all.py) and by the Lean 4 kernel in [`lean/HJBounds/HJ3rRecursion.lean`](../lean/HJBounds/HJ3rRecursion.lean).
+
+| `r` | Upper Bound | Previous (Conlon scheme, `arXiv:1810.09767` / exact) | Block Sizes `(n₁, …, n_r)` | Lean 4 Theorem |
+| :--- | :--- | :--- | :--- | :--- |
+| `2` | `HJ(3, 2) ≤ 8` | `4` (exact `HJ(3, 2)`) | `[6, 2]` | `hj32_level_bound` |
+| `3` | `HJ(3, 3) ≤ 571` | `3³⁶ + 732` (Conlon scheme) | `[446, 85, 40]` | `hj33_level_bound` |
+| `4` | `HJ(3, 4) ≤ 21,985,372` | `≈ 1.1 × 10¹³⁰` (Conlon scheme) | `[21607805, 316101, 45296, 16170]` | `hj34_level_bound` |
+| `5` | `HJ(3, 5) ≤ 3,240,153,710,264,187,520` | Double-exponential (Conlon scheme) | `[3240076884632112528, 76338741782769, 440888111201, 35819949496, 10182231526]` | `hj35_level_bound` |
+| `6` | `HJ(3, 6) ≤ 2.578606... × 10⁴³` (`44`-digit exact integer) | Double-exponential (Conlon scheme) | 6-block partition in `frame_upper_bounds.json` | `hj36_level_bound` |
+
+For large `r`, setting `λ = r³` in the frame scaling yields `(HJ(3, r))^{2⁻ʳ} ≤ r - 1 - 1/r + O(r⁻²)` for all sufficiently large `r`. For `r = 3`, exhaustive Python verification across all `n₂, n₃ ≥ 1` with `n₂ + n₃ < 571` confirms `571` is the global minimum of the frame recursion (attained at `46` triples with `n₃ ∈ [40, 49]`).
 
 ---
 
-## Table 3: Complete $S_4 \times \mathbb{Z}_2$ Equivariant Atlas on $T_{13}^{(4)}, T_{14}^{(4)}, T_{15}^{(4)}$
+## 2. Lower Bounds
 
-| Subgroup Action $(H, \chi)$ | $T_{13}^{(4)}$ (560 cells) | $T_{14}^{(4)}$ (680 cells) | $T_{15}^{(4)}$ (816 cells) |
+### 2A. Subgroup `m`-Fold Cyclic Zippers (`16` entries in `mfold_zipper_certificates.json`)
+
+Checked in pure integer Python ([`code/verify_all.py`](../code/verify_all.py)) and in Lean 4 Tier 2 (`native_decide`, [`lean/HJBounds/AlgebraicCertificates.lean`](../lean/HJBounds/AlgebraicCertificates.lean)). Only new bounds and direct records relative to [`arXiv:2611.22205`](https://arxiv.org/abs/2611.22205) are tabulated individually below; all `16` entries (including the `11` demonstration tuples across `t = 4, 5`) reside in [`certificates/algebraic/mfold_zipper_certificates.json`](../certificates/algebraic/mfold_zipper_certificates.json).
+
+| `(t, r)` | `m` | `p` | `HJ_ow(t, r) ≥` | `κ_ow(t, r) ≥` | Previous (`arXiv:2611.22205`) | Status in Certificate JSON |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `(4, 5)` | `5` | `311` | `1,556` (`HJ ≥ 1,556`) | `1,554` | `1,302` | Record via `m=5` zipper |
+| `(4, 6)` | `3` | `1,279` | `3,838` (`HJ ≥ 3,838`) | `3,836` | `3,548` | Record via `m=3` zipper |
+| `(5, 5)` | `1` | `15,511` | `15,512` | `15,510` | `—` | Direct `m=1` algebraic witness (improved to `37,090` below via blow-up) |
+| `(5, 5)` | `5` | `2,381` | `11,906` | `11,904` | `—` | Direct `m=5` zipper comparison |
+| `(5, 6)` | `3` | `11,731` | `35,194` | `35,192` | `34,034` | Direct `m=3` zipper |
+| `(5, 6)` | `6` | `6,073` | `36,439` | `36,437` | `34,034` | Direct `m=6` zipper |
+| `(5, 6)` | `2` | `19,507` | `39,015` | `39,013` | `34,034` | Direct `m=2` zipper (improved to `107,236` below via blow-up) |
+
+### 2B. Power-Residue Polychromatic Blocks and Decoupled Blow-Ups
+
+All `4` modular polychromatic blocks are verified in pure integer Python ([`code/verify_all.py`](../code/verify_all.py)) and in Lean 4 Tier 2 (`AlgebraicCertificates.lean`):
+
+| Block `(t, h, q)` | Primitive Root `g` | Weight Vector `S` | Lean 4 Tier-2 Lemma |
 | :--- | :--- | :--- | :--- |
-| `C4_inv` ($\langle(1234)\rangle$, inv) | UNSAT (`0.01s`) | UNSAT (`0.01s`) | UNSAT (`0.01s`) |
-| `C4_flip` ($\langle(1234)\rangle$, flip) | **SAT** (`1.4s`, Lean 4) | **UNSAT** (3 solvers + 64 cubes) | UNSAT (`52s`) |
-| `V4_inv` (Klein 4-group, inv) | UNSAT (`0.00s`) | UNSAT (`0.01s`) | UNSAT (`0.01s`) |
-| `V4_flip` (Klein 4-group, flip) | **UNSAT** (`519.8s`) | **ALG. IMPOSSIBLE** (Lean 4) | **UNSAT** (`59.7s`) |
-| `V4p_inv` ($\langle(12),(34)\rangle$, inv) | UNSAT (`0.01s`) | UNSAT (`0.01s`) | UNSAT (`0.01s`) |
-| `V4p_flip1`, `V4p_flip2` | **ALG. IMPOSSIBLE** (Lean 4) | **ALG. IMPOSSIBLE** (Lean 4) | **ALG. IMPOSSIBLE** (Lean 4) |
-| `C3_inv`, `S3_inv`, `D4_inv`, `A4_inv` | ALL UNSAT ($\le 0.03\mathrm{s}$) | ALL UNSAT ($\le 0.03\mathrm{s}$) | ALL UNSAT ($\le 0.03\mathrm{s}$) |
-| `C2s_inv` ($\langle(12)\rangle$, inv) | UNSAT (`0.36s`, 308 orb) | UNSAT (`0.38s`, 372 orb) | UNSAT (`0.37s`, 444 orb) |
-| `C2s_flip` ($\langle(12)\rangle$, flip) | **ALG. IMPOSSIBLE** (Lean 4) | **ALG. IMPOSSIBLE** (Lean 4) | **ALG. IMPOSSIBLE** (Lean 4) |
-| `C2d_flip` ($\langle(12)(34)\rangle$, flip) | `UNKNOWN` (2241s cap) | **ALG. IMPOSSIBLE** (Lean 4) | `UNKNOWN` (48s cap) |
-| `C2d_inv` ($\langle(12)(34)\rangle$, inv) | `UNKNOWN` (1933s cap, 280 orb) | **`OPEN` (`UNKNOWN`, 3h cap, 344 orb)** | `UNKNOWN` (39s cap, 408 orb) |
+| `(6, 3, 13)` | `2` | `[0, 1, 2, 3, 6, 10]` | `thm_poly_block_6_3_13` |
+| `(7, 3, 37)` | `2` | `[0, 1, 4, 9, 24, 29, 33]` | `thm_poly_block_7_3_37` |
+| `(8, 3, 109)` | `6` | `[0, 1, 6, 12, 21, 81, 92, 94]` | `thm_poly_block_8_3_109` |
+| `(8, 4, 13)` | `2` | `[0, 1, 2, 3, 4, 5, 8, 10]` | `thm_poly_block_8_4_13` |
+
+Applying `simplex_quotient_step` (`HJBounds/RadixAndBlowUp.lean`) via [`certificates/algebraic/polychromatic_blocks_and_blowups.json`](../certificates/algebraic/polychromatic_blocks_and_blowups.json) gives `10` verified blow-up bounds:
+
+| `(t, r)` | `HJ(t, r) ≥` | `κ_ow(t, r) ≥` | Multiplier `(h, q) × Base` | Previous (`arXiv:2611.22205`) |
+| :--- | :--- | :--- | :--- | :--- |
+| `(5, 5)` | `37,090` | `37,084` | `(5, 5) × HJ(5, 4) ≥ 7,418` (`pigeonhole_prime_5`) | `—` |
+| `(5, 6)` | `107,236` | `107,152` | `(2, 83) × HJ(5, 3) ≥ 1,292` (`rabung_p83`) | `34,034` |
+| `(6, 4)` | `253,512` | `253,008` | `(2, 503) × HJ(6, 2) ≥ 504` (`rabung_p503`) | `51,122` |
+| `(6, 5)` | `1,267,560` | `1,265,044` | `(5, 5) × HJ(6, 4) ≥ 253,512` (`pigeonhole_prime_5`) | `—` |
+| `(6, 6)` | `3,295,656` | `3,289,116` | `(3, 13) × HJ(6, 4) ≥ 253,512` (`power_residue_h3_q13`) | `—` |
+| `(7, 4)` | `1,853,682` | `1,852,320` | `(2, 1361) × HJ(7, 2) ≥ 1,362` (`rabung_p1361`) | `—` |
+| `(7, 5)` | `12,975,774` | `12,966,246` | `(7, 7) × HJ(7, 4) ≥ 1,853,682` (`pigeonhole_prime_7`) | `—` |
+| `(7, 6)` | `68,586,234` | `68,535,876` | `(3, 37) × HJ(7, 4) ≥ 1,853,682` (`power_residue_h3_q37`) | `—` |
+| `(8, 4)` | `16,012,002` | `16,008,000` | `(2, 4001) × HJ(8, 2) ≥ 4,002` (`rabung_p4001`) | `—` |
+| `(8, 6)` | `1,745,308,218` | `1,744,872,108` | `(3, 109) × HJ(8, 4) ≥ 16,012,002` (`power_residue_h3_q109`) | `—` |
+
+### 2C. `C₃`-Rotation Simplex Colourings for `HJ(3, r)`
+
+All witness matrices are verified exhaustively across upward corners by [`code/verify_all.py`](../code/verify_all.py) via `HJBounds.simplex_lift`:
+
+| Bound | Simplex | Previous (`arXiv:2611.22205`) | Certificate |
+| :--- | :--- | :--- | :--- |
+| `HJ(3, 4) ≥ 54` | `T₅₃⁽³⁾` | `51` (`HJ34_T50.json`) | [`HJ34_T53_rot.json`](../certificates/simplex/HJ34_T53_rot.json) |
+| `HJ(3, 5) ≥ 86` | `T₈₅⁽³⁾` | `—` | [`HJ35_T85_rot.json`](../certificates/simplex/HJ35_T85_rot.json) |
+| `HJ(3, 6) ≥ 120` | `T₁₁₉⁽³⁾` | `—` | [`HJ36_T119_rot.json`](../certificates/simplex/HJ36_T119_rot.json) |
+| `HJ(3, 7) ≥ 174` | `T₁₇₃⁽³⁾` | `—` | [`HJ37_T173_rot.json`](../certificates/simplex/HJ37_T173_rot.json) |
+
+Baseline unrestricted witnesses archived and checked by Lean 4 Tier 1 ([`Witnesses.lean`](../lean/HJBounds/Witnesses.lean)): `HJ(3, 3) ≥ 22` ([`HJ33_T21_calibration.json`](../certificates/simplex/HJ33_T21_calibration.json), `arXiv:2606.22155`) and `HJ(4, 2) ≥ 14` ([`WCERT_t4r2n13_0-1-5-6.json`](../certificates/simplex/WCERT_t4r2n13_0-1-5-6.json), [`CERT_t13c4_cms.json`](../certificates/simplex/CERT_t13c4_cms.json)).
 
 ---
 
-## Table 4: Van der Waerden, Gallai, Rado, Graham–Rothschild, and PHJ Results
+## 3. Restricted Colouring Classes and Equivariant SAT Status
 
-| Family | Verified Exact / Lower Bound | Certificate / Method |
-| :--- | :--- | :--- |
-| Van der Waerden | $W(3; 8) > \mathbf{522}$, $W(3; 11) > \mathbf{1\,193}$, $W(3; 17) > \mathbf{3\,620}$ | `certificates/vdw/` (whole-colouring tabu search) |
-| Gallai numbers | $G_3(\{0,2,5\}) = \mathbf{77}$, $G_2(\{0,2,3,5\}) = \mathbf{67}$, $G_2(\{0,1,5,6\}) = \mathbf{80}$, $G_4(\{0,1,3\}) \ge 94$ | SAT + 119 MB DRAT (`arXiv:2606.22155v2`) |
-| Ceilings | $\kappa_{\mathrm{sum}}(3,3)=11 < 12 \le \kappa_{\mathrm{ow}}(3,3)$; $\kappa_{\mathrm{sum}}(4,2)=10 < 12 \le \kappa_{\mathrm{ow}}(4,2)$; $\kappa_{\mathrm{sum}}(4,3)=96$ | Periodic SAT + mod-13 one-weight palettes |
-| Interval ceiling | $\lambda_{\mathrm{sym}}(t,r)=0$; $\lambda_{\mathrm{all}}(3,r) = r-1$ (odd $r$) or $r-2$ (even $r$); $\mathrm{HJ}^{(1)}(3,2)=5$ | Prefix parity colourings + projection |
-| Anti-HJ | $\mathrm{ah}(3, 4) \ge \mathbf{25}$ | Rainbow-free surjective colouring |
-| Graham–Rothschild | $\mathrm{GR}_{\mathrm{ow}}(t, m, 0, r) \ge m \cdot m_0 p + 1$ | Linear-in-$m$ subspace scale pigeonhole (Lean 4) |
-| Polynomial HJ | $\mathrm{PHJ}(1,2;2) = \mathbf{3}$, $\mathrm{PHJ}(2,2;2) \ge \mathbf{14}$, $\mathrm{PHJ}(2,2;3) \ge \mathbf{42}$, $\mathrm{PHJ}(2,2;4) \ge \mathbf{98}$, $\mathrm{PHJ}(2,3;3) \ge \mathbf{74}$, $\mathrm{PHJ}(1,2;3)\ge 6$, $\mathrm{PHJ}(1,2;4)\ge 8$ | `certificates/phj/phj_certificates.json` |
-| Line graph $G([t]^n)$ | Non-pencil cliques have size **$3$**, count $\binom{t}{2}((t+2)^n-2(t+1)^n+t^n)$; word-pencils $=$ maximal cliques of size $\ge 4$ ($\forall n\ge 4$) | Exact 2-parameter plane proof + Lean 4 `pencil_size_ge_4_all` |
+| Setting | Result | Verification | Evidence / Code |
+| :--- | :--- | :--- | :--- |
+| `C₄-flip` on `T₁₃⁽⁴⁾` | `HJ_{C₄-flip}(4, 2) ≥ 14` (SAT) | Lean kernel (`hj42_c4flip_ge_14`) + Exact | [`CERT_t13c4_cms.json`](../certificates/simplex/CERT_t13c4_cms.json), [`CERT_t13_C4_flip_cadical195.json`](../certificates/simplex/CERT_t13_C4_flip_cadical195.json) |
+| `C₄-flip` on `T₁₄⁽⁴⁾` | `HJ_{C₄-flip}(4, 2) ≤ 14` (UNSAT, 64 cubes, 172 orbits) | SAT solver (CaDiCaL 1.9.5; no checked DRUP proof file archived) | [`T14_C4flip_64cubes_unsat.json`](../certificates/sat_unsat/T14_C4flip_64cubes_unsat.json), [`t14c4_independent.cnf`](../certificates/sat_unsat/t14c4_independent.cnf), [`cube_T14_C4flip.py`](../code/sat_equivariant/cube_T14_C4flip.py) |
+| Transposition flip (all `n`) & `C2d_flip` / `V4_flip` (even `n`) | Empty (fixed-cell parity contradiction) | Lean kernel | `no_transposition_flip`, `no_double_transposition_flip_even`, `t14_no_C2d_flip` ([`EquivariantAlgebra.lean`](../lean/HJBounds/EquivariantAlgebra.lean)) |
+| `C2d_inv = ⟨(12)(34)⟩` on `T₁₄⁽⁴⁾` | **Open** (344 orbits) | SAT benchmark encoding | [`equivariant_atlas.py`](../code/sat_equivariant/equivariant_atlas.py) |
+| `C₃`-rot on `T₂₂⁽³⁾` | **Open benchmark CNF** | Reproducible CNF generator / SAT benchmark | [`t22rot_independent.cnf`](../certificates/sat_unsat/t22rot_independent.cnf), [`prove_t22rot_drup.py`](../code/sat_equivariant/prove_t22rot_drup.py) |
+
+---
+
+## 4. Published `arXiv:2611.22205` Archive, PHJ, and Auxiliary Checks
+
+| Result Family | Verified Content | Verification | Evidence |
+| :--- | :--- | :--- | :--- |
+| Generalized Rabung (`4 ≤ t ≤ 18`) | 36 records up to `HJ(18, 2) ≥ 8,525,262` | Exact | [`certificates/algebraic.json`](../certificates/algebraic.json), [`code/verify_all.py`](../code/verify_all.py) |
+| One-weight lower bound | `HJ_ow(t, r) ≥ (1 - o(1)) · (log₂ r / (2(r-1))) · (t-1) r^(t-1)` | Analytic + Exact (`r=2..6`) | [`code/verify_all.py`](../code/verify_all.py) |
+| Van der Waerden (`W(r, k)`) | `W(8, 3) > 522`, `W(11, 3) > 1,193`, `W(17, 3) > 3,620` | Exact | [`certificates/vdw/`](../certificates/vdw/), [`code/verify_all.py`](../code/verify_all.py) |
+| Polynomial Hales–Jewett (`PHJ`) | Cyclic (`42, 98, 74`) & interval (`14, 6, 8, 3`) witnesses | Exact | [`phj_certificates.json`](../certificates/phj/phj_certificates.json), [`verify_phj.py`](../code/phj_and_vdw/verify_phj.py) |
+| GR subspaces & `G([t]ⁿ)` | `gr_divisible_scales_tight`, `pencil_size_ge_4_all`, triangle counts on `[2]³, [2]⁴, [3]², [3]³, [3]⁴` | Exact + Lean kernel | [`RadixAndBlowUp.lean`](../lean/HJBounds/RadixAndBlowUp.lean), [`code/verify_all.py`](../code/verify_all.py) |

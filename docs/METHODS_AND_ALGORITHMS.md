@@ -1,105 +1,117 @@
-# Methods and Algorithms Reference
+# Methods and Algorithms
 
-This document catalogues all twelve mathematical and computational methods developed and unified in this monograph, together with complexity notes, algorithmic specifications, and exact pointers to implementations and certificates in this repository.
-
----
-
-## 1. Generalized $(a_1, a_2, a_3, a_4)$-Embedding + Exact $S_4$-Averaged Falling-Factorial Moments
-- **Goal:** Eliminate $\bmod 4$ arithmetic parity oscillations in Lavrov's $[4]^4 \hookrightarrow [4]^n$ embedding while evaluating exact higher moments ($m_2, m_3, m_4$) of $\rho_{\mathbf{a},S} = d\mu_{\mathbf{a},S}/d\nu_k$ without Monte Carlo or asymptotic approximation.
-- **Key Formula:** For $k = \sum_{r\in S} a_r$ and passive block sizes $(b_1,\dots,b_s)$ ($r\notin S$),
-  $$\rho_{\mathbf{a},S}(X) = \frac{4^{\sum b_j}}{(n-k)_{\underline{\sum b_j}}}\cdot\frac{1}{24}\sum_{\pi\in S_4}\prod_{j=1}^s (X_{\pi(j)})_{\underline{b_j}}, \qquad \mathbb{E}\!\left[\prod_{i=1}^4 (X_i)_{\underline{u_i}}\right] = \frac{(n-k)_{\underline{\sum u_i}}}{4^{\sum u_i}}.$$
-- **Implementation:** `code/independent_audit_hj42.py` (`exact_moments_indep`, 110-digit `Decimal`), `code/upper_hj42/break_7000_hj42.py`.
-- **Gain:** Slashes residual mass $\sum R_k$ from $\approx 0.520$ (equal blocks) to $0.038817$ (69 active 4-tuples, $K_{\mathrm{tup}}=125, K_R=140$).
+This document summarizes the mathematical methods and verification pipelines behind every certificate family in the repository.
 
 ---
 
-## 2. Exact-Rational Sum-of-Squares (SOS) Quartic Total Variation Envelopes (`Q0`, `Q1`)
-- **Goal:** Tighten $\mathrm{TV}(\mu,\nu) = \sigma\,\mathbb{E}[\max(0,-T)]$ beyond Cauchy–Schwarz ($\frac{1}{2}\sigma$) by exploiting positive skewness $\gamma_1 \in [1.85, 2.10]$ and kurtosis $\kappa_4$.
-- **Method:** Solve for rational quartics $P_i(t) = a_i(t-v_i)^2((t-w_i)^2 + \eta_i) \ge 0$ such that $P_i(t)+t = a_i(t-r_i)^2((t-s_i)^2 + \delta_i) \ge 0$ with exact rational parameters:
-  - `Q0`: $(r,v,w) = (-1671/2500, 279/250, 233/50)$
-  - `Q1`: $(r,v,w) = (-1691/2500, 109/100, 51/10)$
-- **Verification:** Exact Python `Fraction` arithmetic (zero error) AND Lean 4 homogenized integer proofs (`lean/HJBounds/SOSQuartic.lean`).
-- **Gain:** 14.3% reduction in Lemma 4.2 TV error ($0.428\sigma$ vs $0.500\sigma$); within $0.18\%$ of degree-6 optimum.
+## 1. Type Simplex Reduction and Base-`(n+1)` Radix Equivalence
+
+For alphabet `[t] = {1, …, t}` and ambient dimension `n`, coordinate-permutation invariance (`Sₙ`) projects each word `x ∈ [t]ⁿ` to its letter-count vector `a = (a₁, …, aₜ)` in the `(t-1)`-simplex
+
+$$
+T_n^{(t)} = \left\{ (a_1, \dots, a_t) \in \mathbb{Z}_{\ge 0}^t : \sum_{j=1}^t a_j = n \right\}.
+$$
+
+A combinatorial line of scale (active length) `k ∈ {1, …, n}` and passive count `v ∈ T_{n-k}^{(t)}` projects to an upward corner `{v + k e₁, …, v + k eₜ}`. Any line-free `r`-colouring of `Tₙ⁽ᵗ⁾` lifts to an `Sₙ`-invariant line-free `r`-colouring of `[t]ⁿ` (`HJBounds.simplex_lift`), proving `HJ(t, r) ≥ HJ_sym(t, r)`.
+
+Choosing base `B = n + 1` and radix weight vector `ω^rad = (0, 1, B, …, B^(t-2))`, each `a ∈ Tₙ⁽ᵗ⁾` satisfies `0 ≤ a_j < B`, so `a ↦ ⟨ω^rad, a⟩` is injective without carries (`HJBounds.radix_encoding_injective`). Consequently, symmetric and one-weight thresholds coincide:
+
+$$
+HJ_{\mathrm{ow}}(t, r) = HJ_{\mathrm{sym}}(t, r).
+$$
+
+See [`code/verify_all.py`](../code/verify_all.py), [`lean/HJBounds/Basic.lean`](../lean/HJBounds/Basic.lean), and [`lean/HJBounds/RadixAndBlowUp.lean`](../lean/HJBounds/RadixAndBlowUp.lean).
 
 ---
 
-## 3. Maximal-Chain Conditioning, 10-Basis Halo-Mixture SDP (`Halo10b`), and Full-Dense Gershgorin Certification
-- **Goal:** Lower-bound $\sum_k t_k p_k$ for an arbitrary $2$-colouring of $[4]^n$ with ZERO reliance on floating-point LAPACK correctness.
-- **Algorithm (for each integer $m \in [m_{\min}, m_{\max}]$ individually):**
-  1. Condition on a uniformly random maximal chain $C_0 \subsetneq \dots \subsetneq C_m$ in $\{u,v\}^M \cong [2]^m$, yielding deterministic spins $x_i = 2c(C_i)-1 \in \{-1,+1\}$ ($x_i^2=1$).
-  2. Construct strictly positive probability vector $d^{(m)} = \sum_{r=0}^9 w_r^{(m)} \phi_r^{(m)}$ on central window $\mathcal{I}_m = [\mathrm{lo}_m, \mathrm{hi}_m]$ combining 6 tempered binomials $p_m(i)^\beta$ ($\beta\in\{1.0, 0.72, 0.48, 0.28, 0.12, 0.03\}$) with 4 sub-/super-Gaussian halo profiles.
-  3. Form normalized banded matrix $H^{(m)} = (D^{(m)})^{-1/2} W^{(m)} (D^{(m)})^{-1/2}$ and find tight $\Lambda_m > 0$ with approximate Cholesky factor $L$ of $A^{(m)} = \Lambda_m I + H^{(m)}$.
-  4. Explicitly reconstruct full dense $N_m\times N_m$ matrices $L L^T$ and $A^{(m)}$ and compute exact $\ell_\infty$ Gershgorin residual $\epsilon_m = \|LL^T - A^{(m)}\|_\infty$.
-  5. Certify $(\Lambda_m + \epsilon_m) I + H^{(m)} \succeq 0$ unconditionally via Gershgorin Circle Theorem (formalized in `lean/HJBounds/SpectralBridge.lean`).
-- **Implementation:** `code/independent_audit_hj42.py`, `code/upper_hj42/break_7000_hj42.py`.
+## 2. Upper Bounds for `HJ(4, 2)` via Lavrov Parity and Spectral Collapse
+
+### 2.1. Lavrov's 15-Line Parity Obstruction
+
+Let `c : [4]ⁿ → {0, 1}` be a line-free 2-colouring. On every embedded 4-cube `[4]⁴` of `[4]ⁿ`, the pair-agreement indicator splits cleanly into line-free components (`HJBounds.lavrov_exact_identity`), and across all `|S₄| = 24` permutations (`HJBounds.lavrov_at_most_14_odd`) at most `14` of the `15` combinatorial lines in Lavrov's parity graph can be monochromatic-free / odd simultaneously. Summing across lines forces a uniform cap of `44/90` pair-agreement gap against any distribution assigning positive weight to random pairs (`code/verify_simplex_identities_4_6.py`).
+
+### 2.2. Simplex-Reweighted 3D Gaussian Collapse (`HJ(4, 2) ≤ 276`)
+
+Instead of sampling passive letters via an i.i.d. multinomial distribution (which concentrates on width `O(√n)`), we sample `y ~ g_a` directly on `T_{n - Σa}^{(4)}` from an `S₄`-invariant finite simplex measure and compare against a Gaussian target density `h_M(u) ∝ exp(-Σ_{j=0}^3 (u_j - M/4)² / (2σ²))` of macroscopic width `σ = Θ(n)` on `T_M⁽⁴⁾`. The exact 3D orthogonal decomposition (`HJBounds.simplex4_orthogonal_decomp`) reads:
+
+$$
+\sum_{j=0}^{3} \left(u_j - \frac{M}{4}\right)^2 = \frac{1}{2}(u_0 - u_1)^2 + \frac{1}{2}(u_2 - u_3)^2 + \frac{1}{4}\left(2(u_0 + u_1) - M\right)^2.
+$$
+
+Holding `m = u₀ + u₁ ∈ {0, …, M}` fixed separates `(u₀ - u₁)` from `(u₂ - u₃)`, turning each slice `m ∈ {1, …, n}` into a coupled 1D quadratic form along maximal chains (`HJBounds.chain_spin_pair_eq`). Combining the finite-sum total-variation `1/6` bound (`HJBounds.tv_bounded_range`) with dense `N × N` Cholesky residuals `ε_m = ‖L_m L_mᵀ - A^(m)‖_∞` (`HJBounds.cholesky_gershgorin_psd`) yields the contradiction inequality (`HJBounds.simplex_reweight_master_bridge`):
+
+$$
+\sum_{m=1}^{n} \max\left(0,\; \frac{1}{2}\sum_{i < j} W_{ij}^{(m)} - \frac{1}{4}(\Lambda_m + \varepsilon_m)\right) - \frac{1}{2}\sum_k (t_k - p_k) > \frac{44}{90} + \frac{1}{6}\sum_k \sum_{u \in T_{n-k}^{(4)}} \max\big(0,\; p_k h_{n-k}(u) - \bar{\mu}_k(u)\big).
+$$
+
+Notice that in this formulation, `t_k = p_k` on active components and `p_k h_{n-k}(u)` is compared against the `S₄`-averaged induced measure `\bar{μ}_k(u)`.
+
+* **Solvers:** [`code/upper_hj42/solve_simplex_gauss_hj42.py`](../code/upper_hj42/solve_simplex_gauss_hj42.py), [`code/upper_hj42/solve_simplex_chev10_hj42.py`](../code/upper_hj42/solve_simplex_chev10_hj42.py), [`code/upper_hj42/solve_simplex_nonparam_hj42.py`](../code/upper_hj42/solve_simplex_nonparam_hj42.py), [`code/upper_hj42/polish_simplex_nonparam_hj42.py`](../code/upper_hj42/polish_simplex_nonparam_hj42.py).
+* **Standalone pure-NumPy auditor:** [`code/independent_audit_simplex_hj42.py`](../code/independent_audit_simplex_hj42.py), certifying [`CERT_HJ42_NONPARAM_n276.json`](../certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json) + [`.npz`](../certificates/hj42_upper/CERT_HJ42_NONPARAM_n276_g.npz) (`n = 276`) and the pure-JSON Chevalley-10 certificate [`CERT_HJ42_CHEV10_n340.json`](../certificates/hj42_upper/CERT_HJ42_CHEV10_n340.json) (`n = 340`).
+
+### 2.3. Multinomial RD17 + Homogenized SOS Quartics (`HJ(4, 2) ≤ 6,931`)
+
+Earlier certificates in [`certificates/hj42_upper/`](../certificates/hj42_upper/) use balanced multinomial passive distributions paired with RD17 / Halo10b radial damping and explicit integer sum-of-squares quartics `Q₀, Q₁` (`lean/HJBounds/SOSQuartic.lean`) audited at 110-digit `Decimal` accuracy plus dense double-precision Cholesky–Gershgorin verification (`n = 6,931`, `7,885`, `10,000`, `20,500`).
+
+* **Solvers:** [`code/upper_hj42/break_7000_hj42.py`](../code/upper_hj42/break_7000_hj42.py), [`code/upper_hj42/certify_analytic_hj42.py`](../code/upper_hj42/certify_analytic_hj42.py), [`code/upper_hj42/bochner_L1_hj42.py`](../code/upper_hj42/bochner_L1_hj42.py).
+* **Auditor:** [`code/independent_audit_hj42.py`](../code/independent_audit_hj42.py).
 
 ---
 
-## 4. Right-Dense 17-Node Damped Linear Program (`RD17`), Analytic Zero-LP Kernels, and Simplex-Reweighted 3D Gaussian Collapse ($\mathrm{HJ}(4,2) \le 276$)
-- **Goal:** Jointly optimize sparse 4-tuple weights $c(\mathbf{a})$ and residual target $t_k = (Pc)_k + R_k$ to maximize $\mathrm{LHS}_{\mathrm{lower}} - \mathrm{RHS}_{\mathrm{upper}}$, and break the $O(\sqrt{n})$ multinomial TV barrier by reweighting background passive letter counts directly on the 3D simplex $T_{n-k}^{(4)}$.
-- **Multinomial `RD17` Features:** 53,145 candidate tuples ($\sum a_r \le K_{\mathrm{tup}}=125$), decoupled residual cutoff $K_R=140$, spectral dual constraints on a right-dense 17-node grid in $m$, tail-damping penalty $c_{\mathrm{damp}}=0.12$ ($\mathrm{HJ}(4,2) \le 6\,931$).
-- **Zero-LP Alternative:** Closed-form Gaussian kernel $c_j \propto \exp(-4.5(j/M)^2)$ ($M=90, R_k\equiv 0$) certifies $\mathrm{HJ}(4,2) \le 90\,000$ via Bochner–Toeplitz (`code/upper_hj42/certify_analytic_hj42.py`, `bochner_L1_hj42.py`).
-- **Simplex-Reweighted 3D Gaussian Collapse (`SimplexReweight.lean`):** Sampling passive letter counts $y \in T_{n-\sum a_r}^{(4)}$ from an $S_4$-symmetric distribution $g_{\mathbf{a}}$ of macroscopic width $\sigma = \Theta(n)$ and matching against the 3D Simplex Gaussian $h_M(u) \propto \exp(-\sum_{j=0}^3 (u_j - M/4)^2 / (2\sigma^2))$ uses the exact algebraic orthogonal decomposition $\sum_{j=0}^3 (u_j - M/4)^2 = \frac{1}{2}(u_0-u_1)^2 + \frac{1}{2}(u_2-u_3)^2 + \frac{1}{4}(m - M/2)^2$ ($m = u_0 + u_1$) to decouple the 4-simplex into 1D slice Toeplitz matrices while replacing asymptotic moments with 100% exact finite-simplex pooled Total Variation ($1/6$ factor from $q(k,u) \in [1/3, 1/2]$). This yields $\mathrm{HJ}(4,2) \le 420$ (Gaussian), $\le 380$ (deconvolved), $\le 340$ (18 KB pure-JSON Chevalley-10 mixture `CERT_HJ42_CHEV10_n340.json`), and **$\mathbf{\mathrm{HJ}(4,2) \le 276}$** (joint nonparametric $S_4$-orbit distribution `CERT_HJ42_NONPARAM_n276.json`).
+## 3. Frame Valid-Pair Disjointness for `HJ(3, r)`
+
+Partition `[N]` into `r` contiguous blocks of sizes `n₁, …, n_r` (`N = Σ n_j`). Inside each block `k`, define the split words `σ_k(p) = 1^p 2^(n_k - p)` and middle words `τ_k(p, q) = 1^p 3^(q - p) 2^(n_k - q)` for `0 ≤ p < q ≤ n_k`. On a line-free `r`-colouring `c : [3]^N → [r]`, whenever two rows in a block assign distinct colours `(D_0, …, D_j)` across a valid frame, balanced-pair convexity `bp(T, P)` lower-bounds the count `s_k` of valid `k`-frames across `E_k` colour/interval types:
+
+$$
+E_1 = \binom{n_r + 1}{2} r(r-1), \quad s_1 = \mathrm{bp}(n_r + 1, r), \qquad s_{k+1} = \mathrm{bp}\big(s_k(n_{r-k}+1), E_k\big), \quad E_{k+1} = \binom{n_{r-k}+1}{2} E_k(r-k-1).
+$$
+
+When `(n₁ + 1) s_{r-1} > E_{r-1}`, the pigeonhole step on the top block forces a monochromatic line (`HJBounds.top_block_pigeonhole`). For `r = 3`, the optimal partition `[446, 85, 40]` establishes `HJ(3, 3) ≤ 571` (`447 × 40,240 > 17,982,600`), verified exhaustively in Python over all `n₂, n₃ ≥ 1` with `n₂ + n₃ < 571` and checked in Lean 4 (`HJBounds.hj33_level_bound`). Block partitions up to `r = 6` appear in [`certificates/hj3r_upper/frame_upper_bounds.json`](../certificates/hj3r_upper/frame_upper_bounds.json).
+
+Setting `λ = r³` in the block-size scaling yields `2⁻ʳ log(α_{r-1}⁻¹) = log r - 1/r - 3/(2r²) + O(r⁻³)`, giving `(HJ(3, r))^{2⁻ʳ} ≤ r - 1 - 1/r + O(r⁻²)` for all sufficiently large `r`. Diagonal-interval relaxations (`diagActive_disjoint` in `HJBounds/HJ3rRecursion.lean`) generalize valid pairs via two opposite corners without reducing the `571` bound.
+
+* **Scripts:** [`code/upper_hj3r/bound.py`](../code/upper_hj3r/bound.py), [`code/upper_hj3r/part2_opt_sizes.py`](../code/upper_hj3r/part2_opt_sizes.py), [`code/upper_hj3r/part2_patterns.py`](../code/upper_hj3r/part2_patterns.py), [`code/upper_hj3r/check_disjointness.py`](../code/upper_hj3r/check_disjointness.py), [`code/upper_hj3r/upper_bounds_hj33_hj42.py`](../code/upper_hj3r/upper_bounds_hj33_hj42.py).
 
 ---
 
-## 5. Frame Valid-Pair Disjointness, Sunflower Criterion & Diagonal Witness Optimization for $\mathrm{HJ}(3,r)$
-- **Goal:** Establish sharp explicit upper bounds for $\mathrm{HJ}(3,r)$ ($r=2..6$) and asymptotic base $r - 1 - 1/r + O(r^{-2})$ via two independent mechanisms: Frame Valid-Pair Disjointness (Part I) and the Three-Line Sunflower Criterion with Diagonal Chain Witnesses $w_p = 1^p 2^{n-p}$ (Part II).
-- **Algorithm:** Exact arbitrary-precision Python integer evaluation of $(E_k, s_k)$ via balanced-pair convexity $\mathrm{bp}(T,P)$, coupled with multi-scale discrete coordinate descent on inner block sizes $[n_2,\dots,n_r]$ to minimize $N = \lfloor E_{r-1}/s_{r-1}\rfloor + \sum_{j=2}^r n_j$.
-- **Implementation:** `code/upper_hj3r/bound.py, code/upper_hj3r/part2_opt_sizes.py`, `lean/HJBounds/HJ3rRecursion.lean`.
+## 4. Subgroup `m`-Fold Cyclic Zippers and Central-Symmetry Folding
+
+For a prime `p ≡ 1 (mod r)` with primitive root `g` and multiplicative discrete logarithm `χ : 𝔽_p^× → ℤ_r`, let `m ∣ r`, let `S = (s₁, …, sₜ) ⊆ 𝔽_p`, and let `ε = (ε₁, …, εₜ) ∈ ℤ_m^t` with `gcd(ε_a - ε₁, m) = 1` for some `a`. Lifting modulo `mp` via the Chinese Remainder Theorem (`w̃_a = s_a + p ((ε_a - s_a) mod m)` in `HJBounds.crt_lift_mod_m`) produces the `r`-colouring `c_m(x) = (χ(x mod p) + (r/m)(x mod m)) mod r` on `ℤ_{mp}`. Checking every pair `(y, q) ∈ 𝔽_p × ℤ_m` that the active colour set `{ (χ(y + s_a) + (r/m) q ε_a) mod r : y + s_a ≠ 0 }` has cardinality at least `2` certifies `HJ_ow(t, r) ≥ mp + 1` and `κ_ow(t, r) ≥ mp - 1`.
+
+* **Central-symmetry folding:** Imposing `c - S = S` in `𝔽_p` halves shifted evaluations and reduces search complexity to `O(p)` for `t = 4, 5` via canonical tuples `S_a^(4) = {0, 1, a, 1-a}`.
+* **Scripts:** [`code/algebraic_search/exhaust_mfold_numpy.py`](../code/algebraic_search/exhaust_mfold_numpy.py), [`code/algebraic_search/t5_progressive_central.py`](../code/algebraic_search/t5_progressive_central.py), [`code/algebraic_search/t5_sym4core_scanner.py`](../code/algebraic_search/t5_sym4core_scanner.py), [`code/algebraic_search/rabsearch_exhaustive.cpp`](../code/algebraic_search/rabsearch_exhaustive.cpp), [`code/algebraic_search/exhaust_4_6.py`](../code/algebraic_search/exhaust_4_6.py).
 
 ---
 
-## 6. Symmetric Reduction, Radix Equivalence, and Gallai–Rado SAT Encoding
-- **Goal:** Compress $[t]^n$ ($t^n$ words) exponentially to the discrete type simplex $T_n^{(t)}$ ($\binom{n+t-1}{t-1}$ cells, $\binom{n+t-1}{t}$ corners) and one-weight integer intervals $[0, n D_\omega]$.
-- **Key Equivalence:** Base-$(n+1)$ radix weights $\omega^{\mathrm{rad}} = (0, 1, n+1, \dots, (n+1)^{t-2})$ prove $\mathcal{C}_{\mathrm{ow}} = \mathcal{C}_{\mathrm{sym}}$ in fixed dimension $n$.
-- **Implementation:** `code/sat_equivariant/`, `lean/HJBounds/Basic.lean`, `lean/HJBounds/RadixAndBlowUp.lean`.
+## 5. Decoupled Simplex Polychromatic Blow-Up (`π_q`)
+
+Let `ψ : ℤ_q → [h]` be a fine modular `(S_ω, h)`-polychromatic colouring such that every step `⟨ω, a⟩ mod q` along an upward corner with `q ∤ k` traverses all `h` residue classes `{0, …, h-1}`, and partition the `r` ambient colours into `h` balanced buckets `B₀ ⊔ ⋯ ⊔ B_{h-1}` (`|B_j| ≤ ⌈r/h⌉`). Applying the coordinatewise floor quotient projection
+
+$$
+\pi_q(a_1, \dots, a_t) = \left(n' - \sum_{j=2}^t \lfloor a_j / q \rfloor,\; \lfloor a_2 / q \rfloor,\; \dots,\; \lfloor a_t / q \rfloor\right)
+$$
+
+from `Tₙ⁽ᵗ⁾` to `T_{n'}⁽ᵗ⁾` (`n' = ⌊n/q⌋`) maps any scale-`(q k')` corner (`q ∣ k`) onto a valid scale-`k'` corner in `T_{n'}⁽ᵗ⁾` (`HJBounds.simplex_quotient_step`). Assigning points in residue class `j = ψ(⟨ω, a⟩ mod q)` to a line-free colouring over the `r - |B_j|` colours outside `B_j` yields:
+
+$$
+HJ_{\mathrm{ow}}(t, r) \ge q \cdot HJ_{\mathrm{ow}}\big(t,\; r - \lceil r/h \rceil\big),
+$$
+
+avoiding a `1/(t-1)` projection loss factor. Certificates live in [`certificates/algebraic/polychromatic_blocks_and_blowups.json`](../certificates/algebraic/polychromatic_blocks_and_blowups.json).
 
 ---
 
-## 7. Subgroup $m$-Fold Cyclic Zipper Search with Central-Symmetry Folding & $K$-Bit Active-Constraint Reduction
-- **Goal:** Discover CRT-lifted one-weight palettes of period $mp$ ($1 \le m \mid r$, $p\equiv 1\pmod r$) certifying $\mathrm{HJ}_{\mathrm{ow}}(t,r) \ge mp+1$ and $\kappa_{\mathrm{ow}}(t,r) \ge mp-1$.
-- **Algorithm:**
-  1. Exploit central symmetry $c - S = S$ to fold $p$ shifts into $(p+1)/2$ independent pairs and restrict $t=4,5$ to $O(p)$ canonical normal forms $S_a^{(4)} = \{0,1,a,1-a\}$ and $S_a^{(5)} = \{0,1,a,1-a,(p+1)/2\}$.
-  2. Precompute the $K \approx mp/r + 2m$ active pairs $(y_j, q_j)\in\mathbb{F}_p\times\mathbb{Z}_m$ where $\{0,1\}$ is monochromatic under $\chi(y+s)+\frac{r}{m}q\epsilon_s \pmod r$.
-  3. Pack each candidate $(x, e)$ into a $K$-bit failure mask $B(x,e)$; test Condition ($\mathrm{Z}_{p,r}^{(m)}$) in $O(K/64)$ bitwise AND operations: $B(s_3,\epsilon_3)\mathbin{\&}\cdots\mathbin{\&} B(s_t,\epsilon_t) = 0$.
-- **Complexity:** Speeds up candidate testing by $>10^3\times$ over naive shift loops.
-- **Implementation:** `code/algebraic_search/exhaust_mfold_numpy.py, code/algebraic_search/exhaust_4_6.py`, `certificates/algebraic/mfold_zipper_certificates.json`.
+## 6. Equivariant SAT Encoding and Fixed-Cell Parity
+
+Imposing a signed subgroup action on `Tₙ⁽⁴⁾` collapses variables from `|Tₙ⁽⁴⁾| = C(n+3, 3)` down to equivariant orbits (`172` orbits under `C₄-flip` and `344` orbits under `C2d_inv` on `T₁₄⁽⁴⁾`). In `HJBounds/EquivariantAlgebra.lean`:
+* Transposition flips never yield valid 2-colourings at any `n` (`no_transposition_flip`);
+* `C2d_flip = ⟨(13)(24)⟩` and `V4_flip` fail by a fixed-cell parity obstruction at every even `n` (`no_double_transposition_flip_even`, `t14_no_C2d_flip`).
+
+* **Scripts:** [`code/sat_equivariant/equivariant_atlas.py`](../code/sat_equivariant/equivariant_atlas.py), [`code/sat_equivariant/cube_T14_C4flip.py`](../code/sat_equivariant/cube_T14_C4flip.py), [`code/sat_equivariant/prove_t14c4_drup.py`](../code/sat_equivariant/prove_t14c4_drup.py), [`code/sat_equivariant/prove_t22rot_drup.py`](../code/sat_equivariant/prove_t22rot_drup.py), [`code/sat_equivariant/resolve_v4_flip.py`](../code/sat_equivariant/resolve_v4_flip.py), [`code/sat_equivariant/wscan_finish_D11_12.py`](../code/sat_equivariant/wscan_finish_D11_12.py).
 
 ---
 
-## 8. Decoupled Simplex Polychromatic Blow-Up Engine ($\pi_q$)
-- **Goal:** Amplify existing one-weight lower bounds multiplicatively across colours: $\mathrm{HJ}_{\mathrm{ow}}(t,r) \ge q\cdot\mathrm{HJ}_{\mathrm{ow}}(t, r-\lceil r/h\rceil)$.
-- **Method:** Combine coordinatewise quotient projection $\pi_q : T_n^{(t)} \to T_{\lfloor n/q\rfloor}^{(t)}$ (exact homomorphism on scale-$qk'$ corners) with $(S_\omega, h)$-polychromatic power-residue blocks ($h\in\{2,3,4\}$) and pigeonhole blocks ($h=q\le t$ prime).
-- **Implementation:** `code/algebraic_search/t5_progressive_central.py, code/verify_all.py`, `lean/HJBounds/RadixAndBlowUp.lean`, `certificates/algebraic/polychromatic_blocks_and_blowups.json`.
+## 7. Van der Waerden (`W(r, k)`) and Polynomial Hales–Jewett (`PHJ`)
 
----
-
-## 9. Sharpened Weil Greedy Character-Sum Recursion
-- **Goal:** Construct non-explicit existence proofs for Condition ($\mathrm{R}_{p,r}$) establishing $\mathrm{HJ}_{\mathrm{ow}}(t,r) \ge (1-o(1))\frac{\log_2 r}{2(r-1)}(t-1)r^{t-1}$ and exact certified primes for moderate $t$.
-- **Method:** Replace loose subset majorizations by exact binomial degree/omission sums $N_M^{\mathrm{sharp}}, H_M^{\mathrm{sharp}}$ and iterate integer greedy hit bounds until bad-translate count reaches $0$.
-- **Implementation:** `code/verify_all.py`, `code/verify_all.py`.
-
----
-
-## 10. $(H, \chi)$-Equivariant Simplex Quotients & Parallel Cube-and-Conquer SAT
-- **Goal:** Push exact SAT/UNSAT frontiers on $T_n^{(t)}$ by factoring out colour-permuting symmetry groups $(H, \chi)$ ($H \le S_t$, $\chi : H \to S_r$).
-- **Method:**
-  1. Algebraic pre-filter: check orbit consistency on fixed cells (e.g., $(0,0,n,0)$ for transpositions; $(k,k,0,0)$ for double transpositions at even $n$).
-  2. Orbit-quotient CNF encoding: assign one variable (or one-hot block) per $H$-orbit, propagate signs/permutations through all corners $C_{k,v}$, and eliminate redundant clauses.
-  3. Dual-encoder / multi-solver verification: cross-check UNSAT across independent encoders and solvers (`CaDiCaL 1.9.5`, `CaDiCaL 3.0.0` with DRUP traces, `CryptoMiniSat 5.18.0`) and 64-cube parallel Cube-and-Conquer (`T14_C4flip_64cubes_unsat.json`).
-- **Implementation:** `code/sat_equivariant/`, `certificates/sat_unsat/`, `certificates/simplex/`.
-
----
-
-## 11. Whole-Colouring Tabu Search for Van der Waerden Numbers
-- **Goal:** Construct progression-free $r$-colourings of $[1, N]$ for $3$-term APs ($W(3; r)$) beyond algebraic templates.
-- **Method:** Maintain full conflict counts on all $3$-APs $(a, a+d, a+2d) \subseteq [1,N]$, execute greedy minimum-conflict single-position recolourings with dynamic tabu tenure, adaptive restarts, and incremental $O(N)$ conflict delta updates.
-- **Implementation:** `code/phj_and_vdw/`, `certificates/vdw/` ($W(3;8) > 522$, $W(3;11) > 1\,193$, $W(3;17) > 3\,620$).
-
----
-
-## 12. Cyclic $d$-th Power Subgroup Shadows for Polynomial Hales–Jewett ($\mathrm{PHJ}$)
-- **Goal:** Establish non-trivial lower bounds for Bergelson–Leibman polynomial Hales–Jewett numbers $\mathrm{PHJ}(q, d; r)$.
-- **Method:** Project $[N]^d\times [q]$ onto $\mathbb{Z}_P$ using a weight vector $S$ so polynomial lines $\gamma^d \times \{i\}$ translate by multiples $m^d \bmod P$ constrained to the multiplicative $d$-th power subgroup $H_d \le \mathbb{F}_P^\times$ of reduced index $|H_d| = (P-1)/\gcd(d, P-1)$, combined with empty-set recolouring at $N = P$.
-- **Implementation:** `code/phj_and_vdw/`, `certificates/phj/phj_certificates.json`.
+* **Van der Waerden (`W(r, k)` with `r` colours, AP length `k`):** C++ tabu search [`code/phj_and_vdw/vdw_tabu.cpp`](../code/phj_and_vdw/vdw_tabu.cpp) and Python SAT encoder [`code/phj_and_vdw/vdw_cms.py`](../code/phj_and_vdw/vdw_cms.py) produced the archived certificates `W(8, 3) > 522`, `W(11, 3) > 1,193`, and `W(17, 3) > 3,620` (`certificates/vdw/`).
+* **Polynomial Hales–Jewett:** Cyclic (`P`-residue) and interval constructions verified exhaustively by [`code/phj_and_vdw/verify_phj.py`](../code/phj_and_vdw/verify_phj.py) on [`certificates/phj/phj_certificates.json`](../certificates/phj/phj_certificates.json) using generators [`code/phj_and_vdw/phj_cycscan.py`](../code/phj_and_vdw/phj_cycscan.py) and [`code/phj_and_vdw/phj_plus1.py`](../code/phj_and_vdw/phj_plus1.py).
