@@ -9,7 +9,7 @@ Direct Lean 4 kernel-verified (`decide`, ZERO `native_decide`, ZERO `sorry`) low
   2. **`hj42_c4flip_ge_14`**: 560-cell `C_4`-flip symmetric colouring on `T_13^(4)`,
      formally verifying BOTH zero monochromatic corners across all 1,820 corners AND
      exact `C_4`-flip equivariance `c(b, c, d, a) = !c(a, b, c, d)` across all 560 cells
-     (proving `HJ_{C_4-flip}(4, 2) ≥ 14`, the tight lower bound matching our triple-solver UNSAT at `n = 14`).
+     (proving `HJ_{C_4-flip}(4, 2) ≥ 14`, matching the 64-cube CaDiCaL 1.9.5 UNSAT result on `T_14^(4)`).
   3. **`hj33_sym_ge_22`**: 253-cell 3-colouring on `T_21^(3)`,
      formally proving `HJLower 3 3 21` (i.e., `HJ(3, 3) ≥ HJ_sym(3, 3) ≥ 22`).
 
@@ -54,7 +54,7 @@ def ow42Weight : Fin 4 → Nat
   | ⟨2, _⟩ => 5
   | ⟨3, _⟩ => 6
 
-/-- Bit-packed 79-bit palette from `certificates/sat_lower/WCERT_t4r2n13_0-1-5-6.json`. -/
+/-- Bit-packed 79-bit palette from `certificates/simplex/WCERT_t4r2n13_0-1-5-6.json`. -/
 def ow42Bits : Nat := 0x53c89e54f2a7953c89e4
 
 def ow42Palette (x : Nat) : Fin 2 :=
@@ -122,7 +122,7 @@ theorem hj42_ge_14_oneweight : HJLower 4 2 13 := by
 
 /-! ## 2. `C_4`-Flip Symmetric Witness on `T_13^(4)` (`HJ_{C_4-flip}(4, 2) ≥ 14`) -/
 
-/-- Bit-packed 560-bit `C_4`-flip colouring from `certificates/sat_lower/CERT_t13c4_cms.json`. -/
+/-- Bit-packed 560-bit `C_4`-flip colouring from `certificates/simplex/CERT_t13c4_cms.json`. -/
 def t13C4Bits : Nat :=
   0xe6e9ac170c530d736c32339b61dd614ceb0eab01afa2ec1bac06aecb86ac1a6c86ead61878dd8355b0cddac30dd8f1ab06bb619ab5861bb7602b1ab87ab611b95c61bb76361a
 
@@ -193,7 +193,7 @@ theorem hj42_c4flip_ge_14 : HJLower 4 2 13 := by
 
 /-! ## 3. Symmetric Witness on `T_21^(3)` (`HJ(3, 3) ≥ HJ_sym(3, 3) ≥ 22`) -/
 
-/-- 2-bit-per-cell packed 253-trit colouring from `certificates/sat_lower/LSCERT_t21sym_1.json`. -/
+/-- 2-bit-per-cell packed 253-trit colouring from `certificates/simplex/HJ33_T21_calibration.json`. -/
 def t21Trits : Nat :=
   0xa5104518a264904a262552642a412942865284a91106452129090982454a91a29191488a4489099964212a405129a922524924991509209248902924924919
 

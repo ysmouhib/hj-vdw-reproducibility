@@ -7,7 +7,7 @@ This directory contains the Lean 4.35.0 formal verification package for the repo
 The formalization separates pure-kernel theorems from larger computational certificate checks:
 
 1. **Tier 1 (`lean/HJBounds.lean` — 9 modules):** Compiles with `zero sorry`, `zero Mathlib`, and `zero native_decide`. All propositional reasoning and finite `decide` checks rely strictly on the Lean 4 kernel (`[]`, `[propext]`, `[propext, Quot.sound]`, or `[propext, Classical.choice, Quot.sound]`).
-2. **Tier 2 (`lean/HJBounds/AlgebraicCertificates.lean`):** Uses `native_decide` (`Lean.ofReduceBool`, `Lean.trustCompiler`) to evaluate the 16 subgroup `m`-fold cyclic zipper certificates and 4 power-residue polychromatic blocks. These computational checks are also independently verified in exact integer Python arithmetic in [`code/verify_all.py`](../code/verify_all.py).
+2. **Tier 2 (`lean/HJBounds/AlgebraicCertificates.lean`):** Uses `native_decide` (`Lean.ofReduceBool`, `Lean.trustCompiler`) to evaluate all 16 subgroup `m`-fold cyclic zipper certificates and all 4 power-residue polychromatic blocks. `verifyMfoldZipper` checks both Condition (Z) and Condition (G) (`s₁ = ε₁ = 0`, and for every `1 ≤ q < m` the residues `qε₂, …, qεₜ mod m` are not all equal) together with the CRT lift congruences, plus a negative control (`thm_zipper_missing_G_rejected`) confirming that `(Z)` + `gcd = 1` without `(G)` is rejected. These computational checks are also independently verified in Python and C/NumPy ([`code/verify_all.py`](../code/verify_all.py), [`code/review/verify_zipper_theorem.py`](../code/review/verify_zipper_theorem.py)).
 
 ## Module Overview
 

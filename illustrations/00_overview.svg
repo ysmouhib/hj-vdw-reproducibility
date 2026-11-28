@@ -19,7 +19,7 @@
   <rect class="bg" width="960" height="330" rx="14"/>
 
   <text x="32" y="38" class="title">Hales–Jewett &amp; Van der Waerden Bounds — Repository Architecture (v2.0.1)</text>
-  <text x="32" y="60" class="subtitle">41 indexed certificate/data files · 9 Tier-1 pure-kernel Lean 4.35.0 modules · pure-NumPy auditors · C++/Python solvers</text>
+  <text x="32" y="60" class="subtitle">42 indexed certificate/data files · 9 Tier-1 pure-kernel Lean 4.35.0 modules · pure-NumPy auditors · C++/Python solvers</text>
 
   <rect x="28" y="80" width="290" height="230" class="card-gold"/>
   <text x="44" y="108" class="h2">1. Upper Bounds &amp; Auditors</text>
@@ -35,10 +35,10 @@
   <rect x="335" y="80" width="290" height="230" class="card-cyan"/>
   <text x="351" y="108" class="h2-cyan">2. Lower Bounds &amp; SAT Frontiers</text>
   <text x="351" y="134" class="mono">• 16 m-Fold Zippers (m | r) up to 39,015</text>
-  <text x="351" y="154" class="mono">• 10 Blow-Ups up to 1,745,308,218</text>
+  <text x="351" y="154" class="mono">• Blow-ups, t ≤ 18: up to 3.51 × 10¹⁸</text>
   <text x="351" y="174" class="mono">• C₃-Rot SAT: HJ(3, 4..7) ≥ 54..174</text>
   <text x="351" y="194" class="mono">• HJ_{C4-flip}(4,2) = 14 (Lean + SAT)</text>
-  <text x="351" y="214" class="mono">• arXiv:2611.22205: 36 Rabung, 5 vdW</text>
+  <text x="351" y="214" class="mono">• 36 Rabung (19 in 2611.22205), 5 vdW</text>
   <text x="351" y="244" class="body" fill="#9bb0c9">Code: algebraic_search/,</text>
   <text x="351" y="264" class="body" fill="#9bb0c9">sat_equivariant/, phj_and_vdw/</text>
   <text x="351" y="290" class="h2-green">certificates/algebraic/, simplex/, vdw/</text>

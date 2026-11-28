@@ -24,24 +24,25 @@
   <rect x="28" y="80" width="450" height="275" class="card-gold"/>
   <text x="48" y="108" class="h2">Subgroup m-Fold Cyclic Zipper (m | r, p ≡ 1 mod r)</text>
   <rect x="48" y="122" width="410" height="40" fill="#0d131c" rx="6" stroke="#f0a52b" stroke-width="1.3"/>
-  <text x="253" y="147" text-anchor="middle" class="math">c_m(x) = ( χ(x mod p) + (r/m)(x mod m) ) mod r   on ℤ_{mp}</text>
+  <text x="253" y="147" text-anchor="middle" class="math">Ψ(x) = χ(x mod p) + (r/m)(x mod m),  Ψ(px′) = (r/m)(x′ mod m)</text>
   <text x="48" y="186" class="body">• CRT Weight Lift (Lean 4: crt_lift_mod_p, crt_lift_mod_m):</text>
-  <text x="64" y="208" class="mono">w̃ₐ = sₐ + p · ((εₐ - sₐ) mod m) ∈ ℤ_{mp}   (gcd(εₐ - ε₁, m) = 1)</text>
+  <text x="64" y="208" class="mono">w̃ₐ = sₐ + p · ((εₐ - sₐ) mod m) ∈ ℤ_{mp}   (s₁ = ε₁ = 0)</text>
   <text x="48" y="236" class="body">• Condition (Z_{p,r}⁽ᵐ⁾): For all (y, q) ∈ 𝔽_p × ℤ_m, the colour set</text>
   <text x="64" y="256" class="mono">{ (χ(y + sₐ) + (r/m) q εₐ) mod r : y + sₐ ≠ 0 }</text>
-  <text x="64" y="276" class="body">has size ≥ 2, certifying HJ_ow(t, r) ≥ mp + 1 and κ_ow ≥ mp - 1.</text>
-  <text x="48" y="308" class="h2-green">Central-Symmetry Folding (c - S = S): halves shifts p → (p+1)/2</text>
-  <text x="48" y="332" class="body">Canonical 4-tuple Sₐ⁽⁴⁾ = {0, 1, a, 1-a} reduces search O(p³) → O(p).</text>
+  <text x="64" y="276" class="body">has size ≥ 2;  (G): qε₂, …, qεₜ not all equal for 0 &lt; q &lt; m.</text>
+  <text x="48" y="296" class="body">• Recolour only 1^{mp} (σ ≠ 0): HJ_ow(t, r) ≥ mp + 1, κ_ow ≥ mp − 1.</text>
+  <text x="48" y="318" class="h2-green">Central-Symmetry Folding (c - S = S): halves shifts p → (p+1)/2</text>
+  <text x="48" y="340" class="body">Canonical 4-tuple Sₐ⁽⁴⁾ = {0, 1, a, 1-a} reduces search O(p³) → O(p).</text>
 
   <rect x="496" y="80" width="436" height="275" class="card-green"/>
   <text x="514" y="108" class="h2-green">Verified m-Fold Zipper Lower Bounds</text>
   <text x="514" y="140" class="mono">• HJ(4, 5) ≥ 1,556 (m=5, p=311; prev. 1,302)</text>
   <text x="514" y="166" class="mono">• HJ(4, 6) ≥ 3,838 (m=3, p=1,279; prev. 3,548)</text>
-  <text x="514" y="192" class="mono">• HJ_ow(5, 5) ≥ 15,512 (m=1) &amp; 11,906 (m=5)</text>
-  <text x="514" y="218" class="mono">• HJ_ow(5, 6) ≥ 39,015 (m=2, p=19,507; prev. 34,034)</text>
-  <text x="514" y="246" class="body" fill="#9bb0c9">Prior m = 1 archive (arXiv:2611.22205):</text>
+  <text x="514" y="192" class="mono">• (5, 5): 15,512 &amp; 11,906, below the known 24,686</text>
+  <text x="514" y="218" class="mono">• HJ_ow(5, 6) ≥ 39,015 (m=2), superseded by 107,236</text>
+  <text x="514" y="246" class="body" fill="#9bb0c9">m = 1 (Rabung) certificates, algebraic.json:</text>
   <text x="514" y="270" class="mono">• HJ(4, 3) ≥ 164, …, HJ(18, 2) ≥ 8,525,262</text>
-  <text x="514" y="296" class="body" fill="#9bb0c9">(plus 11 demonstration entries across t = 4, 5)</text>
-  <text x="514" y="332" class="subtitle">Checked in pure Python &amp; Lean AlgebraicCertificates.</text>
+  <text x="514" y="296" class="body" fill="#9bb0c9">(19 from arXiv:2611.22205; 14 new, e.g. all t ≥ 12)</text>
+  <text x="514" y="332" class="subtitle">(Z) &amp; (G) checked in Lean Tier 2 &amp; Python; every line in C/NumPy.</text>
 
 </svg>

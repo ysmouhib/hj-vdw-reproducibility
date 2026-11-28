@@ -28,11 +28,26 @@ jobs:
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - name: Run Master Verification Suite (Lean 4 + 48 Certificates)
+      - name: Run Master Verification Suite (manifest, Lean 4, all certificates)
         run: python code/verify_all.py --skip-upper
 
       - name: Verify Exact Simplex-Reweighted Identities on [4]^6
         run: python code/verify_simplex_identities_4_6.py
+
+      - name: Backward-compatible verifier (arXiv:2611.22205 certificates and manifest digests)
+        run: python src/verify_all.py
+
+      - name: Review verifiers (blow-up chain, corrected zipper theorem, HJ(3,r) asymptotics, identities on [4]^5)
+        run: |
+          python code/review/verify_blowup_chain.py
+          python code/review/verify_zipper_theorem.py
+          python code/review/verify_hj3_asymptotic.py
+          python code/review/identities_bruteforce_4_5.py
+          python code/review/verify_kim_w46.py
+          cc -O2 -o kim_w46_check code/review/kim_w46_check.c && ./kim_w46_check 1
+
+      - name: Independent re-audit of HJ(4,2) <= 276 (own TV code, SDP diagonal certificates)
+        run: python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json
 
       - name: Full-Dense Gershgorin Audit of HJ(4,2) <= 340 & <= 276
         run: |

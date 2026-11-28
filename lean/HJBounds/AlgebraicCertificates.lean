@@ -4,9 +4,11 @@ import HJBounds.RadixAndBlowUp
 # HJBounds.AlgebraicCertificates
 
 Executable Lean 4.35.0 certificate verifiers for:
-  1. All 16 Subgroup `m`-Fold Cyclic Zipper certificates (`verifyMfoldZipper`), including the new
-     direct algebraic world records `HJ(4, 5) ≥ 1,556`, `HJ(4, 6) ≥ 3,838`, `HJ_ow(5, 5) ≥ 15,512`,
-     and `HJ_ow(5, 6) ≥ 39,015`.
+  1. All 16 Subgroup `m`-Fold Cyclic Zipper certificates (`verifyMfoldZipper`), checking both
+     Condition `(Z)` and Condition `(G)` (`s₁ = ε₁ = 0`, and `qε₂, …, qεₜ mod m` not all equal
+     for `1 ≤ q < m`), including the direct algebraic records `HJ(4, 5) ≥ 1,556` and
+     `HJ(4, 6) ≥ 3,838` (plus `HJ_ow(5, 5) ≥ 15,512` and `HJ_ow(5, 6) ≥ 39,015`, superseded by
+     decoupled simplex blow-ups).
   2. All 4 Higher Power-Residue Polychromatic Blocks (`h = 3, 4`) underlying the Decoupled Simplex
      Blow-Up records (`verifyPolychromaticBlock`).
 
@@ -85,22 +87,25 @@ def hasAtLeastKDistinct (xs : List Nat) (k : Nat) : Bool :=
   let distinct := xs.foldl (fun acc x => if acc.contains x then acc else x :: acc) []
   distinct.length >= k
 
-/-- Full executable verifier for Condition `(Z_{p,r}^{(m)})` and CRT lift congruences. -/
+/-- Full executable verifier for Conditions `(Z_{p,r}^{(m)})` and `(G)` plus CRT lift congruences. -/
 def verifyMfoldZipper (t r m p g : Nat) (S eps : List Nat) : Bool :=
   if !(isPrime p) then false
-  else if (p - 1) % r != 0 || r % m != 0 || m == 0 then false
+  else if (p - 1) % r != 0 || r % m != 0 || m == 0 || t < 3 then false
   else if !(isPrimitiveRoot p g) then false
   else if S.length != t || eps.length != t then false
+  else if S.headD 1 != 0 || eps.headD 1 != 0 then false
   else if !(hasAtLeastKDistinct S t) || !(S.all (· < p)) || !(eps.all (· < m)) then false
   else
-    let parityOrPrimOk : Bool :=
+    let condGOk : Bool :=
       if m == 1 then
-        hasAtLeastKDistinct (S.map (· % 2)) 2
+        true
       else
-        let e0 := eps.headD 0
-        let gEps := eps.foldl (fun acc e => Nat.gcd acc (if e >= e0 then e - e0 else e0 - e)) m
-        gEps == 1
-    if !parityOrPrimOk then false
+        let gEps := eps.foldl (fun acc e => Nat.gcd acc e) m
+        gEps == 1 &&
+          (List.range (m - 1)).all fun qm1 =>
+            let q := qm1 + 1
+            hasAtLeastKDistinct (eps.tail.map (fun e => (q * e) % m)) 2
+    if !condGOk then false
     else
       let chi := buildChiTable p r g
       let step := r / m
@@ -148,6 +153,10 @@ theorem thm_HJ_5_5_m5_ge_11906 : verifyMfoldZipper 5 5 5 2381 3 [0, 1, 611, 1771
 theorem thm_HJ_5_6_m3_ge_35194 : verifyMfoldZipper 5 6 3 11731 3 [0, 1, 3740, 7992, 5866] [0, 0, 1, 2, 0] = true := by native_decide
 theorem thm_HJ_5_6_m6_ge_36439 : verifyMfoldZipper 5 6 6 6073 10 [0, 1, 817, 5257, 3037] [0, 2, 3, 5, 1] = true := by native_decide
 theorem thm_HJ_5_6_m2_ge_39015 : verifyMfoldZipper 5 6 2 19507 2 [0, 1, 8253, 11255, 9754] [0, 0, 1, 1, 0] = true := by native_decide
+
+/-- Negative control: `S = [0, 1, 2, 3] ⊆ F_13` with `ε = [0, 1, 3, 1] ∈ Z_4^4` satisfies Condition `(Z)`
+    and `gcd(ε₂, ε₃, ε₄, 4) = 1`, yet violates Condition `(G)` at `q = 2` (`2 · [1, 3, 1] ≡ [2, 2, 2] mod 4`). -/
+theorem thm_zipper_missing_G_rejected : verifyMfoldZipper 4 4 4 13 2 [0, 1, 2, 3] [0, 1, 3, 1] = false := by native_decide
 
 theorem thm_poly_block_6_3_13 : verifyPolychromaticBlock 6 3 13 2 [0, 1, 2, 3, 6, 10] = true := by native_decide
 theorem thm_poly_block_7_3_37 : verifyPolychromaticBlock 7 3 37 2 [0, 1, 4, 9, 24, 29, 33] = true := by native_decide

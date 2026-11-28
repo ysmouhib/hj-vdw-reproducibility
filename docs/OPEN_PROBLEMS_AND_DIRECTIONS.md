@@ -34,7 +34,7 @@ This document records the open mathematical and computational problems directly 
 
 ## 5. Asymptotic Gap for `HJ(3, r)`
 
-The frame valid-pair recursion yields `(HJ(3, r))^{2⁻ʳ} ≤ r - 1 - 1/r + O(r⁻²)` (`λ = r³`), whereas all known explicit lower bounds (`22, 54, 86, 120, 174` for `r = 3..7`) grow polynomially or sub-exponentially. Closing the gap between linear-base double-exponential upper bounds and explicit lower-bound constructions for `HJ(3, r)` (even determining whether `HJ(3, r) ≥ r^c` for `r = 4..7`) is wide open.
+The frame valid-pair recursion yields `HJ(3, r) ≤ (1 + r⁻²) Π_r` with `Π_r = r^(2^(r-1)) ∏_{i<r} (r-i)^(2^(r-1-i))`, i.e. `(HJ(3, r))^{2⁻ʳ} ≤ r - 1 - 1/r - 3/r² - 14/r³ + O(r⁻⁴)` (`λ = r²·2ʳ`); since `Π_r` is the limit of the recursion itself, a smaller base needs more than the scalar counting of frames. On the other side, the explicit lower bounds are `22, 54, 86, 162, 174` for `r = 3..7`, and Green's corner-free sets give `log₂ HJ(3, r) ≥ (0.301 - o(1)) (log₂ r)²` (forthcoming preprint), which is superpolynomial in `r`. The gap between `r^((0.3 - o(1)) log₂ r)` and roughly `r^(2ʳ)` is wide open.
 
 ---
 

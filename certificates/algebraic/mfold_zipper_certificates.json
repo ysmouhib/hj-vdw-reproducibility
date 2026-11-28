@@ -362,7 +362,7 @@
       "modulus_mp": 15511,
       "HJ_lower_bound": 15512,
       "kappa_ow_lower_bound": 15510,
-      "status": "new_direct_algebraic_record"
+      "status": "valid_not_a_record (transfer of W(5;5) > 98741 gives HJ(5,5) >= 24686; blow-up gives 37090)"
     },
     {
       "t": 5,
@@ -394,7 +394,7 @@
       "modulus_mp": 11905,
       "HJ_lower_bound": 11906,
       "kappa_ow_lower_bound": 11904,
-      "status": "new_direct_zipper_record"
+      "status": "valid_not_a_record (transfer of W(5;5) > 98741 gives HJ(5,5) >= 24686; blow-up gives 37090)"
     },
     {
       "t": 5,
@@ -426,7 +426,7 @@
       "modulus_mp": 35193,
       "HJ_lower_bound": 35194,
       "kappa_ow_lower_bound": 35192,
-      "status": "new_direct_zipper_record"
+      "status": "valid_superseded (beats 34034 of arXiv:2611.22205, but the blow-up gives HJ(5,6) >= 107236)"
     },
     {
       "t": 5,
@@ -458,7 +458,7 @@
       "modulus_mp": 36438,
       "HJ_lower_bound": 36439,
       "kappa_ow_lower_bound": 36437,
-      "status": "new_direct_zipper_record"
+      "status": "valid_superseded (beats 34034 of arXiv:2611.22205, but the blow-up gives HJ(5,6) >= 107236)"
     },
     {
       "t": 5,
@@ -490,7 +490,8 @@
       "modulus_mp": 39014,
       "HJ_lower_bound": 39015,
       "kappa_ow_lower_bound": 39013,
-      "status": "new_direct_algebraic_record"
+      "status": "valid_superseded (beats 34034 of arXiv:2611.22205, but the blow-up gives HJ(5,6) >= 107236)"
     }
-  ]
+  ],
+  "construction_note": "Theorem: colour w in [t]^{mp} by Psi(<W,type(w)> mod mp), Psi(x) = chi(x mod p) + (r/m)(x mod m) if p does not divide x and (r/m)((x/p) mod m) otherwise, except that the constant word 1^{mp} (W_1 = 0) gets a colour sigma != 0. Conditions: (Z) and (G): for 1 <= q < m the residues q*eps_2,...,q*eps_t are not all equal. Recolouring every level divisible by mp by (r/m)((x/mp) mod m) instead is NOT line-free in general."
 }

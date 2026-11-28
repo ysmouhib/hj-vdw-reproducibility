@@ -17,5 +17,5 @@
   "min_cube_seconds": 2.82,
   "max_cube_seconds": 145.28,
   "all_cubes_unsat": true,
-  "conclusion": "No C_4-flip corner-free 2-colouring exists on T_14^(4); combined with fixed-cell parity obstruction and colour-preserving subgroup UNSAT, no non-trivial (G,phi)-equivariant corner-free 2-colouring exists on T_14^(4) across S_4 x Z_2."
+  "conclusion": "No C_4-flip corner-free 2-colouring exists on T_14^(4) (all 64 cubes UNSAT under CaDiCaL 1.9.5; no checked DRUP proof file archived)."
 }

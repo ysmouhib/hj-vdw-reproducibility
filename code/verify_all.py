@@ -155,6 +155,8 @@ import HJBounds
         1 for l in out.splitlines() if "depends on axioms:" in l or "does not depend on any axioms" in l
     )
     print(f"  [OK] Lean 4 `lake build HJBounds` PASSED + {n_checked} theorems audited: ZERO sorry, ZERO native_decide!")
+    subprocess.run(["lake", "build", "HJBounds.AlgebraicCertificates"], cwd=lean_dir, check=True)
+    print("  [OK] Lean 4 Tier-2 `lake build HJBounds.AlgebraicCertificates` PASSED (16 zippers with (Z)+(G), negative control, 4 blocks)!")
 
 
 def verify_hj42_upper(all_certs: bool) -> None:
@@ -253,6 +255,13 @@ def verify_mfold_zippers() -> int:
                 assert 0 <= crt_w[a] < m * p and crt_w[a] % p == S[a] and crt_w[a] % m == eps[a]
         assert crt_w == rec["crt_weights"]
         assert rec["HJ_lower_bound"] == m * p + 1 and rec["kappa_ow_lower_bound"] == m * p - 1
+
+        # Condition (G) of the corrected zipper theorem: the recoloured constant word 1^{mp}
+        # (weight 0) must not complete a monochromatic line with p | k < mp.  The gcd test above
+        # does not imply it, and the direct check below only runs when mp <= 1600.
+        assert S[0] == 0 and eps[0] == 0
+        for q in range(1, m):
+            assert len({(q * e) % m for e in eps[1:]}) >= 2, f"condition (G) fails for q={q}"
 
         chi = power_character(p, r, g)
         step = r // m
@@ -577,6 +586,28 @@ def verify_s4_and_phj() -> None:
     print("  [OK] PHJ(1,2;2) = 3 exact odd 7-cycle of quadratic lines verified")
 
 
+def verify_manifest() -> int:
+    """certificates/manifest.json must list every file under certificates/ with its exact bytes."""
+    print("\n=== [0/11] Verifying certificates/manifest.json (sizes and SHA-256 of every file) ===")
+    man = json.loads((CERT_DIR / "manifest.json").read_text(encoding="utf-8"))
+    listed = {f["path"]: f for f in man["files"]}
+    on_disk = {
+        p.relative_to(CERT_DIR).as_posix()
+        for p in CERT_DIR.rglob("*")
+        if p.is_file() and p.name != "manifest.json"
+    }
+    assert set(listed) == on_disk, f"manifest/file mismatch: {sorted(set(listed) ^ on_disk)}"
+    assert man["file_count"] == len(listed)
+    assert man["total_bytes"] == sum(f["size_bytes"] for f in man["files"])
+    for path, f in sorted(listed.items()):
+        data = (CERT_DIR / path).read_bytes()
+        hint = " (line endings converted on checkout? see .gitattributes)" if b"\r\n" in data else ""
+        assert len(data) == f["size_bytes"], f"size mismatch: {path}{hint}"
+        assert hashlib.sha256(data).hexdigest() == f["sha256"], f"SHA-256 mismatch: {path}{hint}"
+    print(f"  [OK] {len(listed)} files, {man['total_bytes']:,d} bytes, all SHA-256 digests match")
+    return len(listed)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Master independent verification suite.")
     parser.add_argument("--skip-lean", action="store_true", help="Skip Lean 4 build check.")
@@ -585,6 +616,7 @@ def main() -> None:
     args = parser.parse_args()
 
     t0 = time.perf_counter()
+    n_man = verify_manifest()
     if not args.skip_lean:
         verify_lean()
     if not args.skip_upper:
@@ -602,7 +634,7 @@ def main() -> None:
     dt = time.perf_counter() - t0
     print("\n" + "=" * 80)
     print(
-        f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): HJ(4,2)<=6,931 (audited), "
+        f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), HJ(4,2)<=6,931 (audited), "
         f"HJ(3,r) r=2..6, {n_zip} m-fold zippers, {n_blk} polychromatic blocks, "
         f"{n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, {n_vdw} vdW, "
         f"Weil/Fourier-L1, G([t]^n) coherence, T_14^(4) S_4 symmetry, and PHJ."

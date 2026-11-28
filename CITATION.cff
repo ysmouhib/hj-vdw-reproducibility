@@ -27,7 +27,7 @@ keywords:
   - Lean 4
 abstract: >-
   Pure-kernel Lean 4.35.0 formal core (HJBounds, 9 Tier-1 modules, zero sorry, zero native_decide),
-  41 indexed certificate and CNF files, standalone pure-NumPy full-dense Gershgorin auditors,
+  42 indexed certificate and CNF files, standalone pure-NumPy full-dense Gershgorin auditors,
   and C++/Python search algorithms for upper and lower bounds on Hales-Jewett and van der Waerden
   numbers, including HJ(4, 2) <= 276 (plus 340 pure JSON and 6,931 Multinomial SOS), HJ(3, 3) <= 571,
   subgroup m-fold cyclic zippers, and decoupled simplex polychromatic blow-ups up to HJ(8, 6) >= 1,745,308,218.

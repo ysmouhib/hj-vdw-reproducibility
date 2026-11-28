@@ -6,8 +6,12 @@ Blocks 1..r of sizes n_1 (top) ... n_r (bottom).  With R = n+1 split positions p
                                            E_{k+1} = C(R,2) * E_k * (r-k-1)
   top block: a monochromatic line is forced as soon as (n_1+1)*s_{r-1} > E_{r-1}.
 So HJ(3,r) <= n_1 + ... + n_r with n_1 = floor(E_{r-1}/s_{r-1}).
-Usage: python3 bound.py            (prints the certified values)
-       python3 bound.py r n_2 ... n_r   (evaluate a configuration)"""
+Usage: python3 part2_opt_sizes.py          (evaluates the configurations in NEW)
+       python3 part2_opt_sizes.py search   (coordinate descent from CERTIFIED)
+NEW is an earlier snapshot of the optimisation: for r = 5 it gives 3,240,153,710,277,830,409, slightly
+above the archived record 3,240,153,710,264,187,520 in certificates/hj3r_upper/frame_upper_bounds.json,
+and for r = 4 a different partition with the same total 21,985,372.  To evaluate a given configuration
+use code/upper_hj3r/bound.py r n_2 ... n_r."""
 import sys
 from math import comb, log10
 def bp(total, parts):

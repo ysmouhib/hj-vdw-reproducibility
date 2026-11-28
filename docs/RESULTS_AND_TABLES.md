@@ -36,7 +36,7 @@ All frame partitions below are archived in [`certificates/hj3r_upper/frame_upper
 | `5` | `HJ(3, 5) ≤ 3,240,153,710,264,187,520` | Double-exponential (Conlon scheme) | `[3240076884632112528, 76338741782769, 440888111201, 35819949496, 10182231526]` | `hj35_level_bound` |
 | `6` | `HJ(3, 6) ≤ 2.578606... × 10⁴³` (`44`-digit exact integer) | Double-exponential (Conlon scheme) | 6-block partition in `frame_upper_bounds.json` | `hj36_level_bound` |
 
-For large `r`, setting `λ = r³` in the frame scaling yields `(HJ(3, r))^{2⁻ʳ} ≤ r - 1 - 1/r + O(r⁻²)` for all sufficiently large `r`. For `r = 3`, exhaustive Python verification across all `n₂, n₃ ≥ 1` with `n₂ + n₃ < 571` confirms `571` is the global minimum of the frame recursion (attained at `46` triples with `n₃ ∈ [40, 49]`).
+For large `r`, put `Π_r = r^(2^(r-1)) ∏_{i<r} (r-i)^(2^(r-1-i))`, the limit of the recursion for large blocks (`Π_4 = 21,233,664`, `Π_5 = 3.24 × 10¹⁸`). The block sizes `R_1 = λr`, `R_{k+1} = ⌈λ E_k / s_k⌉` with `λ = r²·2ʳ` give `HJ(3, r) ≤ (1 + r⁻²) Π_r < r^(2ʳ)` for `r ≥ 4`, hence `(HJ(3, r))^{2⁻ʳ} ≤ r - 1 - 1/r - 3/r² - 14/r³ + O(r⁻⁴)`; the archived records are `1.035 Π_4`, `(1 + 4.7 × 10⁻⁵) Π_5` and `(1 + 2.8 × 10⁻¹¹) Π_6`. For `r = 3`, a search over all `n₂, n₃ ≥ 1` with `n₂ + n₃ < 571` confirms that `571` is the global minimum of the frame recursion (attained at `46` triples with `n₃ ∈ [40, 49]`). Both are checked by [`code/review/verify_hj3_asymptotic.py`](../code/review/verify_hj3_asymptotic.py); [`code/verify_all.py`](../code/verify_all.py) searches the range `n₂ < 220`, `n₃ < 120`.
 
 ---
 
@@ -44,17 +44,17 @@ For large `r`, setting `λ = r³` in the frame scaling yields `(HJ(3, r))^{2⁻�
 
 ### 2A. Subgroup `m`-Fold Cyclic Zippers (`16` entries in `mfold_zipper_certificates.json`)
 
-Checked in pure integer Python ([`code/verify_all.py`](../code/verify_all.py)) and in Lean 4 Tier 2 (`native_decide`, [`lean/HJBounds/AlgebraicCertificates.lean`](../lean/HJBounds/AlgebraicCertificates.lean)). Only new bounds and direct records relative to [`arXiv:2611.22205`](https://arxiv.org/abs/2611.22205) are tabulated individually below; all `16` entries (including the `11` demonstration tuples across `t = 4, 5`) reside in [`certificates/algebraic/mfold_zipper_certificates.json`](../certificates/algebraic/mfold_zipper_certificates.json).
+Checked in pure integer Python ([`code/verify_all.py`](../code/verify_all.py), including condition (G) of the corrected theorem, and [`code/review/verify_zipper_theorem.py`](../code/review/verify_zipper_theorem.py) with direct line evaluation in C/NumPy) and in Lean 4 Tier 2 (`native_decide`, [`lean/HJBounds/AlgebraicCertificates.lean`](../lean/HJBounds/AlgebraicCertificates.lean), which checks both (Z) and (G)). Only new bounds and direct records relative to [`arXiv:2611.22205`](https://arxiv.org/abs/2611.22205) are tabulated individually below; all `16` entries (including the `11` demonstration tuples across `t = 4, 5`) reside in [`certificates/algebraic/mfold_zipper_certificates.json`](../certificates/algebraic/mfold_zipper_certificates.json).
 
 | `(t, r)` | `m` | `p` | `HJ_ow(t, r) ≥` | `κ_ow(t, r) ≥` | Previous (`arXiv:2611.22205`) | Status in Certificate JSON |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `(4, 5)` | `5` | `311` | `1,556` (`HJ ≥ 1,556`) | `1,554` | `1,302` | Record via `m=5` zipper |
 | `(4, 6)` | `3` | `1,279` | `3,838` (`HJ ≥ 3,838`) | `3,836` | `3,548` | Record via `m=3` zipper |
-| `(5, 5)` | `1` | `15,511` | `15,512` | `15,510` | `—` | Direct `m=1` algebraic witness (improved to `37,090` below via blow-up) |
-| `(5, 5)` | `5` | `2,381` | `11,906` | `11,904` | `—` | Direct `m=5` zipper comparison |
-| `(5, 6)` | `3` | `11,731` | `35,194` | `35,192` | `34,034` | Direct `m=3` zipper |
-| `(5, 6)` | `6` | `6,073` | `36,439` | `36,437` | `34,034` | Direct `m=6` zipper |
-| `(5, 6)` | `2` | `19,507` | `39,015` | `39,013` | `34,034` | Direct `m=2` zipper (improved to `107,236` below via blow-up) |
+| `(5, 5)` | `1` | `15,511` | `15,512` | `15,510` | `24,686` (transfer of `W(5, 5) > 98,741`) | Not a record (`37,090` below via blow-up) |
+| `(5, 5)` | `5` | `2,381` | `11,906` | `11,904` | `24,686` (transfer of `W(5, 5) > 98,741`) | Not a record |
+| `(5, 6)` | `3` | `11,731` | `35,194` | `35,192` | `34,034` | Superseded by the blow-up `107,236` |
+| `(5, 6)` | `6` | `6,073` | `36,439` | `36,437` | `34,034` | Superseded by the blow-up `107,236` |
+| `(5, 6)` | `2` | `19,507` | `39,015` | `39,013` | `34,034` | Superseded by the blow-up `107,236` |
 
 ### 2B. Power-Residue Polychromatic Blocks and Decoupled Blow-Ups
 
@@ -71,16 +71,28 @@ Applying `simplex_quotient_step` (`HJBounds/RadixAndBlowUp.lean`) via [`certific
 
 | `(t, r)` | `HJ(t, r) ≥` | `κ_ow(t, r) ≥` | Multiplier `(h, q) × Base` | Previous (`arXiv:2611.22205`) |
 | :--- | :--- | :--- | :--- | :--- |
-| `(5, 5)` | `37,090` | `37,084` | `(5, 5) × HJ(5, 4) ≥ 7,418` (`pigeonhole_prime_5`) | `—` |
+| `(5, 5)` | `37,090` | `37,084` | `(5, 5) × HJ(5, 4) ≥ 7,418` (`pigeonhole_prime_5`) | `24,686` (transfer of `W(5, 5) > 98,741`) |
 | `(5, 6)` | `107,236` | `107,152` | `(2, 83) × HJ(5, 3) ≥ 1,292` (`rabung_p83`) | `34,034` |
-| `(6, 4)` | `253,512` | `253,008` | `(2, 503) × HJ(6, 2) ≥ 504` (`rabung_p503`) | `51,122` |
-| `(6, 5)` | `1,267,560` | `1,265,044` | `(5, 5) × HJ(6, 4) ≥ 253,512` (`pigeonhole_prime_5`) | `—` |
-| `(6, 6)` | `3,295,656` | `3,289,116` | `(3, 13) × HJ(6, 4) ≥ 253,512` (`power_residue_h3_q13`) | `—` |
-| `(7, 4)` | `1,853,682` | `1,852,320` | `(2, 1361) × HJ(7, 2) ≥ 1,362` (`rabung_p1361`) | `—` |
-| `(7, 5)` | `12,975,774` | `12,966,246` | `(7, 7) × HJ(7, 4) ≥ 1,853,682` (`pigeonhole_prime_7`) | `—` |
-| `(7, 6)` | `68,586,234` | `68,535,876` | `(3, 37) × HJ(7, 4) ≥ 1,853,682` (`power_residue_h3_q37`) | `—` |
-| `(8, 4)` | `16,012,002` | `16,008,000` | `(2, 4001) × HJ(8, 2) ≥ 4,002` (`rabung_p4001`) | `—` |
-| `(8, 6)` | `1,745,308,218` | `1,744,872,108` | `(3, 109) × HJ(8, 4) ≥ 16,012,002` (`power_residue_h3_q109`) | `—` |
+| `(6, 4)` | `253,512` | `253,008` | `(2, 503) × HJ(6, 2) ≥ 504` (`rabung_p503`) | `31,470` (`51,122` from `W(4, 6) > 255,606` is new in the forthcoming preprint; [`code/review/verify_kim_w46.py`](../code/review/verify_kim_w46.py)) |
+| `(6, 5)` | `1,267,560` | `1,265,044` | `(5, 5) × HJ(6, 4) ≥ 253,512` (`pigeonhole_prime_5`) | `157,348` (transfer of `W(5, 6) > 786,740`) |
+| `(6, 6)` | `3,295,656` | `3,289,116` | `(3, 13) × HJ(6, 4) ≥ 253,512` (`power_residue_h3_q13`) | `311,110` (transfer of `W(6, 6) > 1,555,549`) |
+| `(7, 4)` | `1,853,682` | `1,852,320` | `(2, 1361) × HJ(7, 2) ≥ 1,362` (`rabung_p1361`) | `380,792` (transfer of `W(4, 7) > 2,284,751`) |
+| `(7, 5)` | `12,975,774` | `12,966,246` | `(7, 7) × HJ(7, 4) ≥ 1,853,682` (`pigeonhole_prime_7`) | `2,665,543` (transfer of `W(5, 7) > 15,993,257`) |
+| `(7, 6)` | `68,586,234` | `68,535,876` | `(3, 37) × HJ(7, 4) ≥ 1,853,682` (`power_residue_h3_q37`); superseded by `7 · HJ(7, 5) = 90,830,418` below | `18,658,800` (transfer of `W(6, 7) > 111,952,799`) |
+| `(8, 4)` | `16,012,002` | `16,008,000` | `(2, 4001) × HJ(8, 2) ≥ 4,002` (`rabung_p4001`) | `1,755,451` (transfer of `W(4, 8) > 12,288,155`) |
+| `(8, 6)` | `1,745,308,218` | `1,744,872,108` | `(3, 109) × HJ(8, 4) ≥ 16,012,002` (`power_residue_h3_q109`) | `86,017,085` (transfer of `W(6, 8) > 602,119,595`) |
+
+[`blowup_chain.json`](../certificates/algebraic/blowup_chain.json) records, with the block and base of each step, the best value for every cell with `3 ≤ t ≤ 18` and `2 ≤ r ≤ 6` (checked by [`code/review/verify_blowup_chain.py`](../code/review/verify_blowup_chain.py), which also re-checks every block and runs the blow-up theorem by complete corner enumeration with a negative control). Beyond the table above it gives:
+
+| `(t, r)` | `HJ(t, r) ≥` | `κ_ow(t, r) ≥` | Step | Previous |
+| :--- | :--- | :--- | :--- | :--- |
+| `(3, 6)` | `162` | `—` | pigeonhole `q = h = 3` × `HJ(3, 4) ≥ 54` (`T₅₃⁽³⁾`) | `117` (transfer of `W(6, 3) > 233`) |
+| `(6, 3)` | `6,552` | `6,538` | `(3, 13) × HJ(6, 2) ≥ 504` | `6,200` (`arXiv:2611.22205`) |
+| `(7, 3)` | `50,394` | `50,356` | `(3, 37) × HJ(7, 2) ≥ 1,362` | `19,844` (`arXiv:2611.22205`) |
+| `(7, 6)` | `90,830,418` | `90,763,728` | pigeonhole `q = 7`, `h = 6` × `HJ(7, 5) ≥ 12,975,774` | `18,658,800` |
+| `(8, 3)` | `436,218` | `436,108` | `(3, 109) × HJ(8, 2) ≥ 4,002` | `62,402` (`arXiv:2611.22205`) |
+| `(8, 5)` | `112,084,014` | `112,056,006` | pigeonhole `q = 7`, `h = 5` × `HJ(8, 4) ≥ 16,012,002` | `12,288,155` (transfer of `W(5, 8) > 86,017,085`) |
+| `9 ≤ t ≤ 18`, `3 ≤ r ≤ 6` | e.g. `HJ(9, 3) ≥ 992,990`, `HJ(18, 6) ≥ 3.51 × 10¹⁸` | | Kim's progression blocks and arc palettes, Rabung blocks | Kim ([arXiv:2610.32000](https://arxiv.org/abs/2610.32000)) |
 
 ### 2C. `C₃`-Rotation Simplex Colourings for `HJ(3, r)`
 
@@ -89,9 +101,9 @@ All witness matrices are verified exhaustively across upward corners by [`code/v
 | Bound | Simplex | Previous (`arXiv:2611.22205`) | Certificate |
 | :--- | :--- | :--- | :--- |
 | `HJ(3, 4) ≥ 54` | `T₅₃⁽³⁾` | `51` (`HJ34_T50.json`) | [`HJ34_T53_rot.json`](../certificates/simplex/HJ34_T53_rot.json) |
-| `HJ(3, 5) ≥ 86` | `T₈₅⁽³⁾` | `—` | [`HJ35_T85_rot.json`](../certificates/simplex/HJ35_T85_rot.json) |
-| `HJ(3, 6) ≥ 120` | `T₁₁₉⁽³⁾` | `—` | [`HJ36_T119_rot.json`](../certificates/simplex/HJ36_T119_rot.json) |
-| `HJ(3, 7) ≥ 174` | `T₁₇₃⁽³⁾` | `—` | [`HJ37_T173_rot.json`](../certificates/simplex/HJ37_T173_rot.json) |
+| `HJ(3, 5) ≥ 86` | `T₈₅⁽³⁾` | `85` (transfer of `W(5, 3) > 170`) | [`HJ35_T85_rot.json`](../certificates/simplex/HJ35_T85_rot.json) |
+| `HJ(3, 6) ≥ 120` (the blow-up gives `162`, Section 2B) | `T₁₁₉⁽³⁾` | `117` (transfer of `W(6, 3) > 233`) | [`HJ36_T119_rot.json`](../certificates/simplex/HJ36_T119_rot.json) |
+| `HJ(3, 7) ≥ 174` | `T₁₇₃⁽³⁾` | `172` (transfer of `W(7, 3) > 343`) | [`HJ37_T173_rot.json`](../certificates/simplex/HJ37_T173_rot.json) |
 
 Baseline unrestricted witnesses archived and checked by Lean 4 Tier 1 ([`Witnesses.lean`](../lean/HJBounds/Witnesses.lean)): `HJ(3, 3) ≥ 22` ([`HJ33_T21_calibration.json`](../certificates/simplex/HJ33_T21_calibration.json), `arXiv:2606.22155`) and `HJ(4, 2) ≥ 14` ([`WCERT_t4r2n13_0-1-5-6.json`](../certificates/simplex/WCERT_t4r2n13_0-1-5-6.json), [`CERT_t13c4_cms.json`](../certificates/simplex/CERT_t13c4_cms.json)).
 
@@ -109,12 +121,12 @@ Baseline unrestricted witnesses archived and checked by Lean 4 Tier 1 ([`Witness
 
 ---
 
-## 4. Published `arXiv:2611.22205` Archive, PHJ, and Auxiliary Checks
+## 4. Rabung Certificates, the `arXiv:2611.22205` Archive, PHJ, and Auxiliary Checks
 
 | Result Family | Verified Content | Verification | Evidence |
 | :--- | :--- | :--- | :--- |
-| Generalized Rabung (`4 ≤ t ≤ 18`) | 36 records up to `HJ(18, 2) ≥ 8,525,262` | Exact | [`certificates/algebraic.json`](../certificates/algebraic.json), [`code/verify_all.py`](../code/verify_all.py) |
-| One-weight lower bound | `HJ_ow(t, r) ≥ (1 - o(1)) · (log₂ r / (2(r-1))) · (t-1) r^(t-1)` | Analytic + Exact (`r=2..6`) | [`code/verify_all.py`](../code/verify_all.py) |
+| Generalized Rabung (`4 ≤ t ≤ 18`) | 36 records up to `HJ(18, 2) ≥ 8,525,262`: the 19 of Table 1 of `arXiv:2611.22205` (`t ≤ 11`), 3 more mentioned there, and 14 new ones (forthcoming preprint) | Exact | [`certificates/algebraic.json`](../certificates/algebraic.json), [`code/verify_all.py`](../code/verify_all.py) |
+| One-weight lower bound (new in the forthcoming preprint) | `HJ_ow(t, r) ≥ (1 - o(1)) · (log₂ r / (2(r-1))) · (t-1) r^(t-1)` | Analytic + Exact (`r=2..6`) | [`code/verify_all.py`](../code/verify_all.py) |
 | Van der Waerden (`W(r, k)`) | `W(8, 3) > 522`, `W(11, 3) > 1,193`, `W(17, 3) > 3,620` | Exact | [`certificates/vdw/`](../certificates/vdw/), [`code/verify_all.py`](../code/verify_all.py) |
 | Polynomial Hales–Jewett (`PHJ`) | Cyclic (`42, 98, 74`) & interval (`14, 6, 8, 3`) witnesses | Exact | [`phj_certificates.json`](../certificates/phj/phj_certificates.json), [`verify_phj.py`](../code/phj_and_vdw/verify_phj.py) |
 | GR subspaces & `G([t]ⁿ)` | `gr_divisible_scales_tight`, `pencil_size_ge_4_all`, triangle counts on `[2]³, [2]⁴, [3]², [3]³, [3]⁴` | Exact + Lean kernel | [`RadixAndBlowUp.lean`](../lean/HJBounds/RadixAndBlowUp.lean), [`code/verify_all.py`](../code/verify_all.py) |
