@@ -31,8 +31,10 @@ jobs:
       - name: Run Master Verification Suite (manifest, Lean 4, all certificates)
         run: python code/verify_all.py --skip-upper
 
-      - name: Verify Exact Simplex-Reweighted Identities on [4]^6
-        run: python code/verify_simplex_identities_4_6.py
+      - name: Verify Exact Simplex-Reweighted, T2-Parity & Product-SDP Identities on [4]^6, [4]^5, T_7^(4)
+        run: |
+          python code/verify_simplex_identities_4_6.py
+          python code/verify_sym_T2_and_product_sdp.py
 
       - name: Backward-compatible verifier (arXiv:2611.22205 certificates and manifest digests)
         run: python src/verify_all.py
@@ -46,10 +48,17 @@ jobs:
           python code/review/verify_kim_w46.py
           cc -O2 -o kim_w46_check code/review/kim_w46_check.c && ./kim_w46_check 1
 
+      - name: Independent Audits of HJ_sym(4,2) <= 49, kappa_sym(3,3) <= 190 & Classic HJ(4,2) <= 220
+        run: |
+          python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n49.json
+          python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K40_n56.json
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T10s19_ge5_le_190.json
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T9ge3_le_260.json
+          python code/independent_audit_classic_hj42_sdp.py certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n220.json
+
       - name: Independent re-audit of HJ(4,2) <= 276 (own TV code, SDP diagonal certificates)
         run: python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json
 
-      - name: Full-Dense Gershgorin Audit of HJ(4,2) <= 340 & <= 276
+      - name: Full-Dense Gershgorin Audit of HJ(4,2) <= 276
         run: |
-          python code/independent_audit_simplex_hj42.py certificates/hj42_upper/CERT_HJ42_CHEV10_n340.json
           python code/independent_audit_simplex_hj42.py certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json

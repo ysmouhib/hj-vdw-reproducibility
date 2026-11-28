@@ -1,7 +1,7 @@
 {
-  "schema": "hj-vdw-reproducibility-manifest/v2.0",
-  "file_count": 42,
-  "total_bytes": 15030763,
+  "description": "SHA-256 manifest of all certificate and CNF files in certificates/.",
+  "file_count": 58,
+  "total_bytes": 48283750,
   "files": [
     {
       "path": "algebraic.json",
@@ -34,9 +34,24 @@
       "sha256": "8d3fb2ca98e44bce0c682f596a518aa7a34b91bacb638a063a6a906850bf35f2"
     },
     {
+      "path": "hj3r_upper/CERT_kappa_sym_3_3_T10s19_ge5_le_190.json",
+      "size_bytes": 4568,
+      "sha256": "8a7e49f3a7fb642b4f33bedb4226cc938868b0519432a9858b94a5d17671cc02"
+    },
+    {
+      "path": "hj3r_upper/CERT_kappa_sym_3_3_T9ge3_le_260.json",
+      "size_bytes": 6205,
+      "sha256": "116fe4d4942e078be4c667ff2ce4203f74422988176bf187ec29d88a63b6b341"
+    },
+    {
       "path": "hj3r_upper/frame_upper_bounds.json",
       "size_bytes": 1981,
       "sha256": "b89462af94e8da3ae7ed9db42c6c9a5f1bc9b980b8c40d3f5876fec8e8d17247"
+    },
+    {
+      "path": "hj3r_upper/harmonic_gap_bracket_hj33.json",
+      "size_bytes": 1178,
+      "sha256": "dec83689554a4170d34cb2518afc3ddba9791385b37a5b957d856e589d9e6dbe"
     },
     {
       "path": "hj42_upper/CERT_HJ42_7000_KR135_cd8.json",
@@ -52,6 +67,16 @@
       "path": "hj42_upper/CERT_HJ42_CHEV10_n340.json",
       "size_bytes": 17601,
       "sha256": "0a8ce9378473b117d8b39f4b342e061c482140ac1f52daaaad7674e035493141"
+    },
+    {
+      "path": "hj42_upper/CERT_HJ42_CLASSIC_SDP_n220.json",
+      "size_bytes": 31081,
+      "sha256": "f934e367243013a2a5cdf0f3c8065fe70466198341f6df6da87d7cd4c5fd4c71"
+    },
+    {
+      "path": "hj42_upper/CERT_HJ42_CLASSIC_SDP_n220_g.npz",
+      "size_bytes": 32599946,
+      "sha256": "e70c95057e5b0f3e2a6448eb9df60aedc0114edb8190a0c9fb50b4ffdb81c8ab"
     },
     {
       "path": "hj42_upper/CERT_HJ42_DECONV_n380.json",
@@ -102,6 +127,61 @@
       "path": "hj42_upper/CERT_HJ42_SUB7K_n7300_KR145.json",
       "size_bytes": 9745,
       "sha256": "7b22ca9d4d7ca8a4cac1bb0f53c7b5fef6b92fd5b3704c3524069512b499b38a"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_BRACKET_K30_n72.json",
+      "size_bytes": 63194,
+      "sha256": "4b5b3c45683cf11ac4b3c8079f716900fc870d01ca3b132164a2134541019176"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_BRACKET_K30_n72_g.npz",
+      "size_bytes": 191897,
+      "sha256": "ec8313f7bb0b6c24a921e902f493688de110c5cc5e599cdece50a0dfe17d51a5"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_BRACKET_K35_n56.json",
+      "size_bytes": 39802,
+      "sha256": "1c92c34ee302f0a030391bf000686c8f3d2531455b302af24e1d7607db297fa8"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_BRACKET_K35_n56_g.npz",
+      "size_bytes": 85400,
+      "sha256": "fbfc32b50130c201770518d049f474ec666edba5e8f7b9ae909abd87d8cdf578"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_BRACKET_K40_n56.json",
+      "size_bytes": 39953,
+      "sha256": "be433386260f3aedd1780044656203bf5281b0e2c0c054a2bd2cbe70bd0136d1"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_BRACKET_K40_n56_g.npz",
+      "size_bytes": 87027,
+      "sha256": "77b204132e68ba4444241b0bd0164edede9c03ed7d0dea862dab31701b3e2963"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_T2_FINSDP_n49.json",
+      "size_bytes": 31533,
+      "sha256": "a0fe66aec127d6964079f100a65152f1b26b63a7870bd2b2a9595eb5db6fe0a4"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_T2_FINSDP_n49_g.npz",
+      "size_bytes": 51803,
+      "sha256": "a69477b109871212a474fb9095acd97a2253e54bd7e7296e0a229c011b9e972a"
+    },
+    {
+      "path": "hj42_upper/EXACT_FEJER_K46_n128335.json",
+      "size_bytes": 5475,
+      "sha256": "bc929de85285590cf2385a22b5ec4f60c942898810ee6e222fca420a2f2887c3"
+    },
+    {
+      "path": "hj42_upper/EXACT_FEJER_K90_n10688.json",
+      "size_bytes": 13291,
+      "sha256": "a5294c4d3edee78b25c48f4b90a3b6b48539dbb0160f184bb2e87a95146a023f"
+    },
+    {
+      "path": "hj42_upper/EXACT_RATIONAL_SOS_HJsym42_K20_n16499.json",
+      "size_bytes": 634,
+      "sha256": "7d0b133bb76b12f6d6faa46c1deeac52a7910aed6eaa8b5f4798b67598e855db"
     },
     {
       "path": "phj/phj_certificates.json",

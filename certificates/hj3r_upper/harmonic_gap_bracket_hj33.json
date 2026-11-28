@@ -1,0 +1,56 @@
+{
+  "theorem": "Harmonic-Gap Frame Theorem for K-bounded Hales-Jewett numbers HJ^[K](3, 3)",
+  "lean_module": "lean/HJBounds/HarmonicGapFrame.lean",
+  "kappa_all_upper_bound": 464,
+  "previous_kappa_all_upper_bound": 570,
+  "records": [
+    {
+      "K": 465,
+      "n1": 1169802,
+      "n2": 138,
+      "n3": 58,
+      "upper_bound": 1169998,
+      "lean_theorem": "cert_kappa_all_3_3_le_464"
+    },
+    {
+      "K": 470,
+      "n1": 26861,
+      "n2": 140,
+      "n3": 70,
+      "upper_bound": 27071,
+      "lean_theorem": "cert_HJ33_bracket_K470"
+    },
+    {
+      "K": 480,
+      "n1": 9987,
+      "n2": 140,
+      "n3": 70,
+      "upper_bound": 10197,
+      "lean_theorem": "cert_HJ33_bracket_K480"
+    },
+    {
+      "K": 500,
+      "n1": 4565,
+      "n2": 155,
+      "n3": 75,
+      "upper_bound": 4795,
+      "lean_theorem": "cert_HJ33_bracket_K500"
+    },
+    {
+      "K": 520,
+      "n1": 3039,
+      "n2": 155,
+      "n3": 75,
+      "upper_bound": 3269,
+      "lean_theorem": "cert_HJ33_bracket_K520"
+    },
+    {
+      "K": 550,
+      "n1": 2101,
+      "n2": 155,
+      "n3": 75,
+      "upper_bound": 2331,
+      "lean_theorem": "cert_HJ33_bracket_K550"
+    }
+  ]
+}
