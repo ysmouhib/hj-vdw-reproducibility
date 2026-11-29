@@ -43,7 +43,7 @@ GitHub Actions ([`.github/workflows/verify.yml`](../.github/workflows/verify.yml
 4. Review & cross-field verifiers in [`code/review/`](../code/review/): `verify_blowup_chain.py`, `verify_zipper_theorem.py` (with `zipper_check.c` and `zipper_periodic_check.c`), `verify_hj3_asymptotic.py`, `verify_frames_family.py`, `identities_bruteforce_4_5.py`, `identities_symmetric_T2.py`, `verify_recursion.py`, `verify_rabung.py` (all `17,829,798` translates), `verify_kim_w46.py` + `kim_w46_check.c`, and `verify_nof_two_sided.py`;
 5. Zero-float exact rational & zero-shared-code Cholesky–Gershgorin audits: `independent_audit_hj42_zero_float.py`, `independent_audit_hjsym42_T2.py` (`n = 48, 49, K = 40, 35, 30`), `independent_audit_classic_hj42_sdp.py` (`n = 150`), `audit_hj42_independent.py` (`n = 150, 276, 340, 420` and `HJ_sym` `n = 48, 49, K = 40`, staying below `1.2 GB` RAM, `0.3 GB` for `n = 150`), and `independent_audit_simplex_hj42.py` (`n = 276`).
 
-Memory: the dense `n = 276` audit peaks near `3.5 GB`, the dense `n = 150` audit exceeds `6 GB`, and the dense `n = 340` audit exceeds `8 GB` (GitHub standard runners provide `16 GB`); [`code/review/audit_hj42_independent.py`](../code/review/audit_hj42_independent.py) stays below `1.2 GB` across every certificate (`0.3 GB` for `n = 150`).
+Memory: [`code/independent_audit_hj42_zero_float.py`](../code/independent_audit_hj42_zero_float.py) stays near `0.2 GB` RAM across all certificates (including `n = 150`), and [`code/review/audit_hj42_independent.py`](../code/review/audit_hj42_independent.py) stays below `1.2 GB` (`0.3 GB` for `n = 150`); the older unpooled dense float64 auditors peak near `3.5 GB` (`n = 276`), `6 GB` (`n = 150`), and `8 GB` (`n = 340`; GitHub standard runners provide `16 GB`).
 
 ---
 

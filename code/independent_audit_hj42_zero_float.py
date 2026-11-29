@@ -12,7 +12,7 @@ Verifies from scratch with zero shared solver code:
   2. 100% exact integer/rational verification of HJ_sym(4, 2) <= 48 and the bracket curve
      K = 40 -> 51, K = 35 -> 52 (in fact 2*D = 34), K = 30 -> 62 (~8s total).
   3. 100% exact integer/rational verification of unrestricted HJ(4, 2) <= 150
-     (CERT_HJ42_CLASSIC_SDP_n150.json + _g.npz; ~4.5m; pass --sym-only to skip).
+     (CERT_HJ42_CLASSIC_SDP_n150.json + _g.npz; ~2.5-3 min and ~0.2 GB RAM; pass --sym-only to skip).
 
 Floating-point numbers in the raw certificate files and numpy.linalg.cholesky are used
 solely as untrusted hints to construct integer/rational objects (F_int, w_int, t_num,
@@ -438,54 +438,62 @@ def verify_hj42_n150_exact(cert_path: Path | None = None) -> Fraction:
             cache_M[M] = (orbs, mults_i64, off, raw_obj)
         return cache_M[M]
 
-    g_pool_i64: dict[tuple[int, int, tuple[int, int, int, int]], np.ndarray] = {}
+    # Group active tuples by Mb = n - |a| so pooling per (k, bp) holds only one Mb slice in RAM at a time
+    # (~0.2 GB peak RSS instead of > 6 GB, while cutting orbit scatters from 231,683 to 129,994; integer
+    # addition commutes so E_tv_int_upper is bit-identical to global pooling).
     p_k_num: dict[int, int] = {}
+    mu_i64: dict[int, np.ndarray] = {}
+    by_mb: dict[int, list[tuple[int, tuple[int, ...], int]]] = {}
     for idx_t, (tup, wi) in enumerate(zip(tups, w_int)):
-        Mb = n - sum(tup)
-        _, mb_i64, _, _ = get_M(Mb)
-        g_fl = np.asarray(npz[f"g_{idx_t}"], dtype=np.float64)
-        g_q = np.maximum(0, np.rint(g_fl * (1 << 30)).astype(np.int64))
-        tot_g = int(np.dot(mb_i64.astype(object), g_q.astype(object)))
-        assert tot_g > 0
-        g_u46 = (g_q.astype(object) << 46) // tot_g
-        g_hi = (g_u46 >> 23).astype(np.int64)
-        g_lo = (g_u46 & MASK23).astype(np.int64)
+        by_mb.setdefault(n - sum(tup), []).append((idx_t, tup, wi))
 
-        for mask in range(1, 16):
-            k = sum(tup[r] for r in range(4) if (mask >> r) & 1)
-            p_k_num[k] = p_k_num.get(k, 0) + wi
-            get_M(n - k)
-            b = [tup[r] for r in range(4) if not ((mask >> r) & 1)]
-            b_pad = b + [0] * (4 - len(b))
-            uniq: dict[tuple[int, int, int, int], int] = {}
-            for pi in PERMS4:
-                bp = (b_pad[pi[0]], b_pad[pi[1]], b_pad[pi[2]], b_pad[pi[3]])
-                uniq[bp] = uniq.get(bp, 0) + 1
-            for bp, cnt in uniq.items():
-                fac38 = int(((wi * cnt) << 38) // (360 * W_DEN))
-                contrib_i64 = fac38 * g_hi + ((fac38 * g_lo) >> 23)
-                key = (k, Mb, bp)
-                if key not in g_pool_i64:
-                    g_pool_i64[key] = contrib_i64
-                else:
-                    g_pool_i64[key] += contrib_i64
+    for Mb, items in by_mb.items():
+        _, mb_i64, offb, _ = get_M(Mb)
+        pool_mb: dict[tuple[int, tuple[int, int, int, int]], np.ndarray] = {}
+        for idx_t, tup, wi in items:
+            g_fl = np.asarray(npz[f"g_{idx_t}"], dtype=np.float64)
+            g_q = np.maximum(0, np.rint(g_fl * (1 << 30)).astype(np.int64))
+            tot_g = int(np.dot(mb_i64.astype(object), g_q.astype(object)))
+            assert tot_g > 0
+            g_u46 = (g_q.astype(object) << 46) // tot_g
+            g_hi = (g_u46 >> 23).astype(np.int64)
+            g_lo = (g_u46 & MASK23).astype(np.int64)
 
-    mu_i64 = {k: np.zeros(cache_M[n - k][0].shape[0], dtype=np.int64) for k in p_k_num}
-    for (k, Mb, bp), acc_i64 in g_pool_i64.items():
-        oM = cache_M[n - k][0]
-        offb = cache_M[Mb][2]
-        b0, b1, b2, b3 = bp
-        lo = int(np.searchsorted(oM[:, 0], b0, side="left"))
-        if lo >= oM.shape[0]:
-            continue
-        sub = oM[lo:]
-        ok_sub = (sub[:, 1] >= b1) & (sub[:, 2] >= b2) & (sub[:, 3] >= b3)
-        if not np.any(ok_sub):
-            continue
-        valid = sub[ok_sub]
-        s0, s1, s2, _ = sort4_vec(valid[:, 0] - b0, valid[:, 1] - b1, valid[:, 2] - b2, valid[:, 3] - b3)
-        oid = offb[s0, s1] + (s2 - s1)
-        mu_i64[k][lo + np.flatnonzero(ok_sub)] += acc_i64[oid]
+            for mask in range(1, 16):
+                k = sum(tup[r] for r in range(4) if (mask >> r) & 1)
+                p_k_num[k] = p_k_num.get(k, 0) + wi
+                oM = get_M(n - k)[0]
+                if k not in mu_i64:
+                    mu_i64[k] = np.zeros(oM.shape[0], dtype=np.int64)
+                b = [tup[r] for r in range(4) if not ((mask >> r) & 1)]
+                b_pad = b + [0] * (4 - len(b))
+                uniq: dict[tuple[int, int, int, int], int] = {}
+                for pi in PERMS4:
+                    bp = (b_pad[pi[0]], b_pad[pi[1]], b_pad[pi[2]], b_pad[pi[3]])
+                    uniq[bp] = uniq.get(bp, 0) + 1
+                for bp, cnt in uniq.items():
+                    fac38 = int(((wi * cnt) << 38) // (360 * W_DEN))
+                    contrib_i64 = fac38 * g_hi + ((fac38 * g_lo) >> 23)
+                    key = (k, bp)
+                    if key not in pool_mb:
+                        pool_mb[key] = contrib_i64
+                    else:
+                        pool_mb[key] += contrib_i64
+
+        for (k, bp), acc_i64 in pool_mb.items():
+            oM = cache_M[n - k][0]
+            b0, b1, b2, b3 = bp
+            lo = int(np.searchsorted(oM[:, 0], b0, side="left"))
+            if lo >= oM.shape[0]:
+                continue
+            sub = oM[lo:]
+            ok_sub = (sub[:, 1] >= b1) & (sub[:, 2] >= b2) & (sub[:, 3] >= b3)
+            if not np.any(ok_sub):
+                continue
+            valid = sub[ok_sub]
+            s0, s1, s2, _ = sort4_vec(valid[:, 0] - b0, valid[:, 1] - b1, valid[:, 2] - b2, valid[:, 3] - b3)
+            oid = offb[s0, s1] + (s2 - s1)
+            mu_i64[k][lo + np.flatnonzero(ok_sub)] += acc_i64[oid]
 
     E_tv_int_upper = 0
     for k, pk_n in sorted(p_k_num.items()):

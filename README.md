@@ -8,7 +8,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2611.22205-b31b1b.svg)](https://arxiv.org/abs/2611.22205)
 [![Live Explorer](https://img.shields.io/badge/Interactive%20Explorer-ysmouhib.github.io-1f6feb)](https://ysmouhib.github.io/hales-jewett-explorer/)
 
-**Author:** Younes Mouhib (Department of Mathematics, ETH Zürich · `ymouhib@ethz.ch`)
+**Author:** Younes Mouhib (Independent Researcher · `ysmouhib@gmail.com`)
 
 This repository archives certificates, independent Python verification scripts, search code, and a 14-module Lean 4.35.0 formal core (`HJBounds`) for upper and lower bounds on the Hales–Jewett numbers `HJ(t, r)` and related Ramsey quantities. Together, the certificates and formal proofs establish `14 ≤ HJ(4, 2) ≤ 150` (with coordinate-symmetric / one-weight threshold `14 ≤ HJ_sym(4, 2) = HJ_ow(4, 2) ≤ 48`, pure Lean kernel zero-float rational bounds `HJ(4, 2) ≤ 10,688` and `HJ_sym(4, 2) ≤ 1,266`), `22 ≤ HJ(3, 3) ≤ 571`, bracket-line ceilings `κ_sym(4, 2) ∈ [12, 19]`, `κ_all(4, 2) ∈ [12, 45]`, `κ_sym(3, 3) ∈ [12, 159]`, `κ_all(3, 3) ∈ [12, 464]`, `κ_all(3, 4) ≤ 21,669,473`, and `κ_all(3, 5) ≤ 3,240,088,745,232,689,175`, tightened upper bounds for `HJ(3, 4)`, `HJ(3, 5)`, and `HJ(3, 6)`, new lower-bound constructions via subgroup `m`-fold cyclic zippers, `19` power-residue polychromatic blocks (`t = 6..18`), decoupled simplex blow-ups, and `C₃`-rotation simplex colourings, plus cross-field equivalences for Number-On-Forehead (`Exactly-N_t`) communication complexity and 120° Potts Gram / normalizer symmetry breaking. It serves as the companion repository to [arXiv:2611.22205](https://arxiv.org/abs/2611.22205) and two companion preprints (*Upper bounds and bracket ceilings for Hales–Jewett numbers* and *Polychromatic blow-ups on the type simplex, cyclic zippers, and character-sum lower bounds for Hales–Jewett numbers*); earlier lower-bound work (`HJ(3, 3) ≥ 22`, `HJ(4, 2) ≥ 14`) appears in [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) and [`ysmouhib/hj-certificates`](https://github.com/ysmouhib/hj-certificates).
 
@@ -114,7 +114,7 @@ python code/verify_all.py --skip-lean --skip-upper
 # Expected final line: ALL VERIFICATIONS PASSED 100% (...s): ...
 
 # 3. 100% zero-float exact rational & dense audits of HJ(4, 2) <= 150 and HJ_sym(4, 2) <= 48 (plus K=40,35,30):
-python code/independent_audit_hj42_zero_float.py          # ~4m: zero-float exact rational audit of n=48, K=40/35/30 & n=150
+python code/independent_audit_hj42_zero_float.py          # ~3m, ~0.2 GB RAM: zero-float exact rational audit of n=48, K=40/35/30 & n=150
 python code/independent_audit_classic_hj42_sdp.py certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150.json
 python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n48.json
 
