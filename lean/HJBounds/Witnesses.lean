@@ -9,7 +9,9 @@ Direct Lean 4 kernel-verified (`decide`, ZERO `native_decide`, ZERO `sorry`) low
   2. **`hj42_c4flip_ge_14`**: 560-cell `C_4`-flip symmetric colouring on `T_13^(4)`,
      formally verifying BOTH zero monochromatic corners across all 1,820 corners AND
      exact `C_4`-flip equivariance `c(b, c, d, a) = !c(a, b, c, d)` across all 560 cells
-     (proving `HJ_{C_4-flip}(4, 2) ≥ 14`, matching the 64-cube CaDiCaL 1.9.5 UNSAT result on `T_14^(4)`).
+     (another proof of `HJ(4, 2) ≥ 14`; a 64-cube 2WL RUP-verified CaDiCaL 1.9.5 run finds no
+     such colouring of `T_14^(4)`, while the class is empty whenever `4 ∣ n` and is not monotone
+     in `n`, so no threshold `HJ_{C_4-flip}(4, 2) = 14` is claimed).
   3. **`hj33_sym_ge_22`**: 253-cell 3-colouring on `T_21^(3)`,
      formally proving `HJLower 3 3 21` (i.e., `HJ(3, 3) ≥ HJ_sym(3, 3) ≥ 22`).
 
@@ -120,7 +122,7 @@ theorem hj42_ge_14_oneweight : HJLower 4 2 13 := by
     exact h2'.trans h3'.symm
   simp [heq01, heq12, heq23] at h2
 
-/-! ## 2. `C_4`-Flip Symmetric Witness on `T_13^(4)` (`HJ_{C_4-flip}(4, 2) ≥ 14`) -/
+/-! ## 2. `C_4`-Flip Symmetric Witness on `T_13^(4)` (another proof of `HJ(4, 2) ≥ 14`) -/
 
 /-- Bit-packed 560-bit `C_4`-flip colouring from `certificates/simplex/CERT_t13c4_cms.json`. -/
 def t13C4Bits : Nat :=
@@ -160,7 +162,7 @@ theorem checkT13Corners_true : checkT13Corners = true := by decide
 
 theorem checkT13C4Equiv_true : checkT13C4Equiv = true := by decide
 
-/-- **Formal Theorem (`HJ_{C_4-flip}(4, 2) ≥ 14`)**:
+/-- **Formal Theorem (`HJ(4, 2) ≥ 14` via a `C_4`-flip symmetric colouring)**:
     There exists a `C_4`-flip symmetric line-free 2-colouring of `[4]^13`. -/
 theorem hj42_c4flip_ge_14 : HJLower 4 2 13 := by
   let f : (Fin 4 → Nat) → Fin 2 := fun v =>

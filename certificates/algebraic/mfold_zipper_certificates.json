@@ -493,5 +493,5 @@
       "status": "valid_superseded (beats 34034 of arXiv:2611.22205, but the blow-up gives HJ(5,6) >= 107236)"
     }
   ],
-  "construction_note": "Theorem: colour w in [t]^{mp} by Psi(<W,type(w)> mod mp), Psi(x) = chi(x mod p) + (r/m)(x mod m) if p does not divide x and (r/m)((x/p) mod m) otherwise, except that the constant word 1^{mp} (W_1 = 0) gets a colour sigma != 0. Conditions: (Z) and (G): for 1 <= q < m the residues q*eps_2,...,q*eps_t are not all equal. Recolouring every level divisible by mp by (r/m)((x/mp) mod m) instead is NOT line-free in general."
+  "construction_note": "Theorem (p-adic palette): colour w in [t]^{mp} by f(<W,type(w)>), where f(0) = 0 and f(x) = chi(u mod p) + (r/m)(u mod m) for x = p^nu u with p not dividing u. Hypotheses: (Z) and gcd(eps_2-eps_1, ..., eps_t-eps_1, m) = 1; then f is a (W, mp-1)-level colouring and the colouring of [t]^{mp} is line-free. Variant: the period-mp palette Psi (Psi(x) = (r/m)((x/p) mod m) for p | x) with only the constant word 1^{mp} recoloured also works under the stronger condition (G): for 1 <= q < m the residues q*eps_2, ..., q*eps_t are not all equal. Recolouring every level divisible by mp instead is NOT line-free in general."
 }

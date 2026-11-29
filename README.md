@@ -10,7 +10,7 @@
 
 **Author:** Younes Mouhib (Department of Mathematics, ETH Zürich · `ymouhib@ethz.ch`)
 
-This repository archives certificates, independent Python verification scripts, search code, and a 14-module Lean 4.35.0 formal core (`HJBounds`) for upper and lower bounds on the Hales–Jewett numbers `HJ(t, r)` and related Ramsey quantities. Together, the certificates and formal proofs establish `14 ≤ HJ(4, 2) ≤ 150` (with coordinate-symmetric / one-weight threshold `14 ≤ HJ_sym(4, 2) = HJ_ow(4, 2) ≤ 48`, pure Lean kernel zero-float rational bounds `HJ(4, 2) ≤ 10,688` and `HJ_sym(4, 2) ≤ 1,266`), `22 ≤ HJ(3, 3) ≤ 571`, bracket-line ceilings `κ_sym(4, 2) ∈ [12, 19]`, `κ_all(4, 2) ∈ [12, 45]`, `κ_sym(3, 3) ∈ [12, 159]`, `κ_all(3, 3) ∈ [12, 464]`, `κ_all(3, 4) ≤ 21,669,473`, and `κ_all(3, 5) ≤ 3,240,088,745,232,689,175`, tightened upper bounds for `HJ(3, 4)`, `HJ(3, 5)`, and `HJ(3, 6)`, new lower-bound constructions via subgroup `m`-fold cyclic zippers, `19` power-residue polychromatic blocks (`t = 6..18`), decoupled simplex blow-ups, and `C₃`-rotation simplex colourings, plus cross-field equivalences for Number-On-Forehead (`Exactly-N_t`) communication complexity and 120° Potts Gram / normalizer symmetry breaking. It serves as the companion repository to [arXiv:2611.22205](https://arxiv.org/abs/2611.22205) and a forthcoming preprint (*in preparation*); earlier lower-bound work (`HJ(3, 3) ≥ 22`, `HJ(4, 2) ≥ 14`) appears in [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) and [`ysmouhib/hj-certificates`](https://github.com/ysmouhib/hj-certificates).
+This repository archives certificates, independent Python verification scripts, search code, and a 14-module Lean 4.35.0 formal core (`HJBounds`) for upper and lower bounds on the Hales–Jewett numbers `HJ(t, r)` and related Ramsey quantities. Together, the certificates and formal proofs establish `14 ≤ HJ(4, 2) ≤ 150` (with coordinate-symmetric / one-weight threshold `14 ≤ HJ_sym(4, 2) = HJ_ow(4, 2) ≤ 48`, pure Lean kernel zero-float rational bounds `HJ(4, 2) ≤ 10,688` and `HJ_sym(4, 2) ≤ 1,266`), `22 ≤ HJ(3, 3) ≤ 571`, bracket-line ceilings `κ_sym(4, 2) ∈ [12, 19]`, `κ_all(4, 2) ∈ [12, 45]`, `κ_sym(3, 3) ∈ [12, 159]`, `κ_all(3, 3) ∈ [12, 464]`, `κ_all(3, 4) ≤ 21,669,473`, and `κ_all(3, 5) ≤ 3,240,088,745,232,689,175`, tightened upper bounds for `HJ(3, 4)`, `HJ(3, 5)`, and `HJ(3, 6)`, new lower-bound constructions via subgroup `m`-fold cyclic zippers, `19` power-residue polychromatic blocks (`t = 6..18`), decoupled simplex blow-ups, and `C₃`-rotation simplex colourings, plus cross-field equivalences for Number-On-Forehead (`Exactly-N_t`) communication complexity and 120° Potts Gram / normalizer symmetry breaking. It serves as the companion repository to [arXiv:2611.22205](https://arxiv.org/abs/2611.22205) and two companion preprints (*Upper bounds and bracket ceilings for Hales–Jewett numbers* and *Polychromatic blow-ups on the type simplex, cyclic zippers, and character-sum lower bounds for Hales–Jewett numbers*); earlier lower-bound work (`HJ(3, 3) ≥ 22`, `HJ(4, 2) ≥ 14`) appears in [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) and [`ysmouhib/hj-certificates`](https://github.com/ysmouhib/hj-certificates).
 
 <p align="center">
   <img src="illustrations/00_overview.svg" width="940" alt="Repository architecture overview">
@@ -26,9 +26,9 @@ Each result below separates the bound, its prior baseline in the literature or i
 
 | Bound | Previous | Verification | Certificate | Checker | Lean |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `HJ(4, 2) ≤ 150` | `< 10¹¹` ([Lavrov 2016](https://arxiv.org/abs/1504.02753)) | Exact (`Fraction` / int) + Numerical | [`CERT_HJ42_CLASSIC_SDP_n150.json`](certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150.json) + [`.npz`](certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150_g.npz) | [`code/independent_audit_hj42_zero_float.py`](code/independent_audit_hj42_zero_float.py), [`code/independent_audit_classic_hj42_sdp.py`](code/independent_audit_classic_hj42_sdp.py) | [`SimplexReweight.lean`](lean/HJBounds/SimplexReweight.lean), [`SpectralBridge.lean`](lean/HJBounds/SpectralBridge.lean), [`LavrovParity.lean`](lean/HJBounds/LavrovParity.lean) |
+| `HJ(4, 2) ≤ 150` | `< 10¹¹` ([Lavrov 2016](https://arxiv.org/abs/1504.02753)) | Exact (`Fraction` / int) + Numerical | [`CERT_HJ42_CLASSIC_SDP_n150.json`](certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150.json) + [`.npz`](certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150_g.npz) | [`code/independent_audit_hj42_zero_float.py`](code/independent_audit_hj42_zero_float.py), [`code/independent_audit_classic_hj42_sdp.py`](code/independent_audit_classic_hj42_sdp.py), [`code/review/audit_hj42_independent.py`](code/review/audit_hj42_independent.py) | [`SimplexReweight.lean`](lean/HJBounds/SimplexReweight.lean), [`SpectralBridge.lean`](lean/HJBounds/SpectralBridge.lean), [`LavrovParity.lean`](lean/HJBounds/LavrovParity.lean) |
 | `HJ(4, 2) ≤ 10,688` | `< 10¹¹` ([Lavrov 2016](https://arxiv.org/abs/1504.02753)) | Lean kernel + Exact (`Fraction`) | [`EXACT_FEJER_K90_n10688.json`](certificates/hj42_upper/EXACT_FEJER_K90_n10688.json) | [`code/verify_all.py`](code/verify_all.py) | `cert_fejer_K90_n10688` ([`ExactFejerKappaAll.lean`](lean/HJBounds/ExactFejerKappaAll.lean)) |
-| `HJ_sym(4, 2) = HJ_ow(4, 2) ≤ 48` | `≤ 150` (unrestricted classic) | Exact (`Fraction` / int) + Numerical | [`CERT_HJsym42_T2_FINSDP_n48.json`](certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n48.json) + [`.npz`](certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n48_g.npz) | [`code/independent_audit_hj42_zero_float.py`](code/independent_audit_hj42_zero_float.py), [`code/independent_audit_hjsym42_T2.py`](code/independent_audit_hjsym42_T2.py) | `T2_four_mono_pair_ceiling` ([`SymmetricT2Parity.lean`](lean/HJBounds/SymmetricT2Parity.lean)), [`SpectralBridge.lean`](lean/HJBounds/SpectralBridge.lean) |
+| `HJ_sym(4, 2) = HJ_ow(4, 2) ≤ 48` | `≤ 150` (unrestricted classic) | Exact (`Fraction` / int) + Numerical | [`CERT_HJsym42_T2_FINSDP_n48.json`](certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n48.json) + [`.npz`](certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n48_g.npz) | [`code/independent_audit_hj42_zero_float.py`](code/independent_audit_hj42_zero_float.py), [`code/independent_audit_hjsym42_T2.py`](code/independent_audit_hjsym42_T2.py), [`code/review/audit_hj42_independent.py`](code/review/audit_hj42_independent.py) | `T2_four_mono_pair_ceiling` ([`SymmetricT2Parity.lean`](lean/HJBounds/SymmetricT2Parity.lean)), [`SpectralBridge.lean`](lean/HJBounds/SpectralBridge.lean) |
 | `HJ_sym(4, 2) = HJ_ow(4, 2) ≤ 1,266` | `≤ 10,688` (zero-float classic) | Lean kernel + Exact (`Fraction`) | [`EXACT_RATIONAL_SOS_HJsym42_K60_n1266.json`](certificates/hj42_upper/EXACT_RATIONAL_SOS_HJsym42_K60_n1266.json) | [`code/verify_all.py`](code/verify_all.py) | `cert_K60_exact_n1266`, `cert_K60_elementary_n1297` ([`SymmetricT2Parity.lean`](lean/HJBounds/SymmetricT2Parity.lean)) |
 | `HJ(3, 3) ≤ 571` | `3³⁶ + 732` (Conlon scheme, [arXiv:1810.09767](https://arxiv.org/abs/1810.09767)) | Paper proof + Lean (recursion arithmetic) + Exact | [`frame_upper_bounds.json`](certificates/hj3r_upper/frame_upper_bounds.json) | [`code/verify_all.py`](code/verify_all.py) | `hj33_level_bound` ([`HJ3rRecursion.lean`](lean/HJBounds/HJ3rRecursion.lean)) |
 | `HJ(3, 4) ≤ 21,985,372` | `≈ 1.1 × 10¹³⁰` (Conlon scheme) | Paper proof + Lean (recursion arithmetic) + Exact | [`frame_upper_bounds.json`](certificates/hj3r_upper/frame_upper_bounds.json) | [`code/verify_all.py`](code/verify_all.py) | `hj34_level_bound` ([`HJ3rRecursion.lean`](lean/HJBounds/HJ3rRecursion.lean)) |
@@ -65,7 +65,9 @@ Each result below separates the bound, its prior baseline in the literature or i
 | `κ_all(3, 3) ≤ 464` (`HJ^[465](3,3) ≤ 1,169,998`) | `≤ 570` | Paper proof + Lean kernel + Exact | [`harmonic_gap_bracket_hj33.json`](certificates/hj3r_upper/harmonic_gap_bracket_hj33.json) | [`code/verify_all.py`](code/verify_all.py) | `cert_kappa_all_3_3_le_464` ([`HarmonicGapFrame.lean`](lean/HJBounds/HarmonicGapFrame.lean)) |
 | `κ_all(3, 4) ≤ 21,669,473` & `κ_all(3, 5) ≤ 3,240,088,745,232,689,175` | `21,985,371` & `3.2401537 × 10¹⁸` (`HJ - 1`) | Paper proof + Lean kernel + Exact | [`harmonic_gap_bracket_hj34.json`](certificates/hj3r_upper/harmonic_gap_bracket_hj34.json), [`hj35.json`](certificates/hj3r_upper/harmonic_gap_bracket_hj35.json) | [`code/verify_all.py`](code/verify_all.py) | `cert_kappa_all_3_4_le_21669473`, `cert_kappa_all_3_5_le_3240088745232689175` ([`HarmonicGapFrame.lean`](lean/HJBounds/HarmonicGapFrame.lean)) |
 | `κ_sym(3, 3) ≤ 159` (`T₁₁⁽³⁾|_{1..8}` `≥ 7` rainbows; also `≤ 175, 190, 260`) + bracket curve `K = 160..300` | `≤ 570` | Exact (`Fraction` SOS) + 2WL RUP (`T₈`) + SAT replay (`T₉..T₁₁`) | [`CERT_kappa_sym_3_3_T11s18_exact_sos_K160.json`](certificates/hj3r_upper/CERT_kappa_sym_3_3_T11s18_exact_sos_K160.json), [`T8_s16_ge1.drup.gz`](certificates/sat_unsat/T8_s16_ge1.drup.gz), [`CERT_HJsym33_T11s18_bracket_curve.json`](certificates/hj3r_upper/CERT_HJsym33_T11s18_bracket_curve.json) | [`code/independent_audit_kappa_sym33.py`](code/independent_audit_kappa_sym33.py) | [`PottsAndNormalizer.lean`](lean/HJBounds/PottsAndNormalizer.lean) (`pottsCornerSum_dichotomy`, `potts_2d_psd_gram`) |
-| `HJ_{C₄-flip}(4, 2) = 14` (`T₁₃⁽⁴⁾` SAT, `T₁₄⁽⁴⁾` UNSAT), `HJ_{V₄-flip}(4, 2) ≤ 13` (`T₁₃⁽⁴⁾` UNSAT) + `145`-tuple `D = 3..13` one-weight UNSAT at `n = 14` | `—` | Lean kernel (`≥ 14`) + SAT + 2WL RUP-verified metadata (`25.01M` / `4.75M` lines) | [`CERT_t13c4_cms.json`](certificates/simplex/CERT_t13c4_cms.json), [`T14_C4flip_drup_verified.json`](certificates/sat_unsat/T14_C4flip_drup_verified.json), [`equivariant_probes_v4_c2d.json`](certificates/sat_unsat/equivariant_probes_v4_c2d.json), [`T14_oneweight_D3_to_13_unsat.json`](certificates/sat_unsat/T14_oneweight_D3_to_13_unsat.json) | [`code/verify_all.py`](code/verify_all.py), [`prove_t14c4_drup.py`](code/sat_equivariant/prove_t14c4_drup.py), [`resolve_v4_flip.py`](code/sat_equivariant/resolve_v4_flip.py) | `hj42_c4flip_ge_14`, `d4_conjugacy`, `tau02_preserves_c4flip` ([`Witnesses.lean`](lean/HJBounds/Witnesses.lean), [`PottsAndNormalizer.lean`](lean/HJBounds/PottsAndNormalizer.lean)) |
+| A `C₄`-flip-equivariant line-free 2-colouring of `[4]¹³` (`T₁₃⁽⁴⁾`; another proof of `HJ(4, 2) ≥ 14`) | `—` | Lean kernel + Exact | [`CERT_t13c4_cms.json`](certificates/simplex/CERT_t13c4_cms.json) | [`code/verify_all.py`](code/verify_all.py) | `hj42_c4flip_ge_14`, `checkT13C4Equiv_true` ([`Witnesses.lean`](lean/HJBounds/Witnesses.lean)) |
+| No `C₄`-flip colouring of `T₁₄⁽⁴⁾` (`64` cubes, `25.01M` RUP lines) and no `V₄`-flip colouring of `T₁₃⁽⁴⁾` (`16` cubes, `4.75M` RUP lines). Both classes are non-monotone (`C₄`-flip is empty when `4 ∣ n`, `V₄`-flip when `2 ∣ n`), so no threshold `HJ_G` is claimed | `—` | SAT + 2WL RUP-verified metadata (`25.01M` / `4.75M` lines) | [`T14_C4flip_drup_verified.json`](certificates/sat_unsat/T14_C4flip_drup_verified.json), [`equivariant_probes_v4_c2d.json`](certificates/sat_unsat/equivariant_probes_v4_c2d.json) | [`prove_t14c4_drup.py`](code/sat_equivariant/prove_t14c4_drup.py), [`resolve_v4_flip.py`](code/sat_equivariant/resolve_v4_flip.py) | `d4_conjugacy`, `tau02_preserves_c4flip`, `no_double_transposition_flip_even` |
+| All `145` canonical coprime one-weight tuples `w = (0, w₁, w₂, D)`, `3 ≤ D ≤ 13`, give no line-free colouring of `T₁₄⁽⁴⁾` (UNSAT) | `—` | SAT solver (no proof file) + Exact tuple audit | [`T14_oneweight_D3_to_13_unsat.json`](certificates/sat_unsat/T14_oneweight_D3_to_13_unsat.json) | [`code/verify_all.py`](code/verify_all.py), [`wscan_finish_D11_12.py`](code/sat_equivariant/wscan_finish_D11_12.py) | `—` |
 | Fixed-cell, outer-corner & normalizer equivariant structure (`C₃-rot`, `C₄-flip`, `C2d_flip`, `C2d_inv`) | `—` | Lean kernel | `—` (pure theorems) | `—` | [`EquivariantAlgebra.lean`](lean/HJBounds/EquivariantAlgebra.lean), [`SymmetricT2Parity.lean`](lean/HJBounds/SymmetricT2Parity.lean), [`PottsAndNormalizer.lean`](lean/HJBounds/PottsAndNormalizer.lean) |
 | Number-On-Forehead `Exactly-N_t` two-sided corner bijection + `24` SAT witnesses | 1-sided Behrend / Chandra–Furst–Lipton | Lean kernel + Exact | [`nof_two_sided_certificates.json`](certificates/nof/nof_two_sided_certificates.json) | [`code/nof/verify_nof_two_sided.py`](code/nof/verify_nof_two_sided.py) | `nof_cylinder_bijection_3` ([`NOFCommunication.lean`](lean/HJBounds/NOFCommunication.lean)) |
 
@@ -73,11 +75,11 @@ Baseline unrestricted witnesses from [arXiv:2606.22155](https://arxiv.org/abs/26
 
 ### (d) Rabung certificates, the one-weight asymptotic bound, and the `arXiv:2611.22205` archive
 
-[`certificates/algebraic.json`](certificates/algebraic.json) holds 36 generalised Rabung certificates. Nineteen of them form Table 1 of [arXiv:2611.22205](https://arxiv.org/abs/2611.22205) (v1, `t ≤ 11`), and three more are mentioned there (`(5, 6)` with `p = 33,223`, `(9, 3)`, `(10, 3)`). The other 14, improvements for `(6, 3)`, `(7, 3)`, `(8, 2)`, `(8, 3)`, `(9, 2)`, `(10, 2)`, `(11, 2)` and the first certificates for `12 ≤ t ≤ 18` with two colours, are new in the forthcoming preprint, as is the one-weight asymptotic bound below. All are verifiable through both the original [`src/verify_all.py`](src/verify_all.py) and [`code/verify_all.py`](code/verify_all.py). Here `W(r, k)` denotes the van der Waerden number with `r` colours first and arithmetic progression length `k` second.
+[`certificates/algebraic.json`](certificates/algebraic.json) holds 36 generalised Rabung certificates. Nineteen of them form Table 1 of [arXiv:2611.22205](https://arxiv.org/abs/2611.22205) (v1, `t ≤ 11`), and three more are mentioned there (`(5, 6)` with `p = 33,223`, `(9, 3)`, `(10, 3)`). The other 14, improvements for `(6, 3)`, `(7, 3)`, `(8, 2)`, `(8, 3)`, `(9, 2)`, `(10, 2)`, `(11, 2)` and the first certificates for `12 ≤ t ≤ 18` with two colours, are new in the lower-bounds preprint, as is the one-weight asymptotic bound below. All are verifiable through both [`src/verify_all.py`](src/verify_all.py) and [`code/verify_all.py`](code/verify_all.py) (which check translates for `p ≤ 100,000`), while [`code/review/verify_rabung.py`](code/review/verify_rabung.py) checks all `17,829,798` translates and `palette_sha256` digests in ~5s. Here `W(r, k)` denotes the van der Waerden number with `r` colours first and arithmetic progression length `k` second.
 
 | Bound | Previous | Verification | Certificate | Checker | Lean |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 36 Generalized Rabung bounds (`4 ≤ t ≤ 18`, up to `HJ(18, 2) ≥ 8,525,262`) | Table 1 of `arXiv:2611.22205` (19 certificates); 14 records are new | Exact | [`certificates/algebraic.json`](certificates/algebraic.json) | [`src/verify_all.py`](src/verify_all.py), [`code/verify_all.py`](code/verify_all.py) | `—` |
+| 36 Generalized Rabung bounds (`4 ≤ t ≤ 18`, up to `HJ(18, 2) ≥ 8,525,262`) | Table 1 of `arXiv:2611.22205` (19 certificates); 14 records are new | Exact | [`certificates/algebraic.json`](certificates/algebraic.json) | [`src/verify_all.py`](src/verify_all.py), [`code/verify_all.py`](code/verify_all.py), [`code/review/verify_rabung.py`](code/review/verify_rabung.py) | `—` |
 | `HJ_ow(t, r) ≥ (1 - o(1)) · (log₂ r / (2(r-1))) · (t-1) r^(t-1)` | `Ω(rᵗ / t)` (vdW transfer) | Analytic + Exact (explicit checks) | `—` (formula check in `[10/12]`) | [`code/verify_all.py`](code/verify_all.py) | `—` |
 | `W(8, 3) > 522`, `W(11, 3) > 1,193`, `W(17, 3) > 3,620` | `> 515`, `> 1,187`, `> 3,561` | Exact | [`certificates/vdw/`](certificates/vdw/) | [`src/verify_all.py`](src/verify_all.py), [`code/verify_all.py`](code/verify_all.py) | `—` |
 
@@ -131,14 +133,22 @@ python code/verify_sym_T2_and_product_sdp.py
 # 7. Backward-compatible arXiv:2611.22205 pure-stdlib verifier (~2s):
 python src/verify_all.py
 
-# 8. Review & cross-field verifiers (stdlib; the HJ(4,2)<=276 re-audit also uses NumPy):
+# 8. Review & cross-field verifiers (stdlib; the HJ(4,2) re-audits also use NumPy):
 python code/review/verify_blowup_chain.py      # every cell of the blow-up tables (19 blocks), negative control
-python code/review/verify_zipper_theorem.py    # conditions (Z) and (G); zipper_check.c evaluates every line
+python code/review/verify_zipper_theorem.py    # conditions (Z), (E), (G); C programs evaluate f and Psi directly
 python code/review/verify_hj3_asymptotic.py    # frame recursion: r = 3 global minimum, lambda = r^2 2^r for r <= 14
+python code/review/verify_frames_family.py     # two tightness colourings of frame families ((5,2) and (35,3))
 python code/nof/verify_nof_two_sided.py        # NOF cylinder bijection, 24 two-sided witnesses & protocol simulator
 python code/review/identities_bruteforce_4_5.py
+python code/review/identities_symmetric_T2.py  # T_2^(4) five-corner lemma (all 2^10 colourings) & identities on T_8, T_9
+python code/review/verify_recursion.py         # greedy Weil character-sum recursion & Fourier-L^1 optimality
+python code/review/verify_rabung.py            # all 17,829,798 translates of the 36 Rabung certificates (~5 s)
 python code/review/verify_kim_w46.py           # W(4,6) > 255,606; kim_w46_check.c checks all 6.5e9 progressions
-python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json
+python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150.json # 0.3 GB RAM
+python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n48.json # ~6s
+python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json   # ~1.5 min, 0.3 GB
+python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_CHEV10_n340.json     # ~2.5 min, 0.6 GB
+python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_SIMPLEX_n420.json    # ~4 min, 1.2 GB
 ```
 
 ---
@@ -189,7 +199,7 @@ For `r = 3`, `[446, 85, 40]` gives `HJ(3, 3) ≤ 571`, while tracking inner acti
   <img src="illustrations/04_subgroup_mfold_cyclic_zipper.svg" width="900" alt="Subgroup m-fold cyclic zippers">
 </p>
 
-For prime `p ≡ 1 (mod r)` and any divisor `m ∣ r`, lifting `S ⊆ 𝔽_p` and slope tuple `ε ∈ ℤ_m^t` via the Chinese Remainder Theorem (`w̃_a ≡ s_a mod p`, `w̃_a ≡ ε_a mod m`) couples power-residue characters with additive subgroup modes `((r/m) q ε_a) mod r` over `(y, q) ∈ 𝔽_p × ℤ_m`. The colouring is `Ψ(x) = χ(x mod p) + (r/m)(x mod m)` for `p ∤ x` and `Ψ(x) = (r/m)((x/p) mod m)` for `p ∣ x`, and only the constant word `1^{mp}` is recoloured. Besides the character condition (Z) this needs condition (G): for `1 ≤ q < m` the residues `qε_2, …, qε_t` are not all equal. All 16 certificates satisfy it; recolouring every level divisible by `mp` instead is not line-free in general.
+For prime `p ≡ 1 (mod r)` and any divisor `m ∣ r`, lifting `S ⊆ 𝔽_p` and slope tuple `ε ∈ ℤ_m^t` via the Chinese Remainder Theorem (`w̃_a ≡ s_a mod p`, `w̃_a ≡ ε_a mod m`) couples power-residue characters with additive subgroup modes `((r/m) q ε_a) mod r` over `(y, q) ∈ 𝔽_p × ℤ_m`. The `p`-adic palette `f(x) = χ(u mod p) + (r/m)(u mod m)` for `x = p^ν u` with `p ∤ u` (and `f(0) = 0`) uses the `p`-adic valuation of the level and requires besides Condition `(Z)` only `gcd(ε₂ - ε₁, …, εₜ - ε₁, m) = 1`. (A period-`mp` palette `Ψ` recolouring only the constant word `1^{mp}` also works under the stronger Condition `(G)` that `qε₂, …, qεₜ` are not all equal mod `m` for `1 ≤ q < m`; all 16 certificates satisfy `(Z)`, `(E)`, and `(G)`.) Central symmetry `c - S = S` halves the shift checks and reduces `t = 4, 5` candidates to `O(p)` canonical forms.
 
 ### 5. Decoupled simplex polychromatic blow-up (`π_q`)
 
@@ -239,7 +249,7 @@ Detailed specifications of all methods are documented in [`docs/METHODS_AND_ALGO
 hj-vdw-reproducibility/
 ├── README.md                           # Overview, verified bounds, quickstart, and methods
 ├── LICENSE                             # MIT License
-├── CITATION.cff                        # Software citation metadata (v2.3.0)
+├── CITATION.cff                        # Software citation metadata (v2.4.0)
 ├── .zenodo.json                        # Zenodo metadata
 ├── requirements.txt                    # Python dependency list (numpy)
 ├── REFERENCES.md                       # Mathematical and software references
@@ -254,11 +264,11 @@ hj-vdw-reproducibility/
 │                                       # HarmonicGapFrame, SOSQuartic, SpectralBridge, HJ3rRecursion,
 │                                       # EquivariantAlgebra, Witnesses, RadixAndBlowUp, NOFCommunication,
 │                                       # PottsAndNormalizer, AlgebraicCertificates (Tier 2)
-├── certificates/                       # 74 indexed certificate, DRUP & CNF files (manifest.json)
+├── certificates/                       # 75 indexed certificate, DRUP & CNF files (manifest.json)
 │   ├── manifest.json                   # SHA-256 checksums and byte sizes
 │   ├── algebraic.json                  # Backward-compatible mirror of algebraic/algebraic.json
 │   ├── hj42_upper/                     # Classic SDP (150), Sym T2 (48..49, K=30..40 -> 62,52,51), Exact Fejer/SOS (1266, 10688), Simplex (276..420), Mult. (6931..20500)
-│   ├── hj3r_upper/                     # Frame partitions (r = 2..6), harmonic-gap (r = 3,4,5), kappa_sym(3,3) <= 159..260 (exact SOS + FFT) & bracket curve
+│   ├── hj3r_upper/                     # Frame partitions (r = 2..6), two frame-family colourings, harmonic-gap (r = 3,4,5), kappa_sym(3,3) <= 159..260 & bracket curve
 │   ├── algebraic/                      # 36 Rabung, 16 m-fold zippers, 19 polychromatic blocks, 32 blow-ups, blowup_chain.json (3 <= t <= 18)
 │   ├── simplex/                        # 13 SAT simplex & one-weight witnesses
 │   ├── sat_unsat/                      # T8 2WL RUP trace (.drup.gz), T14 C4-flip & T13 V4-flip RUP metadata, D=3..13 one-weight UNSAT, CNFs
@@ -289,14 +299,14 @@ hj-vdw-reproducibility/
 ```
 
 <details>
-<summary>Certificate file formats (JSON, DRUP &amp; CNF schemas across 74 indexed files)</summary>
+<summary>Certificate file formats (JSON, DRUP &amp; CNF schemas across 75 indexed files)</summary>
 
 * **`certificates/hj42_upper/`:**
   * Classic product-SDP (`CERT_HJ42_CLASSIC_SDP_n150.json` + `.npz`): stores `method`, `kind`, `n`, `K_R`, `f_profile`, `active` (`[a, weight]`), `g_npz` (compact `g_i` and per-slice `d_m` vectors), `t_vec`, `slice_lams`, `lhs_lower`, `rhs_upper`, `margin`, `gershgorin_pad`.
   * Symmetric `T₂⁽⁴⁾` SDP (`CERT_HJsym42_T2_FINSDP_n48.json` + `.npz`, `n49`, `CERT_HJsym42_BRACKET_K*.json` + `.npz`): stores `n`, `D`, `K_R`, `f_profile`, `c`, `t_vec`, `d_vecs`, and `.npz` `g_d` orbit distributions.
   * Exact rational Fejér & SOS (`EXACT_FEJER_K46_n128335.json`, `EXACT_FEJER_K90_n10688.json`, `EXACT_RATIONAL_SOS_HJsym42_K20_n16499.json`, `EXACT_RATIONAL_SOS_HJsym42_K60_n1266.json`): exact fraction strings / integer numerators & denominators.
   * Simplex-reweighted (`CERT_HJ42_NONPARAM_n276.json` + `.npz`, `CERT_HJ42_CHEV10_n340.json`, `DECONV_n380`, `SIMPLEX_n420`) and Multinomial (`CERT_HJ42_FINAL_BEST_n6931.json`, etc.).
-* **`certificates/hj3r_upper/`:** `frame_upper_bounds.json` (`r = 2..6`), `harmonic_gap_bracket_hj33.json` (`K = 465..550`), `harmonic_gap_bracket_hj34.json`, `harmonic_gap_bracket_hj35.json`, `CERT_HJsym33_T11s18_bracket_curve.json`, and `CERT_kappa_sym_3_3_*.json` (`gadget, K, m_gad, corners, min_rainbows, D, c, R, min_g, bonus, pad2, margin`).
+* **`certificates/hj3r_upper/`:** `frame_upper_bounds.json` (`r = 2..6`), `frames_family_colourings.json` (two frame-family tightness colourings checked by `code/review/verify_frames_family.py`), `harmonic_gap_bracket_hj33.json` (`K = 465..550`), `harmonic_gap_bracket_hj34.json`, `harmonic_gap_bracket_hj35.json`, `CERT_HJsym33_T11s18_bracket_curve.json`, and `CERT_kappa_sym_3_3_*.json` (`gadget, K, m_gad, corners, min_rainbows, D, c, R, min_g, bonus, pad2, margin`).
 * **`certificates/algebraic/`:** `mfold_zipper_certificates.json` (`t, r, m, p, g, S, epsilon, crt_weights, HJ_lower_bound, kappa_ow_lower_bound`), `polychromatic_blocks_and_blowups.json` (`19` blocks, `32` blow-ups), `blowup_chain.json`, `algebraic.json` (36 Rabung records), `recursion.txt` (Weil primes).
 * **`certificates/simplex/`:** `HJ3*.json` (`rows` strings of `Tₙ⁽³⁾` + `sha256_rows`), `CERT_t13*.json` (`cells`, `colours`), `WCERT_*.json` (`omega`, `palette` dict).
 * **`certificates/sat_unsat/`, `nof/`, `phj/`, `vdw/`:** `T14_C4flip_64cubes_unsat.json`, `wscan_D3_12_n14_exact.json`, DIMACS `.cnf` files `t14c4_independent.cnf` and `t22rot_independent.cnf`, `nof_two_sided_certificates.json`, `phj_certificates.json` (`cyclic`, `interval`, `exact`), and `W_*_3_N*.json` (`r, k=3, N, coloring`).
@@ -332,7 +342,10 @@ See [`lean/README.md`](lean/README.md) for `#print axioms` audit instructions.
 
 ## Publications and related repositories
 
-* **New preprint (*in preparation*):** Presents `HJ(4, 2) ≤ 150` (Dirichlet flat-cap bridge-pooling per-slice SDP, zero-float rational audited), `HJ_sym(4, 2) ≤ 48` (and brackets `K = 40 → 51, K = 35 → 52, K = 30 → 62`), pure-kernel zero-float rational bounds `HJ(4, 2) ≤ 10,688` and `HJ_sym(4, 2) ≤ 1,266`, bracket ceilings `κ_sym(4, 2) ≤ 19`, `κ_all(4, 2) ≤ 45`, `κ_all(3, 3) ≤ 464`, `κ_all(3, 4) ≤ 21,669,473`, `κ_all(3, 5) ≤ 3,240,088,745,232,689,175`, and `κ_sym(3, 3) ≤ 159`, `HJ(3, 3) ≤ 571` and general `HJ(3, r)` upper bounds, subgroup `m`-fold cyclic zippers, `19` power-residue polychromatic blocks and decoupled simplex blow-ups, `C₃`-rotation simplex colourings, RUP-verified `C₄`-flip (`T₁₄⁽⁴⁾`) and `V₄`-flip (`T₁₃⁽⁴⁾`) equivariant bounds, `D ≤ 13` one-weight census (`145` tuples), two-sided corner-free NOF communication bounds, and the 14-module Lean 4 library housed here.
+* **Two companion preprints (*arXiv numbers to be added*):**
+  * *Upper bounds and bracket ceilings for Hales–Jewett numbers: HJ(4, 2) ≤ 150, HJ_sym(4, 2) ≤ 48, and HJ(3, r) < r^(2^r)* (the upper-bounds preprint): balanced-pair frame counting and ordered-Bell asymptotics (`HJ(3, 3) ≤ 571`, `HJ(3, r) ≤ (1 + r⁻²) Π_r < r^(2^r)`, tightness colourings), harmonic-gap bracket ceilings (`κ_all(3, 3) ≤ 464`, `κ_all(3, 4) ≤ 21,669,473`, `κ_all(3, 5) ≤ 3.2400887 × 10¹⁸`), exact rational Fejér & Dirichlet product-target bounds (`κ_all(4, 2) ≤ 45`, `HJ(4, 2) ≤ 10,688`, `HJ(4, 2) ≤ 150`), `T₂⁽⁴⁾` parity bounds (`κ_sym(4, 2) ≤ 19`, `HJ_sym(4, 2) ≤ 1,266`, `HJ_sym(4, 2) ≤ 48`, `HJ_sym^[40,35,30] ≤ 51, 52, 62`), and `120°` Potts rainbow forcing (`κ_sym(3, 3) ≤ 159`).
+  * *Polychromatic blow-ups on the type simplex, cyclic zippers, and character-sum lower bounds for Hales–Jewett numbers* (the lower-bounds preprint): decoupled simplex blow-ups with `19` power-residue blocks (`t = 6..18`), `p`-adic subgroup `m`-fold cyclic zippers (`HJ(4, 5) ≥ 1,556`, `HJ(4, 6) ≥ 3,838`), 14 newer Rabung certificates (`t ≤ 18`), sharpened Weil character-sum asymptotics & Fourier-`L¹` detector optimality, `C₃`-rotation simplex colourings, Green's corner-free asymptotics for `HJ(3, r)`, `W(4, 6) > 255,606`, and simultaneous Number-On-Forehead `Exactly-N_t` protocols.
+  * Additional exploratory datasets archived here (Polynomial Hales–Jewett witnesses `phj_certificates.json`, `24` small-`N` SAT two-sided NOF witnesses, and line-graph 4-clique-coherence checks) are documented in [`docs/RESULTS_AND_TABLES.md`](docs/RESULTS_AND_TABLES.md) outside the two preprints.
 * **Published companion preprint ([arXiv:2611.22205](https://arxiv.org/abs/2611.22205)):** Y. Mouhib, *More Lower Bounds for Hales–Jewett and van der Waerden Numbers*. Archived at backward-compatible paths `src/verify_all.py`, `certificates/algebraic.json`, `methods/METHODS.md`, and `REFERENCES.md`.
 * **Earlier symmetric & SAT companion ([arXiv:2606.22155](https://arxiv.org/abs/2606.22155)):** Y. Mouhib, *Lower Bounds for the Hales–Jewett Numbers via Symmetric and One-Weight Colorings* (and ETH Zürich MSc Thesis). Code and DRAT-checked Gallai/Rado certificates live in [`ysmouhib/hj-certificates`](https://github.com/ysmouhib/hj-certificates) ([Zenodo DOI](https://doi.org/10.5281/zenodo.21537624)).
 * **Interactive Explorer:** [The Hales–Jewett Explorer](https://ysmouhib.github.io/hales-jewett-explorer/) ([`ysmouhib/hales-jewett-explorer`](https://github.com/ysmouhib/hales-jewett-explorer)).
@@ -346,11 +359,11 @@ Released under the [MIT License](LICENSE).
 ```bibtex
 @misc{Mouhib2026Reproducibility,
   author       = {Younes Mouhib},
-  title        = {Hales--Jewett numbers: certificates, verifiers and Lean~4 proofs (v2.3.0)},
+  title        = {Hales--Jewett numbers: certificates, verifiers and Lean~4 proofs (v2.4.0)},
   year         = {2026},
   publisher    = {GitHub / Zenodo},
   doi          = {10.5281/zenodo.24297572},
   howpublished = {\url{https://github.com/ysmouhib/hj-vdw-reproducibility}},
-  note         = {Companion to arXiv:2611.22205 and forthcoming preprint}
+  note         = {Companion to arXiv:2611.22205 and to the upper- and lower-bounds preprints}
 }
 ```

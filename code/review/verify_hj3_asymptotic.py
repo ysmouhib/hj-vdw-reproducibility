@@ -61,7 +61,7 @@ def rho(r):
     return x
 
 def proof_blocks(r):
-    """The blocks of the proof of Theorem 9.3: lambda = r^2 2^r; exact integers."""
+    """The blocks of the proof of Theorem 3.3 of the upper-bounds preprint: lambda = r^2 2^r; exact integers."""
     lam = r * r * 2 ** r
     R = [lam * r]                                   # ceil(lambda r) = lambda r
     E = math.comb(R[0], 2) * r * (r - 1); s = bp(R[0], r)

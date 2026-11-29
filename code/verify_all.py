@@ -22,7 +22,9 @@ in the unified repository:
      and direct palette checks up to mp <= 1600).
   6. All 19 Higher Power-Residue Polychromatic Blocks (h = 3, 4, 5), Simplex Quotient Projection
      Lemma, and all 32 Decoupled Simplex Blow-Up records + full `blowup_chain.json` verification.
-  7. All 36 baseline Generalized Rabung algebraic certificates (arXiv:2611.22205v2).
+  7. All 36 baseline Generalized Rabung algebraic certificates (arXiv:2611.22205 and the
+     lower-bounds preprint; translates checked for p <= 100,000, all 17,829,798 by
+     code/review/verify_rabung.py).
   8. All 13 Simplex and One-Weight SAT lower-bound witnesses.
   9. All 5 Van der Waerden certificates (W(3;8)>522, W(3;11)>1193, W(3;17)>3620).
  10. Sharpened Weil Greedy Recursion primes (t = 8..20) & corrected Fourier-L1 Optimality
@@ -488,6 +490,9 @@ def verify_mfold_zippers() -> int:
         assert crt_w == rec["crt_weights"]
         assert rec["HJ_lower_bound"] == m * p + 1 and rec["kappa_ow_lower_bound"] == m * p - 1
 
+        # The bounds follow from (Z) and the gcd test above, with the p-adic palette
+        # f(p^nu u) = chi(u mod p) + (r/m)(u mod m).  The direct check below uses the period-mp
+        # palette with only 1^{mp} recoloured, which also needs condition (G):
         assert S[0] == 0 and eps[0] == 0
         for q in range(1, m):
             assert len({(q * e) % m for e in eps[1:]}) >= 2, f"condition (G) fails for q={q}"
@@ -592,7 +597,8 @@ def verify_baseline_rabung() -> int:
             chi = power_character(p, r, g)
             for y in range(p):
                 assert len({chi[(y + s) % p] for s in S if (y + s) % p != 0}) >= 2
-    print(f"  [OK] {len(alg_doc['records'])} baseline generalized Rabung certificates verified")
+    print(f"  [OK] {len(alg_doc['records'])} baseline generalized Rabung certificates verified "
+          "(every translate for p <= 100,000; code/review/verify_rabung.py checks all 17,829,798)")
     return len(alg_doc["records"])
 
 
@@ -915,6 +921,7 @@ def main() -> None:
     print("\n" + "=" * 80)
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
+        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else ''}"
         f"exact Fejer/SOS (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
         f"HJ(3,r) r=2..6 + kappa_all(3,3)<=464 + kappa_all(3,4)<=21,669,473 + kappa_sym(3,3)<=159, "
         f"{n_zip} zippers, {n_blk} blocks, {n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, "

@@ -1,57 +1,57 @@
-/* Corrected m-fold zipper colouring of [t]^n, n = mp:
-   c(w) = Psi0(<W,type(w)> mod mp) for every word except the constant word 1^n (W_1 = 0),
-   which receives colour sigma.  Psi0(x) = chi(x mod p) + (r/m)(x mod m) if p does not divide x,
-   and (r/m)((x/p) mod m) if p | x.
-   Exact check in dimension n = mp:
-   (1) every scale k in [1, mp-1] and every base level b in Z_{mp} under Psi0 (superset of all lines
-       not through 1^n), and
-   (2) every line through 1^n: fixed part all 1s, any k in [1, mp]; its point for letter 1 is 1^n.
-   Also prints which sigma in [1, r-1] are admissible. */
+/* Direct check of the palette of Theorem 6.1 for one zipper certificate (independent of the search).
+   f(0) = 0 and f(x) = chi(u mod p) + (r/m)(u mod m) mod r, where x = p^nu * u with p not dividing u
+   (residues taken in [0,p) and [0,m), so f is defined on all of Z).
+   Levels of a line with k active coordinates and base level B are B + k W_a.
+   Checked: (1) every k in [1, mp-1] and every B in [0, p^2 m) when (mp)(p^2 m) <= 2e9;
+            (2) 10^6 random pairs (k, B) with |B| < 10^15, B a random multiple of p^e, e in 0..3;
+            (3) the diagonal of [t]^{mp} (k = mp, B = 0).
+   Usage: zipper_check t r m p g s_1..s_t eps_1..eps_t                                            */
 #include <stdio.h>
 #include <stdlib.h>
 typedef long long ll;
+static int t, r, m; static ll p; static int *chi; static ll W[32];
+static int colour(ll x) {
+    if (x == 0) return 0;
+    while (x % p == 0) x /= p;
+    ll up = ((x % p) + p) % p, um = ((x % m) + m) % m;
+    return (int)((chi[up] + (r / m) * um) % r);
+}
+static int mono(ll B, ll k) {
+    int c0 = colour(B + k * W[0]);
+    for (int a = 1; a < t; a++) if (colour(B + k * W[a]) != c0) return 0;
+    return 1;
+}
+static unsigned long long s = 88172645463325252ULL;
+static ll rnd(void) { s ^= s << 13; s ^= s >> 7; s ^= s << 17; return (ll)(s >> 1); }
 int main(int argc, char **argv) {
-  int t = atoi(argv[1]), r = atoi(argv[2]), m = atoi(argv[3]);
-  ll p = atoll(argv[4]), g = atoll(argv[5]);
-  ll w[32], e[32], W[32];
-  for (int a = 0; a < t; a++) { w[a] = atoll(argv[6 + a]) % p; e[a] = atoll(argv[6 + t + a]) % m; }
-  if ((p - 1) % r || r % m) { fprintf(stderr, "bad r,m\n"); return 2; }
-  int *ind = malloc(sizeof(int) * p);
-  for (ll i = 0; i < p; i++) ind[i] = -1;
-  ll x = 1;
-  for (ll i = 0; i < p - 1; i++) { if (ind[x] != -1) { fprintf(stderr, "g not primitive\n"); return 2; } ind[x] = (int)i; x = x * g % p; }
-  for (ll i = 2; i < p; i++) if (p % i == 0) { fprintf(stderr, "p not prime\n"); return 2; } else if (i * i > p) break;
-  ll mp = (ll)m * p;
-  for (int a = 0; a < t; a++) { W[a] = -1; for (ll c = 0; c < m; c++) { ll cand = w[a] + c * p; if (cand % m == e[a]) { W[a] = cand; break; } } }
-  if (W[0] != 0) { fprintf(stderr, "need W_1 = 0\n"); return 2; }
-  for (int a = 0; a < t; a++) for (int c = a + 1; c < t; c++) if (w[a] == w[c]) { fprintf(stderr, "weights not distinct mod p\n"); return 2; }
-  int rm = r / m;
-  unsigned char *psi = malloc(mp);
-  for (ll y = 0; y < mp; y++)
-    psi[y] = (y % p) ? (unsigned char)((ind[y % p] % r + rm * (y % m)) % r) : (unsigned char)((rm * ((y / p) % m)) % r);
-  ll bad = 0;
-  for (ll k = 1; k < mp; k++) {
-    ll off[32]; for (int a = 0; a < t; a++) off[a] = (k * W[a]) % mp;
-    for (ll b = 0; b < mp; b++) {
-      ll y0 = b + off[0]; if (y0 >= mp) y0 -= mp; unsigned char c0 = psi[y0]; int mono = 1;
-      for (int a = 1; a < t; a++) { ll y = b + off[a]; if (y >= mp) y -= mp; if (psi[y] != c0) { mono = 0; break; } }
-      if (mono) { bad++; if (bad < 5) printf("Psi0-mono k=%lld b=%lld\n", k, b); }
+    t = atoi(argv[1]); r = atoi(argv[2]); m = atoi(argv[3]); p = atoll(argv[4]); ll g = atoll(argv[5]);
+    ll S[32], E[32];
+    for (int a = 0; a < t; a++) { S[a] = atoll(argv[6 + a]) % p; E[a] = atoll(argv[6 + t + a]) % m; }
+    if ((p - 1) % r || r % m) { printf("bad r, m\n"); return 2; }
+    chi = malloc(sizeof(int) * p);
+    for (ll i = 0; i < p; i++) chi[i] = -1;
+    ll x = 1;
+    for (ll i = 0; i < p - 1; i++) { if (chi[x] != -1) { printf("g not primitive\n"); return 2; } chi[x] = (int)(i % r); x = x * g % p; }
+    chi[0] = 0;
+    for (int a = 0; a < t; a++) {             /* CRT lift W_a in [0, mp) */
+        W[a] = -1;
+        for (ll c = 0; c < m; c++) if ((S[a] + c * p) % m == E[a]) { W[a] = S[a] + c * p; break; }
     }
-  }
-  /* lines through 1^n: levels (n-k)W_1 + k W_c = k W_c; point c=1 gets sigma */
-  int okcount = 0; printf("admissible sigma:");
-  for (int sigma = 1; sigma < r; sigma++) {
-    int ok = 1;
-    for (ll k = 1; k <= mp && ok; k++) {
-      int c0 = -1, mono = 1;
-      for (int c = 1; c < t; c++) { int col = psi[(k * W[c]) % mp]; if (c0 < 0) c0 = col; else if (col != c0) mono = 0; }
-      if (mono && c0 == sigma) ok = 0;
+    ll mp = (ll)m * p, span = p * p * m, bad = 0, pairs = 0;
+    int full = (double)mp * (double)span <= 2e9;
+    if (full)
+        for (ll k = 1; k < mp; k++)
+            for (ll B = 0; B < span; B++) { bad += mono(B, k); pairs++; }
+    ll rbad = 0;
+    for (int i = 0; i < 1000000; i++) {
+        ll k = 1 + rnd() % (mp - 1), B = rnd() % 1000000000LL, e = rnd() % 4;
+        for (ll j = 0; j < e && B < 1000000000000000LL / p; j++) B *= p;
+        if (rnd() & 1) B = -B;
+        rbad += mono(B, k);
     }
-    /* diagonal: points c != 1 have level mp*W_c = 0 mod mp, colour psi[0] = 0 != sigma: fine */
-    if (ok) { printf(" %d", sigma); okcount++; }
-  }
-  printf("\n");
-  printf("t=%d r=%d m=%d p=%lld n=%lld: Psi0-monochromatic (k<mp,b): %lld; admissible recolourings: %d => %s\n",
-         t, r, m, p, mp, bad, okcount, (bad == 0 && okcount > 0) ? "VALID, HJ >= mp+1, kappa_ow >= mp-1" : "FAIL");
-  return (bad == 0 && okcount > 0) ? 0 : 1;
+    int diag = mono(0, mp);
+    printf("(t,r)=(%d,%d) m=%d p=%lld: %s%lld pairs (k,B) exhaustive, %lld random, diagonal %s; monochromatic: %lld => %s\n",
+           t, r, m, p, full ? "" : "no exhaustive range; ", pairs, 1000000LL, diag ? "MONOCHROMATIC" : "ok",
+           bad + rbad + diag, (bad + rbad + diag) ? "FAIL" : "VALID, HJ >= mp+1, kappa_ow >= mp-1");
+    return (bad + rbad + diag) ? 1 : 0;
 }

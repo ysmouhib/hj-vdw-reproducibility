@@ -69,8 +69,18 @@ Mapping `{0, 1, 2}` to `120°`-spaced vectors (`pottsCornerSum_dichotomy` and `p
 
 ## 4. Subgroup `m`-Fold Cyclic Zippers and Decoupled Polychromatic Blow-Ups
 
-* **Subgroup `m`-fold cyclic zippers (`m ∣ r`):** CRT lifts `w̃_a = s_a + p((ε_a - s_a) mod m)` satisfying Conditions `(Z)` and `(G)` (`verifyMfoldZipper` in `AlgebraicCertificates.lean`, `code/review/verify_zipper_theorem.py`) yield `HJ_ow(t, r) ≥ mp + 1` and `κ_ow(t, r) ≥ mp - 1`.
+* **Subgroup `m`-fold cyclic zippers (`m ∣ r`):** CRT lifts `w̃_a = s_a + p((ε_a - s_a) mod m)` satisfying Conditions `(Z)` and `(E)` (plus `(G)` for the period-`mp` variant; `verifyMfoldZipper` in `AlgebraicCertificates.lean`, `code/review/verify_zipper_theorem.py`) yield `HJ_ow(t, r) ≥ mp + 1` and `κ_ow(t, r) ≥ mp - 1`; the theorem behind them is stated below.
 * **Decoupled simplex polychromatic blow-up (`π_q`):** Pairing `π_q : Tₙ⁽ᵗ⁾ → T_{⌊n/q⌋}⁽ᵗ⁾` (`simplex_quotient_step`) with `19` power-residue polychromatic blocks (`h = 3, 4, 5` across `t = 6..18` in `polychromatic_blocks_and_blowups.json` and `blowup_chain.json`) gives `HJ_ow(t, r) ≥ q · HJ_ow(t, r - ⌈r/h⌉)` without van der Waerden projection loss.
+
+For a prime `p ≡ 1 (mod r)` with primitive root `g` and multiplicative discrete logarithm `χ : 𝔽_p^× → ℤ_r`, let `m ∣ r`, let `S = (s₁, …, sₜ) ⊆ 𝔽_p`, and let `ε = (ε₁, …, εₜ) ∈ ℤ_m^t`. Lifting modulo `mp` via the Chinese Remainder Theorem (`w̃_a = s_a + p ((ε_a - s_a) mod m)` in `HJBounds.crt_lift_mod_m`) gives weights `W_a = w̃_a`; the `p`-adic palette is `f(0) = 0` and `f(x) = χ(u mod p) + (r/m)(u mod m)` for `x = p^ν u` with `p ∤ u`, and `w ↦ f(⟨W, type(w)⟩)` is the colouring. Two conditions suffice:
+
+* **(Z)** for every `(y, q) ∈ 𝔽_p × ℤ_m` the colour set `{ (χ(y + s_a) + (r/m) q ε_a) mod r : y + s_a ≠ 0 }` has at least `2` elements;
+* **(E)** the differences `ε₂ - ε₁, …, εₜ - ε₁` generate `ℤ_m`, i.e. `gcd(ε₂ - ε₁, …, εₜ - ε₁, m) = 1`.
+
+Then `f` is a two-sided `(W, mp - 1)`-level colouring, so `κ_ow(t, r) ≥ mp - 1`, and `w ↦ f(⟨W, type(w)⟩)` has no monochromatic line in `[t]^{mp}`, so `HJ_ow(t, r) ≥ mp + 1`. A palette of period `mp` also works when `s₁ = ε₁ = 0`: `Ψ(x) = χ(x mod p) + (r/m)(x mod m)` for `p ∤ x` and `(r/m)((x/p) mod m)` for `p ∣ x`, with only the constant word `1^{mp}` recoloured by a colour `σ ≠ 0`, provided **(G)**: for every `1 ≤ q < m` the residues `qε₂, …, qεₜ (mod m)` are not all equal. Condition (G) implies (E) and is strictly stronger (`p = 13, r = m = 4, S = (0, 1, 2, 3), ε = (0, 1, 3, 1)` satisfies (Z) and (E) but fails (G) at `q = 2`). Recolouring every level divisible by `mp` instead of the single word `1^{mp}` is not line-free in general (`(t, r, m, p) = (4, 4, 2, 241)`). All 16 certificates satisfy (Z), (E), and (G) ([`code/verify_all.py`](../code/verify_all.py), [`lean/HJBounds/AlgebraicCertificates.lean`](../lean/HJBounds/AlgebraicCertificates.lean)); [`code/review/verify_zipper_theorem.py`](../code/review/verify_zipper_theorem.py) runs [`code/review/zipper_check.c`](../code/review/zipper_check.c) (evaluating `f`) and [`code/review/zipper_periodic_check.c`](../code/review/zipper_periodic_check.c) (evaluating `Ψ`).
+
+* **Central-symmetry folding:** Imposing `c - S = S` in `𝔽_p` halves shifted evaluations and reduces search complexity to `O(p)` for `t = 4, 5` via canonical tuples `S_a^(4) = {0, 1, a, 1-a}`.
+* **Scripts:** [`code/algebraic_search/exhaust_mfold_numpy.py`](../code/algebraic_search/exhaust_mfold_numpy.py), [`code/algebraic_search/t5_progressive_central.py`](../code/algebraic_search/t5_progressive_central.py), [`code/algebraic_search/t5_sym4core_scanner.py`](../code/algebraic_search/t5_sym4core_scanner.py), [`code/algebraic_search/rabsearch_exhaustive.cpp`](../code/algebraic_search/rabsearch_exhaustive.cpp), [`code/algebraic_search/exhaust_4_6.py`](../code/algebraic_search/exhaust_4_6.py).
 
 ---
 

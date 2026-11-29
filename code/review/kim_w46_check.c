@@ -1,4 +1,4 @@
-/* Exhaustive direct checks for W(4,6) > 255 606 (Remark 3.5 of the forthcoming preprint).
+/* Exhaustive direct checks for W(4,6) > 255 606 (Remark 3.5 of the lower-bounds preprint).
    m    : Z_226 -> {0,1}, cyclic zipper of Kim (arXiv:2610.32000, Lemma 4.2), p = 113, k = 6.
    beta : {0..1130} -> {0,1}, linear zipper of the same lemma (multiples j*113 coloured by [j in {0,5}]).
    mode 1: chi(x) = 2 m(x mod 226) + beta(floor(x/226)) on {0..255605}; checks every 6-AP.

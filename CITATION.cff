@@ -8,7 +8,7 @@ authors:
     affiliation: "Department of Mathematics, ETH Zürich"
     email: "ymouhib@ethz.ch"
 repository-code: "https://github.com/ysmouhib/hj-vdw-reproducibility"
-version: "2.3.0"
+version: "2.4.0"
 date-released: "2026-11-29"
 license: MIT
 keywords:
@@ -28,7 +28,7 @@ keywords:
   - Lean 4
 abstract: >-
   Pure-kernel Lean 4.35.0 formal core (HJBounds, 14 Tier-1 modules, zero sorry, zero native_decide),
-  74 indexed certificate, DRUP, and CNF files, standalone zero-float rational and full-dense Gershgorin
+  75 indexed certificate, DRUP, and CNF files, standalone zero-float rational and full-dense Gershgorin
   auditors, and C++/Python search algorithms for upper and lower bounds on Hales-Jewett and van der Waerden
   numbers, including HJ(4, 2) <= 150, HJ_sym(4, 2) <= 48, symmetric bracket curve HJ_sym^[40](4,2) <= 51,
   HJ_sym^[35](4,2) <= 52, HJ_sym^[30](4,2) <= 62, pure-kernel zero-float HJ(4, 2) <= 10,688

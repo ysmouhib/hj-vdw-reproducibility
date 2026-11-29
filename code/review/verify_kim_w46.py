@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check W(4,6) > 255 606, Remark 3.5 of the forthcoming preprint (standard library only).
+"""Check W(4,6) > 255 606, Remark 3.5 of the lower-bounds preprint (standard library only).
 
 Remark 3.5 applies Kim's polychromatic blow-up (arXiv:2610.32000, Cor. 2.2) to the
 cyclic-zipper block of Kim's Lemma 4.2 with p = 113, k = 6:

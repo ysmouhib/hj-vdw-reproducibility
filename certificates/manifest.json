@@ -1,7 +1,7 @@
 {
-  "version": "2.3.0",
-  "file_count": 74,
-  "total_bytes": 52313061,
+  "description": "SHA-256 manifest of all certificate and CNF files in certificates/.",
+  "file_count": 75,
+  "total_bytes": 52321207,
   "files": [
     {
       "path": "algebraic.json",
@@ -20,8 +20,8 @@
     },
     {
       "path": "algebraic/mfold_zipper_certificates.json",
-      "size_bytes": 8163,
-      "sha256": "942ec4ddf07e9c7b23ebfb4a6f7ac8d2cbb9a04bdfb91262f439e0167e426a86"
+      "size_bytes": 8361,
+      "sha256": "656fef2158d2bb846c78c90a973f420db4c054daffab5284131efecc6e248d69"
     },
     {
       "path": "algebraic/polychromatic_blocks_and_blowups.json",
@@ -72,6 +72,11 @@
       "path": "hj3r_upper/frame_upper_bounds.json",
       "size_bytes": 1981,
       "sha256": "b89462af94e8da3ae7ed9db42c6c9a5f1bc9b980b8c40d3f5876fec8e8d17247"
+    },
+    {
+      "path": "hj3r_upper/frames_family_colourings.json",
+      "size_bytes": 7948,
+      "sha256": "a42fe4fc54caa5b574c8d90a3a9ba759666c2851af01115dcea14b78a2812ba3"
     },
     {
       "path": "hj3r_upper/harmonic_gap_bracket_hj33.json",

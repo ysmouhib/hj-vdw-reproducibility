@@ -39,14 +39,18 @@ jobs:
       - name: Backward-compatible verifier (arXiv:2611.22205 certificates and manifest digests)
         run: python src/verify_all.py
 
-      - name: Review & Cross-Field verifiers (blow-up chain, zipper theorem, HJ(3,r) asymptotics, NOF two-sided)
+      - name: Review & Cross-Field verifiers (blow-up chain, zipper theorem with both palettes, HJ(3,r) asymptotics, frame-family colourings, greedy recursion, Rabung translates, W(4,6), NOF two-sided)
         run: |
           python code/review/verify_blowup_chain.py
           python code/review/verify_zipper_theorem.py
           python code/review/verify_hj3_asymptotic.py
+          python code/review/verify_frames_family.py
           python code/review/identities_bruteforce_4_5.py
+          python code/review/identities_symmetric_T2.py
           python code/review/verify_kim_w46.py
           python code/nof/verify_nof_two_sided.py
+          python code/review/verify_recursion.py
+          python code/review/verify_rabung.py
           cc -O2 -o kim_w46_check code/review/kim_w46_check.c && ./kim_w46_check 1
 
       - name: Independent Audits of HJ_sym(4,2) <= 48, Zero-Float Brackets, kappa_sym(3,3) <= 159 & Classic HJ(4,2) <= 150
@@ -65,8 +69,15 @@ jobs:
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T9ge3_le_260.json
           python code/independent_audit_classic_hj42_sdp.py certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150.json
 
-      - name: Independent re-audit of HJ(4,2) <= 276 (own TV code, SDP diagonal certificates)
-        run: python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json
+      - name: Independent re-audit of HJ(4,2) <= 150, 276, 340, 420 and HJ_sym(4,2) <= 48, 49, K=40 (own TV code, SDP diagonal certificates, <= 1.2 GB)
+        run: |
+          python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150.json
+          python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n48.json
+          python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n49.json
+          python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K40_n51.json
+          python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json
+          python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_CHEV10_n340.json
+          python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_SIMPLEX_n420.json
 
       - name: Full-Dense Gershgorin Audit of HJ(4,2) <= 276
         run: |

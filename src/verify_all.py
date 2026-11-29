@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Backward-compatible stdlib-only verifier for arXiv:2611.22205 (v1 & v2) certificates
-(`python3 src/verify_all.py`), plus pointer to the full v2.0 monograph & Lean 4 suite
+Backward-compatible stdlib-only verifier for the arXiv:2611.22205 certificates
+(`python3 src/verify_all.py`), plus pointer to the full suite with Lean 4
 (`python3 code/verify_all.py`).
 """
 from __future__ import annotations
@@ -76,7 +76,8 @@ def main() -> None:
             chi = power_character(p, r, g)
             for y in range(p):
                 assert len({chi[(y + s) % p] for s in S if (y + s) % p != 0}) >= 2
-        print(f"OK algebraic (t,r)=({t},{r}) p={p}: HJ>={p+1}")
+        note = "" if p <= 100000 else " (translates checked by code/review/verify_rabung.py)"
+        print(f"OK algebraic (t,r)=({t},{r}) p={p}: HJ>={p+1}{note}")
 
     n_simp = 0
     for path in sorted((cert / "simplex").glob("*.json")):
@@ -110,8 +111,8 @@ def main() -> None:
     print(
         f"ALL CERTIFICATES VERIFIED: {n_alg} algebraic, {n_simp} t=3 simplex, "
         f"{n_vdw} van der Waerden; zero violations.\n"
-        f"(For the full v2.0 monograph suite including Lean 4, HJ(4,2)<=276, HJ(3,3)<=571, "
-        f"16 m-fold zippers, 10 blow-ups, and PHJ, run: python3 code/verify_all.py)"
+        f"(For the full suite including Lean 4, HJ(4,2)<=150, HJ_sym(4,2)<=48, HJ(3,3)<=571, "
+        f"16 m-fold zippers, 19 blocks, 32 blow-ups, and PHJ, run: python3 code/verify_all.py)"
     )
 
 
