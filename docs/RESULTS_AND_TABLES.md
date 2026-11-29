@@ -96,18 +96,18 @@ All `19` modular polychromatic blocks (`h = 3, 4, 5`, `t = 6..18`) are verified 
 | `(17, 5, 151)` | `6` | `[0, 9, 17, 30, 33, 47, 63, 72, 73, 78, 79, 88, 104, 118, 121, 134, 142]` | `thm_poly_block_17_5_151` |
 | `(18, 5, 241)` | `7` | `[17, 23, 29, 55, 58, 75, 76, 77, 105, 136, 164, 165, 166, 183, 186, 212, 218, 224]` | `thm_poly_block_18_5_241` |
 
-[`polychromatic_blocks_and_blowups.json`](../certificates/algebraic/polychromatic_blocks_and_blowups.json) (`32` explicit blow-up records) and [`blowup_chain.json`](../certificates/algebraic/blowup_chain.json) (every cell `3 ≤ t ≤ 18, 2 ≤ r ≤ 6`, checked by [`code/review/verify_blowup_chain.py`](../code/review/verify_blowup_chain.py)) establish:
+[`polychromatic_blocks_and_blowups.json`](../certificates/algebraic/polychromatic_blocks_and_blowups.json) (`32` explicit blow-up records) and [`blowup_chain.json`](../certificates/algebraic/blowup_chain.json) (every cell `3 ≤ t ≤ 18, 2 ≤ r ≤ 6`, incorporating the 10 improved Rabung bases/blocks contributed by **Alexander LaVerdi**, checked by [`code/review/verify_blowup_chain.py`](../code/review/verify_blowup_chain.py)) establish:
 
 | `(t, r)` | `HJ(t, r) ≥` | `κ_ow(t, r) ≥` | Multiplier `(h, q) × Base` | Previous Baseline |
 | :--- | :--- | :--- | :--- | :--- |
 | `(5, 5)` | `37,090` | `37,084` | `(5, 5) × HJ(5, 4) ≥ 7,418` | `24,686` |
 | `(5, 6)` | `107,236` | `107,152` | `(2, 83) × HJ(5, 3) ≥ 1,292` | `34,034` |
-| `(6, 3..6)` | `6,552` / `253,512` / `1,267,560` / `3,295,656` | `6,538` .. `3,289,116` | `(3, 13)`, `(2, 503)`, `(5, 5)` | `6,200` .. `311,110` |
+| `(6, 3..6)` | `8,012` (LaVerdi; `6,552` via `(3,13)`) / `253,512` / `1,267,560` / `4,030,036` | `8,010` .. `4,029,532` | `R(6,3) p=8011`, `(2, 503)`, `(5, 5)` | `6,200` .. `311,110` |
 | `(7, 3..6)` | `50,394` / `1,853,682` / `12,975,774` / `90,830,418` | `50,356` .. `90,763,728` | `(3, 37)`, `(2, 1361)`, `(7, 7)`, `(6, 7)` | `19,844` .. `18,658,800` |
 | `(8, 3..6)` | `436,218` / `16,012,002` / `112,084,014` / `1,745,308,218` | `436,108` .. `1,744,872,108` | `(3, 109)`, `(2, 4001)`, `(5, 7)` | `62,402` .. `86,017,085` |
 | `(9, 3)` & `(9, 6)` | `2,195,510` & `19,998,900,590` | `2,195,268` & `19,996,705,320` | `(3, 241) × HJ(9, 2)` & `(2, 9109) × HJ(9, 3)` | `992,990` & `9,045,145,890` |
-| `(10, 3..6)` | `9,198,566` / `561,112,526` / `6,172,237,786` / `279,995,150,474` | `9,198,066` .. `279,979,961,412` | `(3, 499)`, `(4, 61)`, `(5, 11)` | `2,008,822` .. `37,028,615,926` (`7.56×` at `r=6`) |
-| `(11..18, 4..6)` | Up to `HJ(18, 5) ≥ 47,555,684,102,252,922` & `HJ(18, 6) ≥ 3,510,635,584,494,530,022` | `4.756 × 10¹⁶` & `3.511 × 10¹⁸` | `Q11_89`..`Q15_313`, `P13_h5_71`..`P18_h5_241`, `K11_h3_1087`..`K18_h3_17791` | Kim ([arXiv:2610.32000](https://arxiv.org/abs/2610.32000)) |
+| `(10, 3..6)` | `14,626,688` / `892,227,968` / `9,814,507,648` / `445,221,756,032` | `14,626,188` .. `445,206,566,970` | `(3, 499)`, `(4, 61)`, `(5, 11)` on LaVerdi `HJ(10,2) ≥ 29,312` | `1,115,220` .. `12,821,681,786` (`34.72×` at `r=6`) |
+| `(11..18, 3..6)` | Up to `HJ(18, 5) ≥ 134,758,805,395,360,082` & `HJ(18, 6) ≥ 9,948,107,497,049,175,182` | `1.348 × 10¹⁷` & `9.948 × 10¹⁸` | `Q11_89`, `Q12_113`, `Q14_257`, `P13_h5_71`..`P18_h5_241`, `K11_h3_1087`..`K18_h3_17791`, & LaVerdi `R13`/`R15`/`R17`/`R18` | Kim ([arXiv:2610.32000](https://arxiv.org/abs/2610.32000)) |
 
 ### 2C. `C₃`-Rotation Simplex Colourings for `HJ(3, r)`
 
@@ -139,8 +139,25 @@ All `19` modular polychromatic blocks (`h = 3, 4, 5`, `t = 6..18`) are verified 
 
 | Result Family | Verified Content | Verification | Evidence |
 | :--- | :--- | :--- | :--- |
-| Generalized Rabung (`4 ≤ t ≤ 18`) | 36 records up to `HJ(18, 2) ≥ 8,525,262`: the 19 of Table 1 of `arXiv:2611.22205` (`t ≤ 11`), 3 more mentioned there, and 14 new ones (lower-bounds preprint) | Exact | [`certificates/algebraic.json`](../certificates/algebraic.json), [`code/verify_all.py`](../code/verify_all.py) (`p ≤ 100,000`), [`code/review/verify_rabung.py`](../code/review/verify_rabung.py) (all `17,829,798` translates) |
+| Generalized Rabung (`4 ≤ t ≤ 18`) | 46 records up to `HJ(18, 2) ≥ 23,646,674`: the 19 of Table 1 of `arXiv:2611.22205` (`t ≤ 11`), 3 more mentioned there, 14 from the lower-bounds preprint, and **10 larger-prime Proposition 3 certificates contributed by Alexander LaVerdi** (`(6, 3)` and `(10..18, 2)`) | Exact | [`certificates/algebraic.json`](../certificates/algebraic.json), [`code/verify_all.py`](../code/verify_all.py) (`p ≤ 100,000`), [`code/review/verify_rabung.py`](../code/review/verify_rabung.py) (all `61,445,656` translates) |
 | One-weight lower bound (new in the lower-bounds preprint) | `HJ_ow(t, r) ≥ (1 - o(1)) · (log₂ r / (2(r-1))) · (t-1) r^(t-1)` | Analytic + Exact (`r=2..6`) | [`code/verify_all.py`](../code/verify_all.py), [`code/review/verify_recursion.py`](../code/review/verify_recursion.py) |
 | Van der Waerden (`W(r, k)`) | `W(8, 3) > 522`, `W(11, 3) > 1,193`, `W(17, 3) > 3,620` | Exact | [`certificates/vdw/`](../certificates/vdw/), [`code/verify_all.py`](../code/verify_all.py) |
 | Polynomial Hales–Jewett (`PHJ`) | Cyclic (`42, 98, 74`), interval (`14, 6, 8, 3`), & exact `PHJ(1,2;2) = 3` odd 7-cycle | Exact | [`phj_certificates.json`](../certificates/phj/phj_certificates.json), [`verify_phj.py`](../code/phj_and_vdw/verify_phj.py) |
 | GR subspaces & `G([t]ⁿ)` | `gr_divisible_scales_tight`, `pencil_size_ge_4_all`, triangle counts on `[2]³, [2]⁴, [3]², [3]³, [3]⁴` | Exact + Lean kernel | [`RadixAndBlowUp.lean`](../lean/HJBounds/RadixAndBlowUp.lean), [`code/verify_all.py`](../code/verify_all.py) |
+
+### 4A. Proposition 3 Rabung Certificates Contributed by Alexander LaVerdi ([`alexanderlvdi/new-records-2026-11`](https://github.com/alexanderlvdi/new-records-2026-11))
+
+All `10` certificates below satisfy Proposition 3 of `arXiv:2611.22205` (primality, `r ∣ p - 1`, primitive root `g`, `t` distinct residues of both parities, and Condition `(R)` across all `p` translates) and are archived in [`certificates/algebraic.json`](../certificates/algebraic.json) alongside the propagated `3 ≤ r ≤ 6` blow-up bounds in [`blowup_chain.json`](../certificates/algebraic/blowup_chain.json):
+
+| `(t, r)` | `p` | `g` | `HJ(t, r) ≥` | `κ_ow(t, r) ≥` | Previous Repo Bound | Propagated `r = 6` Blow-Up (`HJ(t, 6) ≥`) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `(6, 3)` | `8,011` | `14` | `8,012` | `8,010` | `6,552` (`6,248` Rabung) | `4,030,036` (`503 · HJ(6, 3)`) |
+| `(10, 2)` | `29,311` | `3` | `29,312` | `29,310` | `18,434` | `445,221,756,032` |
+| `(11, 2)` | `63,611` | `2` | `63,612` | `63,610` | `36,872` | `6,689,415,083,292` |
+| `(12, 2)` | `99,991` | `6` | `99,992` | `99,990` | `93,188` | `13,350,661,561,624` |
+| `(13, 2)` | `340,687` | `3` | `340,688` | `340,686` | `189,188` | `181,878,513,151,952` |
+| `(14, 2)` | `448,169` | `3` | `448,170` | `448,168` | `447,944` | `749,543,465,823,690` |
+| `(15, 2)` | `1,560,539` | `2` | `1,560,540` | `1,560,538` | `914,778` | `10,230,626,113,983,060` |
+| `(16, 2)` | `5,652,649` | `11` | `5,652,650` | `5,652,648` | `2,079,072` | `355,119,087,135,887,650` |
+| `(17, 2)` | `11,766,217` | `5` | `11,766,218` | `11,766,216` | `4,363,244` | `962,046,482,214,019,394` |
+| `(18, 2)` | `23,646,673` | `5` | `23,646,674` | `23,646,672` | `8,525,262` | `9,948,107,497,049,175,182` |

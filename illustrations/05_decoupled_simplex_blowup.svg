@@ -39,7 +39,7 @@
   <text x="510" y="160" class="mono">• HJ(5, 6) ≥ 107,236        (h=2, q=83 × HJ(5,3) ≥ 1,292)</text>
   <text x="510" y="182" class="mono">• HJ(6, 4) ≥ 253,512        (h=2, q=503 × HJ(6,2) ≥ 504)</text>
   <text x="510" y="204" class="mono">• HJ(6, 5) ≥ 1,267,560      (h=5, q=5 × 253,512)</text>
-  <text x="510" y="226" class="mono">• HJ(6, 6) ≥ 3,295,656      (h=3, q=13 block × 253,512)</text>
+  <text x="510" y="226" class="mono">• HJ(6, 6) ≥ 4,030,036      (h=2, q=503 × HJ(6,3) ≥ 8,012)</text>
   <text x="510" y="248" class="mono">• HJ(7, 4) ≥ 1,853,682      (h=2, q=1,361 × 1,362)</text>
   <text x="510" y="270" class="mono">• HJ(7, 5) ≥ 12,975,774     (h=7, q=7 × 1,853,682)</text>
   <text x="510" y="292" class="mono">• HJ(7, 6) ≥ 68,586,234     (h=3, q=37 block × 1,853,682)</text>

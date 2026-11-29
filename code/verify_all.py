@@ -22,9 +22,9 @@ in the unified repository:
      and direct palette checks up to mp <= 1600).
   6. All 19 Higher Power-Residue Polychromatic Blocks (h = 3, 4, 5), Simplex Quotient Projection
      Lemma, and all 32 Decoupled Simplex Blow-Up records + full `blowup_chain.json` verification.
-  7. All 36 baseline Generalized Rabung algebraic certificates (arXiv:2611.22205 and the
-     lower-bounds preprint; translates checked for p <= 100,000, all 17,829,798 by
-     code/review/verify_rabung.py).
+  7. All 46 Generalized Rabung algebraic certificates (arXiv:2611.22205, the lower-bounds
+     preprint, and 10 contributed records by Alexander LaVerdi; translates checked for
+     p <= 100,000, all 61,445,656 by code/review/verify_rabung.py).
   8. All 13 Simplex and One-Weight SAT lower-bound witnesses.
   9. All 5 Van der Waerden certificates (W(3;8)>522, W(3;11)>1193, W(3;17)>3620).
  10. Sharpened Weil Greedy Recursion primes (t = 8..20) & corrected Fourier-L1 Optimality
@@ -586,7 +586,7 @@ def verify_polychromatic_and_blowups() -> tuple[int, int]:
 
 
 def verify_baseline_rabung() -> int:
-    print("\n=== [7/12] Verifying All 36 Baseline Generalized Rabung Certificates ===")
+    print("\n=== [7/12] Verifying All 46 Generalized Rabung Certificates ===")
     alg_doc = json.loads((CERT_DIR / "algebraic" / "algebraic.json").read_text(encoding="utf-8"))
     for rec in alg_doc["records"]:
         t, r, p, g, S = rec["t"], rec["r"], rec["p"], rec["g"], rec["S"]
@@ -597,8 +597,8 @@ def verify_baseline_rabung() -> int:
             chi = power_character(p, r, g)
             for y in range(p):
                 assert len({chi[(y + s) % p] for s in S if (y + s) % p != 0}) >= 2
-    print(f"  [OK] {len(alg_doc['records'])} baseline generalized Rabung certificates verified "
-          "(every translate for p <= 100,000; code/review/verify_rabung.py checks all 17,829,798)")
+    print(f"  [OK] {len(alg_doc['records'])} generalized Rabung certificates verified "
+          "(every translate for p <= 100,000; code/review/verify_rabung.py checks all 61,445,656)")
     return len(alg_doc["records"])
 
 

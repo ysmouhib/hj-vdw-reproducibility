@@ -1,22 +1,22 @@
 {
   "description": "SHA-256 manifest of all certificate and CNF files in certificates/.",
   "file_count": 75,
-  "total_bytes": 52321207,
+  "total_bytes": 52339762,
   "files": [
     {
       "path": "algebraic.json",
-      "size_bytes": 17300,
-      "sha256": "db9355d3e8f980194e5472adafa3a7d640632036b27c477ea9326efd1699757a"
+      "size_bytes": 23757,
+      "sha256": "cedf342f61791b29665edb19a2da35ca97d180c5a8a0d746e4b1d9b237ec3bdb"
     },
     {
       "path": "algebraic/algebraic.json",
-      "size_bytes": 17300,
-      "sha256": "db9355d3e8f980194e5472adafa3a7d640632036b27c477ea9326efd1699757a"
+      "size_bytes": 23757,
+      "sha256": "cedf342f61791b29665edb19a2da35ca97d180c5a8a0d746e4b1d9b237ec3bdb"
     },
     {
       "path": "algebraic/blowup_chain.json",
-      "size_bytes": 47427,
-      "sha256": "985a93442b5e18bcebe0d0599179a4bf6fedca3e6e4a49386c11814fd5a19573"
+      "size_bytes": 53025,
+      "sha256": "d511a1900086af64f690ec199844f674d2d06b9d81075c61a62625e828bf46ae"
     },
     {
       "path": "algebraic/mfold_zipper_certificates.json",
@@ -25,8 +25,8 @@
     },
     {
       "path": "algebraic/polychromatic_blocks_and_blowups.json",
-      "size_bytes": 13599,
-      "sha256": "32fdf3502db1952fdc902861df3e75e3bea7ce0611ee74e6434762204dc94c3b"
+      "size_bytes": 13642,
+      "sha256": "cba84da20d6efaff162db669e76cd2e40cab56ec231c6d532c371dd2618a46ab"
     },
     {
       "path": "algebraic/recursion.txt",

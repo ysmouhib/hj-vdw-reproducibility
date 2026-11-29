@@ -16,6 +16,7 @@
 - N. Hindman and E. Tressler, *The first nontrivial Hales–Jewett number is four*, Ars Combinatoria 113 (2014), 385–390.
 - S. Kim, *Polychromatic blocks and explicit lower bounds for multicolour van der Waerden numbers* (2026): <https://arxiv.org/abs/2610.32000>.
 - A. V. Komkov, *New lower bounds for van der Waerden numbers*: <https://arxiv.org/abs/1701.05603>.
+- A. LaVerdi, *New records, November 2026 — Hales–Jewett lower-bound certificates* (2026): <https://github.com/alexanderlvdi/new-records-2026-11>.
 - D. Monroe, *New lower bounds for van der Waerden numbers using distributed computing*: <https://arxiv.org/abs/1603.03301>.
 - Y. Mouhib, *Lower bounds for the Hales–Jewett numbers via symmetric and one-weight colorings* (2026): <https://arxiv.org/abs/2606.22155>.
 - Y. Mouhib, *One-weight colorings, the symmetric class, and lower bounds for Hales–Jewett numbers* (2026): <https://arxiv.org/abs/2607.02226>.

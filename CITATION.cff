@@ -33,6 +33,7 @@ abstract: >-
   numbers, including HJ(4, 2) <= 150, HJ_sym(4, 2) <= 48, symmetric bracket curve HJ_sym^[40](4,2) <= 51,
   HJ_sym^[35](4,2) <= 52, HJ_sym^[30](4,2) <= 62, pure-kernel zero-float HJ(4, 2) <= 10,688
   and HJ_sym(4, 2) <= 1,266, HJ(3, 3) <= 571, kappa_sym(3, 3) <= 159 (exact rational SOS + RUP),
-  kappa_all(3, 3..5), subgroup m-fold cyclic zippers, 19 polychromatic blocks, decoupled simplex blow-ups,
+  kappa_all(3, 3..5), subgroup m-fold cyclic zippers, 19 polychromatic blocks, decoupled simplex blow-ups
+  (incorporating 10 larger-prime Rabung certificates contributed by Alexander LaVerdi),
   RUP-verified T_14^(4) C_4-flip and T_13^(4) V_4-flip equivariant proofs, D <= 13 one-weight census,
   and two-sided corner-free Number-On-Forehead communication certificates.

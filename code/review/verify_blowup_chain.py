@@ -19,10 +19,24 @@ import numpy as np
 HERE = Path(__file__).resolve().parent.parent.parent
 CERT = HERE / 'certificates'
 
-def is_prime(n): return n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
+def is_prime(n):
+    if n < 2: return False
+    if n % 2 == 0: return n == 2
+    d = 3
+    while d * d <= n:
+        if n % d == 0: return False
+        d += 2
+    return True
+def prime_factors(n):
+    fs, d = set(), 2
+    while d * d <= n:
+        while n % d == 0:
+            fs.add(d); n //= d
+        d += 1
+    if n > 1: fs.add(n)
+    return fs
 def primitive(g, p):
-    phi = p - 1; fs = {d for d in range(2, phi + 1) if phi % d == 0 and is_prime(d)}
-    return all(pow(g, phi // f, p) != 1 for f in fs)
+    return 1 < g < p and all(pow(g, (p - 1) // f, p) != 1 for f in prime_factors(p - 1))
 def primroot(p): return next(g for g in range(2, p) if primitive(g, p))
 def index_table(p, g):
     ind = np.zeros(p, dtype=np.int64); x = 1

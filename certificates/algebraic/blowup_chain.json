@@ -1696,6 +1696,222 @@
         218,
         224
       ]
+    },
+    "R10_29311": {
+      "kind": "two_colour_certificate",
+      "t": 10,
+      "h": 2,
+      "q": 29311,
+      "g": 3,
+      "S": [
+        1,
+        3679,
+        12257,
+        13135,
+        13185,
+        15587,
+        19137,
+        19683,
+        22670,
+        27221
+      ],
+      "author": "Alexander LaVerdi"
+    },
+    "R11_63611": {
+      "kind": "two_colour_certificate",
+      "t": 11,
+      "h": 2,
+      "q": 63611,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        3971,
+        26807,
+        27304,
+        30162,
+        31040,
+        35242,
+        51107,
+        54632,
+        57789
+      ],
+      "author": "Alexander LaVerdi"
+    },
+    "R12_99991": {
+      "kind": "two_colour_certificate",
+      "t": 12,
+      "h": 2,
+      "q": 99991,
+      "g": 6,
+      "S": [
+        1,
+        1785,
+        23559,
+        23560,
+        41611,
+        43396,
+        56595,
+        58380,
+        76431,
+        76432,
+        98206,
+        99990
+      ],
+      "author": "Alexander LaVerdi"
+    },
+    "R13_340687": {
+      "kind": "two_colour_certificate",
+      "t": 13,
+      "h": 2,
+      "q": 340687,
+      "g": 3,
+      "S": [
+        0,
+        1,
+        26695,
+        31825,
+        31826,
+        78308,
+        105003,
+        235684,
+        262379,
+        308861,
+        308862,
+        313992,
+        340686
+      ],
+      "author": "Alexander LaVerdi"
+    },
+    "R14_448169": {
+      "kind": "two_colour_certificate",
+      "t": 14,
+      "h": 2,
+      "q": 448169,
+      "g": 3,
+      "S": [
+        1,
+        22970,
+        47495,
+        94157,
+        116804,
+        125987,
+        156433,
+        187796,
+        248246,
+        292596,
+        295137,
+        309660,
+        370865,
+        420867
+      ],
+      "author": "Alexander LaVerdi"
+    },
+    "R15_1560539": {
+      "kind": "two_colour_certificate",
+      "t": 15,
+      "h": 2,
+      "q": 1560539,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        92505,
+        251941,
+        655386,
+        712779,
+        785488,
+        789153,
+        904195,
+        990892,
+        1085217,
+        1093714,
+        1102319,
+        1149122,
+        1311061
+      ],
+      "author": "Alexander LaVerdi"
+    },
+    "R16_5652649": {
+      "kind": "two_colour_certificate",
+      "t": 16,
+      "h": 2,
+      "q": 5652649,
+      "g": 11,
+      "S": [
+        1,
+        81443,
+        367464,
+        420337,
+        1063947,
+        1311855,
+        1656224,
+        2370703,
+        3281946,
+        3996425,
+        4340794,
+        4588702,
+        5232312,
+        5285185,
+        5571206,
+        5652648
+      ],
+      "author": "Alexander LaVerdi"
+    },
+    "R17_11766217": {
+      "kind": "two_colour_certificate",
+      "t": 17,
+      "h": 2,
+      "q": 11766217,
+      "g": 5,
+      "S": [
+        0,
+        1,
+        604340,
+        1875367,
+        1972689,
+        3240130,
+        5017557,
+        5432400,
+        5435157,
+        6331060,
+        6333817,
+        6748660,
+        8526087,
+        9793528,
+        9890850,
+        11161877,
+        11766216
+      ],
+      "author": "Alexander LaVerdi"
+    },
+    "R18_23646673": {
+      "kind": "two_colour_certificate",
+      "t": 18,
+      "h": 2,
+      "q": 23646673,
+      "g": 5,
+      "S": [
+        1,
+        858543,
+        1057261,
+        2840945,
+        5265387,
+        6167266,
+        8872649,
+        11339099,
+        11450187,
+        12214020,
+        15138754,
+        15437275,
+        16502149,
+        19341010,
+        19947185,
+        20516972,
+        22589411,
+        23281943
+      ],
+      "author": "Alexander LaVerdi"
     }
   },
   "cells": [
@@ -1918,16 +2134,14 @@
     {
       "t": 6,
       "r": 3,
-      "HJ": 6552,
-      "kappa_ow": 6538,
+      "HJ": 8012,
+      "kappa_ow": 8010,
       "previous": 6200,
       "previous_source": "v1 certificate",
       "step": {
-        "type": "block",
-        "block": "C6_13",
-        "q": 13,
-        "h": 3,
-        "s": 2
+        "type": "base",
+        "source": "R p=8011",
+        "author": "Alexander LaVerdi"
       }
     },
     {
@@ -1963,8 +2177,8 @@
     {
       "t": 6,
       "r": 6,
-      "HJ": 3295656,
-      "kappa_ow": 3289116,
+      "HJ": 4030036,
+      "kappa_ow": 4029532,
       "previous": 311110,
       "previous_source": "transfer of W(6,6)>1555549 [Wikipedia table]",
       "step": {
@@ -1973,7 +2187,8 @@
         "q": 503,
         "h": 2,
         "s": 3
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 7,
@@ -2194,20 +2409,21 @@
     {
       "t": 10,
       "r": 2,
-      "HJ": 18434,
-      "kappa_ow": 18432,
+      "HJ": 29312,
+      "kappa_ow": 29310,
       "previous": 15662,
       "previous_source": "v1 certificate",
       "step": {
         "type": "base",
-        "source": "R p=18433"
+        "source": "R p=29311",
+        "author": "Alexander LaVerdi"
       }
     },
     {
       "t": 10,
       "r": 3,
-      "HJ": 9198566,
-      "kappa_ow": 9198066,
+      "HJ": 14626688,
+      "kappa_ow": 14626188,
       "previous": 1115220,
       "previous_source": "transfer of W(3,10)>10036978 [Kim Table 1]",
       "step": {
@@ -2216,13 +2432,14 @@
         "q": 499,
         "h": 3,
         "s": 2
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 10,
       "r": 4,
-      "HJ": 561112526,
-      "kappa_ow": 561082086,
+      "HJ": 892227968,
+      "kappa_ow": 892197528,
       "previous": 132182287,
       "previous_source": "transfer of W(4,10)>1189640578 [Wikipedia table]",
       "step": {
@@ -2231,13 +2448,14 @@
         "q": 61,
         "h": 4,
         "s": 3
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 10,
       "r": 5,
-      "HJ": 6172237786,
-      "kappa_ow": 6171902956,
+      "HJ": 9814507648,
+      "kappa_ow": 9814172818,
       "previous": 925276006,
       "previous_source": "transfer of W(5,10)>8327484046 [Wikipedia table]",
       "step": {
@@ -2246,13 +2464,14 @@
         "q": 11,
         "h": 5,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 10,
       "r": 6,
-      "HJ": 279995150474,
-      "kappa_ow": 279979961412,
+      "HJ": 445221756032,
+      "kappa_ow": 445206566970,
       "previous": 12821681786,
       "previous_source": "transfer of W(6,10)>115395136066 [Kim Table 3]",
       "step": {
@@ -2261,25 +2480,27 @@
         "q": 499,
         "h": 3,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 11,
       "r": 2,
-      "HJ": 36872,
-      "kappa_ow": 36870,
+      "HJ": 63612,
+      "kappa_ow": 63610,
       "previous": 32174,
       "previous_source": "v1 certificate",
       "step": {
         "type": "base",
-        "source": "R p=36871"
+        "source": "R p=63611",
+        "author": "Alexander LaVerdi"
       }
     },
     {
       "t": 11,
       "r": 3,
-      "HJ": 40079864,
-      "kappa_ow": 40078776,
+      "HJ": 69146244,
+      "kappa_ow": 69145156,
       "previous": 21081387,
       "previous_source": "transfer of W(3,11)>210813867 [Kim Table 1]",
       "step": {
@@ -2288,13 +2509,14 @@
         "q": 1087,
         "h": 3,
         "s": 2
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 11,
       "r": 4,
-      "HJ": 3567107896,
-      "kappa_ow": 3567011152,
+      "HJ": 6154015716,
+      "kappa_ow": 6153918972,
       "previous": 1285964589,
       "previous_source": "transfer of W(4,11)>12859645887 [Kim Table 2]",
       "step": {
@@ -2303,13 +2525,14 @@
         "q": 89,
         "h": 4,
         "s": 3
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 11,
       "r": 5,
-      "HJ": 43566812168,
-      "kappa_ow": 43565630598,
+      "HJ": 75161967228,
+      "kappa_ow": 75160785658,
       "previous": 22915467343,
       "previous_source": "transfer of W(5,11)>229154673429 [Kim Table 3]",
       "step": {
@@ -2318,13 +2541,14 @@
         "q": 1087,
         "h": 3,
         "s": 3
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 11,
       "r": 6,
-      "HJ": 3877446282952,
-      "kappa_ow": 3877341123310,
+      "HJ": 6689415083292,
+      "kappa_ow": 6689309923650,
       "previous": 1397843507917,
       "previous_source": "transfer of W(6,11)>13978435079169 [Kim Table 3]",
       "step": {
@@ -2333,25 +2557,27 @@
         "q": 1087,
         "h": 3,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 12,
       "r": 2,
-      "HJ": 93188,
-      "kappa_ow": 93186,
+      "HJ": 99992,
+      "kappa_ow": 99990,
       "previous": 58067,
       "previous_source": "transfer of W(2,12)>638727 [Monroe/Pouly via Kim]",
       "step": {
         "type": "base",
-        "source": "R p=93187"
+        "source": "R p=99991",
+        "author": "Alexander LaVerdi"
       }
     },
     {
       "t": 12,
       "r": 3,
-      "HJ": 101295356,
-      "kappa_ow": 101294268,
+      "HJ": 108691304,
+      "kappa_ow": 108690216,
       "previous": 63117841,
       "previous_source": "transfer of W(3,12)>694296249 [Kim Table 1]",
       "step": {
@@ -2360,13 +2586,14 @@
         "q": 1087,
         "h": 3,
         "s": 2
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 12,
       "r": 4,
-      "HJ": 11446375228,
-      "kappa_ow": 11446252396,
+      "HJ": 12282117352,
+      "kappa_ow": 12281994520,
       "previous": 3850188290,
       "previous_source": "transfer of W(4,12)>42352071189 [Kim Table 2]",
       "step": {
@@ -2375,13 +2602,14 @@
         "q": 113,
         "h": 4,
         "s": 3
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 12,
       "r": 5,
-      "HJ": 195601332436,
-      "kappa_ow": 195599233438,
+      "HJ": 209882908024,
+      "kappa_ow": 209880809026,
       "previous": 121880550620,
       "previous_source": "transfer of W(5,12)>1340686056819 [Kim Table 3]",
       "step": {
@@ -2389,13 +2617,14 @@
         "block": "A12_1931",
         "q": 1931,
         "s": 3
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 12,
       "r": 6,
-      "HJ": 12442209872836,
-      "kappa_ow": 12442076355538,
+      "HJ": 13350661561624,
+      "kappa_ow": 13350528044326,
       "previous": 4185154671132,
       "previous_source": "transfer of W(6,12)>46036701382443 [Kim Table 3]",
       "step": {
@@ -2404,25 +2633,27 @@
         "q": 1087,
         "h": 3,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 13,
       "r": 2,
-      "HJ": 189188,
-      "kappa_ow": 189186,
+      "HJ": 340688,
+      "kappa_ow": 340686,
       "previous": 136860,
       "previous_source": "transfer of W(2,13)>1642309 [Monroe/Pouly via Kim]",
       "step": {
         "type": "base",
-        "source": "R p=189187"
+        "source": "R p=340687",
+        "author": "Alexander LaVerdi"
       }
     },
     {
       "t": 13,
       "r": 3,
-      "HJ": 296457596,
-      "kappa_ow": 296456028,
+      "HJ": 533858096,
+      "kappa_ow": 533856528,
       "previous": 214458184,
       "previous_source": "transfer of W(3,13)>2573498203 [Kim Table 1]",
       "step": {
@@ -2431,28 +2662,30 @@
         "q": 1567,
         "h": 3,
         "s": 2
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 13,
       "r": 4,
-      "HJ": 40614690652,
-      "kappa_ow": 40614475972,
+      "HJ": 116067972656,
+      "kappa_ow": 116067631968,
       "previous": 18730397286,
       "previous_source": "transfer of W(4,13)>224764767431 [Xu product (Kim: tie)]",
       "step": {
         "type": "block",
-        "block": "Q13_137",
-        "q": 137,
-        "h": 4,
-        "s": 3
-      }
+        "block": "R13_340687",
+        "q": 340687,
+        "h": 2,
+        "s": 2
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 13,
       "r": 5,
-      "HJ": 2883643036292,
-      "kappa_ow": 2883627794082,
+      "HJ": 8240826058576,
+      "kappa_ow": 8240801869798,
       "previous": 613564863232,
       "previous_source": "transfer of W(5,13)>7362778358783 [Kim Table 3]",
       "step": {
@@ -2461,13 +2694,14 @@
         "q": 71,
         "h": 5,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 13,
       "r": 6,
-      "HJ": 63643220251684,
-      "kappa_ow": 63642883849690,
+      "HJ": 181878513151952,
+      "kappa_ow": 181877979295422,
       "previous": 29350532547032,
       "previous_source": "transfer of W(6,13)>352206390564377 [Kim Table 3]",
       "step": {
@@ -2476,25 +2710,27 @@
         "q": 1567,
         "h": 3,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 14,
       "r": 2,
-      "HJ": 447944,
-      "kappa_ow": 447942,
+      "HJ": 448170,
+      "kappa_ow": 448168,
       "previous": 239874,
       "previous_source": "transfer of W(2,14)>3118350 [Monroe/Pouly via Kim]",
       "step": {
         "type": "base",
-        "source": "R p=447943"
+        "source": "R p=448169",
+        "author": "Alexander LaVerdi"
       }
     },
     {
       "t": 14,
       "r": 3,
-      "HJ": 1142705144,
-      "kappa_ow": 1142702592,
+      "HJ": 1143281670,
+      "kappa_ow": 1143279118,
       "previous": 611916220,
       "previous_source": "transfer of W(3,14)>7954910850 [Kim Table 1]",
       "step": {
@@ -2503,13 +2739,14 @@
         "q": 2551,
         "h": 3,
         "s": 2
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 14,
       "r": 4,
-      "HJ": 293675222008,
-      "kappa_ow": 293674566400,
+      "HJ": 293823389190,
+      "kappa_ow": 293822733582,
       "previous": 140128814204,
       "previous_source": "transfer of W(4,14)>1821674584650 [Kim Table 2]",
       "step": {
@@ -2518,13 +2755,14 @@
         "q": 257,
         "h": 4,
         "s": 3
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 14,
       "r": 5,
-      "HJ": 20850940762568,
-      "kappa_ow": 20850894214470,
+      "HJ": 20861460632490,
+      "kappa_ow": 20861414084392,
       "previous": 3751658340104,
       "previous_source": "transfer of W(5,14)>48771558421350 [Kim Table 3]",
       "step": {
@@ -2533,13 +2771,14 @@
         "q": 71,
         "h": 5,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 14,
       "r": 6,
-      "HJ": 749165491342408,
-      "kappa_ow": 749163818888950,
+      "HJ": 749543465823690,
+      "kappa_ow": 749541793370232,
       "previous": 357468605034012,
       "previous_source": "transfer of W(6,14)>4647091865442150 [Kim Table 3]",
       "step": {
@@ -2548,25 +2787,27 @@
         "q": 2551,
         "h": 3,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 15,
       "r": 2,
-      "HJ": 914778,
-      "kappa_ow": 914776,
+      "HJ": 1560540,
+      "kappa_ow": 1560538,
       "previous": 608790,
       "previous_source": "transfer of W(2,15)>8523047 [Monroe/Pouly via Kim]",
       "step": {
         "type": "base",
-        "source": "R p=914777"
+        "source": "R p=1560539",
+        "author": "Alexander LaVerdi"
       }
     },
     {
       "t": 15,
       "r": 3,
-      "HJ": 3842982378,
-      "kappa_ow": 3842978176,
+      "HJ": 6555828540,
+      "kappa_ow": 6555824338,
       "previous": 2557522890,
       "previous_source": "transfer of W(3,15)>35805320447 [Kim Table 1]",
       "step": {
@@ -2575,28 +2816,30 @@
         "q": 4201,
         "h": 3,
         "s": 2
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 15,
       "r": 4,
-      "HJ": 1202853484314,
-      "kappa_ow": 1202852169400,
+      "HJ": 2435283531060,
+      "kappa_ow": 2435281970520,
       "previous": 585672741598,
       "previous_source": "transfer of W(4,15)>8199418382363 [Kim Table 2]",
       "step": {
         "type": "block",
-        "block": "Q15_313",
-        "q": 313,
-        "h": 4,
-        "s": 3
-      }
+        "block": "R15_1560539",
+        "q": 1560539,
+        "h": 2,
+        "s": 2
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 15,
       "r": 5,
-      "HJ": 85402597386294,
-      "kappa_ow": 85402504027470,
+      "HJ": 172905130705260,
+      "kappa_ow": 172905019906990,
       "previous": 25040706606899,
       "previous_source": "transfer of W(5,15)>350569892496577 [Kim Table 3]",
       "step": {
@@ -2605,13 +2848,14 @@
         "q": 71,
         "h": 5,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 15,
       "r": 6,
-      "HJ": 5053187487603114,
-      "kappa_ow": 5053181963653600,
+      "HJ": 10230626113983060,
+      "kappa_ow": 10230619558158720,
       "previous": 2460411187450498,
       "previous_source": "transfer of W(6,15)>34445756624306963 [Kim Table 3]",
       "step": {
@@ -2620,25 +2864,27 @@
         "q": 4201,
         "h": 3,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 16,
       "r": 2,
-      "HJ": 2079072,
-      "kappa_ow": 2079070,
+      "HJ": 5652650,
+      "kappa_ow": 5652648,
       "previous": 1091340,
       "previous_source": "transfer of W(2,16)>16370086 [Monroe/Pouly via Kim]",
       "step": {
         "type": "base",
-        "source": "R p=2079071"
+        "source": "R p=5652649",
+        "author": "Alexander LaVerdi"
       }
     },
     {
       "t": 16,
       "r": 3,
-      "HJ": 14447471328,
-      "kappa_ow": 14447464378,
+      "HJ": 39280264850,
+      "kappa_ow": 39280257900,
       "previous": 7583715175,
       "previous_source": "transfer of W(3,16)>113755727614 [Kim Table 1]",
       "step": {
@@ -2647,13 +2893,14 @@
         "q": 6949,
         "h": 3,
         "s": 2
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 16,
       "r": 4,
-      "HJ": 18796160197728,
-      "kappa_ow": 18796151157078,
+      "HJ": 51103624569850,
+      "kappa_ow": 51103615529200,
       "previous": 9866413441721,
       "previous_source": "transfer of W(4,16)>147996201625814 [Kim Table 2]",
       "step": {
@@ -2662,13 +2909,14 @@
         "q": 1301,
         "h": 4,
         "s": 3
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 16,
       "r": 5,
-      "HJ": 2462296985902368,
-      "kappa_ow": 2462295801577348,
+      "HJ": 6694574818650350,
+      "kappa_ow": 6694573634325330,
       "previous": 601851219944977,
       "previous_source": "transfer of W(5,16)>9027768299174654 [Kim Table 3]",
       "step": {
@@ -2677,13 +2925,14 @@
         "q": 131,
         "h": 5,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 16,
       "r": 6,
-      "HJ": 130614517214011872,
-      "kappa_ow": 130614454390541970,
+      "HJ": 355119087135887650,
+      "kappa_ow": 355119024312417748,
       "previous": 68561707006518766,
       "previous_source": "transfer of W(6,16)>1028425605097781486 [Kim Table 3]",
       "step": {
@@ -2692,25 +2941,27 @@
         "q": 6949,
         "h": 3,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 17,
       "r": 2,
-      "HJ": 4363244,
-      "kappa_ow": 4363242,
+      "HJ": 11766218,
+      "kappa_ow": 11766216,
       "previous": 2899862,
       "previous_source": "transfer of W(2,17)>46397777 [Monroe/Pouly via Kim]",
       "step": {
         "type": "base",
-        "source": "R p=4363243"
+        "source": "R p=11766217",
+        "author": "Alexander LaVerdi"
       }
     },
     {
       "t": 17,
       "r": 3,
-      "HJ": 30320182556,
-      "kappa_ow": 30320175606,
+      "HJ": 81763448882,
+      "kappa_ow": 81763441932,
       "previous": 20151134524,
       "previous_source": "transfer of W(3,17)>322418152373 [Kim Table 1]",
       "step": {
@@ -2719,28 +2970,30 @@
         "q": 6949,
         "h": 3,
         "s": 2
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 17,
       "r": 4,
-      "HJ": 39446557505356,
-      "kappa_ow": 39446548464706,
+      "HJ": 138443874257306,
+      "kappa_ow": 138443862491088,
       "previous": 26216626014830,
       "previous_source": "transfer of W(4,17)>419466016237273 [Kim Table 2]",
       "step": {
         "type": "block",
-        "block": "K16_h4_1301",
-        "q": 1301,
-        "h": 4,
-        "s": 3
-      }
+        "block": "R17_11766217",
+        "q": 11766217,
+        "h": 2,
+        "s": 2
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 17,
       "r": 5,
-      "HJ": 5956430183308756,
-      "kappa_ow": 5956428818170756,
+      "HJ": 20905025012853206,
+      "kappa_ow": 20905023236154438,
       "previous": 1599214186904604,
       "previous_source": "transfer of W(5,17)>25587426990473653 [Kim Table 3]",
       "step": {
@@ -2749,13 +3002,14 @@
         "q": 151,
         "h": 5,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 17,
       "r": 6,
-      "HJ": 274114128104718844,
-      "kappa_ow": 274114065281248942,
+      "HJ": 962046482214019394,
+      "kappa_ow": 962046400450577460,
       "previous": 182179334177050630,
       "previous_source": "transfer of W(6,17)>2914869346832810077 [Kim Table 3]",
       "step": {
@@ -2764,25 +3018,27 @@
         "q": 6949,
         "h": 3,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 18,
       "r": 2,
-      "HJ": 8525262,
-      "kappa_ow": 8525260,
+      "HJ": 23646674,
+      "kappa_ow": 23646672,
       "previous": 5357604,
       "previous_source": "transfer of W(2,18)>91079252 [Monroe/Pouly via Kim]",
       "step": {
         "type": "base",
-        "source": "R p=8525261"
+        "source": "R p=23646673",
+        "author": "Alexander LaVerdi"
       }
     },
     {
       "t": 18,
       "r": 3,
-      "HJ": 151672936242,
-      "kappa_ow": 151672918450,
+      "HJ": 420697977134,
+      "kappa_ow": 420697959342,
       "previous": 95317116020,
       "previous_source": "transfer of W(3,18)>1620390972332 [Kim Table 1]",
       "step": {
@@ -2791,28 +3047,30 @@
         "q": 17791,
         "h": 3,
         "s": 2
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 18,
       "r": 4,
-      "HJ": 197326490050842,
-      "kappa_ow": 197326466904750,
+      "HJ": 559165167615602,
+      "kappa_ow": 559165143968928,
       "previous": 124007567941408,
       "previous_source": "transfer of W(4,18)>2108128655003932 [Kim Table 2]",
       "step": {
         "type": "block",
-        "block": "K16_h4_1301",
-        "q": 1301,
-        "h": 4,
-        "s": 3
-      }
+        "block": "R18_23646673",
+        "q": 23646673,
+        "h": 2,
+        "s": 2
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 18,
       "r": 5,
-      "HJ": 47555684102252922,
-      "kappa_ow": 47555678524044990,
+      "HJ": 134758805395360082,
+      "kappa_ow": 134758799696511888,
       "previous": 26165596835637039,
       "previous_source": "transfer of W(5,18)>444815146205829652 [Kim Table 3]",
       "step": {
@@ -2821,13 +3079,14 @@
         "q": 241,
         "h": 5,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     },
     {
       "t": 18,
       "r": 6,
-      "HJ": 3510635584494530022,
-      "kappa_ow": 3510635172702425040,
+      "HJ": 9948107497049175182,
+      "kappa_ow": 9948107076351215838,
       "previous": 2206218641245585542,
       "previous_source": "transfer of W(6,18)>37505716901174954212 [Kim Table 3]",
       "step": {
@@ -2836,7 +3095,8 @@
         "q": 17791,
         "h": 3,
         "s": 4
-      }
+      },
+      "base_credit": "Alexander LaVerdi"
     }
   ]
 }

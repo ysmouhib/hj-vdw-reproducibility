@@ -39,9 +39,9 @@
   <text x="514" y="166" class="mono">• HJ(4, 6) ≥ 3,838 (m=3, p=1,279; prev. 3,548)</text>
   <text x="514" y="192" class="mono">• (5, 5): 15,512 &amp; 11,906, below the known 24,686</text>
   <text x="514" y="218" class="mono">• HJ_ow(5, 6) ≥ 39,015 (m=2), superseded by 107,236</text>
-  <text x="514" y="246" class="body" fill="#9bb0c9">m = 1 (Rabung) certificates, algebraic.json:</text>
-  <text x="514" y="270" class="mono">• HJ(4, 3) ≥ 164, …, HJ(18, 2) ≥ 8,525,262</text>
-  <text x="514" y="296" class="body" fill="#9bb0c9">(19 from arXiv:2611.22205; 14 new, e.g. all t ≥ 12)</text>
+  <text x="514" y="246" class="body" fill="#9bb0c9">m = 1 (Rabung) certificates, algebraic.json (46 records):</text>
+  <text x="514" y="270" class="mono">• HJ(4, 3) ≥ 164, …, HJ(18, 2) ≥ 23,646,674</text>
+  <text x="514" y="296" class="body" fill="#9bb0c9">(incl. 10 new primes by A. LaVerdi for (6,3) &amp; t=10..18)</text>
   <text x="514" y="332" class="subtitle">(Z), gcd &amp; (G) checked in Python &amp; Lean Tier 2; f, Ψ in C.</text>
 
 </svg>

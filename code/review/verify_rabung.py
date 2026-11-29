@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check every translate of the 36 generalised Rabung certificates (certificates/algebraic.json).
+"""Check every translate of the 46 generalised Rabung certificates (certificates/algebraic.json).
 
 For each record (t, r, p, g, S): p prime, r | p-1, g a primitive root mod p, S a set of t distinct
 residues of both parities, and for EVERY y in F_p the colours chi(y + s) (s in S, y + s != 0, chi the
@@ -7,14 +7,16 @@ r-th power-residue character ind_g mod r) take at least two values.  Then the pe
 (chi on residues prime to p, 0 at x = 0 and 1 at x = p) gives HJ(t, r) >= p + 1 and
 kappa_ow(t, r) >= p - 1.  The SHA-256 of that palette is compared with the stored palette_sha256.
 
+Includes the 36 certificates from arXiv:2611.22205 and the lower-bounds preprint together with the 10
+improved certificates contributed by Alexander LaVerdi ((6, 3) and (10..18, 2)).
 code/verify_all.py and src/verify_all.py run the translate check only for p <= 100,000; this script
-checks all 17,829,798 translates, including the eight records with p > 100,000
-(t = 13..18 with two colours, and (9, 3), (10, 3)).  Standard library only; a few seconds, 30 MB."""
+checks all 61,445,656 translates across all 46 records (including the 14 records with p > 100,000).
+Standard library only; ~25 seconds, < 50 MB."""
 import hashlib, json, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-EXPECTED_RECORDS, EXPECTED_TRANSLATES = 36, 17_829_798
+EXPECTED_RECORDS, EXPECTED_TRANSLATES = 46, 61_445_656
 
 def is_prime(n):
     if n < 2:
