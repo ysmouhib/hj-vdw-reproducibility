@@ -4,14 +4,17 @@ solve_kappa_sym33_rainbow.py --
   Rainbow-Forcing 1D Fourier + 2nd-Order Lipschitz Cutting-Plane LP Solver for kappa_sym(3, 3).
 
   Supports:
+    - Gadget `T11_scales1to8_276_ge7`: T_11^(3) restricted to scales 1..8 (276 corners,
+      min_rainbows = 7, bonus = 7 / 552) -> certifies `kappa_sym(3, 3) <= 159` (`K = 160`).
+    - Gadget `T10_scales1to8_216_ge5`: T_10^(3) restricted to scales 1..8 (216 corners,
+      min_rainbows = 5, bonus = 5 / 432) -> certifies `kappa_sym(3, 3) <= 175` (`K = 176`).
     - Gadget `T10_scales1to9_219_ge5`: T_10^(3) restricted to scales 1..9 (219 corners,
       min_rainbows = 5, bonus = 5 / 438) -> certifies `kappa_sym(3, 3) <= 190` (`K = 191`).
     - Gadget `T9_all165_ge3`: full T_9^(3) (165 corners, min_rainbows = 3, bonus = 3 / 330 = 1/110)
       -> certifies `kappa_sym(3, 3) <= 260` (`K = 261`).
 
-  Reproduces `certificates/hj3r_upper/CERT_kappa_sym_3_3_T10s19_ge5_le_190.json` and
-  `CERT_kappa_sym_3_3_T9ge3_le_260.json`, audited independently (including all 62 SAT cases)
-  by `code/independent_audit_kappa_sym33.py`.
+  Reproduces `certificates/hj3r_upper/CERT_kappa_sym_3_3_T11s18_ge7_le_159.json` (and the
+  companion T_10 / T_9 certificates), audited independently by `code/independent_audit_kappa_sym33.py`.
 """
 from __future__ import annotations
 
@@ -25,8 +28,16 @@ from scipy.optimize import linprog
 from scipy.sparse import csc_matrix
 
 
-def solve_rainbow_kappa_lp(K: int, gadget: str = "T10_scales1to9_219_ge5"):
-    if gadget == "T10_scales1to9_219_ge5":
+def solve_rainbow_kappa_lp(K: int, gadget: str = "T11_scales1to8_276_ge7"):
+    if gadget == "T11_scales1to8_276_ge7":
+        m_gad = 8
+        sc = {s: (13 - s) * (12 - s) // 2 for s in range(1, 9)}
+        min_rb = 7
+    elif gadget == "T10_scales1to8_216_ge5":
+        m_gad = 8
+        sc = {s: (12 - s) * (11 - s) // 2 for s in range(1, 9)}
+        min_rb = 5
+    elif gadget == "T10_scales1to9_219_ge5":
         m_gad = 9
         sc = {s: (12 - s) * (11 - s) // 2 for s in range(1, 10)}
         min_rb = 5
@@ -105,11 +116,11 @@ def solve_rainbow_kappa_lp(K: int, gadget: str = "T10_scales1to9_219_ge5"):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Rainbow-forcing 1D Fourier LP solver for kappa_sym(3, 3).")
-    ap.add_argument("--K", type=int, default=191, help="Bracket threshold K (certifies kappa_sym(3,3) <= K - 1).")
+    ap.add_argument("--K", type=int, default=160, help="Bracket threshold K (certifies kappa_sym(3,3) <= K - 1).")
     ap.add_argument(
         "--gadget",
-        choices=["T10_scales1to9_219_ge5", "T9_all165_ge3"],
-        default="T10_scales1to9_219_ge5",
+        choices=["T11_scales1to8_276_ge7", "T10_scales1to8_216_ge5", "T10_scales1to9_219_ge5", "T9_all165_ge3"],
+        default="T11_scales1to8_276_ge7",
     )
     ap.add_argument("--out", type=Path, default=None, help="Optional path to save certificate JSON.")
     args = ap.parse_args()

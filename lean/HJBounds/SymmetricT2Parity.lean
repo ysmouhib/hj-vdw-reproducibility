@@ -550,4 +550,129 @@ theorem c3_rot_outer_corner_rainbow (n : Nat)
   refine ⟨?_, ?_, ?_⟩ <;> intro heq <;> have hv := congrArg Fin.val heq <;> omega
 
 
+-- =============================================================================
+-- PARAMETERIZED SOS CHECKERS + K = 60 PURE-KERNEL CERTIFICATE (HJ_sym(4, 2) ≤ 1,266)
+-- =============================================================================
+
+/-- Soundness of integer floor & ceiling bounds used for exact rational division-free checks. -/
+theorem sym_floor_div_mul_le (a b : Int) (hb : 0 < b) : (a / b) * b ≤ a := by
+  have h1 := Int.mul_ediv_add_emod a b
+  have h2 := Int.emod_nonneg a (Int.ne_of_gt hb)
+  have hc : (a / b) * b = b * (a / b) := Int.mul_comm _ _
+  omega
+
+theorem sym_le_ceil_div_mul (a b : Int) (hb : 0 < b) : a ≤ ((a + b - 1) / b) * b := by
+  have h1 := Int.mul_ediv_add_emod (a + b - 1) b
+  have h2 := Int.emod_lt_of_pos (a + b - 1) hb
+  have hc : ((a + b - 1) / b) * b = b * ((a + b - 1) / b) := Int.mul_comm _ _
+  omega
+
+def pcNumGen (D : Nat) (cArr : Array Int) (k : Nat) : Int :=
+  (if k ≤ D then 4 * cArr.getD (k - 1) 0 else 0) +
+  (if k % 2 == 0 ∧ k / 2 ≤ D then cArr.getD (k / 2 - 1) 0 else 0)
+
+def tNumGen (K : Nat) (pArr : Array Int) (k : Nat) : Int :=
+  2 * isum (K + 1 - k) (fun j => pArr.getD j 0 * pArr.getD (j + k) 0)
+
+def symCheckCValid (D dc : Nat) (cArr : Array Int) : Bool :=
+  decide (cArr.size = D) &&
+  decide (isum D (fun i => cArr.getD i 0) = (dc : Int)) &&
+  (List.range D).all (fun i => decide (0 ≤ cArr.getD i 0))
+
+def symCheckA0Gap (K dp : Nat) (pArr : Array Int) : Bool :=
+  let a0 := isum (K + 1) (fun j => pArr.getD j 0 * pArr.getD j 0)
+  decide (15 * a0 < (dp : Int) * (dp : Int))
+
+def symCheckDominance (K D dp dc : Nat) (pArr cArr : Array Int) : Bool :=
+  decide (pArr.size = K + 1) &&
+  decide (cArr.size = D) &&
+  (List.range K).all (fun idx =>
+    let k := idx + 1
+    decide (5 * (dc : Int) * tNumGen K pArr k ≥ (dp : Int) * (dp : Int) * pcNumGen D cArr k))
+
+def symCheckUniformElem (K D dp dc n : Nat) (pArr cArr : Array Int) : Bool :=
+  let a0 := isum (K + 1) (fun j => pArr.getD j 0 * pArr.getD j 0)
+  let dp2 := (dp : Int) * (dp : Int)
+  let ts := (List.range K).map (fun idx => tNumGen K pArr (idx + 1))
+  let tsSum := ts.foldl (· + ·) 0
+  let Cn := binom3 n
+  let Cmin := binom3 (n - D)
+  let lhsNum := (ts.zip (List.range K)).foldl (fun (acc : Int) (tk, idx) =>
+    acc + tk * binom3 (n - (idx + 1))) 0
+  let lhsScaled := 15 * (dc : Int) * Cmin * (lhsNum - a0 * Cn)
+  let tvNum := (List.range D).foldl (fun (acc : Int) idx =>
+    let d := idx + 1
+    acc + cArr.getD idx 0 * (binom3 (n - d) - binom3 (n - 2 * d))) 0
+  let rhsScaled := 14 * Cn * Cmin * dp2 * (dc : Int)
+                 + 15 * Cn * Cmin * (dc : Int) * (tsSum - dp2)
+                 + 4 * Cn * dp2 * tvNum
+  decide (D ≤ n) && decide (lhsScaled > rhsScaled)
+
+def symCheckUniformExactScaled (K D dp dc n : Nat) (pArr cArr : Array Int) : Bool :=
+  let S : Int := 1000000000000
+  let a0 := isum (K + 1) (fun j => pArr.getD j 0 * pArr.getD j 0)
+  let dp2 := (dp : Int) * (dp : Int)
+  let ts := (List.range K).map (fun idx => tNumGen K pArr (idx + 1))
+  let tsSum := ts.foldl (· + ·) 0
+  let Cn := binom3 n
+  let lhsSum := (ts.zip (List.range K)).foldl (fun (acc : Int) (tk, idx) =>
+    acc + tk * ((S * binom3 (n - (idx + 1))) / Cn)) 0
+  let lhsScaled := 15 * (dc : Int) * (lhsSum - a0 * S)
+  let tvSum := (List.range D).foldl (fun (acc : Int) idx =>
+    let d := idx + 1
+    let c1 := binom3 (n - d)
+    let c2 := binom3 (n - 2 * d)
+    let c5 := binom3 (n - 5 * d)
+    let numd := if 3 * c1 ≤ 4 * c2 then c5 * (c1 - c2) else c1 - c2
+    let dend := if 3 * c1 ≤ 4 * c2 then c1 * c2 else c1
+    acc + cArr.getD idx 0 * ((S * numd + dend - 1) / dend)) 0
+  let rhsScaled := 14 * S * dp2 * (dc : Int)
+                 + 15 * S * (dc : Int) * (tsSum - dp2)
+                 + 4 * dp2 * tvSum
+  decide (5 * D ≤ n) && decide (lhsScaled > rhsScaled)
+
+def certP60 : Array Int := #[
+  112, 22, 80, 39, 138, 64, 133, 86, 185, 114, 185, 137, 231, 160, 226,
+  174, 257, 180, 239, 175, 244, 160, 216, 143, 203, 126, 176, 105, 147, 77,
+  128, 51, 91, 21, 85, 0, 49, -19, 57, -20, 32, -26, 50, -27, 26,
+  -31, 45, -30, 24, -30, 45, -26, 25, -22, 44, -16, 21, -8, 33, 2, 14
+]
+
+def certC30 : Array Int := #[
+  1436, 1307, 1405, 1298, 1339, 1172, 1246, 1097, 1131, 943,
+  1000, 848, 860, 671, 718, 564, 503, 409, 395, 328,
+  321, 201, 246, 144, 169, 67, 96, 51, 35, 0
+]
+
+set_option maxRecDepth 200000 in
+theorem cert_K60_c_valid : symCheckCValid 30 20000 certC30 = true := by
+  decide
+
+set_option maxRecDepth 200000 in
+theorem cert_K60_a0_strict_gap : symCheckA0Gap 60 5000 certP60 = true := by
+  decide
+
+set_option maxRecDepth 200000 in
+theorem cert_K60_dominance_all : symCheckDominance 60 30 5000 20000 certP60 certC30 = true := by
+  decide
+
+set_option maxRecDepth 200000 in
+/-- Pure-kernel elementary `Cmin` bound: `HJ_sym(4, 2) ≤ 1,297` (down 28× from 37,000!). -/
+theorem cert_K60_elementary_n1297 :
+    symCheckUniformElem 60 30 5000 20000 1297 certP60 certC30 = true := by
+  decide
+
+set_option maxRecDepth 200000 in
+/-- Pure-kernel exact piecewise bound: `HJ_sym(4, 2) ≤ 1,266`. -/
+theorem cert_K60_exact_n1266 :
+    symCheckUniformExactScaled 60 30 5000 20000 1266 certP60 certC30 = true := by
+  decide
+
+set_option maxRecDepth 200000 in
+/-- Pure-kernel exact piecewise bound for K = 20: `HJ_sym^[20](4, 2) ≤ 16,499` (matching exact Fraction JSON!). -/
+theorem cert_K20_exact_n16499 :
+    symCheckUniformExactScaled 20 10 2000 10000 16499 certP20 certC10 = true := by
+  decide
+
+
 end HJBounds.SymmetricT2Parity

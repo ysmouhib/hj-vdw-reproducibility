@@ -269,6 +269,50 @@ theorem cert_fejer_K90_n10950 :
     checkUniformSimplexBound 90 10950 den90 rows90 = true := by
   decide
 
+/-- Exact integer ceiling helper `ceil((S * num) / den)` and pure-kernel soundness lemma. -/
+def scaledDivCeil (S num den : Int) : Int :=
+  (S * num + den - 1) / den
+
+theorem scaledDivCeil_sound (S num den : Int) (hden : 0 < den) :
+    S * num ≤ scaledDivCeil S num den * den := by
+  unfold scaledDivCeil
+  have h1 := Int.mul_ediv_add_emod (S * num + den - 1) den
+  have h2 := Int.emod_lt_of_pos (S * num + den - 1) hden
+  have hc : ((S * num + den - 1) / den) * den = den * ((S * num + den - 1) / den) := Int.mul_comm _ _
+  omega
+
+/-- Scaled per-lag ceiling check replacing global `Cmin = binom3 (n - K)` with exact
+    per-lag `binom3 (n - k)` upper bounds over fixed integer scale `S = 10^9`. -/
+def checkUniformSimplexBoundScaled (K n : Nat) (den : Int)
+    (rows : List ((Nat × Nat × Nat × Nat) × Int)) : Bool :=
+  let S : Int := 1000000000
+  let Cn := binom3 n
+  let gapTerm := (K - 45 : Int) * (K + 1 : Int) * den * Cn * S
+  let lhsLoss : Int := 90 * den * S * ((List.range K).foldl (fun (acc : Int) (idx : Nat) =>
+    let k : Nat := idx + 1
+    acc + ((K + 1 - k : Nat) : Int) * (Cn - binom3 (n - k))) (0 : Int))
+  let tvLoss : Int := (K : Int) * (K + 1 : Int) * Cn * (rows.foldl (fun (acc : Int) r =>
+    let cA := binom3 (n - tupleSum r.1)
+    let subDiff := (subsetSums15 r.1).foldl (fun (s : Int) (k : Nat) =>
+      let Ck := binom3 (n - k)
+      s + scaledDivCeil S (Ck - cA) Ck) (0 : Int)
+    acc + r.2 * subDiff) (0 : Int))
+  decide (K ≤ n) && decide (gapTerm > lhsLoss + tvLoss)
+
+set_option maxRecDepth 200000 in
+/-- Tightened pure-kernel uniform Fejer K = 46 certificate: `HJ^[46](4, 2) ≤ 128,335`
+    (matching the exact Python `Fraction` optimum to the integer, down from 129,000). -/
+theorem cert_fejer_K46_n128335 :
+    checkUniformSimplexBoundScaled 46 128335 den46 rows46 = true := by
+  decide
+
+set_option maxRecDepth 200000 in
+/-- Tightened pure-kernel uniform Fejer K = 90 certificate: `HJ(4, 2) ≤ 10,688`
+    (matching the exact Python `Fraction` optimum to the integer, down from 10,950). -/
+theorem cert_fejer_K90_n10688 :
+    checkUniformSimplexBoundScaled 90 10688 den90 rows90 = true := by
+  decide
+
 /-- Sharp threshold check: `1/(2*K) < 1/90 ↔ K ≥ 46`. -/
 theorem fejer_threshold_46_sharp (K : Nat) (hK : 1 ≤ K) :
     (90 < 2 * K) ↔ 46 ≤ K := by

@@ -599,15 +599,16 @@ def optimize_finite_sdp_joint(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Finite-slice SDP + exact LP TV solver for HJ_sym(4, 2) <= 49.")
-    ap.add_argument("--n", type=int, default=49, help="Target dimension n (default: 49).")
+    ap = argparse.ArgumentParser(description="Finite-slice SDP + exact LP TV solver for HJ_sym(4, 2) <= 48.")
+    ap.add_argument("--n", type=int, default=48, help="Target dimension n (default: 48).")
     ap.add_argument("--K", type=int, default=None, help="Optional bracket scale cap K_R = K (default: n).")
+    ap.add_argument("--D", type=int, default=None, help="Optional dilation support D (default: 16 at n=48).")
     ap.add_argument("--out-dir", type=Path, default=Path("out_sym42_sdp"), help="Output directory.")
     args = ap.parse_args()
 
     n = args.n
     K_R = args.K if args.K is not None else n
-    D = min(K_R // 2, n // 2, max(10, int(round(0.40 * n))))
+    D = args.D if args.D is not None else (16 if (n == 48 and K_R == 48) else min(K_R // 2, n // 2, max(10, int(round(0.40 * n)))))
     f_prof = make_profile(n, c_r=0.30, sig_r=0.55, left_pow=0.0)
     t0 = time.perf_counter()
     mgn, st = optimize_finite_sdp_joint(n, f_prof, D=D, K_R=K_R, outer_rounds=4, cp_rounds=12, tv_weight=0.80)

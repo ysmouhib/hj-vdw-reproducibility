@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 solve_classic_dirichlet_sdp.py --
-  Dirichlet Product-Target + Pooling-Cap Fourier LP + Exact Per-Slice Diagonal SDP
-  + Nonparametric S_4-Orbit RL/TVMD Solver for Unrestricted Classic HJ(4, 2) <= 220.
+  Dirichlet Product-Target + Flat-Cap Bridge-Pooling Cutting-Plane LP + Exact Per-Slice
+  Diagonal SDP + Nonparametric S_4-Orbit RL/TVMD Solver for Unrestricted Classic HJ(4, 2) <= 150.
 
-  Reproduces `certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n220.json` (+ `_g.npz`),
+  Reproduces `certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150.json` (+ `_g.npz`),
   which is verified independently (sharing zero code with this solver) by
   `code/independent_audit_classic_hj42_sdp.py`.
 """
@@ -211,11 +211,11 @@ def build_tuples_and_tv_est(
     n: int,
     f_prof: np.ndarray,
     sig_proxy: float,
-    K_tup: int = 122,
-    K_R: int = 172,
-    max_single: int = 35,
-    tv_scale: float = 0.26,
-    wall_wt: float = 0.13,
+    K_tup: int = 81,
+    K_R: int = 126,
+    max_single: int = 24,
+    tv_scale: float = 0.075,
+    wall_wt: float = 0.048,
 ):
     S2 = np.convolve(f_prof, f_prof)[: n + 1]
     S3 = np.convolve(S2, f_prof)[: n + 1]
@@ -284,7 +284,7 @@ def build_tuples_and_tv_est(
     return tuples, tv_est, P_sp, S2
 
 
-def solve_poolcap_fourier_lp(
+def solve_poolcap_fourier_lp_safe(
     n: int,
     f_prof: np.ndarray,
     sig_proxy: float,
@@ -292,17 +292,19 @@ def solve_poolcap_fourier_lp(
     tv_est: np.ndarray,
     P_sp: csc_matrix,
     S2: np.ndarray,
-    K_R: int = 180,
-    c_damp: float = 0.10,
-    large_cap: float | None = None,
-    large_thresh: int = 25,
+    K_R: int = 126,
+    c_damp: float = 0.09,
+    large_cap: float = 0.00072,
+    large_thresh: int = 4,
 ):
-    """Dirichlet 1D Fourier cutting-plane LP with optional box cap `w_j <= large_cap` for `sum(a) >= large_thresh`."""
+    """CDF-quantile well-conditioned Fourier LP with flat box cap `w_j <= large_cap` for `sum(a) >= large_thresh`."""
     nt = len(tuples)
     Z_fin = {M: float(np.dot(S2[: M + 1], S2[M::-1])) for M in range(max(0, n - K_R), n + 1)}
     P0_all = S2 * S2[::-1] / Z_fin[n]
-    z_nodes = np.array([-3.0, -2.1, -1.4, -0.8, -0.3, 0.1, 0.45, 0.8, 1.1, 1.4, 1.7, 2.0, 2.3, 2.6, 3.0, 3.4, 3.8])
-    m_nodes = np.unique(np.clip(np.round(n / 2.0 + z_nodes * sig_proxy).astype(int), 20, n))
+    cdf = np.cumsum(P0_all)
+    qs = np.array([0.004, 0.015, 0.04, 0.08, 0.14, 0.22, 0.32, 0.43, 0.54, 0.65, 0.75, 0.84, 0.91, 0.96, 0.985, 0.996, 0.999])
+    m_nodes = np.unique(np.clip(np.searchsorted(cdf, qs), 16, n - 1))
+    m_nodes = np.array([m for m in m_nodes if P0_all[m] >= 1e-5], dtype=int)
     Q = len(m_nodes)
     edges = np.concatenate(([0], ((m_nodes[:-1] + m_nodes[1:]) // 2), [n + 1]))
     s_bins = np.array([float(np.sum(P0_all[edges[q] : edges[q + 1]])) for q in range(Q)])
@@ -312,11 +314,12 @@ def solve_poolcap_fourier_lp(
         m = int(m_nodes[q])
         z = (m - n / 2.0) / sig_proxy
         cd_q = c_damp * (1.0 + max(0.0, z - 1.4))
-        P0_m = max(P0_all[m], 1e-300)
+        P0_m = P0_all[m]
         s2_nm = S2[n - m]
         for k in range(1, min(K_R, m) + 1):
             num = (s2_nm / Z_fin[n - k]) * float(np.dot(f_prof[: m - k + 1], f_prof[m - k :: -1]))
-            syms[q, k - 1] = (num / P0_m) * math.exp(cd_q * (k * k) / (4.0 * sig_proxy * sig_proxy))
+            val = (num / P0_m) * math.exp(cd_q * (k * k) / (4.0 * sig_proxy * sig_proxy))
+            syms[q, k - 1] = min(val, 25.0)
 
     nv = nt + K_R + Q
     obj = np.zeros(nv)
@@ -324,13 +327,7 @@ def solve_poolcap_fourier_lp(
     obj[nt + K_R :] = 0.25 * s_bins
     A_eq = csc_matrix((np.ones(nt), (np.zeros(nt, dtype=int), np.arange(nt))), shape=(1, nv))
     A_link = hstack([P_sp, -eye(K_R, format="csc"), csc_matrix((K_R, Q))], format="csc")
-
-    if large_cap is not None:
-        bounds = [(0.0, large_cap if sum(tuples[j]) >= large_thresh else None) for j in range(nt)] + [
-            (0.0, None)
-        ] * (K_R + Q)
-    else:
-        bounds = (0.0, None)
+    bounds = [(0.0, large_cap if sum(tuples[j]) >= large_thresh else None) for j in range(nt)] + [(0.0, None)] * (K_R + Q)
 
     ks1 = np.arange(1, K_R + 1, dtype=np.float64)
     thetas_per_q = [list(np.linspace(0.0, math.pi, int(1.25 * K_R) + 16)) for _ in range(Q)]
@@ -406,7 +403,158 @@ def solve_poolcap_fourier_lp(
     return act, t_vec
 
 
-def solve_nonparam_clean(n: int, f_prof: np.ndarray, active_list, n_rl: int = 110, n_tvmd: int = 140):
+def solve_poolcap_cp_safe(
+    n: int,
+    f_prof: np.ndarray,
+    tuples,
+    tv_est: np.ndarray,
+    P_sp: csc_matrix,
+    S2: np.ndarray,
+    d_vecs: dict,
+    act_init,
+    K_R: int,
+    large_cap: float = 0.00072,
+    large_thresh: int = 4,
+    top_k_global: int = 4200,
+    per_sum_keep: int = 45,
+    max_sum_t: float = 1.16,
+    cp_rounds: int = 10,
+):
+    """Stratified finite-slice eigenvector cutting-plane LP with flat box cap."""
+    act_set = {tuple(t) for t, _ in act_init}
+    order = np.argsort(tv_est)
+    keep = set(int(j) for j in order[:top_k_global])
+    by_sum: dict[int, list[int]] = {}
+    for j in order:
+        jj = int(j)
+        sa = sum(tuples[jj])
+        lst = by_sum.get(sa)
+        if lst is None:
+            by_sum[sa] = [jj]
+            keep.add(jj)
+        elif len(lst) < per_sum_keep:
+            lst.append(jj)
+            keep.add(jj)
+    for j, tup in enumerate(tuples):
+        if tup in act_set:
+            keep.add(j)
+    keep_idx = sorted(keep)
+    nt_s = len(keep_idx)
+    sub_tups = [tuples[j] for j in keep_idx]
+    sub_tv = tv_est[keep_idx]
+    P_sub = P_sp[:, keep_idx].tocsc()
+
+    Z_fin = {M: float(np.dot(S2[: M + 1], S2[M::-1])) for M in range(max(0, n - K_R), n + 1)}
+    P0_all = S2 * S2[::-1] / Z_fin[n]
+    cdf = np.cumsum(P0_all)
+    qs = np.array([0.004, 0.015, 0.04, 0.08, 0.14, 0.22, 0.32, 0.43, 0.54, 0.65, 0.75, 0.84, 0.91, 0.96, 0.985, 0.996, 0.999])
+    m_nodes = np.unique(np.clip(np.searchsorted(cdf, qs), 16, n - 1))
+    m_nodes = np.array([m for m in m_nodes if (m in d_vecs and P0_all[m] >= 1e-5)], dtype=int)
+    Q = len(m_nodes)
+    edges = np.concatenate(([0], ((m_nodes[:-1] + m_nodes[1:]) // 2), [n + 1]))
+    bin_scale = np.array([float(np.sum(P0_all[edges[q] : edges[q + 1]])) / P0_all[m_nodes[q]] for q in range(Q)])
+
+    slice_bases = []
+    for q in range(Q):
+        m = int(m_nodes[q])
+        N = m + 1
+        s2_nm = S2[n - m]
+        wm = {k: (s2_nm / Z_fin[n - k]) * f_prof[: m - k + 1] * f_prof[m - k :: -1] for k in range(1, min(K_R, m) + 1)}
+        slice_bases.append((m, N, d_vecs[m][0], wm))
+
+    nv = nt_s + K_R + Q
+    obj = np.zeros(nv)
+    obj[:nt_s] = (1.0 / 6.0) * sub_tv
+    obj[nt_s : nt_s + K_R] = 2e-5
+    obj[nt_s + K_R :] = 0.25 * bin_scale
+
+    A_eq = csc_matrix((np.ones(nt_s), (np.zeros(nt_s, dtype=int), np.arange(nt_s))), shape=(1, nv))
+    A_link = hstack([P_sub, -eye(K_R, format="csc"), csc_matrix((K_R, Q))], format="csc")
+    A_cap = csc_matrix((np.ones(K_R), (np.zeros(K_R, dtype=int), np.arange(nt_s, nt_s + K_R))), shape=(1, nv))
+    bounds = [(0.0, large_cap if sum(sub_tups[j]) >= large_thresh else None) for j in range(nt_s)] + [(0.0, None)] * (K_R + Q)
+
+    n_modes = min(175, int(1.20 * K_R) + 12)
+    ths_init = np.linspace(0.015, math.pi, n_modes)
+    cut_rows = []
+    for q in range(Q):
+        _, N, d_vec, wm = slice_bases[q]
+        idx = np.arange(N, dtype=np.float64)
+        cos_M = np.cos(ths_init[:, None] * idx[None, :])
+        norms = np.sqrt(np.maximum(1e-24, (cos_M ** 2) @ d_vec))
+        U = cos_M / norms[:, None]
+        C_q = np.zeros((n_modes, K_R), dtype=np.float64)
+        for k, wv in wm.items():
+            C_q[:, k - 1] = -2.0 * ((U[:, : N - k] * U[:, k:]) @ wv)
+        for ri in range(n_modes):
+            cut_rows.append((q, C_q[ri]))
+
+    w_best, t_best = None, None
+    for _ in range(cp_rounds):
+        nc = len(cut_rows)
+        C_t = np.vstack([r[1] for r in cut_rows])
+        C_l = lil_matrix((nc, Q), dtype=np.float64)
+        for ri, (qi, _) in enumerate(cut_rows):
+            C_l[ri, qi] = -1.0
+        A_cuts = hstack([csc_matrix((nc, nt_s)), csc_matrix(C_t), C_l.tocsc()], format="csc")
+        A_ub = vstack([A_link, A_cap, A_cuts], format="csc")
+        b_ub = np.zeros(A_ub.shape[0])
+        b_ub[K_R] = max_sum_t
+        res = linprog(obj, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=np.array([1.0]), bounds=bounds, method="highs")
+        if not res.success:
+            break
+        x = res.x
+        w = x[:nt_s]
+        t_vec = x[nt_s : nt_s + K_R]
+        lam_lp = x[nt_s + K_R :]
+        added = 0
+        max_viol = 0.0
+        for q in range(Q):
+            _, N, d_vec, wm = slice_bases[q]
+            inv_sq = 1.0 / np.sqrt(d_vec)
+            Qmat = np.zeros((N, N), dtype=np.float64)
+            for k, wv in wm.items():
+                tk = t_vec[k - 1]
+                if tk <= 1e-15:
+                    continue
+                wk = tk * wv
+                ar = np.arange(N - k)
+                Qmat[ar, ar + k] = wk
+                Qmat[ar + k, ar] = wk
+            A = (Qmat * inv_sq[:, None]) * inv_sq[None, :]
+            evals, evecs = sp_eigh(A, subset_by_index=[0, min(N - 1, 3)], driver="evr", check_finite=False)
+            lam_true = max(0.0, -float(evals[0]))
+            viol = (lam_true - lam_lp[q]) * bin_scale[q]
+            if viol > max_viol:
+                max_viol = viol
+            if viol > 2e-6:
+                for je in range(min(3, len(evals))):
+                    if (-float(evals[je]) - lam_lp[q]) * bin_scale[q] > 2e-6:
+                        u = evecs[:, je] * inv_sq
+                        coeffs = np.zeros(K_R, dtype=np.float64)
+                        for k, wv in wm.items():
+                            coeffs[k - 1] = -2.0 * float(np.dot(wv, u[: N - k] * u[k:]))
+                        cut_rows.append((q, coeffs))
+                        added += 1
+        w_best = np.maximum(0.0, w)
+        w_best /= w_best.sum()
+        t_best = np.maximum(t_vec, P_sub @ w_best)
+        if added == 0 or max_viol < 5e-6:
+            break
+    if w_best is None:
+        return None, None
+    act_new = [[list(sub_tups[j]), float(w_best[j])] for j in range(nt_s) if w_best[j] > 1e-8]
+    sw = sum(w for _, w in act_new)
+    act_new = [[t, w / sw] for t, w in act_new]
+    Pc = np.zeros(K_R)
+    for tup, w in act_new:
+        for mask in range(1, 16):
+            k = sum(tup[r] for r in range(4) if (mask >> r) & 1)
+            Pc[k - 1] += w / 15.0
+    t_best = np.maximum(t_best, Pc)
+    return act_new, t_best
+
+
+def solve_nonparam_clean(n: int, f_prof: np.ndarray, active_list, n_rl: int = 105, n_tvmd: int = 110):
     """Richardson-Lucy + adaptive TV mirror descent on S_4-invariant orbit densities g_a."""
     cache_M = {}
 
@@ -564,26 +712,26 @@ def save_product_sdp_cert(
 def run_dirichlet_sdp(
     n: int,
     out_dir: Path,
-    label: str = "dir_a1.75_tv14_cap0025_th8",
-    alpha: float = 1.75,
+    label: str = "fc_a0.95_c72",
+    alpha: float = 0.95,
     delta: float = 0.5,
-    c_damp: float = 0.10,
-    tv_scale: float = 0.14,
-    wall_wt: float = 0.080,
-    large_cap: float = 0.0025,
-    large_thresh: int = 8,
-    n_rl: int = 110,
+    c_damp: float = 0.09,
+    tv_scale: float = 0.075,
+    wall_wt: float = 0.048,
+    large_cap: float = 0.00072,
+    large_thresh: int = 4,
+    n_rl: int = 105,
     n_tvmd: int = 110,
 ) -> float:
     sp = math.sqrt(3.0 / (16.0 * (4.0 * alpha + 5.0))) * n
     f_prof = make_f_profile(n, "dirichlet", (alpha, delta))
-    K_tup = min(114, int(0.425 * n))
-    K_R = min(185, int(0.680 * n))
-    max_s = min(30, int(0.115 * n))
+    K_tup = min(110, max(24, int(0.54 * n)))
+    K_R = min(n - 18, int(0.84 * n))
+    max_s = min(25, max(10, int(0.160 * n)))
     tuples, tv_est, P_sp, S2 = build_tuples_and_tv_est(
         n, f_prof, sp, K_tup=K_tup, K_R=K_R, max_single=max_s, tv_scale=tv_scale, wall_wt=wall_wt
     )
-    act, t_vec = solve_poolcap_fourier_lp(
+    act0, t0 = solve_poolcap_fourier_lp_safe(
         n,
         f_prof,
         sp,
@@ -596,16 +744,49 @@ def run_dirichlet_sdp(
         large_cap=large_cap,
         large_thresh=large_thresh,
     )
-    if act is None:
+    if act0 is None:
         return -1.0
-    lhs, _, _, _, _ = certify_lhs_exact_sdp_product(n, f_prof, t_vec, stride=3, key_iters=80, neighbor_iters=22)
+    lhs0, _, _, dv0, _ = certify_lhs_exact_sdp_product(n, f_prof, t0, stride=3, key_iters=75, neighbor_iters=20)
+    best = (lhs0, act0, t0, dv0)
+    act_c, dv_c = act0, dv0
+    for _ in (1, 2):
+        act_r, t_r = solve_poolcap_cp_safe(
+            n,
+            f_prof,
+            tuples,
+            tv_est,
+            P_sp,
+            S2,
+            dv_c,
+            act_c,
+            K_R=K_R,
+            large_cap=large_cap,
+            large_thresh=large_thresh,
+            top_k_global=4200,
+            per_sum_keep=45,
+            max_sum_t=1.16,
+            cp_rounds=10,
+        )
+        if act_r is None:
+            break
+        lhs_r, _, _, dv_r, _ = certify_lhs_exact_sdp_product(n, f_prof, t_r, stride=3, key_iters=85, neighbor_iters=25)
+        if lhs_r > best[0]:
+            best = (lhs_r, act_r, t_r, dv_r)
+        act_c, dv_c = act_r, dv_r
+
+    lhs, act, t_vec, _ = best
     _, tv_c11, gs_c11 = solve_nonparam_clean(n, f_prof, act, n_rl=n_rl, n_tvmd=n_tvmd)
     rhs = 44.0 / 90.0 + tv_c11 / 6.0
     mgn = lhs - rhs
     print(f"[{label} @ n={n}] LHS={lhs:.7f} | RHS={rhs:.7f} (TV/6={tv_c11/6:.6f}) | MGN={mgn:+.7f}", flush=True)
+    if -0.00018 < mgn <= 1e-6 and (n_rl < 140 or n_tvmd < 150):
+        _, tv_c11, gs_c11 = solve_nonparam_clean(n, f_prof, act, n_rl=150, n_tvmd=160)
+        rhs = 44.0 / 90.0 + tv_c11 / 6.0
+        mgn = lhs - rhs
+        print(f"[DEEP {label} @ n={n}] LHS={lhs:.7f} | RHS={rhs:.7f} (TV/6={tv_c11/6:.6f}) | MGN={mgn:+.7f}", flush=True)
     if mgn > 1e-6:
         lhs_a, _, eps_a, dv_a, _ = certify_lhs_exact_sdp_product(
-            n, f_prof, t_vec, stride=2, key_iters=110, neighbor_iters=35, full_cholesky_audit=True
+            n, f_prof, t_vec, stride=2, key_iters=115, neighbor_iters=35, full_cholesky_audit=True
         )
         if lhs_a - rhs > 1e-6:
             p = save_product_sdp_cert(
@@ -617,17 +798,17 @@ def run_dirichlet_sdp(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Dirichlet + Pooling-Cap + Exact Per-Slice SDP solver for HJ(4, 2).")
-    ap.add_argument("--n", type=int, default=220, help="Target dimension n to certify (default: 220).")
+    ap = argparse.ArgumentParser(description="Dirichlet + Flat-Cap Bridge-Pooling + Exact Per-Slice SDP solver for HJ(4, 2) <= 150.")
+    ap.add_argument("--n", type=int, default=150, help="Target dimension n to certify (default: 150).")
     ap.add_argument("--out-dir", type=Path, default=Path("out_classic_sdp"), help="Output directory for JSON + NPZ.")
-    ap.add_argument("--alpha", type=float, default=1.75, help="Dirichlet exponent alpha (default: 1.75).")
-    ap.add_argument("--cap", type=float, default=0.0025, help="Pooling box cap on w_j (default: 0.0025).")
-    ap.add_argument("--thresh", type=int, default=8, help="Tuple sum threshold for box cap (default: 8).")
+    ap.add_argument("--alpha", type=float, default=0.95, help="Dirichlet exponent alpha (default: 0.95).")
+    ap.add_argument("--cap", type=float, default=0.00072, help="Flat pooling box cap on w_j (default: 0.00072).")
+    ap.add_argument("--thresh", type=int, default=4, help="Tuple sum threshold for box cap (default: 4).")
     args = ap.parse_args()
     run_dirichlet_sdp(
         args.n,
         args.out_dir,
-        label=f"dir_a{args.alpha}_tv14_cap{args.cap}_th{args.thresh}",
+        label=f"fc_a{args.alpha:.2f}_c{int(round(args.cap * 1e5))}",
         alpha=args.alpha,
         large_cap=args.cap,
         large_thresh=args.thresh,

@@ -1,2508 +1,2842 @@
 {
- "schema": "simplex-blowup-chain-v1",
- "description": "HJ_sym(t,r) >= q * HJ_sym(t,s) (Theorem 3.2 / Corollary 3.3); bases are Rabung certificates (algebraic.json), zipper certificates (zipper.json) and three-letter colourings (hj3/).",
- "blocks": {
-  "C6_13": {
-   "kind": "power_residue",
-   "t": 6,
-   "h": 3,
-   "q": 13,
-   "g": 2,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    6,
-    10
-   ]
-  },
-  "C7_37": {
-   "kind": "power_residue",
-   "t": 7,
-   "h": 3,
-   "q": 37,
-   "g": 2,
-   "S": [
-    0,
-    1,
-    4,
-    9,
-    24,
-    29,
-    33
-   ]
-  },
-  "C8_109": {
-   "kind": "power_residue",
-   "t": 8,
-   "h": 3,
-   "q": 109,
-   "g": 6,
-   "S": [
-    0,
-    1,
-    6,
-    12,
-    21,
-    81,
-    92,
-    94
-   ]
-  },
-  "Q8_13": {
-   "kind": "power_residue",
-   "t": 8,
-   "h": 4,
-   "q": 13,
-   "g": 2,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    8,
-    10
-   ]
-  },
-  "Z4": {
-   "kind": "explicit",
-   "t": 3,
-   "h": 2,
-   "q": 4,
-   "S": [
-    0,
-    1,
-    2
-   ],
-   "m": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  "R5_83": {
-   "kind": "two_colour_certificate",
-   "t": 5,
-   "h": 2,
-   "q": 83,
-   "g": 2,
-   "S": [
-    0,
-    1,
-    2,
-    10,
-    75
-   ]
-  },
-  "R6_503": {
-   "kind": "two_colour_certificate",
-   "t": 6,
-   "h": 2,
-   "q": 503,
-   "g": 5,
-   "S": [
-    0,
-    1,
-    11,
-    12,
-    170,
-    345
-   ]
-  },
-  "R7_1361": {
-   "kind": "two_colour_certificate",
-   "t": 7,
-   "h": 2,
-   "q": 1361,
-   "g": 3,
-   "S": [
-    0,
-    1,
-    192,
-    231,
-    365,
-    412,
-    475
-   ]
-  },
-  "R8_4001": {
-   "kind": "two_colour_certificate",
-   "t": 8,
-   "h": 2,
-   "q": 4001,
-   "g": 3,
-   "S": [
-    1,
-    66,
-    810,
-    1499,
-    2502,
-    3191,
-    3935,
-    4000
-   ]
-  },
-  "R9_9109": {
-   "kind": "two_colour_certificate",
-   "t": 9,
-   "h": 2,
-   "q": 9109,
-   "g": 10,
-   "S": [
-    0,
-    1,
-    537,
-    4071,
-    4142,
-    4967,
-    5038,
-    8572,
-    9108
-   ]
-  },
-  "R10_18433": {
-   "kind": "two_colour_certificate",
-   "t": 10,
-   "h": 2,
-   "q": 18433,
-   "g": 5,
-   "S": [
-    1,
-    5222,
-    8353,
-    8542,
-    8794,
-    9639,
-    9891,
-    10080,
-    13211,
-    18432
-   ]
-  },
-  "R11_36871": {
-   "kind": "two_colour_certificate",
-   "t": 11,
-   "h": 2,
-   "q": 36871,
-   "g": 15,
-   "S": [
-    0,
-    1,
-    425,
-    2282,
-    4201,
-    13051,
-    23820,
-    32670,
-    34589,
-    36446,
-    36870
-   ]
-  },
-  "R12_93187": {
-   "kind": "two_colour_certificate",
-   "t": 12,
-   "h": 2,
-   "q": 93187,
-   "g": 3,
-   "S": [
-    0,
-    1,
-    2,
-    1434,
-    8487,
-    15319,
-    26137,
-    28165,
-    43614,
-    64145,
-    85170,
-    87603
-   ]
-  },
-  "R13_189187": {
-   "kind": "two_colour_certificate",
-   "t": 13,
-   "h": 2,
-   "q": 189187,
-   "g": 2,
-   "S": [
-    0,
-    1,
-    2,
-    1998,
-    22639,
-    31405,
-    48909,
-    62615,
-    75124,
-    103636,
-    126747,
-    149349,
-    161161
-   ]
-  },
-  "R14_447943": {
-   "kind": "two_colour_certificate",
-   "t": 14,
-   "h": 2,
-   "q": 447943,
-   "g": 3,
-   "S": [
-    0,
-    1,
-    3,
-    1645,
-    16014,
-    77847,
-    91957,
-    103901,
-    123090,
-    135152,
-    153887,
-    165832,
-    183644,
-    430098
-   ]
-  },
-  "R15_914777": {
-   "kind": "two_colour_certificate",
-   "t": 15,
-   "h": 2,
-   "q": 914777,
-   "g": 3,
-   "S": [
-    0,
-    1,
-    3,
-    7495,
-    31007,
-    111532,
-    166952,
-    195578,
-    281920,
-    281992,
-    322000,
-    560882,
-    594770,
-    638635,
-    691574
-   ]
-  },
-  "R16_2079071": {
-   "kind": "two_colour_certificate",
-   "t": 16,
-   "h": 2,
-   "q": 2079071,
-   "g": 7,
-   "S": [
-    0,
-    1,
-    7,
-    1698,
-    9469,
-    139529,
-    250068,
-    516731,
-    664757,
-    724391,
-    741496,
-    902055,
-    975242,
-    1676386,
-    1712901,
-    1903724
-   ]
-  },
-  "R17_4363243": {
-   "kind": "two_colour_certificate",
-   "t": 17,
-   "h": 2,
-   "q": 4363243,
-   "g": 3,
-   "S": [
-    0,
-    1,
-    2,
-    105,
-    522825,
-    953540,
-    1169539,
-    1188633,
-    1289136,
-    2454957,
-    2688005,
-    2775577,
-    3013812,
-    3290409,
-    3380714,
-    3672106,
-    4314454
-   ]
-  },
-  "R18_8525261": {
-   "kind": "two_colour_certificate",
-   "t": 18,
-   "h": 2,
-   "q": 8525261,
-   "g": 2,
-   "S": [
-    0,
-    1,
-    2,
-    11134,
-    278082,
-    279033,
-    420844,
-    1076822,
-    1334698,
-    1442072,
-    1547105,
-    3508289,
-    4496731,
-    4589398,
-    4777684,
-    5299120,
-    5421678,
-    7661722
-   ]
-  },
-  "R4_13": {
-   "kind": "two_colour_certificate",
-   "t": 4,
-   "h": 2,
-   "q": 13,
-   "g": 2,
-   "S": [
-    0,
-    1,
-    3,
-    11
-   ]
-  },
-  "K9_h3_97": {
-   "kind": "kim_power_residue",
-   "t": 9,
-   "h": 3,
-   "q": 97,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8
-   ]
-  },
-  "K10_h3_97": {
-   "kind": "kim_power_residue",
-   "t": 10,
-   "h": 3,
-   "q": 97,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9
-   ]
-  },
-  "K11_h3_1087": {
-   "kind": "kim_power_residue",
-   "t": 11,
-   "h": 3,
-   "q": 1087,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10
-   ]
-  },
-  "K12_h3_1087": {
-   "kind": "kim_power_residue",
-   "t": 12,
-   "h": 3,
-   "q": 1087,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11
-   ]
-  },
-  "K13_h3_1567": {
-   "kind": "kim_power_residue",
-   "t": 13,
-   "h": 3,
-   "q": 1567,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ]
-  },
-  "K14_h3_2551": {
-   "kind": "kim_power_residue",
-   "t": 14,
-   "h": 3,
-   "q": 2551,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13
-   ]
-  },
-  "K15_h3_4201": {
-   "kind": "kim_power_residue",
-   "t": 15,
-   "h": 3,
-   "q": 4201,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14
-   ]
-  },
-  "K16_h3_6949": {
-   "kind": "kim_power_residue",
-   "t": 16,
-   "h": 3,
-   "q": 6949,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15
-   ]
-  },
-  "K17_h3_6949": {
-   "kind": "kim_power_residue",
-   "t": 17,
-   "h": 3,
-   "q": 6949,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16
-   ]
-  },
-  "K18_h3_17791": {
-   "kind": "kim_power_residue",
-   "t": 18,
-   "h": 3,
-   "q": 17791,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17
-   ]
-  },
-  "K9_h4_13": {
-   "kind": "kim_power_residue",
-   "t": 9,
-   "h": 4,
-   "q": 13,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8
-   ]
-  },
-  "K10_h4_29": {
-   "kind": "kim_power_residue",
-   "t": 10,
-   "h": 4,
-   "q": 29,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9
-   ]
-  },
-  "K11_h4_61": {
-   "kind": "kim_power_residue",
-   "t": 11,
-   "h": 4,
-   "q": 61,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10
-   ]
-  },
-  "K12_h4_61": {
-   "kind": "kim_power_residue",
-   "t": 12,
-   "h": 4,
-   "q": 61,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11
-   ]
-  },
-  "K13_h4_61": {
-   "kind": "kim_power_residue",
-   "t": 13,
-   "h": 4,
-   "q": 61,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ]
-  },
-  "K14_h4_229": {
-   "kind": "kim_power_residue",
-   "t": 14,
-   "h": 4,
-   "q": 229,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13
-   ]
-  },
-  "K15_h4_229": {
-   "kind": "kim_power_residue",
-   "t": 15,
-   "h": 4,
-   "q": 229,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14
-   ]
-  },
-  "K16_h4_1301": {
-   "kind": "kim_power_residue",
-   "t": 16,
-   "h": 4,
-   "q": 1301,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15
-   ]
-  },
-  "K17_h4_1301": {
-   "kind": "kim_power_residue",
-   "t": 17,
-   "h": 4,
-   "q": 1301,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16
-   ]
-  },
-  "K18_h4_1301": {
-   "kind": "kim_power_residue",
-   "t": 18,
-   "h": 4,
-   "q": 1301,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17
-   ]
-  },
-  "K9_h5_7": {
-   "kind": "kim_pigeonhole",
-   "t": 9,
-   "h": 5,
-   "q": 7,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8
-   ]
-  },
-  "K10_h5_11": {
-   "kind": "kim_power_residue",
-   "t": 10,
-   "h": 5,
-   "q": 11,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9
-   ]
-  },
-  "K11_h5_11": {
-   "kind": "kim_power_residue",
-   "t": 11,
-   "h": 5,
-   "q": 11,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10
-   ]
-  },
-  "K12_h5_13": {
-   "kind": "kim_pigeonhole",
-   "t": 12,
-   "h": 5,
-   "q": 13,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11
-   ]
-  },
-  "K13_h5_13": {
-   "kind": "kim_pigeonhole",
-   "t": 13,
-   "h": 5,
-   "q": 13,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ]
-  },
-  "K14_h5_13": {
-   "kind": "kim_pigeonhole",
-   "t": 14,
-   "h": 5,
-   "q": 13,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13
-   ]
-  },
-  "K15_h5_17": {
-   "kind": "kim_pigeonhole",
-   "t": 15,
-   "h": 5,
-   "q": 17,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14
-   ]
-  },
-  "K16_h5_61": {
-   "kind": "kim_power_residue",
-   "t": 16,
-   "h": 5,
-   "q": 61,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15
-   ]
-  },
-  "K17_h5_61": {
-   "kind": "kim_power_residue",
-   "t": 17,
-   "h": 5,
-   "q": 61,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16
-   ]
-  },
-  "K18_h5_211": {
-   "kind": "kim_power_residue",
-   "t": 18,
-   "h": 5,
-   "q": 211,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17
-   ]
-  },
-  "K9_h6_7": {
-   "kind": "kim_power_residue",
-   "t": 9,
-   "h": 6,
-   "q": 7,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8
-   ]
-  },
-  "K10_h6_7": {
-   "kind": "kim_power_residue",
-   "t": 10,
-   "h": 6,
-   "q": 7,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9
-   ]
-  },
-  "K11_h6_11": {
-   "kind": "kim_pigeonhole",
-   "t": 11,
-   "h": 6,
-   "q": 11,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10
-   ]
-  },
-  "K12_h6_13": {
-   "kind": "kim_power_residue",
-   "t": 12,
-   "h": 6,
-   "q": 13,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11
-   ]
-  },
-  "K13_h6_13": {
-   "kind": "kim_power_residue",
-   "t": 13,
-   "h": 6,
-   "q": 13,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ]
-  },
-  "K14_h6_19": {
-   "kind": "kim_power_residue",
-   "t": 14,
-   "h": 6,
-   "q": 19,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13
-   ]
-  },
-  "K15_h6_19": {
-   "kind": "kim_power_residue",
-   "t": 15,
-   "h": 6,
-   "q": 19,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14
-   ]
-  },
-  "K16_h6_43": {
-   "kind": "kim_power_residue",
-   "t": 16,
-   "h": 6,
-   "q": 43,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15
-   ]
-  },
-  "K17_h6_43": {
-   "kind": "kim_power_residue",
-   "t": 17,
-   "h": 6,
-   "q": 43,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16
-   ]
-  },
-  "K18_h6_43": {
-   "kind": "kim_power_residue",
-   "t": 18,
-   "h": 6,
-   "q": 43,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17
-   ]
-  },
-  "A12_1931": {
-   "kind": "kim_arc",
-   "t": 12,
-   "r": 5,
-   "s": 3,
-   "q": 1931,
-   "g": 2,
-   "a": 2,
-   "z": 0,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11
-   ]
-  },
-  "A13_2861": {
-   "kind": "kim_arc",
-   "t": 13,
-   "r": 5,
-   "s": 3,
-   "q": 2861,
-   "g": 2,
-   "a": 1,
-   "z": 0,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ]
-  },
-  "A14_6131": {
-   "kind": "kim_arc",
-   "t": 14,
-   "r": 5,
-   "s": 3,
-   "q": 6131,
-   "g": 2,
-   "a": 1,
-   "z": 0,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13
-   ]
-  },
-  "A15_9791": {
-   "kind": "kim_arc",
-   "t": 15,
-   "r": 5,
-   "s": 3,
-   "q": 9791,
-   "g": 11,
-   "a": 2,
-   "z": 0,
-   "S": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14
-   ]
-  },
-  "P3": {
-   "kind": "pigeonhole",
-   "q": 3,
-   "note": "q prime; omega = (0,1,...,t-1) mod q; m(j) = j mod h"
-  },
-  "P5": {
-   "kind": "pigeonhole",
-   "q": 5,
-   "note": "q prime; omega = (0,1,...,t-1) mod q; m(j) = j mod h"
-  },
-  "P7": {
-   "kind": "pigeonhole",
-   "q": 7,
-   "note": "q prime; omega = (0,1,...,t-1) mod q; m(j) = j mod h"
-  },
-  "P11": {
-   "kind": "pigeonhole",
-   "q": 11,
-   "note": "q prime; omega = (0,1,...,t-1) mod q; m(j) = j mod h"
-  }
- },
- "cells": [
-  {
-   "t": 3,
-   "r": 2,
-   "HJ": 4,
-   "kappa_ow": null,
-   "previous": null,
-   "previous_source": "none",
-   "step": {
-    "type": "block",
-    "block": "Z4",
-    "q": 4,
-    "h": 2,
-    "s": 1
-   }
-  },
-  {
-   "t": 3,
-   "r": 3,
-   "HJ": 22,
-   "kappa_ow": null,
-   "previous": 22,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "T21 (v1)"
-   }
-  },
-  {
-   "t": 3,
-   "r": 4,
-   "HJ": 54,
-   "kappa_ow": null,
-   "previous": 51,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "rot T53"
-   }
-  },
-  {
-   "t": 3,
-   "r": 5,
-   "HJ": 86,
-   "kappa_ow": null,
-   "previous": 85,
-   "previous_source": "transfer of W(5,3)>170 [Rabung-Lotts]",
-   "step": {
-    "type": "base",
-    "source": "rot T85"
-   }
-  },
-  {
-   "t": 3,
-   "r": 6,
-   "HJ": 162,
-   "kappa_ow": null,
-   "previous": 117,
-   "previous_source": "transfer of W(6,3)>233 [Heule 2017]",
-   "step": {
-    "type": "block",
-    "block": "P3",
-    "q": 3,
-    "h": 3,
-    "s": 4
-   }
-  },
-  {
-   "t": 3,
-   "r": 7,
-   "HJ": 174,
-   "kappa_ow": null,
-   "previous": 172,
-   "previous_source": "transfer of W(7,3)>343 [Komkov]",
-   "step": {
-    "type": "base",
-    "source": "rot T173"
-   }
-  },
-  {
-   "t": 4,
-   "r": 2,
-   "HJ": 14,
-   "kappa_ow": 12,
-   "previous": 14,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "R p=13"
-   }
-  },
-  {
-   "t": 4,
-   "r": 3,
-   "HJ": 164,
-   "kappa_ow": 162,
-   "previous": 164,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "R p=163"
-   }
-  },
-  {
-   "t": 4,
-   "r": 4,
-   "HJ": 762,
-   "kappa_ow": 760,
-   "previous": 762,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "R p=761"
-   }
-  },
-  {
-   "t": 4,
-   "r": 5,
-   "HJ": 1556,
-   "kappa_ow": 1554,
-   "previous": 1302,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "Z m=5 p=311"
-   }
-  },
-  {
-   "t": 4,
-   "r": 6,
-   "HJ": 3838,
-   "kappa_ow": 3836,
-   "previous": 3548,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "Z m=3 p=1279"
-   }
-  },
-  {
-   "t": 5,
-   "r": 2,
-   "HJ": 84,
-   "kappa_ow": 82,
-   "previous": 84,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "R p=83"
-   }
-  },
-  {
-   "t": 5,
-   "r": 3,
-   "HJ": 1292,
-   "kappa_ow": 1290,
-   "previous": 1292,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "R p=1291"
-   }
-  },
-  {
-   "t": 5,
-   "r": 4,
-   "HJ": 7418,
-   "kappa_ow": 7416,
-   "previous": 7418,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "R p=7417"
-   }
-  },
-  {
-   "t": 5,
-   "r": 5,
-   "HJ": 37090,
-   "kappa_ow": 37084,
-   "previous": 24686,
-   "previous_source": "transfer of W(5,5)>98741 [Wikipedia table]",
-   "step": {
-    "type": "block",
-    "block": "P5",
-    "q": 5,
-    "h": 5,
-    "s": 4
-   }
-  },
-  {
-   "t": 5,
-   "r": 6,
-   "HJ": 107236,
-   "kappa_ow": 107152,
-   "previous": 34034,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "block",
-    "block": "R5_83",
-    "q": 83,
-    "h": 2,
-    "s": 3
-   }
-  },
-  {
-   "t": 6,
-   "r": 2,
-   "HJ": 504,
-   "kappa_ow": 502,
-   "previous": 504,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "R p=503"
-   }
-  },
-  {
-   "t": 6,
-   "r": 3,
-   "HJ": 6552,
-   "kappa_ow": 6538,
-   "previous": 6200,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "block",
-    "block": "C6_13",
-    "q": 13,
-    "h": 3,
-    "s": 2
-   }
-  },
-  {
-   "t": 6,
-   "r": 4,
-   "HJ": 253512,
-   "kappa_ow": 253008,
-   "previous": 31470,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "block",
-    "block": "R6_503",
-    "q": 503,
-    "h": 2,
-    "s": 2
-   }
-  },
-  {
-   "t": 6,
-   "r": 5,
-   "HJ": 1267560,
-   "kappa_ow": 1265044,
-   "previous": 157348,
-   "previous_source": "transfer of W(5,6)>786740 [Wikipedia table]",
-   "step": {
-    "type": "block",
-    "block": "P5",
-    "q": 5,
-    "h": 5,
-    "s": 4
-   }
-  },
-  {
-   "t": 6,
-   "r": 6,
-   "HJ": 3295656,
-   "kappa_ow": 3289116,
-   "previous": 311110,
-   "previous_source": "transfer of W(6,6)>1555549 [Wikipedia table]",
-   "step": {
-    "type": "block",
-    "block": "R6_503",
-    "q": 503,
-    "h": 2,
-    "s": 3
-   }
-  },
-  {
-   "t": 7,
-   "r": 2,
-   "HJ": 1362,
-   "kappa_ow": 1360,
-   "previous": 1362,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "R p=1361"
-   }
-  },
-  {
-   "t": 7,
-   "r": 3,
-   "HJ": 50394,
-   "kappa_ow": 50356,
-   "previous": 19844,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "block",
-    "block": "C7_37",
-    "q": 37,
-    "h": 3,
-    "s": 2
-   }
-  },
-  {
-   "t": 7,
-   "r": 4,
-   "HJ": 1853682,
-   "kappa_ow": 1852320,
-   "previous": 380792,
-   "previous_source": "transfer of W(4,7)>2284751 [Wikipedia table]",
-   "step": {
-    "type": "block",
-    "block": "R7_1361",
-    "q": 1361,
-    "h": 2,
-    "s": 2
-   }
-  },
-  {
-   "t": 7,
-   "r": 5,
-   "HJ": 12975774,
-   "kappa_ow": 12966246,
-   "previous": 2665543,
-   "previous_source": "transfer of W(5,7)>15993257 [Wikipedia table]",
-   "step": {
-    "type": "block",
-    "block": "P7",
-    "q": 7,
-    "h": 5,
-    "s": 4
-   }
-  },
-  {
-   "t": 7,
-   "r": 6,
-   "HJ": 90830418,
-   "kappa_ow": 90763728,
-   "previous": 18658800,
-   "previous_source": "transfer of W(6,7)>111952799 [Wikipedia table]",
-   "step": {
-    "type": "block",
-    "block": "P7",
-    "q": 7,
-    "h": 6,
-    "s": 5
-   }
-  },
-  {
-   "t": 8,
-   "r": 2,
-   "HJ": 4002,
-   "kappa_ow": 4000,
-   "previous": 3360,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "R p=4001"
-   }
-  },
-  {
-   "t": 8,
-   "r": 3,
-   "HJ": 436218,
-   "kappa_ow": 436108,
-   "previous": 62402,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "block",
-    "block": "C8_109",
-    "q": 109,
-    "h": 3,
-    "s": 2
-   }
-  },
-  {
-   "t": 8,
-   "r": 4,
-   "HJ": 16012002,
-   "kappa_ow": 16008000,
-   "previous": 1755451,
-   "previous_source": "transfer of W(4,8)>12288155 [Wikipedia table]",
-   "step": {
-    "type": "block",
-    "block": "R8_4001",
-    "q": 4001,
-    "h": 2,
-    "s": 2
-   }
-  },
-  {
-   "t": 8,
-   "r": 5,
-   "HJ": 112084014,
-   "kappa_ow": 112056006,
-   "previous": 12288155,
-   "previous_source": "transfer of W(5,8)>86017085 [Wikipedia table]",
-   "step": {
-    "type": "block",
-    "block": "P7",
-    "q": 7,
-    "h": 5,
-    "s": 4
-   }
-  },
-  {
-   "t": 8,
-   "r": 6,
-   "HJ": 1745308218,
-   "kappa_ow": 1744872108,
-   "previous": 86017085,
-   "previous_source": "transfer of W(6,8)>602119595 [Wikipedia table]",
-   "step": {
-    "type": "block",
-    "block": "R8_4001",
-    "q": 4001,
-    "h": 2,
-    "s": 3
-   }
-  },
-  {
-   "t": 9,
-   "r": 2,
-   "HJ": 9110,
-   "kappa_ow": 9108,
-   "previous": 7284,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "R p=9109"
-   }
-  },
-  {
-   "t": 9,
-   "r": 3,
-   "HJ": 992990,
-   "kappa_ow": 992880,
-   "previous": 500339,
-   "previous_source": "transfer of W(3,9)>4002705 [Kim Table 1]",
-   "step": {
-    "type": "block",
-    "block": "C8_109",
-    "q": 109,
-    "h": 3,
-    "s": 2
-   }
-  },
-  {
-   "t": 9,
-   "r": 4,
-   "HJ": 82982990,
-   "kappa_ow": 82973880,
-   "previous": 26605609,
-   "previous_source": "transfer of W(4,9)>212844870 [Kim Table 2]",
-   "step": {
-    "type": "block",
-    "block": "R9_9109",
-    "q": 9109,
-    "h": 2,
-    "s": 2
-   }
-  },
-  {
-   "t": 9,
-   "r": 5,
-   "HJ": 580880930,
-   "kappa_ow": 580817166,
-   "previous": 186239262,
-   "previous_source": "transfer of W(5,9)>1489914090 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "P7",
-    "q": 7,
-    "h": 5,
-    "s": 4
-   }
-  },
-  {
-   "t": 9,
-   "r": 6,
-   "HJ": 9045145910,
-   "kappa_ow": 9044153028,
-   "previous": 2580744049,
-   "previous_source": "transfer of W(6,9)>20645952390 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "R9_9109",
-    "q": 9109,
-    "h": 2,
-    "s": 3
-   }
-  },
-  {
-   "t": 10,
-   "r": 2,
-   "HJ": 18434,
-   "kappa_ow": 18432,
-   "previous": 15662,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "R p=18433"
-   }
-  },
-  {
-   "t": 10,
-   "r": 3,
-   "HJ": 2009306,
-   "kappa_ow": 2009196,
-   "previous": 1115220,
-   "previous_source": "transfer of W(3,10)>10036978 [Kim Table 1]",
-   "step": {
-    "type": "block",
-    "block": "C8_109",
-    "q": 109,
-    "h": 3,
-    "s": 2
-   }
-  },
-  {
-   "t": 10,
-   "r": 4,
-   "HJ": 339793922,
-   "kappa_ow": 339775488,
-   "previous": 132182287,
-   "previous_source": "transfer of W(4,10)>1189640578 [Wikipedia table]",
-   "step": {
-    "type": "block",
-    "block": "R10_18433",
-    "q": 18433,
-    "h": 2,
-    "s": 2
-   }
-  },
-  {
-   "t": 10,
-   "r": 5,
-   "HJ": 3737733142,
-   "kappa_ow": 3737530378,
-   "previous": 925276006,
-   "previous_source": "transfer of W(5,10)>8327484046 [Wikipedia table]",
-   "step": {
-    "type": "block",
-    "block": "P11",
-    "q": 11,
-    "h": 5,
-    "s": 4
-   }
-  },
-  {
-   "t": 10,
-   "r": 6,
-   "HJ": 37037537498,
-   "kappa_ow": 37035528300,
-   "previous": 12821681786,
-   "previous_source": "transfer of W(6,10)>115395136066 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "R10_18433",
-    "q": 18433,
-    "h": 2,
-    "s": 3
-   }
-  },
-  {
-   "t": 11,
-   "r": 2,
-   "HJ": 36872,
-   "kappa_ow": 36870,
-   "previous": 32174,
-   "previous_source": "v1 certificate",
-   "step": {
-    "type": "base",
-    "source": "R p=36871"
-   }
-  },
-  {
-   "t": 11,
-   "r": 3,
-   "HJ": 40079864,
-   "kappa_ow": 40078776,
-   "previous": 21081387,
-   "previous_source": "transfer of W(3,11)>210813867 [Kim Table 1]",
-   "step": {
-    "type": "block",
-    "block": "K11_h3_1087",
-    "q": 1087,
-    "h": 3,
-    "s": 2
-   }
-  },
-  {
-   "t": 11,
-   "r": 4,
-   "HJ": 2444871704,
-   "kappa_ow": 2444805396,
-   "previous": 1285964589,
-   "previous_source": "transfer of W(4,11)>12859645887 [Kim Table 2]",
-   "step": {
-    "type": "block",
-    "block": "K11_h4_61",
-    "q": 61,
-    "h": 4,
-    "s": 3
-   }
-  },
-  {
-   "t": 11,
-   "r": 5,
-   "HJ": 43566812168,
-   "kappa_ow": 43565630598,
-   "previous": 22915467343,
-   "previous_source": "transfer of W(5,11)>229154673429 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "K11_h3_1087",
-    "q": 1087,
-    "h": 3,
-    "s": 3
-   }
-  },
-  {
-   "t": 11,
-   "r": 6,
-   "HJ": 2657575542248,
-   "kappa_ow": 2657503466538,
-   "previous": 1397843507917,
-   "previous_source": "transfer of W(6,11)>13978435079169 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "K11_h3_1087",
-    "q": 1087,
-    "h": 3,
-    "s": 4
-   }
-  },
-  {
-   "t": 12,
-   "r": 2,
-   "HJ": 93188,
-   "kappa_ow": 93186,
-   "previous": 58067,
-   "previous_source": "transfer of W(2,12)>638727 [Monroe/Pouly via Kim]",
-   "step": {
-    "type": "base",
-    "source": "R p=93187"
-   }
-  },
-  {
-   "t": 12,
-   "r": 3,
-   "HJ": 101295356,
-   "kappa_ow": 101294268,
-   "previous": 63117841,
-   "previous_source": "transfer of W(3,12)>694296249 [Kim Table 1]",
-   "step": {
-    "type": "block",
-    "block": "K11_h3_1087",
-    "q": 1087,
-    "h": 3,
-    "s": 2
-   }
-  },
-  {
-   "t": 12,
-   "r": 4,
-   "HJ": 8683910156,
-   "kappa_ow": 8683816968,
-   "previous": 3850188290,
-   "previous_source": "transfer of W(4,12)>42352071189 [Kim Table 2]",
-   "step": {
-    "type": "block",
-    "block": "R12_93187",
-    "q": 93187,
-    "h": 2,
-    "s": 2
-   }
-  },
-  {
-   "t": 12,
-   "r": 5,
-   "HJ": 195601332436,
-   "kappa_ow": 195599233438,
-   "previous": 121880550620,
-   "previous_source": "transfer of W(5,12)>1340686056819 [Kim Table 3]",
-   "step": {
-    "type": "arc",
-    "block": "A12_1931",
-    "q": 1931,
-    "s": 3
-   }
-  },
-  {
-   "t": 12,
-   "r": 6,
-   "HJ": 9439410339572,
-   "kappa_ow": 9439309045302,
-   "previous": 4185154671132,
-   "previous_source": "transfer of W(6,12)>46036701382443 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "R12_93187",
-    "q": 93187,
-    "h": 2,
-    "s": 3
-   }
-  },
-  {
-   "t": 13,
-   "r": 2,
-   "HJ": 189188,
-   "kappa_ow": 189186,
-   "previous": 136860,
-   "previous_source": "transfer of W(2,13)>1642309 [Monroe/Pouly via Kim]",
-   "step": {
-    "type": "base",
-    "source": "R p=189187"
-   }
-  },
-  {
-   "t": 13,
-   "r": 3,
-   "HJ": 296457596,
-   "kappa_ow": 296456028,
-   "previous": 214458184,
-   "previous_source": "transfer of W(3,13)>2573498203 [Kim Table 1]",
-   "step": {
-    "type": "block",
-    "block": "K13_h3_1567",
-    "q": 1567,
-    "h": 3,
-    "s": 2
-   }
-  },
-  {
-   "t": 13,
-   "r": 4,
-   "HJ": 35791910156,
-   "kappa_ow": 35791720968,
-   "previous": 18730397286,
-   "previous_source": "transfer of W(4,13)>224764767431 [Xu product (Kim: tie)]",
-   "step": {
-    "type": "block",
-    "block": "R13_189187",
-    "q": 189187,
-    "h": 2,
-    "s": 2
-   }
-  },
-  {
-   "t": 13,
-   "r": 5,
-   "HJ": 848165182156,
-   "kappa_ow": 848160698968,
-   "previous": 613564863232,
-   "previous_source": "transfer of W(5,13)>7362778358783 [Kim Table 3]",
-   "step": {
-    "type": "arc",
-    "block": "A13_2861",
-    "q": 2861,
-    "s": 3
-   }
-  },
-  {
-   "t": 13,
-   "r": 6,
-   "HJ": 56085923214452,
-   "kappa_ow": 56085626758422,
-   "previous": 29350532547032,
-   "previous_source": "transfer of W(6,13)>352206390564377 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "R13_189187",
-    "q": 189187,
-    "h": 2,
-    "s": 3
-   }
-  },
-  {
-   "t": 14,
-   "r": 2,
-   "HJ": 447944,
-   "kappa_ow": 447942,
-   "previous": 239874,
-   "previous_source": "transfer of W(2,14)>3118350 [Monroe/Pouly via Kim]",
-   "step": {
-    "type": "base",
-    "source": "R p=447943"
-   }
-  },
-  {
-   "t": 14,
-   "r": 3,
-   "HJ": 1142705144,
-   "kappa_ow": 1142702592,
-   "previous": 611916220,
-   "previous_source": "transfer of W(3,14)>7954910850 [Kim Table 1]",
-   "step": {
-    "type": "block",
-    "block": "K14_h3_2551",
-    "q": 2551,
-    "h": 3,
-    "s": 2
-   }
-  },
-  {
-   "t": 14,
-   "r": 4,
-   "HJ": 261679477976,
-   "kappa_ow": 261678893796,
-   "previous": 140128814204,
-   "previous_source": "transfer of W(4,14)>1821674584650 [Kim Table 2]",
-   "step": {
-    "type": "block",
-    "block": "K14_h4_229",
-    "q": 229,
-    "h": 4,
-    "s": 3
-   }
-  },
-  {
-   "t": 14,
-   "r": 5,
-   "HJ": 7005925237864,
-   "kappa_ow": 7005909597682,
-   "previous": 3751658340104,
-   "previous_source": "transfer of W(5,14)>48771558421350 [Kim Table 3]",
-   "step": {
-    "type": "arc",
-    "block": "A14_6131",
-    "q": 6131,
-    "s": 3
-   }
-  },
-  {
-   "t": 14,
-   "r": 6,
-   "HJ": 667544348316776,
-   "kappa_ow": 667542858076146,
-   "previous": 357468605034012,
-   "previous_source": "transfer of W(6,14)>4647091865442150 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "K14_h3_2551",
-    "q": 2551,
-    "h": 3,
-    "s": 4
-   }
-  },
-  {
-   "t": 15,
-   "r": 2,
-   "HJ": 914778,
-   "kappa_ow": 914776,
-   "previous": 608790,
-   "previous_source": "transfer of W(2,15)>8523047 [Monroe/Pouly via Kim]",
-   "step": {
-    "type": "base",
-    "source": "R p=914777"
-   }
-  },
-  {
-   "t": 15,
-   "r": 3,
-   "HJ": 3842982378,
-   "kappa_ow": 3842978176,
-   "previous": 2557522890,
-   "previous_source": "transfer of W(3,15)>35805320447 [Kim Table 1]",
-   "step": {
-    "type": "block",
-    "block": "K15_h3_4201",
-    "q": 4201,
-    "h": 3,
-    "s": 2
-   }
-  },
-  {
-   "t": 15,
-   "r": 4,
-   "HJ": 880042964562,
-   "kappa_ow": 880042002532,
-   "previous": 585672741598,
-   "previous_source": "transfer of W(4,15)>8199418382363 [Kim Table 2]",
-   "step": {
-    "type": "block",
-    "block": "K14_h4_229",
-    "q": 229,
-    "h": 4,
-    "s": 3
-   }
-  },
-  {
-   "t": 15,
-   "r": 5,
-   "HJ": 37626640462998,
-   "kappa_ow": 37626599331006,
-   "previous": 25040706606899,
-   "previous_source": "transfer of W(5,15)>350569892496577 [Kim Table 3]",
-   "step": {
-    "type": "arc",
-    "block": "A15_9791",
-    "q": 9791,
-    "s": 3
-   }
-  },
-  {
-   "t": 15,
-   "r": 6,
-   "HJ": 3697060494124962,
-   "kappa_ow": 3697056452641132,
-   "previous": 2460411187450498,
-   "previous_source": "transfer of W(6,15)>34445756624306963 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "K15_h3_4201",
-    "q": 4201,
-    "h": 3,
-    "s": 4
-   }
-  },
-  {
-   "t": 16,
-   "r": 2,
-   "HJ": 2079072,
-   "kappa_ow": 2079070,
-   "previous": 1091340,
-   "previous_source": "transfer of W(2,16)>16370086 [Monroe/Pouly via Kim]",
-   "step": {
-    "type": "base",
-    "source": "R p=2079071"
-   }
-  },
-  {
-   "t": 16,
-   "r": 3,
-   "HJ": 14447471328,
-   "kappa_ow": 14447464378,
-   "previous": 7583715175,
-   "previous_source": "transfer of W(3,16)>113755727614 [Kim Table 1]",
-   "step": {
-    "type": "block",
-    "block": "K16_h3_6949",
-    "q": 6949,
-    "h": 3,
-    "s": 2
-   }
-  },
-  {
-   "t": 16,
-   "r": 4,
-   "HJ": 18796160197728,
-   "kappa_ow": 18796151157078,
-   "previous": 9866413441721,
-   "previous_source": "transfer of W(4,16)>147996201625814 [Kim Table 2]",
-   "step": {
-    "type": "block",
-    "block": "K16_h4_1301",
-    "q": 1301,
-    "h": 4,
-    "s": 3
-   }
-  },
-  {
-   "t": 16,
-   "r": 5,
-   "HJ": 1146565772061408,
-   "kappa_ow": 1146565220581818,
-   "previous": 601851219944977,
-   "previous_source": "transfer of W(5,16)>9027768299174654 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "K16_h5_61",
-    "q": 61,
-    "h": 5,
-    "s": 4
-   }
-  },
-  {
-   "t": 16,
-   "r": 6,
-   "HJ": 130614517214011872,
-   "kappa_ow": 130614454390541970,
-   "previous": 68561707006518766,
-   "previous_source": "transfer of W(6,16)>1028425605097781486 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "K16_h3_6949",
-    "q": 6949,
-    "h": 3,
-    "s": 4
-   }
-  },
-  {
-   "t": 17,
-   "r": 2,
-   "HJ": 4363244,
-   "kappa_ow": 4363242,
-   "previous": 2899862,
-   "previous_source": "transfer of W(2,17)>46397777 [Monroe/Pouly via Kim]",
-   "step": {
-    "type": "base",
-    "source": "R p=4363243"
-   }
-  },
-  {
-   "t": 17,
-   "r": 3,
-   "HJ": 30320182556,
-   "kappa_ow": 30320175606,
-   "previous": 20151134524,
-   "previous_source": "transfer of W(3,17)>322418152373 [Kim Table 1]",
-   "step": {
-    "type": "block",
-    "block": "K16_h3_6949",
-    "q": 6949,
-    "h": 3,
-    "s": 2
-   }
-  },
-  {
-   "t": 17,
-   "r": 4,
-   "HJ": 39446557505356,
-   "kappa_ow": 39446548464706,
-   "previous": 26216626014830,
-   "previous_source": "transfer of W(4,17)>419466016237273 [Kim Table 2]",
-   "step": {
-    "type": "block",
-    "block": "K16_h4_1301",
-    "q": 1301,
-    "h": 4,
-    "s": 3
-   }
-  },
-  {
-   "t": 17,
-   "r": 5,
-   "HJ": 2406240007826716,
-   "kappa_ow": 2406239456347126,
-   "previous": 1599214186904604,
-   "previous_source": "transfer of W(5,17)>25587426990473653 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "K16_h5_61",
-    "q": 61,
-    "h": 5,
-    "s": 4
-   }
-  },
-  {
-   "t": 17,
-   "r": 6,
-   "HJ": 274114128104718844,
-   "kappa_ow": 274114065281248942,
-   "previous": 182179334177050630,
-   "previous_source": "transfer of W(6,17)>2914869346832810077 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "K16_h3_6949",
-    "q": 6949,
-    "h": 3,
-    "s": 4
-   }
-  },
-  {
-   "t": 18,
-   "r": 2,
-   "HJ": 8525262,
-   "kappa_ow": 8525260,
-   "previous": 5357604,
-   "previous_source": "transfer of W(2,18)>91079252 [Monroe/Pouly via Kim]",
-   "step": {
-    "type": "base",
-    "source": "R p=8525261"
-   }
-  },
-  {
-   "t": 18,
-   "r": 3,
-   "HJ": 151672936242,
-   "kappa_ow": 151672918450,
-   "previous": 95317116020,
-   "previous_source": "transfer of W(3,18)>1620390972332 [Kim Table 1]",
-   "step": {
-    "type": "block",
-    "block": "K18_h3_17791",
-    "q": 17791,
-    "h": 3,
-    "s": 2
-   }
-  },
-  {
-   "t": 18,
-   "r": 4,
-   "HJ": 197326490050842,
-   "kappa_ow": 197326466904750,
-   "previous": 124007567941408,
-   "previous_source": "transfer of W(4,18)>2108128655003932 [Kim Table 2]",
-   "step": {
-    "type": "block",
-    "block": "K16_h4_1301",
-    "q": 1301,
-    "h": 4,
-    "s": 3
-   }
-  },
-  {
-   "t": 18,
-   "r": 5,
-   "HJ": 41635889400727662,
-   "kappa_ow": 41635884516902460,
-   "previous": 26165596835637039,
-   "previous_source": "transfer of W(5,18)>444815146205829652 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "K18_h5_211",
-    "q": 211,
-    "h": 5,
-    "s": 4
-   }
-  },
-  {
-   "t": 18,
-   "r": 6,
-   "HJ": 3510635584494530022,
-   "kappa_ow": 3510635172702425040,
-   "previous": 2206218641245585542,
-   "previous_source": "transfer of W(6,18)>37505716901174954212 [Kim Table 3]",
-   "step": {
-    "type": "block",
-    "block": "K18_h3_17791",
-    "q": 17791,
-    "h": 3,
-    "s": 4
-   }
-  }
- ]
+  "schema": "simplex-blowup-chain-v1",
+  "description": "HJ_sym(t,r) >= q * HJ_sym(t,s) (Theorem 3.2 / Corollary 3.3); bases are Rabung certificates (algebraic.json), zipper certificates (zipper.json) and three-letter colourings (hj3/).",
+  "blocks": {
+    "C6_13": {
+      "kind": "power_residue",
+      "t": 6,
+      "h": 3,
+      "q": 13,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        10
+      ]
+    },
+    "C7_37": {
+      "kind": "power_residue",
+      "t": 7,
+      "h": 3,
+      "q": 37,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        4,
+        9,
+        24,
+        29,
+        33
+      ]
+    },
+    "C8_109": {
+      "kind": "power_residue",
+      "t": 8,
+      "h": 3,
+      "q": 109,
+      "g": 6,
+      "S": [
+        0,
+        1,
+        6,
+        12,
+        21,
+        81,
+        92,
+        94
+      ]
+    },
+    "Q8_13": {
+      "kind": "power_residue",
+      "t": 8,
+      "h": 4,
+      "q": 13,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        10
+      ]
+    },
+    "Z4": {
+      "kind": "explicit",
+      "t": 3,
+      "h": 2,
+      "q": 4,
+      "S": [
+        0,
+        1,
+        2
+      ],
+      "m": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "R5_83": {
+      "kind": "two_colour_certificate",
+      "t": 5,
+      "h": 2,
+      "q": 83,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        2,
+        10,
+        75
+      ]
+    },
+    "R6_503": {
+      "kind": "two_colour_certificate",
+      "t": 6,
+      "h": 2,
+      "q": 503,
+      "g": 5,
+      "S": [
+        0,
+        1,
+        11,
+        12,
+        170,
+        345
+      ]
+    },
+    "R7_1361": {
+      "kind": "two_colour_certificate",
+      "t": 7,
+      "h": 2,
+      "q": 1361,
+      "g": 3,
+      "S": [
+        0,
+        1,
+        192,
+        231,
+        365,
+        412,
+        475
+      ]
+    },
+    "R8_4001": {
+      "kind": "two_colour_certificate",
+      "t": 8,
+      "h": 2,
+      "q": 4001,
+      "g": 3,
+      "S": [
+        1,
+        66,
+        810,
+        1499,
+        2502,
+        3191,
+        3935,
+        4000
+      ]
+    },
+    "R9_9109": {
+      "kind": "two_colour_certificate",
+      "t": 9,
+      "h": 2,
+      "q": 9109,
+      "g": 10,
+      "S": [
+        0,
+        1,
+        537,
+        4071,
+        4142,
+        4967,
+        5038,
+        8572,
+        9108
+      ]
+    },
+    "R10_18433": {
+      "kind": "two_colour_certificate",
+      "t": 10,
+      "h": 2,
+      "q": 18433,
+      "g": 5,
+      "S": [
+        1,
+        5222,
+        8353,
+        8542,
+        8794,
+        9639,
+        9891,
+        10080,
+        13211,
+        18432
+      ]
+    },
+    "R11_36871": {
+      "kind": "two_colour_certificate",
+      "t": 11,
+      "h": 2,
+      "q": 36871,
+      "g": 15,
+      "S": [
+        0,
+        1,
+        425,
+        2282,
+        4201,
+        13051,
+        23820,
+        32670,
+        34589,
+        36446,
+        36870
+      ]
+    },
+    "R12_93187": {
+      "kind": "two_colour_certificate",
+      "t": 12,
+      "h": 2,
+      "q": 93187,
+      "g": 3,
+      "S": [
+        0,
+        1,
+        2,
+        1434,
+        8487,
+        15319,
+        26137,
+        28165,
+        43614,
+        64145,
+        85170,
+        87603
+      ]
+    },
+    "R13_189187": {
+      "kind": "two_colour_certificate",
+      "t": 13,
+      "h": 2,
+      "q": 189187,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        2,
+        1998,
+        22639,
+        31405,
+        48909,
+        62615,
+        75124,
+        103636,
+        126747,
+        149349,
+        161161
+      ]
+    },
+    "R14_447943": {
+      "kind": "two_colour_certificate",
+      "t": 14,
+      "h": 2,
+      "q": 447943,
+      "g": 3,
+      "S": [
+        0,
+        1,
+        3,
+        1645,
+        16014,
+        77847,
+        91957,
+        103901,
+        123090,
+        135152,
+        153887,
+        165832,
+        183644,
+        430098
+      ]
+    },
+    "R15_914777": {
+      "kind": "two_colour_certificate",
+      "t": 15,
+      "h": 2,
+      "q": 914777,
+      "g": 3,
+      "S": [
+        0,
+        1,
+        3,
+        7495,
+        31007,
+        111532,
+        166952,
+        195578,
+        281920,
+        281992,
+        322000,
+        560882,
+        594770,
+        638635,
+        691574
+      ]
+    },
+    "R16_2079071": {
+      "kind": "two_colour_certificate",
+      "t": 16,
+      "h": 2,
+      "q": 2079071,
+      "g": 7,
+      "S": [
+        0,
+        1,
+        7,
+        1698,
+        9469,
+        139529,
+        250068,
+        516731,
+        664757,
+        724391,
+        741496,
+        902055,
+        975242,
+        1676386,
+        1712901,
+        1903724
+      ]
+    },
+    "R17_4363243": {
+      "kind": "two_colour_certificate",
+      "t": 17,
+      "h": 2,
+      "q": 4363243,
+      "g": 3,
+      "S": [
+        0,
+        1,
+        2,
+        105,
+        522825,
+        953540,
+        1169539,
+        1188633,
+        1289136,
+        2454957,
+        2688005,
+        2775577,
+        3013812,
+        3290409,
+        3380714,
+        3672106,
+        4314454
+      ]
+    },
+    "R18_8525261": {
+      "kind": "two_colour_certificate",
+      "t": 18,
+      "h": 2,
+      "q": 8525261,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        2,
+        11134,
+        278082,
+        279033,
+        420844,
+        1076822,
+        1334698,
+        1442072,
+        1547105,
+        3508289,
+        4496731,
+        4589398,
+        4777684,
+        5299120,
+        5421678,
+        7661722
+      ]
+    },
+    "R4_13": {
+      "kind": "two_colour_certificate",
+      "t": 4,
+      "h": 2,
+      "q": 13,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        3,
+        11
+      ]
+    },
+    "K9_h3_97": {
+      "kind": "kim_power_residue",
+      "t": 9,
+      "h": 3,
+      "q": 97,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "K10_h3_97": {
+      "kind": "kim_power_residue",
+      "t": 10,
+      "h": 3,
+      "q": 97,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "K11_h3_1087": {
+      "kind": "kim_power_residue",
+      "t": 11,
+      "h": 3,
+      "q": 1087,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "K12_h3_1087": {
+      "kind": "kim_power_residue",
+      "t": 12,
+      "h": 3,
+      "q": 1087,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "K13_h3_1567": {
+      "kind": "kim_power_residue",
+      "t": 13,
+      "h": 3,
+      "q": 1567,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "K14_h3_2551": {
+      "kind": "kim_power_residue",
+      "t": 14,
+      "h": 3,
+      "q": 2551,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "K15_h3_4201": {
+      "kind": "kim_power_residue",
+      "t": 15,
+      "h": 3,
+      "q": 4201,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "K16_h3_6949": {
+      "kind": "kim_power_residue",
+      "t": 16,
+      "h": 3,
+      "q": 6949,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "K17_h3_6949": {
+      "kind": "kim_power_residue",
+      "t": 17,
+      "h": 3,
+      "q": 6949,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "K18_h3_17791": {
+      "kind": "kim_power_residue",
+      "t": 18,
+      "h": 3,
+      "q": 17791,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "K9_h4_13": {
+      "kind": "kim_power_residue",
+      "t": 9,
+      "h": 4,
+      "q": 13,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "K10_h4_29": {
+      "kind": "kim_power_residue",
+      "t": 10,
+      "h": 4,
+      "q": 29,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "K11_h4_61": {
+      "kind": "kim_power_residue",
+      "t": 11,
+      "h": 4,
+      "q": 61,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "K12_h4_61": {
+      "kind": "kim_power_residue",
+      "t": 12,
+      "h": 4,
+      "q": 61,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "K13_h4_61": {
+      "kind": "kim_power_residue",
+      "t": 13,
+      "h": 4,
+      "q": 61,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "K14_h4_229": {
+      "kind": "kim_power_residue",
+      "t": 14,
+      "h": 4,
+      "q": 229,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "K15_h4_229": {
+      "kind": "kim_power_residue",
+      "t": 15,
+      "h": 4,
+      "q": 229,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "K16_h4_1301": {
+      "kind": "kim_power_residue",
+      "t": 16,
+      "h": 4,
+      "q": 1301,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "K17_h4_1301": {
+      "kind": "kim_power_residue",
+      "t": 17,
+      "h": 4,
+      "q": 1301,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "K18_h4_1301": {
+      "kind": "kim_power_residue",
+      "t": 18,
+      "h": 4,
+      "q": 1301,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "K9_h5_7": {
+      "kind": "kim_pigeonhole",
+      "t": 9,
+      "h": 5,
+      "q": 7,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "K10_h5_11": {
+      "kind": "kim_power_residue",
+      "t": 10,
+      "h": 5,
+      "q": 11,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "K11_h5_11": {
+      "kind": "kim_power_residue",
+      "t": 11,
+      "h": 5,
+      "q": 11,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "K12_h5_13": {
+      "kind": "kim_pigeonhole",
+      "t": 12,
+      "h": 5,
+      "q": 13,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "K13_h5_13": {
+      "kind": "kim_pigeonhole",
+      "t": 13,
+      "h": 5,
+      "q": 13,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "K14_h5_13": {
+      "kind": "kim_pigeonhole",
+      "t": 14,
+      "h": 5,
+      "q": 13,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "K15_h5_17": {
+      "kind": "kim_pigeonhole",
+      "t": 15,
+      "h": 5,
+      "q": 17,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "K16_h5_61": {
+      "kind": "kim_power_residue",
+      "t": 16,
+      "h": 5,
+      "q": 61,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "K17_h5_61": {
+      "kind": "kim_power_residue",
+      "t": 17,
+      "h": 5,
+      "q": 61,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "K18_h5_211": {
+      "kind": "kim_power_residue",
+      "t": 18,
+      "h": 5,
+      "q": 211,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "K9_h6_7": {
+      "kind": "kim_power_residue",
+      "t": 9,
+      "h": 6,
+      "q": 7,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "K10_h6_7": {
+      "kind": "kim_power_residue",
+      "t": 10,
+      "h": 6,
+      "q": 7,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "K11_h6_11": {
+      "kind": "kim_pigeonhole",
+      "t": 11,
+      "h": 6,
+      "q": 11,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "K12_h6_13": {
+      "kind": "kim_power_residue",
+      "t": 12,
+      "h": 6,
+      "q": 13,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "K13_h6_13": {
+      "kind": "kim_power_residue",
+      "t": 13,
+      "h": 6,
+      "q": 13,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "K14_h6_19": {
+      "kind": "kim_power_residue",
+      "t": 14,
+      "h": 6,
+      "q": 19,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "K15_h6_19": {
+      "kind": "kim_power_residue",
+      "t": 15,
+      "h": 6,
+      "q": 19,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "K16_h6_43": {
+      "kind": "kim_power_residue",
+      "t": 16,
+      "h": 6,
+      "q": 43,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "K17_h6_43": {
+      "kind": "kim_power_residue",
+      "t": 17,
+      "h": 6,
+      "q": 43,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "K18_h6_43": {
+      "kind": "kim_power_residue",
+      "t": 18,
+      "h": 6,
+      "q": 43,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "A12_1931": {
+      "kind": "kim_arc",
+      "t": 12,
+      "r": 5,
+      "s": 3,
+      "q": 1931,
+      "g": 2,
+      "a": 2,
+      "z": 0,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "A13_2861": {
+      "kind": "kim_arc",
+      "t": 13,
+      "r": 5,
+      "s": 3,
+      "q": 2861,
+      "g": 2,
+      "a": 1,
+      "z": 0,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "A14_6131": {
+      "kind": "kim_arc",
+      "t": 14,
+      "r": 5,
+      "s": 3,
+      "q": 6131,
+      "g": 2,
+      "a": 1,
+      "z": 0,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "A15_9791": {
+      "kind": "kim_arc",
+      "t": 15,
+      "r": 5,
+      "s": 3,
+      "q": 9791,
+      "g": 11,
+      "a": 2,
+      "z": 0,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "P3": {
+      "kind": "pigeonhole",
+      "q": 3,
+      "note": "q prime; omega = (0,1,...,t-1) mod q; m(j) = j mod h"
+    },
+    "P5": {
+      "kind": "pigeonhole",
+      "q": 5,
+      "note": "q prime; omega = (0,1,...,t-1) mod q; m(j) = j mod h"
+    },
+    "P7": {
+      "kind": "pigeonhole",
+      "q": 7,
+      "note": "q prime; omega = (0,1,...,t-1) mod q; m(j) = j mod h"
+    },
+    "P11": {
+      "kind": "pigeonhole",
+      "q": 11,
+      "note": "q prime; omega = (0,1,...,t-1) mod q; m(j) = j mod h"
+    },
+    "C9_241": {
+      "kind": "power_residue",
+      "t": 9,
+      "h": 3,
+      "q": 241,
+      "g": 7,
+      "S": [
+        0,
+        1,
+        23,
+        61,
+        127,
+        165,
+        184,
+        229,
+        238
+      ]
+    },
+    "C10_499": {
+      "kind": "power_residue",
+      "t": 10,
+      "h": 3,
+      "q": 499,
+      "g": 7,
+      "S": [
+        0,
+        1,
+        52,
+        71,
+        135,
+        254,
+        285,
+        328,
+        335,
+        371
+      ]
+    },
+    "Q9_37": {
+      "kind": "power_residue",
+      "t": 9,
+      "h": 4,
+      "q": 37,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        9,
+        13,
+        19,
+        21,
+        27,
+        30,
+        31
+      ]
+    },
+    "Q10_61": {
+      "kind": "power_residue",
+      "t": 10,
+      "h": 4,
+      "q": 61,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        22,
+        27,
+        30,
+        32,
+        35,
+        49,
+        52,
+        57
+      ]
+    },
+    "Q11_89": {
+      "kind": "power_residue",
+      "t": 11,
+      "h": 4,
+      "q": 89,
+      "g": 3,
+      "S": [
+        0,
+        5,
+        22,
+        29,
+        37,
+        41,
+        48,
+        52,
+        60,
+        67,
+        84
+      ]
+    },
+    "Q12_113": {
+      "kind": "power_residue",
+      "t": 12,
+      "h": 4,
+      "q": 113,
+      "g": 3,
+      "S": [
+        12,
+        27,
+        36,
+        39,
+        43,
+        56,
+        57,
+        70,
+        74,
+        77,
+        86,
+        101
+      ]
+    },
+    "Q13_137": {
+      "kind": "power_residue",
+      "t": 13,
+      "h": 4,
+      "q": 137,
+      "g": 3,
+      "S": [
+        0,
+        35,
+        37,
+        46,
+        53,
+        59,
+        63,
+        74,
+        78,
+        84,
+        91,
+        100,
+        102
+      ]
+    },
+    "Q14_257": {
+      "kind": "power_residue",
+      "t": 14,
+      "h": 4,
+      "q": 257,
+      "g": 3,
+      "S": [
+        68,
+        77,
+        84,
+        88,
+        97,
+        116,
+        117,
+        140,
+        141,
+        160,
+        169,
+        173,
+        180,
+        189
+      ]
+    },
+    "Q15_313": {
+      "kind": "power_residue",
+      "t": 15,
+      "h": 4,
+      "q": 313,
+      "g": 10,
+      "S": [
+        0,
+        13,
+        50,
+        66,
+        82,
+        114,
+        131,
+        154,
+        159,
+        182,
+        199,
+        231,
+        247,
+        263,
+        300
+      ]
+    },
+    "P13_h5_71": {
+      "kind": "power_residue",
+      "t": 13,
+      "h": 5,
+      "q": 71,
+      "g": 7,
+      "S": [
+        0,
+        8,
+        11,
+        14,
+        18,
+        30,
+        35,
+        36,
+        41,
+        53,
+        57,
+        60,
+        63
+      ]
+    },
+    "P14_h5_71": {
+      "kind": "power_residue",
+      "t": 14,
+      "h": 5,
+      "q": 71,
+      "g": 7,
+      "S": [
+        4,
+        6,
+        8,
+        13,
+        25,
+        26,
+        34,
+        37,
+        45,
+        46,
+        58,
+        63,
+        65,
+        67
+      ]
+    },
+    "P15_h5_71": {
+      "kind": "power_residue",
+      "t": 15,
+      "h": 5,
+      "q": 71,
+      "g": 7,
+      "S": [
+        0,
+        3,
+        4,
+        5,
+        9,
+        13,
+        16,
+        23,
+        48,
+        55,
+        58,
+        62,
+        66,
+        67,
+        68
+      ]
+    },
+    "P16_h5_131": {
+      "kind": "power_residue",
+      "t": 16,
+      "h": 5,
+      "q": 131,
+      "g": 2,
+      "S": [
+        10,
+        16,
+        36,
+        39,
+        41,
+        54,
+        55,
+        61,
+        70,
+        76,
+        77,
+        90,
+        92,
+        95,
+        115,
+        121
+      ]
+    },
+    "P17_h5_151": {
+      "kind": "power_residue",
+      "t": 17,
+      "h": 5,
+      "q": 151,
+      "g": 6,
+      "S": [
+        0,
+        9,
+        17,
+        30,
+        33,
+        47,
+        63,
+        72,
+        73,
+        78,
+        79,
+        88,
+        104,
+        118,
+        121,
+        134,
+        142
+      ]
+    },
+    "P18_h5_241": {
+      "kind": "power_residue",
+      "t": 18,
+      "h": 5,
+      "q": 241,
+      "g": 7,
+      "S": [
+        17,
+        23,
+        29,
+        55,
+        58,
+        75,
+        76,
+        77,
+        105,
+        136,
+        164,
+        165,
+        166,
+        183,
+        186,
+        212,
+        218,
+        224
+      ]
+    }
+  },
+  "cells": [
+    {
+      "t": 3,
+      "r": 2,
+      "HJ": 4,
+      "kappa_ow": null,
+      "previous": null,
+      "previous_source": "none",
+      "step": {
+        "type": "block",
+        "block": "Z4",
+        "q": 4,
+        "h": 2,
+        "s": 1
+      }
+    },
+    {
+      "t": 3,
+      "r": 3,
+      "HJ": 22,
+      "kappa_ow": null,
+      "previous": 22,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "T21 (v1)"
+      }
+    },
+    {
+      "t": 3,
+      "r": 4,
+      "HJ": 54,
+      "kappa_ow": null,
+      "previous": 51,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "rot T53"
+      }
+    },
+    {
+      "t": 3,
+      "r": 5,
+      "HJ": 86,
+      "kappa_ow": null,
+      "previous": 85,
+      "previous_source": "transfer of W(5,3)>170 [Rabung-Lotts]",
+      "step": {
+        "type": "base",
+        "source": "rot T85"
+      }
+    },
+    {
+      "t": 3,
+      "r": 6,
+      "HJ": 162,
+      "kappa_ow": null,
+      "previous": 117,
+      "previous_source": "transfer of W(6,3)>233 [Heule 2017]",
+      "step": {
+        "type": "block",
+        "block": "P3",
+        "q": 3,
+        "h": 3,
+        "s": 4
+      }
+    },
+    {
+      "t": 3,
+      "r": 7,
+      "HJ": 174,
+      "kappa_ow": null,
+      "previous": 172,
+      "previous_source": "transfer of W(7,3)>343 [Komkov]",
+      "step": {
+        "type": "base",
+        "source": "rot T173"
+      }
+    },
+    {
+      "t": 4,
+      "r": 2,
+      "HJ": 14,
+      "kappa_ow": 12,
+      "previous": 14,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "R p=13"
+      }
+    },
+    {
+      "t": 4,
+      "r": 3,
+      "HJ": 164,
+      "kappa_ow": 162,
+      "previous": 164,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "R p=163"
+      }
+    },
+    {
+      "t": 4,
+      "r": 4,
+      "HJ": 762,
+      "kappa_ow": 760,
+      "previous": 762,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "R p=761"
+      }
+    },
+    {
+      "t": 4,
+      "r": 5,
+      "HJ": 1556,
+      "kappa_ow": 1554,
+      "previous": 1302,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "Z m=5 p=311"
+      }
+    },
+    {
+      "t": 4,
+      "r": 6,
+      "HJ": 3838,
+      "kappa_ow": 3836,
+      "previous": 3548,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "Z m=3 p=1279"
+      }
+    },
+    {
+      "t": 5,
+      "r": 2,
+      "HJ": 84,
+      "kappa_ow": 82,
+      "previous": 84,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "R p=83"
+      }
+    },
+    {
+      "t": 5,
+      "r": 3,
+      "HJ": 1292,
+      "kappa_ow": 1290,
+      "previous": 1292,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "R p=1291"
+      }
+    },
+    {
+      "t": 5,
+      "r": 4,
+      "HJ": 7418,
+      "kappa_ow": 7416,
+      "previous": 7418,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "R p=7417"
+      }
+    },
+    {
+      "t": 5,
+      "r": 5,
+      "HJ": 37090,
+      "kappa_ow": 37084,
+      "previous": 24686,
+      "previous_source": "transfer of W(5,5)>98741 [Wikipedia table]",
+      "step": {
+        "type": "block",
+        "block": "P5",
+        "q": 5,
+        "h": 5,
+        "s": 4
+      }
+    },
+    {
+      "t": 5,
+      "r": 6,
+      "HJ": 107236,
+      "kappa_ow": 107152,
+      "previous": 34034,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "block",
+        "block": "R5_83",
+        "q": 83,
+        "h": 2,
+        "s": 3
+      }
+    },
+    {
+      "t": 6,
+      "r": 2,
+      "HJ": 504,
+      "kappa_ow": 502,
+      "previous": 504,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "R p=503"
+      }
+    },
+    {
+      "t": 6,
+      "r": 3,
+      "HJ": 6552,
+      "kappa_ow": 6538,
+      "previous": 6200,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "block",
+        "block": "C6_13",
+        "q": 13,
+        "h": 3,
+        "s": 2
+      }
+    },
+    {
+      "t": 6,
+      "r": 4,
+      "HJ": 253512,
+      "kappa_ow": 253008,
+      "previous": 31470,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "block",
+        "block": "R6_503",
+        "q": 503,
+        "h": 2,
+        "s": 2
+      }
+    },
+    {
+      "t": 6,
+      "r": 5,
+      "HJ": 1267560,
+      "kappa_ow": 1265044,
+      "previous": 157348,
+      "previous_source": "transfer of W(5,6)>786740 [Wikipedia table]",
+      "step": {
+        "type": "block",
+        "block": "P5",
+        "q": 5,
+        "h": 5,
+        "s": 4
+      }
+    },
+    {
+      "t": 6,
+      "r": 6,
+      "HJ": 3295656,
+      "kappa_ow": 3289116,
+      "previous": 311110,
+      "previous_source": "transfer of W(6,6)>1555549 [Wikipedia table]",
+      "step": {
+        "type": "block",
+        "block": "R6_503",
+        "q": 503,
+        "h": 2,
+        "s": 3
+      }
+    },
+    {
+      "t": 7,
+      "r": 2,
+      "HJ": 1362,
+      "kappa_ow": 1360,
+      "previous": 1362,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "R p=1361"
+      }
+    },
+    {
+      "t": 7,
+      "r": 3,
+      "HJ": 50394,
+      "kappa_ow": 50356,
+      "previous": 19844,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "block",
+        "block": "C7_37",
+        "q": 37,
+        "h": 3,
+        "s": 2
+      }
+    },
+    {
+      "t": 7,
+      "r": 4,
+      "HJ": 1853682,
+      "kappa_ow": 1852320,
+      "previous": 380792,
+      "previous_source": "transfer of W(4,7)>2284751 [Wikipedia table]",
+      "step": {
+        "type": "block",
+        "block": "R7_1361",
+        "q": 1361,
+        "h": 2,
+        "s": 2
+      }
+    },
+    {
+      "t": 7,
+      "r": 5,
+      "HJ": 12975774,
+      "kappa_ow": 12966246,
+      "previous": 2665543,
+      "previous_source": "transfer of W(5,7)>15993257 [Wikipedia table]",
+      "step": {
+        "type": "block",
+        "block": "P7",
+        "q": 7,
+        "h": 5,
+        "s": 4
+      }
+    },
+    {
+      "t": 7,
+      "r": 6,
+      "HJ": 90830418,
+      "kappa_ow": 90763728,
+      "previous": 18658800,
+      "previous_source": "transfer of W(6,7)>111952799 [Wikipedia table]",
+      "step": {
+        "type": "block",
+        "block": "P7",
+        "q": 7,
+        "h": 6,
+        "s": 5
+      }
+    },
+    {
+      "t": 8,
+      "r": 2,
+      "HJ": 4002,
+      "kappa_ow": 4000,
+      "previous": 3360,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "R p=4001"
+      }
+    },
+    {
+      "t": 8,
+      "r": 3,
+      "HJ": 436218,
+      "kappa_ow": 436108,
+      "previous": 62402,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "block",
+        "block": "C8_109",
+        "q": 109,
+        "h": 3,
+        "s": 2
+      }
+    },
+    {
+      "t": 8,
+      "r": 4,
+      "HJ": 16012002,
+      "kappa_ow": 16008000,
+      "previous": 1755451,
+      "previous_source": "transfer of W(4,8)>12288155 [Wikipedia table]",
+      "step": {
+        "type": "block",
+        "block": "R8_4001",
+        "q": 4001,
+        "h": 2,
+        "s": 2
+      }
+    },
+    {
+      "t": 8,
+      "r": 5,
+      "HJ": 112084014,
+      "kappa_ow": 112056006,
+      "previous": 12288155,
+      "previous_source": "transfer of W(5,8)>86017085 [Wikipedia table]",
+      "step": {
+        "type": "block",
+        "block": "P7",
+        "q": 7,
+        "h": 5,
+        "s": 4
+      }
+    },
+    {
+      "t": 8,
+      "r": 6,
+      "HJ": 1745308218,
+      "kappa_ow": 1744872108,
+      "previous": 86017085,
+      "previous_source": "transfer of W(6,8)>602119595 [Wikipedia table]",
+      "step": {
+        "type": "block",
+        "block": "R8_4001",
+        "q": 4001,
+        "h": 2,
+        "s": 3
+      }
+    },
+    {
+      "t": 9,
+      "r": 2,
+      "HJ": 9110,
+      "kappa_ow": 9108,
+      "previous": 7284,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "R p=9109"
+      }
+    },
+    {
+      "t": 9,
+      "r": 3,
+      "HJ": 2195510,
+      "kappa_ow": 2195268,
+      "previous": 500339,
+      "previous_source": "transfer of W(3,9)>4002705 [Kim Table 1]",
+      "step": {
+        "type": "block",
+        "block": "C9_241",
+        "q": 241,
+        "h": 3,
+        "s": 2
+      }
+    },
+    {
+      "t": 9,
+      "r": 4,
+      "HJ": 82982990,
+      "kappa_ow": 82973880,
+      "previous": 26605609,
+      "previous_source": "transfer of W(4,9)>212844870 [Kim Table 2]",
+      "step": {
+        "type": "block",
+        "block": "R9_9109",
+        "q": 9109,
+        "h": 2,
+        "s": 2
+      }
+    },
+    {
+      "t": 9,
+      "r": 5,
+      "HJ": 580880930,
+      "kappa_ow": 580817166,
+      "previous": 186239262,
+      "previous_source": "transfer of W(5,9)>1489914090 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "P7",
+        "q": 7,
+        "h": 5,
+        "s": 4
+      }
+    },
+    {
+      "t": 9,
+      "r": 6,
+      "HJ": 19998900590,
+      "kappa_ow": 19996705320,
+      "previous": 2580744049,
+      "previous_source": "transfer of W(6,9)>20645952390 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "R9_9109",
+        "q": 9109,
+        "h": 2,
+        "s": 3
+      }
+    },
+    {
+      "t": 10,
+      "r": 2,
+      "HJ": 18434,
+      "kappa_ow": 18432,
+      "previous": 15662,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "R p=18433"
+      }
+    },
+    {
+      "t": 10,
+      "r": 3,
+      "HJ": 9198566,
+      "kappa_ow": 9198066,
+      "previous": 1115220,
+      "previous_source": "transfer of W(3,10)>10036978 [Kim Table 1]",
+      "step": {
+        "type": "block",
+        "block": "C10_499",
+        "q": 499,
+        "h": 3,
+        "s": 2
+      }
+    },
+    {
+      "t": 10,
+      "r": 4,
+      "HJ": 561112526,
+      "kappa_ow": 561082086,
+      "previous": 132182287,
+      "previous_source": "transfer of W(4,10)>1189640578 [Wikipedia table]",
+      "step": {
+        "type": "block",
+        "block": "Q10_61",
+        "q": 61,
+        "h": 4,
+        "s": 3
+      }
+    },
+    {
+      "t": 10,
+      "r": 5,
+      "HJ": 6172237786,
+      "kappa_ow": 6171902956,
+      "previous": 925276006,
+      "previous_source": "transfer of W(5,10)>8327484046 [Wikipedia table]",
+      "step": {
+        "type": "block",
+        "block": "K10_h5_11",
+        "q": 11,
+        "h": 5,
+        "s": 4
+      }
+    },
+    {
+      "t": 10,
+      "r": 6,
+      "HJ": 279995150474,
+      "kappa_ow": 279979961412,
+      "previous": 12821681786,
+      "previous_source": "transfer of W(6,10)>115395136066 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "C10_499",
+        "q": 499,
+        "h": 3,
+        "s": 4
+      }
+    },
+    {
+      "t": 11,
+      "r": 2,
+      "HJ": 36872,
+      "kappa_ow": 36870,
+      "previous": 32174,
+      "previous_source": "v1 certificate",
+      "step": {
+        "type": "base",
+        "source": "R p=36871"
+      }
+    },
+    {
+      "t": 11,
+      "r": 3,
+      "HJ": 40079864,
+      "kappa_ow": 40078776,
+      "previous": 21081387,
+      "previous_source": "transfer of W(3,11)>210813867 [Kim Table 1]",
+      "step": {
+        "type": "block",
+        "block": "K11_h3_1087",
+        "q": 1087,
+        "h": 3,
+        "s": 2
+      }
+    },
+    {
+      "t": 11,
+      "r": 4,
+      "HJ": 3567107896,
+      "kappa_ow": 3567011152,
+      "previous": 1285964589,
+      "previous_source": "transfer of W(4,11)>12859645887 [Kim Table 2]",
+      "step": {
+        "type": "block",
+        "block": "Q11_89",
+        "q": 89,
+        "h": 4,
+        "s": 3
+      }
+    },
+    {
+      "t": 11,
+      "r": 5,
+      "HJ": 43566812168,
+      "kappa_ow": 43565630598,
+      "previous": 22915467343,
+      "previous_source": "transfer of W(5,11)>229154673429 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "K11_h3_1087",
+        "q": 1087,
+        "h": 3,
+        "s": 3
+      }
+    },
+    {
+      "t": 11,
+      "r": 6,
+      "HJ": 3877446282952,
+      "kappa_ow": 3877341123310,
+      "previous": 1397843507917,
+      "previous_source": "transfer of W(6,11)>13978435079169 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "K11_h3_1087",
+        "q": 1087,
+        "h": 3,
+        "s": 4
+      }
+    },
+    {
+      "t": 12,
+      "r": 2,
+      "HJ": 93188,
+      "kappa_ow": 93186,
+      "previous": 58067,
+      "previous_source": "transfer of W(2,12)>638727 [Monroe/Pouly via Kim]",
+      "step": {
+        "type": "base",
+        "source": "R p=93187"
+      }
+    },
+    {
+      "t": 12,
+      "r": 3,
+      "HJ": 101295356,
+      "kappa_ow": 101294268,
+      "previous": 63117841,
+      "previous_source": "transfer of W(3,12)>694296249 [Kim Table 1]",
+      "step": {
+        "type": "block",
+        "block": "K11_h3_1087",
+        "q": 1087,
+        "h": 3,
+        "s": 2
+      }
+    },
+    {
+      "t": 12,
+      "r": 4,
+      "HJ": 11446375228,
+      "kappa_ow": 11446252396,
+      "previous": 3850188290,
+      "previous_source": "transfer of W(4,12)>42352071189 [Kim Table 2]",
+      "step": {
+        "type": "block",
+        "block": "Q12_113",
+        "q": 113,
+        "h": 4,
+        "s": 3
+      }
+    },
+    {
+      "t": 12,
+      "r": 5,
+      "HJ": 195601332436,
+      "kappa_ow": 195599233438,
+      "previous": 121880550620,
+      "previous_source": "transfer of W(5,12)>1340686056819 [Kim Table 3]",
+      "step": {
+        "type": "arc",
+        "block": "A12_1931",
+        "q": 1931,
+        "s": 3
+      }
+    },
+    {
+      "t": 12,
+      "r": 6,
+      "HJ": 12442209872836,
+      "kappa_ow": 12442076355538,
+      "previous": 4185154671132,
+      "previous_source": "transfer of W(6,12)>46036701382443 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "K11_h3_1087",
+        "q": 1087,
+        "h": 3,
+        "s": 4
+      }
+    },
+    {
+      "t": 13,
+      "r": 2,
+      "HJ": 189188,
+      "kappa_ow": 189186,
+      "previous": 136860,
+      "previous_source": "transfer of W(2,13)>1642309 [Monroe/Pouly via Kim]",
+      "step": {
+        "type": "base",
+        "source": "R p=189187"
+      }
+    },
+    {
+      "t": 13,
+      "r": 3,
+      "HJ": 296457596,
+      "kappa_ow": 296456028,
+      "previous": 214458184,
+      "previous_source": "transfer of W(3,13)>2573498203 [Kim Table 1]",
+      "step": {
+        "type": "block",
+        "block": "K13_h3_1567",
+        "q": 1567,
+        "h": 3,
+        "s": 2
+      }
+    },
+    {
+      "t": 13,
+      "r": 4,
+      "HJ": 40614690652,
+      "kappa_ow": 40614475972,
+      "previous": 18730397286,
+      "previous_source": "transfer of W(4,13)>224764767431 [Xu product (Kim: tie)]",
+      "step": {
+        "type": "block",
+        "block": "Q13_137",
+        "q": 137,
+        "h": 4,
+        "s": 3
+      }
+    },
+    {
+      "t": 13,
+      "r": 5,
+      "HJ": 2883643036292,
+      "kappa_ow": 2883627794082,
+      "previous": 613564863232,
+      "previous_source": "transfer of W(5,13)>7362778358783 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "P13_h5_71",
+        "q": 71,
+        "h": 5,
+        "s": 4
+      }
+    },
+    {
+      "t": 13,
+      "r": 6,
+      "HJ": 63643220251684,
+      "kappa_ow": 63642883849690,
+      "previous": 29350532547032,
+      "previous_source": "transfer of W(6,13)>352206390564377 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "K13_h3_1567",
+        "q": 1567,
+        "h": 3,
+        "s": 4
+      }
+    },
+    {
+      "t": 14,
+      "r": 2,
+      "HJ": 447944,
+      "kappa_ow": 447942,
+      "previous": 239874,
+      "previous_source": "transfer of W(2,14)>3118350 [Monroe/Pouly via Kim]",
+      "step": {
+        "type": "base",
+        "source": "R p=447943"
+      }
+    },
+    {
+      "t": 14,
+      "r": 3,
+      "HJ": 1142705144,
+      "kappa_ow": 1142702592,
+      "previous": 611916220,
+      "previous_source": "transfer of W(3,14)>7954910850 [Kim Table 1]",
+      "step": {
+        "type": "block",
+        "block": "K14_h3_2551",
+        "q": 2551,
+        "h": 3,
+        "s": 2
+      }
+    },
+    {
+      "t": 14,
+      "r": 4,
+      "HJ": 293675222008,
+      "kappa_ow": 293674566400,
+      "previous": 140128814204,
+      "previous_source": "transfer of W(4,14)>1821674584650 [Kim Table 2]",
+      "step": {
+        "type": "block",
+        "block": "Q14_257",
+        "q": 257,
+        "h": 4,
+        "s": 3
+      }
+    },
+    {
+      "t": 14,
+      "r": 5,
+      "HJ": 20850940762568,
+      "kappa_ow": 20850894214470,
+      "previous": 3751658340104,
+      "previous_source": "transfer of W(5,14)>48771558421350 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "P13_h5_71",
+        "q": 71,
+        "h": 5,
+        "s": 4
+      }
+    },
+    {
+      "t": 14,
+      "r": 6,
+      "HJ": 749165491342408,
+      "kappa_ow": 749163818888950,
+      "previous": 357468605034012,
+      "previous_source": "transfer of W(6,14)>4647091865442150 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "K14_h3_2551",
+        "q": 2551,
+        "h": 3,
+        "s": 4
+      }
+    },
+    {
+      "t": 15,
+      "r": 2,
+      "HJ": 914778,
+      "kappa_ow": 914776,
+      "previous": 608790,
+      "previous_source": "transfer of W(2,15)>8523047 [Monroe/Pouly via Kim]",
+      "step": {
+        "type": "base",
+        "source": "R p=914777"
+      }
+    },
+    {
+      "t": 15,
+      "r": 3,
+      "HJ": 3842982378,
+      "kappa_ow": 3842978176,
+      "previous": 2557522890,
+      "previous_source": "transfer of W(3,15)>35805320447 [Kim Table 1]",
+      "step": {
+        "type": "block",
+        "block": "K15_h3_4201",
+        "q": 4201,
+        "h": 3,
+        "s": 2
+      }
+    },
+    {
+      "t": 15,
+      "r": 4,
+      "HJ": 1202853484314,
+      "kappa_ow": 1202852169400,
+      "previous": 585672741598,
+      "previous_source": "transfer of W(4,15)>8199418382363 [Kim Table 2]",
+      "step": {
+        "type": "block",
+        "block": "Q15_313",
+        "q": 313,
+        "h": 4,
+        "s": 3
+      }
+    },
+    {
+      "t": 15,
+      "r": 5,
+      "HJ": 85402597386294,
+      "kappa_ow": 85402504027470,
+      "previous": 25040706606899,
+      "previous_source": "transfer of W(5,15)>350569892496577 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "P13_h5_71",
+        "q": 71,
+        "h": 5,
+        "s": 4
+      }
+    },
+    {
+      "t": 15,
+      "r": 6,
+      "HJ": 5053187487603114,
+      "kappa_ow": 5053181963653600,
+      "previous": 2460411187450498,
+      "previous_source": "transfer of W(6,15)>34445756624306963 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "K15_h3_4201",
+        "q": 4201,
+        "h": 3,
+        "s": 4
+      }
+    },
+    {
+      "t": 16,
+      "r": 2,
+      "HJ": 2079072,
+      "kappa_ow": 2079070,
+      "previous": 1091340,
+      "previous_source": "transfer of W(2,16)>16370086 [Monroe/Pouly via Kim]",
+      "step": {
+        "type": "base",
+        "source": "R p=2079071"
+      }
+    },
+    {
+      "t": 16,
+      "r": 3,
+      "HJ": 14447471328,
+      "kappa_ow": 14447464378,
+      "previous": 7583715175,
+      "previous_source": "transfer of W(3,16)>113755727614 [Kim Table 1]",
+      "step": {
+        "type": "block",
+        "block": "K16_h3_6949",
+        "q": 6949,
+        "h": 3,
+        "s": 2
+      }
+    },
+    {
+      "t": 16,
+      "r": 4,
+      "HJ": 18796160197728,
+      "kappa_ow": 18796151157078,
+      "previous": 9866413441721,
+      "previous_source": "transfer of W(4,16)>147996201625814 [Kim Table 2]",
+      "step": {
+        "type": "block",
+        "block": "K16_h4_1301",
+        "q": 1301,
+        "h": 4,
+        "s": 3
+      }
+    },
+    {
+      "t": 16,
+      "r": 5,
+      "HJ": 2462296985902368,
+      "kappa_ow": 2462295801577348,
+      "previous": 601851219944977,
+      "previous_source": "transfer of W(5,16)>9027768299174654 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "P16_h5_131",
+        "q": 131,
+        "h": 5,
+        "s": 4
+      }
+    },
+    {
+      "t": 16,
+      "r": 6,
+      "HJ": 130614517214011872,
+      "kappa_ow": 130614454390541970,
+      "previous": 68561707006518766,
+      "previous_source": "transfer of W(6,16)>1028425605097781486 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "K16_h3_6949",
+        "q": 6949,
+        "h": 3,
+        "s": 4
+      }
+    },
+    {
+      "t": 17,
+      "r": 2,
+      "HJ": 4363244,
+      "kappa_ow": 4363242,
+      "previous": 2899862,
+      "previous_source": "transfer of W(2,17)>46397777 [Monroe/Pouly via Kim]",
+      "step": {
+        "type": "base",
+        "source": "R p=4363243"
+      }
+    },
+    {
+      "t": 17,
+      "r": 3,
+      "HJ": 30320182556,
+      "kappa_ow": 30320175606,
+      "previous": 20151134524,
+      "previous_source": "transfer of W(3,17)>322418152373 [Kim Table 1]",
+      "step": {
+        "type": "block",
+        "block": "K16_h3_6949",
+        "q": 6949,
+        "h": 3,
+        "s": 2
+      }
+    },
+    {
+      "t": 17,
+      "r": 4,
+      "HJ": 39446557505356,
+      "kappa_ow": 39446548464706,
+      "previous": 26216626014830,
+      "previous_source": "transfer of W(4,17)>419466016237273 [Kim Table 2]",
+      "step": {
+        "type": "block",
+        "block": "K16_h4_1301",
+        "q": 1301,
+        "h": 4,
+        "s": 3
+      }
+    },
+    {
+      "t": 17,
+      "r": 5,
+      "HJ": 5956430183308756,
+      "kappa_ow": 5956428818170756,
+      "previous": 1599214186904604,
+      "previous_source": "transfer of W(5,17)>25587426990473653 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "P17_h5_151",
+        "q": 151,
+        "h": 5,
+        "s": 4
+      }
+    },
+    {
+      "t": 17,
+      "r": 6,
+      "HJ": 274114128104718844,
+      "kappa_ow": 274114065281248942,
+      "previous": 182179334177050630,
+      "previous_source": "transfer of W(6,17)>2914869346832810077 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "K16_h3_6949",
+        "q": 6949,
+        "h": 3,
+        "s": 4
+      }
+    },
+    {
+      "t": 18,
+      "r": 2,
+      "HJ": 8525262,
+      "kappa_ow": 8525260,
+      "previous": 5357604,
+      "previous_source": "transfer of W(2,18)>91079252 [Monroe/Pouly via Kim]",
+      "step": {
+        "type": "base",
+        "source": "R p=8525261"
+      }
+    },
+    {
+      "t": 18,
+      "r": 3,
+      "HJ": 151672936242,
+      "kappa_ow": 151672918450,
+      "previous": 95317116020,
+      "previous_source": "transfer of W(3,18)>1620390972332 [Kim Table 1]",
+      "step": {
+        "type": "block",
+        "block": "K18_h3_17791",
+        "q": 17791,
+        "h": 3,
+        "s": 2
+      }
+    },
+    {
+      "t": 18,
+      "r": 4,
+      "HJ": 197326490050842,
+      "kappa_ow": 197326466904750,
+      "previous": 124007567941408,
+      "previous_source": "transfer of W(4,18)>2108128655003932 [Kim Table 2]",
+      "step": {
+        "type": "block",
+        "block": "K16_h4_1301",
+        "q": 1301,
+        "h": 4,
+        "s": 3
+      }
+    },
+    {
+      "t": 18,
+      "r": 5,
+      "HJ": 47555684102252922,
+      "kappa_ow": 47555678524044990,
+      "previous": 26165596835637039,
+      "previous_source": "transfer of W(5,18)>444815146205829652 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "P18_h5_241",
+        "q": 241,
+        "h": 5,
+        "s": 4
+      }
+    },
+    {
+      "t": 18,
+      "r": 6,
+      "HJ": 3510635584494530022,
+      "kappa_ow": 3510635172702425040,
+      "previous": 2206218641245585542,
+      "previous_source": "transfer of W(6,18)>37505716901174954212 [Kim Table 3]",
+      "step": {
+        "type": "block",
+        "block": "K18_h3_17791",
+        "q": 17791,
+        "h": 3,
+        "s": 4
+      }
+    }
+  ]
 }

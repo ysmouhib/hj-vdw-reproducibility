@@ -238,4 +238,136 @@ theorem cert_HJ33_bracket_K550 :
   decide
 
 
+-- =============================================================================
+-- SECTION 4: O(1) 2ND-MOMENT HARMONIC-GAP FRAME THEOREM FOR r = 4 AND r = 5
+-- =============================================================================
+
+/-- Ceiling-to-rational upper bound: `b * ceilDiv a b ≤ a + b - 1` whenever `1 ≤ b`.
+    Summing over `E` frames converts a strict rational harmonic-expectation gap into a
+    guaranteed finite `n1` (`n1 + 1 > E / (s - rhs)`) where `∑ ceilDiv (n1+1) d < (n1+1) * s`. -/
+theorem ceilDiv_mul_le_add (a b : Nat) (_hb : 1 ≤ b) :
+    b * ceilDiv a b ≤ a + b - 1 := by
+  unfold ceilDiv
+  exact Nat.mul_div_le (a + b - 1) b
+
+/-- Algebraic difference-of-squares identity `(x + y) * (x - y) = x * x - y * y` in `Int`. -/
+private theorem int_sq_diff (x y : Int) : (x + y) * (x - y) = x * x - y * y := by
+  have hx : x * (x - y) = x * x - x * y := Int.mul_sub x x y
+  have hy : y * (x - y) = y * x - y * y := Int.mul_sub y x y
+  have hc : x * y = y * x := Int.mul_comm x y
+  have ha : (x + y) * (x - y) = x * (x - y) + y * (x - y) := Int.add_mul x y (x - y)
+  omega
+
+/-- Reciprocal second-moment upper bound: for all `0 ≤ L ≤ Lmax < D` with `d_min = D - Lmax`,
+    `1 / (D - L) ≤ 1 / D + L / D^2 + L^2 / (D^2 * d_min)`, cleared of denominators. -/
+theorem harmonic_second_moment_bound (D L Lmax d_min : Nat)
+    (hL : L ≤ Lmax) (hd : d_min = D - Lmax) (hLmax : Lmax < D) :
+    D * D * d_min ≤ (D * d_min + L * d_min + L * L) * (D - L) := by
+  have hDiff : (D : Int) * D * d_min ≤ ((D : Int) * d_min + L * d_min + L * L) * ((D : Int) - L) := by
+    have hxy := int_sq_diff (D : Int) (L : Int)
+    have h1 : (((D : Int) * d_min + L * d_min) + L * L) * ((D : Int) - L)
+        = (((D : Int) + L) * d_min + L * L) * ((D : Int) - L) := by
+      rw [← Int.add_mul (D : Int) (L : Int) (d_min : Int)]
+    have h2 : (((D : Int) + L) * d_min + L * L) * ((D : Int) - L)
+        = ((D : Int) + L) * ((D : Int) - L) * d_min + (L : Int) * L * ((D : Int) - L) := by
+      rw [Int.add_mul, Int.mul_assoc ((D : Int) + L) (d_min : Int) ((D : Int) - L),
+          Int.mul_comm (d_min : Int) ((D : Int) - L),
+          ← Int.mul_assoc ((D : Int) + L) ((D : Int) - L) (d_min : Int)]
+    have h3 : ((D : Int) * D - L * L) * d_min = (D : Int) * D * d_min - L * L * d_min :=
+      Int.sub_mul _ _ _
+    have h4 : (L : Int) * L * ((D : Int) - L - d_min)
+        = (L : Int) * L * ((D : Int) - L) - (L : Int) * L * d_min :=
+      Int.mul_sub _ _ _
+    have hgap : 0 ≤ (D : Int) - L - d_min := by omega
+    have hl2 : 0 ≤ (L : Int) * L := Int.mul_nonneg (Int.natCast_nonneg L) (Int.natCast_nonneg L)
+    have hterm : 0 ≤ (L : Int) * L * ((D : Int) - L - d_min) := Int.mul_nonneg hl2 hgap
+    have hEq : ((D : Int) * d_min + L * d_min + L * L) * ((D : Int) - L)
+        = (D : Int) * D * d_min + (L : Int) * L * ((D : Int) - L - d_min) := by
+      rw [h1, h2, hxy, h3, h4]
+      omega
+    omega
+  have hDL : ((D - L : Nat) : Int) = (D : Int) - L := Int.natCast_sub (by omega)
+  have hcast : ((D * D * d_min : Nat) : Int) ≤ (((D * d_min + L * d_min + L * L) * (D - L) : Nat) : Int) := by
+    simpa [Int.natCast_mul, Int.natCast_add, hDL] using hDiff
+  exact Int.ofNat_le.mp hcast
+
+/-- Recursive closed-form discrete linear moment sum `∑_{l=1}^n l * (n + 1 - l)`:
+    adding 1 to `n` adds `∑_{l=1}^{n+1} l = (n + 1) * (n + 2) / 2`, yielding `C(n + 2, 3)`. -/
+def sumTriLin : Nat → Nat
+  | 0 => 0
+  | n + 1 => sumTriLin n + (n + 1) * (n + 2) / 2
+
+theorem sumTriLin_closed (n : Nat) : 6 * sumTriLin n = n * (n + 1) * (n + 2) := by
+  induction n with
+  | zero => decide
+  | succ k ih =>
+    unfold sumTriLin
+    have heven : 2 ∣ (k + 1) * (k + 2) := by
+      rcases Nat.mod_two_eq_zero_or_one k with hk | hk
+      · have h2 : k + 2 = 2 * (k / 2 + 1) := by omega
+        refine ⟨(k + 1) * (k / 2 + 1), ?_⟩
+        rw [h2, Nat.mul_left_comm 2 (k + 1) (k / 2 + 1)]
+      · have h1 : k + 1 = 2 * (k / 2 + 1) := by omega
+        refine ⟨(k / 2 + 1) * (k + 2), ?_⟩
+        rw [h1, Nat.mul_assoc]
+    have hdiv : 2 * ((k + 1) * (k + 2) / 2) = (k + 1) * (k + 2) := Nat.mul_div_cancel' heven
+    have h6 : 6 * ((k + 1) * (k + 2) / 2) = 3 * ((k + 1) * (k + 2)) := by
+      rw [show (6 : Nat) = 3 * 2 from rfl, Nat.mul_assoc, hdiv]
+    have hrhs : (k + 1) * (k + 2) * (k + 3) = k * (k + 1) * (k + 2) + 3 * ((k + 1) * (k + 2)) := by
+      rw [Nat.mul_add ((k + 1) * (k + 2)) k 3, Nat.mul_comm ((k + 1) * (k + 2)) k,
+          Nat.mul_assoc k (k + 1) (k + 2), Nat.mul_comm ((k + 1) * (k + 2)) 3]
+    rw [Nat.mul_add, ih, h6, ← hrhs]
+
+/-- Frame parameter tuple evaluations for `r = 4` and `r = 5`. -/
+def frameE4 (n2 n3 n4 : Nat) : Nat × Nat :=
+  let e1 := 12 * ((n4 + 1) * n4 / 2)
+  let s1 := bp (n4 + 1) 4
+  let s2 := bp (s1 * (n3 + 1)) e1
+  let e2 := 2 * e1 * ((n3 + 1) * n3 / 2)
+  let s3 := bp (s2 * (n2 + 1)) e2
+  let e3 := e2 * ((n2 + 1) * n2 / 2)
+  (e3, s3)
+
+def frameE5 (n2 n3 n4 n5 : Nat) : Nat × Nat :=
+  let e1 := 20 * ((n5 + 1) * n5 / 2)
+  let s1 := bp (n5 + 1) 5
+  let s2 := bp (s1 * (n4 + 1)) e1
+  let e2 := 3 * e1 * ((n4 + 1) * n4 / 2)
+  let s3 := bp (s2 * (n3 + 1)) e2
+  let e3 := 2 * e2 * ((n3 + 1) * n3 / 2)
+  let s4 := bp (s3 * (n2 + 1)) e3
+  let e4 := e3 * ((n2 + 1) * n2 / 2)
+  (e4, s4)
+
+/-- Exact O(1) second-moment certificate check (`18 * S_last * D^2 * d_min > E_last * (18*D*d_min + 6*num_mu1*d_min + (2*num_mu1^2 + var_x18))`). -/
+def checkFrameSecondMoment (r K : Nat) (innerBlocks : List Nat) (eLast sLast : Nat) : Bool :=
+  let D := K + 1
+  let Lmax := innerBlocks.foldl (· + ·) 0
+  let dMin := D - Lmax
+  let numMu1 := Lmax + 2 * (r - 1)
+  let varX18 := innerBlocks.foldl (fun acc x => acc + (x + 2) * (x - 1)) 0
+  let mu2X18 := 2 * numMu1 * numMu1 + varX18
+  let lhs := eLast * (18 * D * dMin + 6 * numMu1 * dMin + mu2X18)
+  let rhs := 18 * sLast * D * D * dMin
+  decide (0 < sLast) && decide (Lmax < D) && decide (lhs < rhs)
+
+def checkFrameSecondMomentR4 (n2 n3 n4 K : Nat) : Bool :=
+  let (e3, s3) := frameE4 n2 n3 n4
+  checkFrameSecondMoment 4 K [n2, n3, n4] e3 s3
+
+def checkFrameSecondMomentR5 (n2 n3 n4 n5 K : Nat) : Bool :=
+  let (e4, s4) := frameE5 n2 n3 n4 n5
+  checkFrameSecondMoment 5 K [n2, n3, n4, n5] e4 s4
+
+/-- Pure-kernel O(1) theorem: `kappa_all(3, 4) ≤ 21,669,473` (shaving 315,898 off `HJ(3, 4) - 1`). -/
+theorem cert_kappa_all_3_4_le_21669473 :
+    checkFrameSecondMomentR4 551000 77400 27360 21669474 = true := by
+  decide
+
+/-- Pure-kernel O(1) theorem: `kappa_all(3, 5) ≤ 3,240,088,745,232,689,175` (shaving 64.97T off `HJ(3, 5) - 1`). -/
+theorem cert_kappa_all_3_5_le_3240088745232689175 :
+    checkFrameSecondMomentR5 132336970365062 763537345606 62033582813 17633757488 3240088745232689176 = true := by
+  decide
+
+
 end HJBounds.HarmonicGapFrame

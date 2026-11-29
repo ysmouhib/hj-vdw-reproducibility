@@ -18,40 +18,40 @@
 
   <rect class="bg" width="960" height="330" rx="14"/>
 
-  <text x="32" y="38" class="title">Hales–Jewett &amp; Van der Waerden Bounds — Repository Architecture (v2.1.0)</text>
-  <text x="32" y="60" class="subtitle">58 indexed certificate/data files · 12 Tier-1 pure-kernel Lean 4.35.0 modules · pure-NumPy auditors · C++/Python solvers</text>
+  <text x="32" y="38" class="title">Hales–Jewett &amp; Van der Waerden Bounds — Repository Architecture (v2.2.0)</text>
+  <text x="32" y="60" class="subtitle">68 indexed certificate/data files · 14 Tier-1 pure-kernel Lean 4.35.0 modules · pure-NumPy auditors · C++/Python solvers</text>
 
   <rect x="28" y="80" width="290" height="230" class="card-gold"/>
   <text x="44" y="108" class="h2">1. Upper Bounds &amp; Bracket Ceilings</text>
-  <text x="44" y="132" class="mono">• HJ(4, 2) ≤ 220 (Dirichlet SDP; num.)</text>
-  <text x="44" y="151" class="mono">• HJ_sym(4, 2) ≤ 49 (T₂⁽⁴⁾ SDP; num.)</text>
-  <text x="44" y="170" class="mono">• HJ(4, 2) ≤ 10,688 / 10,950 (Exact/Lean)</text>
+  <text x="44" y="132" class="mono">• HJ(4, 2) ≤ 150 (Flat-Cap SDP; num.)</text>
+  <text x="44" y="151" class="mono">• HJ_sym(4, 2) ≤ 48 (T₂⁽⁴⁾ SDP; num.)</text>
+  <text x="44" y="170" class="mono">• Zero-float: 10,688 &amp; 1,266 (Lean)</text>
   <text x="44" y="189" class="mono">• κ_sym(4,2)≤19, κ_all(4,2)≤45 (Lean)</text>
-  <text x="44" y="208" class="mono">• HJ(3,3)≤571, κ_all≤464, κ_sym≤190</text>
-  <text x="44" y="227" class="mono">• HJ(3, 4..6) exact sums (Lean)</text>
+  <text x="44" y="208" class="mono">• HJ(3,3)≤571, κ_all≤464, κ_sym≤159</text>
+  <text x="44" y="227" class="mono">• κ_all(3,4)≤21,669,473 &amp; r=5 (Lean)</text>
   <text x="44" y="252" class="body" fill="#9bb0c9">Auditors: independent_audit_classic_hj42_sdp,</text>
   <text x="44" y="268" class="body" fill="#9bb0c9">_hjsym42_T2, _simplex_hj42, _kappa_sym33</text>
   <text x="44" y="290" class="h2-green">certificates/hj42_upper/, hj3r_upper/</text>
 
   <rect x="335" y="80" width="290" height="230" class="card-cyan"/>
-  <text x="351" y="108" class="h2-cyan">2. Lower Bounds &amp; SAT Frontiers</text>
-  <text x="351" y="134" class="mono">• 16 m-Fold Zippers (m | r) up to 39,015</text>
-  <text x="351" y="154" class="mono">• Blow-ups, t ≤ 18: up to 3.51 × 10¹⁸</text>
-  <text x="351" y="174" class="mono">• C₃-Rot SAT: HJ(3, 4..7) ≥ 54..174</text>
-  <text x="351" y="194" class="mono">• HJ_{C4-flip}(4,2) = 14 (Lean + SAT)</text>
-  <text x="351" y="214" class="mono">• 36 Rabung (19 in 2611.22205), 5 vdW</text>
-  <text x="351" y="244" class="body" fill="#9bb0c9">Code: algebraic_search/,</text>
-  <text x="351" y="264" class="body" fill="#9bb0c9">sat_equivariant/, phj_and_vdw/</text>
-  <text x="351" y="290" class="h2-green">certificates/algebraic/, simplex/, vdw/</text>
+  <text x="351" y="108" class="h2-cyan">2. Lower Bounds, SAT &amp; NOF</text>
+  <text x="351" y="132" class="mono">• 16 m-Fold Zippers (m | r) up to 39,015</text>
+  <text x="351" y="151" class="mono">• 19 Blocks &amp; Blow-ups: up to 3.51×10¹⁸</text>
+  <text x="351" y="170" class="mono">• C₃-Rot SAT: HJ(3, 4..7) ≥ 54..174</text>
+  <text x="351" y="189" class="mono">• HJ_{C4-flip}=14; D≤12 wscan UNSAT</text>
+  <text x="351" y="208" class="mono">• 24 Two-Sided NOF Witnesses + Sim.</text>
+  <text x="351" y="227" class="mono">• 36 Rabung, 5 vdW, PHJ certificates</text>
+  <text x="351" y="254" class="body" fill="#9bb0c9">Code: algebraic_search/, sat_equivariant/, nof/</text>
+  <text x="351" y="290" class="h2-green">certificates/algebraic/, simplex/, nof/</text>
 
   <rect x="642" y="80" width="290" height="230" class="card-green"/>
-  <text x="658" y="108" class="h2-green">3. Lean 4.35.0 Kernel (12 Modules)</text>
+  <text x="658" y="108" class="h2-green">3. Lean 4.35.0 Kernel (14 Modules)</text>
   <text x="658" y="132" class="mono">• Basic, LavrovParity, SimplexReweight</text>
-  <text x="658" y="151" class="mono">• SymmetricT2Parity (κ_sym(4,2)≤19)</text>
-  <text x="658" y="170" class="mono">• ExactFejerKappaAll (κ_all≤45, 10950)</text>
-  <text x="658" y="189" class="mono">• HarmonicGapFrame (κ_all(3,3)≤464)</text>
-  <text x="658" y="208" class="mono">• SOSQuartic, SpectralBridge, HJ3rRec.</text>
-  <text x="658" y="227" class="mono">• Witnesses, EquivariantAlg, RadixBlowUp</text>
+  <text x="658" y="151" class="mono">• SymmetricT2Parity (κ_sym≤19, 1266)</text>
+  <text x="658" y="170" class="mono">• ExactFejerKappaAll (κ_all≤45, 10688)</text>
+  <text x="658" y="189" class="mono">• HarmonicGapFrame (r=3, 4, 5 κ_all)</text>
+  <text x="658" y="208" class="mono">• NOFCommunication, PottsAndNormalizer</text>
+  <text x="658" y="227" class="mono">• Witnesses, HJ3rRec., RadixBlowUp, ...</text>
   <text x="658" y="256" class="body" fill="#9bb0c9">Zero Mathlib · Zero sorry · Zero native_decide</text>
   <text x="658" y="290" class="h2">Check: python code/verify_all.py</text>
 

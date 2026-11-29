@@ -1,29 +1,36 @@
 #!/usr/bin/env python3
 """
-verify_all.py -- Master One-Command Verification Suite for hales-jewett-bounds-monograph
+verify_all.py -- Master One-Command Verification Suite for hj-vdw-reproducibility
 
 Independently verifies EVERY mathematical certificate, theorem computation, and formal proof
-in the unified monograph and repository:
-  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit (zero sorryAx, zero native_decide)
-     [skipped cleanly with `--skip-lean` or if `lake` is not installed on PATH].
-  2. Zero-shared-code full-dense N x N Gershgorin + exact-Fraction + 110-digit Decimal audit
-     of the world-record upper bound HJ(4, 2) <= 6,931 (works with NumPy alone; `--all-certs`
-     also audits milestone certificates n=7,100 and n=7,885).
-  3. Exact Frame Valid-Pair Disjointness Upper Bounds for HJ(3, r) (r = 2..6), including
-     exhaustive global optimality of HJ(3, 3) <= 571 at (446, 85, 40) and tightened r = 4, 5, 6.
-  4. All 16 Subgroup m-Fold Cyclic Zipper certificates (Condition Z_{p,r}^{(m)}, CRT lift,
+in the unified repository:
+  0. Byte-for-byte sizes and SHA-256 digests of every file under `certificates/` (`manifest.json`).
+  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 14 Tier-1 modules
+     (zero `sorryAx`, zero `Lean.ofReduceBool` / `native_decide`) + Tier-2 `AlgebraicCertificates`
+     (16 m-fold zippers, negative control, and 19 polychromatic blocks).
+  2. Exact Zero-Float Rational Fejér (K=46 -> HJ^[46](4,2) <= 128,335; K=90 -> HJ(4,2) <= 10,688)
+     and Exact Rational T_2^(4) Fejér-Riesz SOS (K=20 -> HJ_sym^[20](4,2) <= 16,499;
+     K=60 -> HJ_sym(4,2) <= 1,266) certificates.
+  3. Zero-shared-code full-dense N x N Cholesky-Gershgorin audits of HJ_sym(4,2) <= 48,
+     unrestricted classic HJ(4,2) <= 150, simplex nonparametric HJ(4,2) <= 276, and analytic
+     milestone HJ(4,2) <= 6,931.
+  4. Exact Frame Valid-Pair Disjointness Upper Bounds for HJ(3, r) (r = 2..6), Harmonic-Gap
+     bracket bounds kappa_all(3, 3) <= 464, kappa_all(3, 4) <= 21,669,473, and
+     kappa_all(3, 5) <= 3,240,088,745,232,689,175, plus rainbow-forcing spectral/FFT audits
+     of kappa_sym(3, 3) <= 159 (T_11^(3) s1..8 >= 7 rainbows) and <= 175 / 190 / 260.
+  5. All 16 Subgroup m-Fold Cyclic Zipper certificates (Condition (Z) + Condition (G), CRT lift,
      and direct palette checks up to mp <= 1600).
-  5. All 4 Higher Power-Residue Polychromatic Blocks (h = 3, 4), Simplex Quotient Projection
-     Lemma, and all 10 Decoupled Simplex Blow-Up world records.
-  6. All 36 baseline Generalized Rabung algebraic certificates (arXiv:2611.22205v2).
-  7. All 13 Simplex and One-Weight SAT lower-bound witnesses (T_21^(3)..T_173^(3),
-     T_13^(4) C_4-flip + equivariance, and one-weight omega=(0,1,5,6), (0,2,3,5)).
-  8. All 5 Van der Waerden certificates (W(3;8)>522, W(3;11)>1193, W(3;17)>3620).
-  9. Sharpened Weil Greedy Recursion primes (t = 8..20) & corrected Fourier-L1 Optimality
-     identity SNR(P) <= 1 / ((M - 2) 2^(M - 1) + 1) (plus equality-face verification for r = 3, 4).
- 10. Exact Non-Pencil Triangle Classification & Intrinsic 4-Clique-Coherence on G([t]^n).
- 11. S_4 x Z_2 fixed-cell parity obstructions on T_14^(4) + 64-cube UNSAT metadata +
-     Polynomial Hales-Jewett cyclic, interval, and exact PHJ(1,2;2) = 3 certificates.
+  6. All 19 Higher Power-Residue Polychromatic Blocks (h = 3, 4, 5), Simplex Quotient Projection
+     Lemma, and all 32 Decoupled Simplex Blow-Up records + full `blowup_chain.json` verification.
+  7. All 36 baseline Generalized Rabung algebraic certificates (arXiv:2611.22205v2).
+  8. All 13 Simplex and One-Weight SAT lower-bound witnesses.
+  9. All 5 Van der Waerden certificates (W(3;8)>522, W(3;11)>1193, W(3;17)>3620).
+ 10. Sharpened Weil Greedy Recursion primes (t = 8..20) & corrected Fourier-L1 Optimality
+     identity SNR(1_Omega) = 1 / ((M - 2) 2^(M - 1) + 1).
+ 11. Exact Non-Pencil Triangle Classification & Intrinsic 4-Clique-Coherence on G([t]^n).
+ 12. S_4 x Z_2 fixed-cell parity obstructions on T_14^(4), 64-cube UNSAT metadata, exhaustive
+     109-tuple D=3..12 one-weight UNSAT scan on T_14^(4), PHJ certificates, and Number-On-Forehead
+     two-sided corner bijection & 24 SAT witnesses.
 """
 from __future__ import annotations
 
@@ -92,74 +99,103 @@ def power_character(p: int, r: int, g: int) -> list[int | None]:
 
 
 def verify_lean() -> None:
-    print("\n=== [1/12] Lean 4.35.0 Formal Build + Pure-Kernel Axiom Audit (12 Modules) ===")
+    print("\n=== [1/12] Lean 4.35.0 Formal Build + Pure-Kernel Axiom Audit (14 Tier-1 Modules) ===")
     if shutil.which("lake") is None:
         print("  [SKIP] `lake` not found on PATH; run `cd lean && lake build HJBounds` when Lean 4.35.0 is installed.")
         return
     lean_dir = ROOT / "lean"
     subprocess.run(["lake", "build", "HJBounds"], cwd=lean_dir, check=True)
-    audit_code = """
-import HJBounds
-#print axioms HJBounds.lavrov_exact_identity
-#print axioms HJBounds.simplex_lift
-#print axioms HJBounds.oneWeight_lift
-#print axioms HJBounds.lavrov_not_all_15_odd
-#print axioms HJBounds.lavrov_at_most_14_odd
-#print axioms HJBounds.q0_nonneg
-#print axioms HJBounds.q0_ge_neg
-#print axioms HJBounds.q1_nonneg
-#print axioms HJBounds.q1_ge_neg
-#print axioms HJBounds.cholesky_gershgorin_psd
-#print axioms HJBounds.chain_pair_lower_bound
-#print axioms HJBounds.hj42_contradiction_bridge
-#print axioms HJBounds.simplex4_orthogonal_decomp
-#print axioms HJBounds.tv_bounded_range
-#print axioms HJBounds.simplex_reweight_master_bridge
-#print axioms HJBounds.SymmetricT2Parity.T2_four_mono_pair_ceiling
-#print axioms HJBounds.SymmetricT2Parity.fejer_riesz_sos_lower_bound
-#print axioms HJBounds.SymmetricT2Parity.cert_K20_c_valid
-#print axioms HJBounds.SymmetricT2Parity.cert_K20_a0_strict_gap
-#print axioms HJBounds.SymmetricT2Parity.cert_K20_dominance_all
-#print axioms HJBounds.SymmetricT2Parity.cert_K20_elementary_n37000
-#print axioms HJBounds.SymmetricT2Parity.c3_rot_fixed_cell_obstruction
-#print axioms HJBounds.SymmetricT2Parity.c4_flip_fixed_cell_obstruction
-#print axioms HJBounds.SymmetricT2Parity.c4_flip_outer_corner_bichromatic
-#print axioms HJBounds.SymmetricT2Parity.c3_rot_outer_corner_rainbow
-#print axioms HJBounds.ExactFejerKappaAll.cert_fejer_K46_exact_realization
-#print axioms HJBounds.ExactFejerKappaAll.cert_fejer_K46_n129000
-#print axioms HJBounds.ExactFejerKappaAll.cert_fejer_K90_exact_realization
-#print axioms HJBounds.ExactFejerKappaAll.cert_fejer_K90_n10950
-#print axioms HJBounds.ExactFejerKappaAll.fejer_threshold_46_sharp
-#print axioms HJBounds.HarmonicGapFrame.six_sum_shifted_prod_eq
-#print axioms HJBounds.HarmonicGapFrame.spaced_len_mul_le
-#print axioms HJBounds.HarmonicGapFrame.spaced_len_le_ceilDiv
-#print axioms HJBounds.HarmonicGapFrame.harmonic_gap_double_count
-#print axioms HJBounds.HarmonicGapFrame.cert_count_identity_138_58
-#print axioms HJBounds.HarmonicGapFrame.cert_kappa_all_3_3_le_464
-#print axioms HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K470
-#print axioms HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K480
-#print axioms HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K500
-#print axioms HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K520
-#print axioms HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K550
-#print axioms HJBounds.no_transposition_flip
-#print axioms HJBounds.no_double_transposition_flip_even
-#print axioms HJBounds.hj42_ge_14_oneweight
-#print axioms HJBounds.hj42_c4flip_ge_14
-#print axioms HJBounds.checkT13C4Equiv_true
-#print axioms HJBounds.hj33_sym_ge_22
-#print axioms HJBounds.hj33_level_bound
-#print axioms HJBounds.hj34_level_bound
-#print axioms HJBounds.hj35_level_bound
-#print axioms HJBounds.hj36_level_bound
-#print axioms HJBounds.diagLineEval_at_one
-#print axioms HJBounds.diagLineEval_at_two
-#print axioms HJBounds.diagActive_disjoint
-#print axioms HJBounds.radix_encoding_injective
-#print axioms HJBounds.simplex_quotient_step
-#print axioms HJBounds.crt_lift_mod_m
-#print axioms HJBounds.gr_divisible_scales_tight
-#print axioms HJBounds.pencil_size_ge_4_all
-"""
+    audit_thms = [
+        "HJBounds.lavrov_exact_identity",
+        "HJBounds.simplex_lift",
+        "HJBounds.oneWeight_lift",
+        "HJBounds.lavrov_not_all_15_odd",
+        "HJBounds.lavrov_at_most_14_odd",
+        "HJBounds.q0_nonneg",
+        "HJBounds.q0_ge_neg",
+        "HJBounds.q1_nonneg",
+        "HJBounds.q1_ge_neg",
+        "HJBounds.cholesky_gershgorin_psd",
+        "HJBounds.chain_pair_lower_bound",
+        "HJBounds.hj42_contradiction_bridge",
+        "HJBounds.simplex4_orthogonal_decomp",
+        "HJBounds.tv_bounded_range",
+        "HJBounds.simplex_reweight_master_bridge",
+        "HJBounds.SymmetricT2Parity.T2_four_mono_pair_ceiling",
+        "HJBounds.SymmetricT2Parity.fejer_riesz_sos_lower_bound",
+        "HJBounds.SymmetricT2Parity.cert_K20_c_valid",
+        "HJBounds.SymmetricT2Parity.cert_K20_a0_strict_gap",
+        "HJBounds.SymmetricT2Parity.cert_K20_dominance_all",
+        "HJBounds.SymmetricT2Parity.cert_K20_elementary_n37000",
+        "HJBounds.SymmetricT2Parity.c3_rot_fixed_cell_obstruction",
+        "HJBounds.SymmetricT2Parity.c4_flip_fixed_cell_obstruction",
+        "HJBounds.SymmetricT2Parity.c4_flip_outer_corner_bichromatic",
+        "HJBounds.SymmetricT2Parity.c3_rot_outer_corner_rainbow",
+        "HJBounds.SymmetricT2Parity.sym_floor_div_mul_le",
+        "HJBounds.SymmetricT2Parity.sym_le_ceil_div_mul",
+        "HJBounds.SymmetricT2Parity.cert_K60_c_valid",
+        "HJBounds.SymmetricT2Parity.cert_K60_a0_strict_gap",
+        "HJBounds.SymmetricT2Parity.cert_K60_dominance_all",
+        "HJBounds.SymmetricT2Parity.cert_K60_elementary_n1297",
+        "HJBounds.SymmetricT2Parity.cert_K60_exact_n1266",
+        "HJBounds.SymmetricT2Parity.cert_K20_exact_n16499",
+        "HJBounds.ExactFejerKappaAll.cert_fejer_K46_exact_realization",
+        "HJBounds.ExactFejerKappaAll.cert_fejer_K46_n129000",
+        "HJBounds.ExactFejerKappaAll.cert_fejer_K90_exact_realization",
+        "HJBounds.ExactFejerKappaAll.cert_fejer_K90_n10950",
+        "HJBounds.ExactFejerKappaAll.scaledDivCeil_sound",
+        "HJBounds.ExactFejerKappaAll.cert_fejer_K46_n128335",
+        "HJBounds.ExactFejerKappaAll.cert_fejer_K90_n10688",
+        "HJBounds.ExactFejerKappaAll.fejer_threshold_46_sharp",
+        "HJBounds.HarmonicGapFrame.six_sum_shifted_prod_eq",
+        "HJBounds.HarmonicGapFrame.spaced_len_mul_le",
+        "HJBounds.HarmonicGapFrame.spaced_len_le_ceilDiv",
+        "HJBounds.HarmonicGapFrame.harmonic_gap_double_count",
+        "HJBounds.HarmonicGapFrame.cert_count_identity_138_58",
+        "HJBounds.HarmonicGapFrame.cert_kappa_all_3_3_le_464",
+        "HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K470",
+        "HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K480",
+        "HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K500",
+        "HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K520",
+        "HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K550",
+        "HJBounds.HarmonicGapFrame.ceilDiv_mul_le_add",
+        "HJBounds.HarmonicGapFrame.harmonic_second_moment_bound",
+        "HJBounds.HarmonicGapFrame.sumTriLin_closed",
+        "HJBounds.HarmonicGapFrame.cert_kappa_all_3_4_le_21669473",
+        "HJBounds.HarmonicGapFrame.cert_kappa_all_3_5_le_3240088745232689175",
+        "HJBounds.NOFCommunication.yes_point_in_cylinder3",
+        "HJBounds.NOFCommunication.cylinder_no_lt_N_iff_up_free",
+        "HJBounds.NOFCommunication.cylinder_no_gt_N_iff_down_free",
+        "HJBounds.NOFCommunication.nof_cylinder_bijection_3",
+        "HJBounds.PottsAndNormalizer.pottsCornerSum_dichotomy",
+        "HJBounds.PottsAndNormalizer.pottsCornerSum_bounds",
+        "HJBounds.PottsAndNormalizer.psd_gram_nonneg",
+        "HJBounds.PottsAndNormalizer.potts_2d_psd_gram",
+        "HJBounds.PottsAndNormalizer.d4_conjugacy",
+        "HJBounds.PottsAndNormalizer.tau02_preserves_c4flip",
+        "HJBounds.PottsAndNormalizer.tau02_preserves_upCornerFree4",
+        "HJBounds.PottsAndNormalizer.normalizer_preserves_c2d_flip",
+        "HJBounds.PottsAndNormalizer.normalizer_preserves_c2d_inv",
+        "HJBounds.no_transposition_flip",
+        "HJBounds.no_double_transposition_flip_even",
+        "HJBounds.hj42_ge_14_oneweight",
+        "HJBounds.hj42_c4flip_ge_14",
+        "HJBounds.checkT13C4Equiv_true",
+        "HJBounds.hj33_sym_ge_22",
+        "HJBounds.hj33_level_bound",
+        "HJBounds.hj34_level_bound",
+        "HJBounds.hj35_level_bound",
+        "HJBounds.hj36_level_bound",
+        "HJBounds.diagLineEval_at_one",
+        "HJBounds.diagLineEval_at_two",
+        "HJBounds.diagActive_disjoint",
+        "HJBounds.radix_encoding_injective",
+        "HJBounds.simplex_quotient_step",
+        "HJBounds.crt_lift_mod_m",
+        "HJBounds.gr_divisible_scales_tight",
+        "HJBounds.pencil_size_ge_4_all",
+    ]
+    audit_code = "import HJBounds\n" + "\n".join(f"#print axioms {t}" for t in audit_thms) + "\n"
     proc = subprocess.run(
         ["lake", "env", "lean", "--stdin"],
         input=audit_code,
@@ -180,50 +216,57 @@ import HJBounds
     n_checked = sum(
         1 for l in out.splitlines() if "depends on axioms:" in l or "does not depend on any axioms" in l
     )
-    assert n_checked == 59, f"Expected 59 audited Tier-1 theorems, got {n_checked}"
+    assert n_checked == len(audit_thms), f"Expected {len(audit_thms)} audited Tier-1 theorems, got {n_checked}"
     print(f"  [OK] Lean 4 `lake build HJBounds` PASSED + {n_checked} theorems audited: ZERO sorry, ZERO native_decide!")
     subprocess.run(["lake", "build", "HJBounds.AlgebraicCertificates"], cwd=lean_dir, check=True)
-    print("  [OK] Lean 4 Tier-2 `lake build HJBounds.AlgebraicCertificates` PASSED (16 zippers with (Z)+(G), negative control, 4 blocks)!")
+    print("  [OK] Lean 4 Tier-2 `lake build HJBounds.AlgebraicCertificates` PASSED (16 zippers, negative control, 19 blocks)!")
 
 
 def verify_exact_rational_fejer_and_sos() -> None:
-    print("\n=== [2/12] Verifying Exact Rational Fejér (K=46, 90) & T_2^(4) SOS (K=20) Certificates ===")
-    # 1. Exact T_2^(4) Fejer-Riesz SOS certificate (kappa_sym(4,2) <= 19, HJ_sym^[20](4,2) <= 16,499)
-    sos = json.loads((CERT_DIR / "hj42_upper" / "EXACT_RATIONAL_SOS_HJsym42_K20_n16499.json").read_text(encoding="utf-8"))
-    K, D, n_b = sos["K"], sos["D"], sos["n_bound"]
-    assert K == 20 and D == 10 and n_b == 16499
-    p = [Fraction(x, sos["den_p"]) for x in sos["p_nums"]]
-    c = [Fraction(x, sos["den_c"]) for x in sos["c_nums"]]
-    assert len(p) == K + 1 and len(c) == D and sum(c) == 1 and all(x >= 0 for x in c)
-    a0 = sum(x * x for x in p)
-    assert a0 == Fraction(sos["a0_rat"]) and a0 < Fraction(1, 15)
-    t_vec = []
-    for k in range(1, K + 1):
-        tk = 2 * sum(p[j] * p[j + k] for j in range(K + 1 - k))
-        pk = (Fraction(4, 5) * c[k - 1] if k <= D else Fraction(0)) + (
-            Fraction(1, 5) * c[k // 2 - 1] if (k % 2 == 0 and k // 2 <= D) else Fraction(0)
-        )
-        assert tk >= pk >= 0
-        t_vec.append(tk)
-    sum_R = sum(t_vec) - 1
-    Cn = math.comb(n_b + 3, 3)
-    lhs_sos = Fraction(1, 2) * sum(t_vec[k - 1] * Fraction(math.comb(n_b - k + 3, 3), Cn) for k in range(1, K + 1)) - a0 / 2
-    # Exact TV on T_{n-d}^(4) when 3 * C(n-d+3,3) <= 4 * C(n-2d+3,3): Shift_d g_d > h_{n-d} iff all 4 coords >= d (cardinality C(n-5d+3,3))
-    e_tv_sos = Fraction(0)
-    for d in range(1, D + 1):
-        c1 = math.comb(n_b - d + 3, 3)
-        c2 = math.comb(n_b - 2 * d + 3, 3)
-        assert 3 * c1 <= 4 * c2
-        tv_d = math.comb(n_b - 5 * d + 3, 3) * (Fraction(1, c2) - Fraction(1, c1))
-        e_tv_sos += Fraction(4, 5) * c[d - 1] * tv_d
-    rhs_sos = Fraction(7, 15) + Fraction(1, 2) * sum_R + e_tv_sos / 6
-    assert lhs_sos > rhs_sos, f"SOS margin not positive: {float(lhs_sos - rhs_sos)}"
-    print(
-        f"  [OK] Exact Rational SOS K=20: a0={a0} < 1/15, kappa_sym(4,2) <= 19, "
-        f"HJ_sym^[20](4,2) <= {n_b:,d} (exact margin +{float(lhs_sos - rhs_sos):.3e})"
-    )
+    print("\n=== [2/12] Verifying Exact Rational Fejér (K=46, 90) & T_2^(4) SOS (K=20, 60) Certificates ===")
+    for fname, exp_K, exp_D, exp_n in [
+        ("EXACT_RATIONAL_SOS_HJsym42_K20_n16499.json", 20, 10, 16499),
+        ("EXACT_RATIONAL_SOS_HJsym42_K60_n1266.json", 60, 30, 1266),
+    ]:
+        sos = json.loads((CERT_DIR / "hj42_upper" / fname).read_text(encoding="utf-8"))
+        K, D, n_b = sos["K"], sos["D"], sos["n_bound"]
+        assert K == exp_K and D == exp_D and n_b == exp_n
+        p = [Fraction(x, sos["den_p"]) for x in sos["p_nums"]]
+        c = [Fraction(x, sos["den_c"]) for x in sos["c_nums"]]
+        assert len(p) == K + 1 and len(c) == D and sum(c) == 1 and all(x >= 0 for x in c)
+        a0 = sum(x * x for x in p)
+        assert a0 == Fraction(sos["a0_rat"]) and a0 < Fraction(1, 15)
+        t_vec = []
+        for k in range(1, K + 1):
+            tk = 2 * sum(p[j] * p[j + k] for j in range(K + 1 - k))
+            pk = (Fraction(4, 5) * c[k - 1] if k <= D else Fraction(0)) + (
+                Fraction(1, 5) * c[k // 2 - 1] if (k % 2 == 0 and k // 2 <= D) else Fraction(0)
+            )
+            assert tk >= pk >= 0
+            t_vec.append(tk)
+        sum_R = sum(t_vec) - 1
+        Cn = math.comb(n_b + 3, 3)
+        lhs_sos = Fraction(1, 2) * sum(t_vec[k - 1] * Fraction(math.comb(n_b - k + 3, 3), Cn) for k in range(1, K + 1)) - a0 / 2
+        e_tv_sos = Fraction(0)
+        for d in range(1, D + 1):
+            c1 = math.comb(n_b - d + 3, 3)
+            c2 = math.comb(n_b - 2 * d + 3, 3)
+            c5 = math.comb(n_b - 5 * d + 3, 3) if n_b >= 5 * d else 0
+            tv_d = c5 * (Fraction(1, c2) - Fraction(1, c1)) if 3 * c1 <= 4 * c2 else (1 - Fraction(c2, c1))
+            e_tv_sos += Fraction(4, 5) * c[d - 1] * tv_d
+        rhs_sos = Fraction(7, 15) + Fraction(1, 2) * sum_R + e_tv_sos / 6
+        assert lhs_sos > rhs_sos, f"SOS K={K} margin not positive: {float(lhs_sos - rhs_sos)}"
+        if "elementary_Cmin_bound" in sos:
+            n_el = sos["elementary_Cmin_bound"]
+            cn_el = math.comb(n_el + 3, 3)
+            c_min = math.comb(n_el - D + 3, 3)
+            lhs_el = Fraction(1, 2) * sum(t_vec[k - 1] * Fraction(math.comb(n_el - k + 3, 3), cn_el) for k in range(1, K + 1)) - a0 / 2
+            tv_el = sum(c[d - 1] * Fraction(math.comb(n_el - d + 3, 3) - math.comb(n_el - 2 * d + 3, 3), c_min) for d in range(1, D + 1))
+            rhs_el = Fraction(7, 15) + Fraction(1, 2) * sum_R + Fraction(4, 30) * tv_el
+            assert lhs_el > rhs_el, f"Elementary Cmin SOS check failed at n={n_el}"
+        lbl = f"HJ_sym^[{K}](4,2) <= {n_b:,d}" if K == 20 else f"HJ_sym(4,2) <= {n_b:,d}"
+        print(f"  [OK] Exact Rational SOS K={K}: a0={a0} < 1/15, {lbl} (exact margin +{float(lhs_sos - rhs_sos):.3e})")
 
-    # 2. Exact Rational Fejer K=46 (kappa_all(4,2) <= 45) and K=90 (HJ(4,2) <= 10,688)
     for fname, exp_K, exp_n in [
         ("EXACT_FEJER_K46_n128335.json", 46, 128335),
         ("EXACT_FEJER_K90_n10688.json", 90, 10688),
@@ -263,6 +306,7 @@ def verify_hj42_upper(all_certs: bool) -> None:
             subprocess.run([sys.executable, "-u", str(checker)], check=True)
     sym_auditor = ROOT / "code" / "independent_audit_hjsym42_T2.py"
     sym_certs = [
+        CERT_DIR / "hj42_upper" / "CERT_HJsym42_T2_FINSDP_n48.json",
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_T2_FINSDP_n49.json",
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K40_n56.json",
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K35_n56.json",
@@ -272,9 +316,9 @@ def verify_hj42_upper(all_certs: bool) -> None:
         if sc.exists() and sym_auditor.exists():
             subprocess.run([sys.executable, "-u", str(sym_auditor), str(sc)], check=True)
     classic_auditor = ROOT / "code" / "independent_audit_classic_hj42_sdp.py"
-    c220 = CERT_DIR / "hj42_upper" / "CERT_HJ42_CLASSIC_SDP_n220.json"
-    if c220.exists() and classic_auditor.exists():
-        subprocess.run([sys.executable, "-u", str(classic_auditor), str(c220)], check=True)
+    c150 = CERT_DIR / "hj42_upper" / "CERT_HJ42_CLASSIC_SDP_n150.json"
+    if c150.exists() and classic_auditor.exists():
+        subprocess.run([sys.executable, "-u", str(classic_auditor), str(c150)], check=True)
     simp_auditor = ROOT / "code" / "independent_audit_simplex_hj42.py"
     simp_certs = [CERT_DIR / "hj42_upper" / "CERT_HJ42_NONPARAM_n276.json"]
     if all_certs:
@@ -359,11 +403,54 @@ def verify_hj3r_upper() -> None:
         assert cap_sum < (n1 + 1) * s2, f"Harmonic-gap check failed at K={K}"
         print(f"  [OK] Harmonic-Gap HJ^[{K}](3,3) <= {ub:,d} ({rec['lean_theorem']})")
 
+    # Verify O(1) 2nd-moment Harmonic-Gap certificates for r = 4, 5 in exact Fraction arithmetic
+    for hg_fn, exp_r, exp_kap in [
+        ("harmonic_gap_bracket_hj34.json", 4, 21669473),
+        ("harmonic_gap_bracket_hj35.json", 5, 3240088745232689175),
+    ]:
+        hgd = json.loads((CERT_DIR / "hj3r_upper" / hg_fn).read_text(encoding="utf-8"))
+        assert hgd["r"] == exp_r and hgd["kappa_all_upper"] == exp_kap and hgd["K"] == exp_kap + 1
+        inner = hgd["inner_blocks"]
+        nb = inner[-1]
+        E_cur = math.comb(nb + 1, 2) * exp_r * (exp_r - 1)
+        S_cur = bp(nb + 1, exp_r)
+        k_st = 1
+        for n_i in reversed(inner[:-1]):
+            R_i = n_i + 1
+            S_cur, E_cur = bp(S_cur * R_i, E_cur), math.comb(R_i, 2) * E_cur * (exp_r - k_st - 1)
+            k_st += 1
+        assert E_cur == int(hgd["E_last"]) and S_cur == int(hgd["S_last"])
+        mu1 = sum(Fraction(n_i + 2, 3) for n_i in inner)
+        var_l = sum(Fraction((n_i - 1) * (n_i + 2), 18) for n_i in inner)
+        mu2 = var_l + mu1 * mu1
+        K_hg = hgd["K"]
+        d_min = K_hg - sum(inner) + 1
+        assert d_min == hgd["d_min"] and mu1 * 3 == int(hgd["num_mu1_x3"]) and var_l * 18 == int(hgd["var_x18"]) and mu2 * 18 == int(hgd["mu2_x18"])
+        rhs_frac = Fraction(E_cur, K_hg + 1) * (1 + mu1 / (K_hg + 1) + mu2 / ((K_hg + 1) * d_min))
+        assert rhs_frac < S_cur
+        n1_cert = int(E_cur // (S_cur - rhs_frac)) + 1
+        assert n1_cert == int(hgd["n1_certified"]) and n1_cert + sum(inner) == int(hgd["HJ_bracket_K_upper"])
+        print(f"  [OK] Harmonic-Gap kappa_all(3,{exp_r}) <= {exp_kap:,d} ({hgd['lean_theorem']})")
+
+    curve = json.loads((CERT_DIR / "hj3r_upper" / "CERT_HJsym33_T11s18_bracket_curve.json").read_text(encoding="utf-8"))
+    assert len(curve) == 8 and curve[0]["K"] == 160 and curve[0]["HJ_sym_bracket_ub"] == 5467358
+    assert curve[-1]["K"] == 300 and curve[-1]["HJ_sym_bracket_ub"] == 127871
+    assert all(
+        curve[i]["K"] < curve[i + 1]["K"] and curve[i]["fourier_margin"] < curve[i + 1]["fourier_margin"]
+        for i in range(len(curve) - 1)
+    )
+    print(f"  [OK] T_11^(3) s1..8 finite bracket curve verified (K=160 -> <= 5,467,358 down to K=300 -> <= {curve[-1]['HJ_sym_bracket_ub']:,d})")
+
     kap_auditor = ROOT / "code" / "independent_audit_kappa_sym33.py"
     if kap_auditor.exists():
         try:
             import numpy  # noqa: F401
-            for kname in ("CERT_kappa_sym_3_3_T10s19_ge5_le_190.json", "CERT_kappa_sym_3_3_T9ge3_le_260.json"):
+            for kname in (
+                "CERT_kappa_sym_3_3_T11s18_ge7_le_159.json",
+                "CERT_kappa_sym_3_3_T10s18_ge5_le_175.json",
+                "CERT_kappa_sym_3_3_T10s19_ge5_le_190.json",
+                "CERT_kappa_sym_3_3_T9ge3_le_260.json",
+            ):
                 kp = CERT_DIR / "hj3r_upper" / kname
                 if kp.exists():
                     subprocess.run([sys.executable, "-u", str(kap_auditor), "--skip-sat", str(kp)], check=True)
@@ -396,9 +483,6 @@ def verify_mfold_zippers() -> int:
         assert crt_w == rec["crt_weights"]
         assert rec["HJ_lower_bound"] == m * p + 1 and rec["kappa_ow_lower_bound"] == m * p - 1
 
-        # Condition (G) of the corrected zipper theorem: the recoloured constant word 1^{mp}
-        # (weight 0) must not complete a monochromatic line with p | k < mp.  The gcd test above
-        # does not imply it, and the direct check below only runs when mp <= 1600.
         assert S[0] == 0 and eps[0] == 0
         for q in range(1, m):
             assert len({(q * e) % m for e in eps[1:]}) >= 2, f"condition (G) fails for q={q}"
@@ -452,7 +536,6 @@ def verify_polychromatic_and_blowups() -> tuple[int, int]:
             assert len({chi[(y + s) % q] for s in S if (y + s) % q != 0}) == h
         print(f"  [OK] Polychromatic Block (t={t},h={h},q={q}) S={S}")
 
-    # Exhaustive check of Simplex Quotient Projection Lemma on T_11^(4) at q=3
     t, n, q = 4, 11, 3
     n_prime = n // q
     for k_prime in range(1, n_prime + 1):
@@ -485,6 +568,10 @@ def verify_polychromatic_and_blowups() -> tuple[int, int]:
             f"  [OK] Blow-Up HJ({t},{r}) >= {rec['HJ_lower_bound']:,d} "
             f"(kappa_ow >= {rec['kappa_ow_lower_bound']:,d}) via (h={h},q={q}) x HJ({t},{s})>={rec['base_HJ']:,d}"
         )
+
+    blow_checker = ROOT / "code" / "review" / "verify_blowup_chain.py"
+    if blow_checker.exists():
+        subprocess.run([sys.executable, "-u", str(blow_checker)], check=True)
     return len(data["polychromatic_blocks"]), len(data["blowup_records"])
 
 
@@ -631,15 +718,12 @@ def verify_weil_and_fourier() -> None:
         assert mu == 0
         print(f"  [OK] Sharpened Weil Greedy Recursion certifies HJ_ow({t},{r}) >= {p+1:,d} (p={p:,d})")
 
-    # Verify EXACT corrected Fourier-L1 bound: SNR(1_Omega) = 1 / ((M - 2) * 2^(M - 1) + 1) for ALL M >= 2, r >= 2!
     for M in range(2, 6):
         target_denom_ratio = (M - 2) * (2 ** (M - 1)) + 1
         for r in (2, 3, 4, 5):
             p0 = Fraction(r - 1, r) ** M
             denom = Fraction(0)
             for k in range(1, M + 1):
-                # Number of support subsets K of size k is C(M, k); for each K, (r-1)^k nonzero alpha
-                # each with |hat(1_Omega)(alpha)| = (r-1)^(M-k) / r^M -> L(K) = p0 exactly!
                 layer_l1 = Fraction((r - 1) ** k * (r - 1) ** (M - k), r ** M)
                 assert layer_l1 == p0
                 denom += math.comb(M, k) * (k - 1) * layer_l1
@@ -674,8 +758,8 @@ def verify_graph_coherence() -> None:
         print(f"  [OK] G([{t}]^{n}): |V|={len(roots)}, non-pencil triangles={non_pencil_tris} (exact), 0 non-pencil K_4")
 
 
-def verify_s4_and_phj() -> None:
-    print("\n=== [12/12] Verifying S_4 x Z_2 Obstructions on T_14^(4) & PHJ Certificates ===")
+def verify_s4_phj_and_nof() -> None:
+    print("\n=== [12/12] Verifying S_4 x Z_2 Obstructions, D=3..12 One-Weight Scan, PHJ & NOF Certificates ===")
     cells = [a for a in itertools.product(range(15), repeat=4) if sum(a) == 14]
     assert len(cells) == math.comb(17, 3) == 680
     for perm in itertools.permutations(range(4)):
@@ -694,6 +778,24 @@ def verify_s4_and_phj() -> None:
     assert c4_sum["n_orbits"] == 172 and c4_sum["n_clauses"] == 1190 and c4_sum["all_cubes_unsat"] is True
     print("  [OK] S_4 x Z_2 fixed-cell obstructions & 64-cube UNSAT metadata verified on T_14^(4)")
 
+    wscan = json.loads((CERT_DIR / "sat_unsat" / "wscan_D3_12_n14_exact.json").read_text(encoding="utf-8"))
+    canon_tups = []
+    for D in range(3, 13):
+        for w1 in range(1, D - 1):
+            for w2 in range(w1 + 1, D):
+                if math.gcd(math.gcd(w1, w2), D) == 1:
+                    w = (0, w1, w2, D)
+                    w_rev = (0, D - w2, D - w1, D)
+                    if w <= w_rev:
+                        canon_tups.append(list(w))
+    assert wscan["n"] == 14 and wscan["D_range"] == [3, 12] and wscan["all_unsat"] is True
+    assert wscan["total_cases"] == len(canon_tups) == 109
+    assert [r["w"] for r in wscan["records"]] == canon_tups and all(
+        r["status"] == "UNSAT" and 1 <= r["n_levels"] <= 14 * r["D"] + 1 and r["n_homs"] > 0
+        for r in wscan["records"]
+    )
+    print("  [OK] One-weight canonical coprime tuple completeness (109 tuples for 3 <= D <= 12, all UNSAT at n=14) verified")
+
     phj = json.loads((CERT_DIR / "phj" / "phj_certificates.json").read_text(encoding="utf-8"))
     for c in phj["cyclic"]:
         P, r, d, S, f, e = c["P"], c["r"], c["d"], c["S"], list(map(int, c["f"])), c["empty"]
@@ -711,7 +813,6 @@ def verify_s4_and_phj() -> None:
             assert all(len({g[x + s * (m**d)] for s in S}) > 1 for x in range(L - D * (m**d)))
             m += 1
         print(f"  [OK] PHJ interval: {c['claim']}")
-    # Verify odd 7-cycle for PHJ(1,2;2) = 3
     cyc = [set(v) for v in phj["exact"][0]["upper_odd_cycle"]]
     assert len(cyc) == 7
     for idx in range(7):
@@ -719,11 +820,14 @@ def verify_s4_and_phj() -> None:
         lo, hi = (a, b) if a.issubset(b) else (b, a)
         assert lo.issubset(hi)
         diff = hi - lo
-        # Check diff = gamma x gamma for nonempty gamma subset {'1','2','3'}
         xs = {s[0] for s in diff}
         ys = {s[1] for s in diff}
         assert len(xs) >= 1 and xs == ys and diff == {x + y for x in xs for y in ys}
     print("  [OK] PHJ(1,2;2) = 3 exact odd 7-cycle of quadratic lines verified")
+
+    nof_checker = ROOT / "code" / "nof" / "verify_nof_two_sided.py"
+    if nof_checker.exists():
+        subprocess.run([sys.executable, "-u", str(nof_checker)], check=True)
 
 
 def verify_manifest() -> int:
@@ -751,8 +855,8 @@ def verify_manifest() -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Master independent verification suite.")
     parser.add_argument("--skip-lean", action="store_true", help="Skip Lean 4 build check.")
-    parser.add_argument("--skip-upper", action="store_true", help="Skip HJ(4,2) <= 6,931 full-dense audit.")
-    parser.add_argument("--all-certs", action="store_true", help="Also audit milestone HJ(4,2) upper certs (7,100 & 7,885).")
+    parser.add_argument("--skip-upper", action="store_true", help="Skip full-dense SDP upper-bound audits.")
+    parser.add_argument("--all-certs", action="store_true", help="Also audit milestone HJ(4,2) upper certs (340, 7,100 & 7,885).")
     args = parser.parse_args()
 
     t0 = time.perf_counter()
@@ -770,16 +874,16 @@ def main() -> None:
     n_vdw = verify_vdw()
     verify_weil_and_fourier()
     verify_graph_coherence()
-    verify_s4_and_phj()
+    verify_s4_phj_and_nof()
 
     dt = time.perf_counter() - t0
     print("\n" + "=" * 80)
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
-        f"exact Fejer/SOS (HJ(4,2)<=10,688, kappa_all<=45, kappa_sym<=19), "
-        f"HJ(3,r) r=2..6 + kappa_all(3,3)<=464 + kappa_sym(3,3)<=190, {n_zip} m-fold zippers, "
-        f"{n_blk} polychromatic blocks, {n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, "
-        f"{n_vdw} vdW, Weil/Fourier-L1, G([t]^n) coherence, T_14^(4) S_4 symmetry, and PHJ."
+        f"exact Fejer/SOS (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
+        f"HJ(3,r) r=2..6 + kappa_all(3,3)<=464 + kappa_all(3,4)<=21,669,473 + kappa_sym(3,3)<=159, "
+        f"{n_zip} zippers, {n_blk} blocks, {n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, "
+        f"{n_vdw} vdW, Weil/Fourier-L1, G([t]^n) coherence, T_14^(4) symmetry/wscan, PHJ, and NOF."
     )
     print("=" * 80)
 

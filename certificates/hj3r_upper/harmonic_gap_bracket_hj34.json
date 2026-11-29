@@ -1,0 +1,25 @@
+{
+  "theorem": "Harmonic-Gap 2nd-Moment Frame Theorem for HJ^[K](3, 4)",
+  "lean_module": "lean/HJBounds/HarmonicGapFrame.lean",
+  "lean_theorem": "cert_kappa_all_3_4_le_21669473",
+  "previous_hj34_minus_1": 21985371,
+  "shaved_below_hj34_minus_1": 315898,
+  "r": 4,
+  "K": 21669474,
+  "kappa_all_upper": 21669473,
+  "inner_blocks": [
+    551000,
+    77400,
+    27360
+  ],
+  "Lmax": 655760,
+  "d_min": 21013715,
+  "E_last": "4084706271146774628196512000000",
+  "S_last": "190447807664517136745760",
+  "num_mu1_x3": "655766",
+  "var_x18": "310340985354",
+  "mu2_x18": "1170399078866",
+  "rhs_margin": 1.893894633274716e+19,
+  "n1_certified": "215677588362",
+  "HJ_bracket_K_upper": "215678244122"
+}

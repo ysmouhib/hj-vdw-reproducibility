@@ -1,0 +1,50 @@
+[
+  {
+    "K": 160,
+    "HJ_sym_bracket_ub": 5467358,
+    "fourier_margin": 7.174333218076721e-05,
+    "D": 20
+  },
+  {
+    "K": 165,
+    "HJ_sym_bracket_ub": 891366,
+    "fourier_margin": 0.0004457220211031754,
+    "D": 20
+  },
+  {
+    "K": 175,
+    "HJ_sym_bracket_ub": 346913,
+    "fourier_margin": 0.0012467371463223472,
+    "D": 21
+  },
+  {
+    "K": 190,
+    "HJ_sym_bracket_ub": 223363,
+    "fourier_margin": 0.001984192611288239,
+    "D": 23
+  },
+  {
+    "K": 210,
+    "HJ_sym_bracket_ub": 184443,
+    "fourier_margin": 0.002884660026548068,
+    "D": 26
+  },
+  {
+    "K": 240,
+    "HJ_sym_bracket_ub": 138859,
+    "fourier_margin": 0.004086013667674836,
+    "D": 30
+  },
+  {
+    "K": 260,
+    "HJ_sym_bracket_ub": 146084,
+    "fourier_margin": 0.004602298441673051,
+    "D": 32
+  },
+  {
+    "K": 300,
+    "HJ_sym_bracket_ub": 127871,
+    "fourier_margin": 0.005770016117407929,
+    "D": 37
+  }
+]

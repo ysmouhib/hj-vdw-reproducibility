@@ -8,8 +8,8 @@ authors:
     affiliation: "Department of Mathematics, ETH Zürich"
     email: "ymouhib@ethz.ch"
 repository-code: "https://github.com/ysmouhib/hj-vdw-reproducibility"
-version: "2.0.1"
-date-released: "2026-11-27"
+version: "2.2.0"
+date-released: "2026-11-29"
 license: MIT
 keywords:
   - Hales-Jewett theorem
@@ -18,16 +18,19 @@ keywords:
   - combinatorial lines
   - type simplex
   - Lavrov parity
-  - simplex-reweighted Gaussian collapse
+  - simplex-reweighted Dirichlet collapse
   - sum-of-squares quartic
   - Gershgorin certification
   - frame valid-pair disjointness
   - cyclic zippers
   - polychromatic blow-up
+  - Number-On-Forehead communication complexity
   - Lean 4
 abstract: >-
-  Pure-kernel Lean 4.35.0 formal core (HJBounds, 9 Tier-1 modules, zero sorry, zero native_decide),
-  42 indexed certificate and CNF files, standalone pure-NumPy full-dense Gershgorin auditors,
+  Pure-kernel Lean 4.35.0 formal core (HJBounds, 14 Tier-1 modules, zero sorry, zero native_decide),
+  68 indexed certificate and CNF files, standalone pure-NumPy full-dense Gershgorin auditors,
   and C++/Python search algorithms for upper and lower bounds on Hales-Jewett and van der Waerden
-  numbers, including HJ(4, 2) <= 276 (plus 340 pure JSON and 6,931 Multinomial SOS), HJ(3, 3) <= 571,
-  subgroup m-fold cyclic zippers, and decoupled simplex polychromatic blow-ups up to HJ(8, 6) >= 1,745,308,218.
+  numbers, including HJ(4, 2) <= 150, HJ_sym(4, 2) <= 48, pure-kernel zero-float HJ(4, 2) <= 10,688
+  and HJ_sym(4, 2) <= 1,266, HJ(3, 3) <= 571, kappa_sym(3, 3) <= 159, kappa_all(3, 3..5),
+  subgroup m-fold cyclic zippers, 19 polychromatic blocks, decoupled simplex blow-ups, and
+  two-sided corner-free Number-On-Forehead communication certificates.

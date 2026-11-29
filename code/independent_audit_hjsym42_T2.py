@@ -250,7 +250,7 @@ def audit_hjsym42_T2(cert_path: Path):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        default_cert = Path(__file__).resolve().parent.parent / "certificates" / "hj42_upper" / "CERT_HJsym42_T2_FINSDP_n49.json"
+        default_cert = Path(__file__).resolve().parent.parent / "certificates" / "hj42_upper" / "CERT_HJsym42_T2_FINSDP_n48.json"
         if default_cert.exists():
             audit_hjsym42_T2(default_cert)
             sys.exit(0)
