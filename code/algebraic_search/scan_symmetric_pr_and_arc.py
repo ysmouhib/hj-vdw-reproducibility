@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 import numpy as np
 
-REPO = Path(r"c:\Users\youne\Desktop\Research\hj-vdw-reproducibility")
+REPO = Path(__file__).resolve().parents[2]
 CHAIN_PATH = REPO / "certificates" / "algebraic" / "blowup_chain.json"
 POLY_PATH = REPO / "certificates" / "algebraic" / "polychromatic_blocks_and_blowups.json"
 
@@ -89,7 +89,7 @@ def verify_arc_candidates():
     """Also check ARC(r=5, s=3) scanned primes for whether any beat current HJ(t, 5)."""
     from pathlib import Path as _P
     import sys as _sys
-    _sys.path.insert(0, r"C:\Users\youne\.gemini\antigravity\brain\35135398-fc6d-4130-b5c6-5274cedceb07\scratch")
+    _sys.path.insert(0, str(_P(__file__).resolve().parent))
     from scan_arc_and_pr import best_arc_block_for_prime, primroot
     cands = []
     for t, q in [(7, 71), (8, 181), (9, 251), (10, 431)]:

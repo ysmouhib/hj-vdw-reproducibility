@@ -9,7 +9,8 @@ from fractions import Fraction
 from pathlib import Path
 import sys
 
-sys.path.insert(0, r"C:\Users\youne\.gemini\antigravity\brain\35135398-fc6d-4130-b5c6-5274cedceb07\scratch")
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_lean_step3 import find_sym_lean_uniform_cert
 
 
@@ -80,7 +81,7 @@ def main():
         "margin_elementary_Cmin": float(lhs_cm - rhs_cm),
         "min_dom": float(min_dom),
     }
-    p_out = Path(r"c:\Users\youne\Desktop\Research\hj-vdw-reproducibility\certificates\hj42_upper\EXACT_RATIONAL_SOS_HJsym42_K60_n1266.json")
+    p_out = REPO / "certificates" / "hj42_upper" / "EXACT_RATIONAL_SOS_HJsym42_K60_n1266.json"
     with open(p_out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, indent=2)
         fh.write("\n")

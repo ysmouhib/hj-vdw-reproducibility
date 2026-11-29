@@ -4,13 +4,16 @@
 [![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0%20%28Zero%20sorry%29-blue.svg)](lean/lean-toolchain)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B%20%28Stdlib%20%2B%20NumPy%29-3776ab.svg)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24297572.svg)](https://doi.org/10.5281/zenodo.24297572)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24297574.svg)](https://doi.org/10.5281/zenodo.24297574)
 [![arXiv](https://img.shields.io/badge/arXiv-2611.22205-b31b1b.svg)](https://arxiv.org/abs/2611.22205)
 [![Live Explorer](https://img.shields.io/badge/Interactive%20Explorer-ysmouhib.github.io-1f6feb)](https://ysmouhib.github.io/hales-jewett-explorer/)
 
-**Author:** Younes Mouhib (Independent Researcher · `ysmouhib@gmail.com`)
+**Author:** Younes Mouhib (MSc Mathematics, ETH Zürich · `ysmouhib@gmail.com`)
 
-This repository archives certificates, independent Python verification scripts, search code, and a 14-module Lean 4.35.0 formal core (`HJBounds`) for upper and lower bounds on the Hales–Jewett numbers `HJ(t, r)` and related Ramsey quantities. Together, the certificates and formal proofs establish `14 ≤ HJ(4, 2) ≤ 150` (with coordinate-symmetric / one-weight threshold `14 ≤ HJ_sym(4, 2) = HJ_ow(4, 2) ≤ 48`, pure Lean kernel zero-float rational bounds `HJ(4, 2) ≤ 10,688` and `HJ_sym(4, 2) ≤ 1,266`), `22 ≤ HJ(3, 3) ≤ 571`, bracket-line ceilings `κ_sym(4, 2) ∈ [12, 19]`, `κ_all(4, 2) ∈ [12, 45]`, `κ_sym(3, 3) ∈ [12, 159]`, `κ_all(3, 3) ∈ [12, 464]`, `κ_all(3, 4) ≤ 21,669,473`, and `κ_all(3, 5) ≤ 3,240,088,745,232,689,175`, tightened upper bounds for `HJ(3, 4)`, `HJ(3, 5)`, and `HJ(3, 6)`, new lower-bound constructions via subgroup `m`-fold cyclic zippers, `19` power-residue polychromatic blocks (`t = 6..18`), decoupled simplex blow-ups, and `C₃`-rotation simplex colourings, plus cross-field equivalences for Number-On-Forehead (`Exactly-N_t`) communication complexity and 120° Potts Gram / normalizer symmetry breaking. It serves as the companion repository to [arXiv:2611.22205](https://arxiv.org/abs/2611.22205) and two companion preprints (*Upper bounds and bracket ceilings for Hales–Jewett numbers* and *Polychromatic blow-ups on the type simplex, cyclic zippers, and character-sum lower bounds for Hales–Jewett numbers*); earlier lower-bound work (`HJ(3, 3) ≥ 22`, `HJ(4, 2) ≥ 14`) appears in [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) and [`ysmouhib/hj-certificates`](https://github.com/ysmouhib/hj-certificates).
+This repository archives certificates, independent Python verification scripts, search code, and a 14-module Lean 4.35.0 formal core (`HJBounds`) for upper and lower bounds on the Hales–Jewett numbers `HJ(t, r)` and related Ramsey quantities. Together, the certificates and formal proofs establish `14 ≤ HJ(4, 2) ≤ 150` (with coordinate-symmetric / one-weight threshold `14 ≤ HJ_sym(4, 2) = HJ_ow(4, 2) ≤ 48`, pure Lean kernel zero-float rational bounds `HJ(4, 2) ≤ 10,688` and `HJ_sym(4, 2) ≤ 1,266`), `22 ≤ HJ(3, 3) ≤ 571`, bracket-line ceilings `κ_sym(4, 2) ∈ [12, 19]`, `κ_all(4, 2) ∈ [12, 45]`, `κ_sym(3, 3) ∈ [12, 159]`, `κ_all(3, 3) ∈ [12, 464]`, `κ_all(3, 4) ≤ 21,669,473`, and `κ_all(3, 5) ≤ 3,240,088,745,232,689,175`, tightened upper bounds for `HJ(3, 4)`, `HJ(3, 5)`, and `HJ(3, 6)`, new lower-bound constructions via subgroup `m`-fold cyclic zippers, `19` power-residue polychromatic blocks (`t = 6..18`), decoupled simplex blow-ups, and `C₃`-rotation simplex colourings, plus cross-field equivalences for Number-On-Forehead (`Exactly-N_t`) communication complexity and 120° Potts Gram / normalizer symmetry breaking. It serves as the companion repository to [arXiv:2611.22205](https://arxiv.org/abs/2611.22205) and two companion manuscripts in preparation (*Upper bounds and bracket ceilings for Hales–Jewett numbers* and *Polychromatic blow-ups on the type simplex, cyclic zippers, and character-sum lower bounds for Hales–Jewett numbers*); earlier lower-bound work (`HJ(3, 3) ≥ 22`, `HJ(4, 2) ≥ 14`) appears in [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) and [`ysmouhib/hj-certificates`](https://github.com/ysmouhib/hj-certificates).
+
+> [!NOTE]
+> **Publication & Audit Status:** The generalized Rabung and van der Waerden lower-bound certificates in Section (d) (`src/verify_all.py`, `certificates/algebraic.json`, `certificates/vdw/`) accompany the published preprint [arXiv:2611.22205](https://arxiv.org/abs/2611.22205) (building on [arXiv:2606.22155](https://arxiv.org/abs/2606.22155)). The v2.x upper-bound, bracket-ceiling, cyclic-zipper, and decoupled blow-up extensions in Sections (a)–(c) pass all automated Lean 4.35.0 and zero-float Python verification suites in CI, while their companion paper proofs are currently undergoing final manual mathematical audit prior to arXiv submission.
 
 <p align="center">
   <img src="illustrations/00_overview.svg" width="940" alt="Repository architecture overview">
@@ -342,7 +345,7 @@ See [`lean/README.md`](lean/README.md) for `#print axioms` audit instructions.
 
 ## Publications and related repositories
 
-* **Two companion preprints (*arXiv numbers to be added*):**
+* **Two companion manuscripts in preparation (*undergoing final manual audit prior to arXiv submission*):**
   * *Upper bounds and bracket ceilings for Hales–Jewett numbers: HJ(4, 2) ≤ 150, HJ_sym(4, 2) ≤ 48, and HJ(3, r) < r^(2^r)* (the upper-bounds preprint): balanced-pair frame counting and ordered-Bell asymptotics (`HJ(3, 3) ≤ 571`, `HJ(3, r) ≤ (1 + r⁻²) Π_r < r^(2^r)`, tightness colourings), harmonic-gap bracket ceilings (`κ_all(3, 3) ≤ 464`, `κ_all(3, 4) ≤ 21,669,473`, `κ_all(3, 5) ≤ 3.2400887 × 10¹⁸`), exact rational Fejér & Dirichlet product-target bounds (`κ_all(4, 2) ≤ 45`, `HJ(4, 2) ≤ 10,688`, `HJ(4, 2) ≤ 150`), `T₂⁽⁴⁾` parity bounds (`κ_sym(4, 2) ≤ 19`, `HJ_sym(4, 2) ≤ 1,266`, `HJ_sym(4, 2) ≤ 48`, `HJ_sym^[40,35,30] ≤ 51, 52, 62`), and `120°` Potts rainbow forcing (`κ_sym(3, 3) ≤ 159`).
   * *Polychromatic blow-ups on the type simplex, cyclic zippers, and character-sum lower bounds for Hales–Jewett numbers* (the lower-bounds preprint): decoupled simplex blow-ups with `19` power-residue blocks (`t = 6..18`), `p`-adic subgroup `m`-fold cyclic zippers (`HJ(4, 5) ≥ 1,556`, `HJ(4, 6) ≥ 3,838`), 14 newer Rabung certificates (`t ≤ 18`), sharpened Weil character-sum asymptotics & Fourier-`L¹` detector optimality, `C₃`-rotation simplex colourings, Green's corner-free asymptotics for `HJ(3, r)`, `W(4, 6) > 255,606`, and simultaneous Number-On-Forehead `Exactly-N_t` protocols.
   * Additional exploratory datasets archived here (Polynomial Hales–Jewett witnesses `phj_certificates.json`, `24` small-`N` SAT two-sided NOF witnesses, and line-graph 4-clique-coherence checks) are documented in [`docs/RESULTS_AND_TABLES.md`](docs/RESULTS_AND_TABLES.md) outside the two preprints.
@@ -362,8 +365,8 @@ Released under the [MIT License](LICENSE).
   title        = {Hales--Jewett numbers: certificates, verifiers and Lean~4 proofs (v2.4.0)},
   year         = {2026},
   publisher    = {GitHub / Zenodo},
-  doi          = {10.5281/zenodo.24297572},
+  doi          = {10.5281/zenodo.24297574},
   howpublished = {\url{https://github.com/ysmouhib/hj-vdw-reproducibility}},
-  note         = {Companion to arXiv:2611.22205 and to the upper- and lower-bounds preprints}
+  note         = {Companion to arXiv:2611.22205 and to companion manuscripts in preparation}
 }
 ```

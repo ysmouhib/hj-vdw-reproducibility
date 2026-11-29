@@ -1017,7 +1017,7 @@ def main():
     ap.add_argument("--n-tvmd", type=int, default=150)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--label", type=str, default="dir_a1.75_tv08_cap00135_th5")
-    ap.add_argument("--out-dir", type=str, default=r"c:\Users\youne\Desktop\Research\hj-vdw-reproducibility\certificates\hj42_upper")
+    ap.add_argument("--out-dir", type=str, default=str(Path(__file__).resolve().parents[2] / "certificates" / "hj42_upper"))
     ap.add_argument("--screen-only", action="store_true")
     ap.add_argument("--force-audit", action="store_true")
     ap.add_argument("--self-test-only", action="store_true")
