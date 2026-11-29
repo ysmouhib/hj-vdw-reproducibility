@@ -1,0 +1,1250 @@
+{
+  "t": 4,
+  "r": 2,
+  "n": 14,
+  "symmetry": "C_4 = <(1234)> with colour flip c(sigma v) = 1 - c(v)",
+  "symmetry_break": "c(0,0,0,14) = 0 (global colour flip is a symmetry of corner-freeness and C_4-flip)",
+  "n_cells_T14": 680,
+  "n_corners_T14": 2380,
+  "n_orbits": 172,
+  "n_corner_clauses": 1190,
+  "n_total_clauses": 1191,
+  "branching_vars": [
+    167,
+    163,
+    142,
+    131,
+    129,
+    81
+  ],
+  "n_cubes": 64,
+  "exhaustive_partition": "All 2^6 sign assignments on top-6 non-unit orbit variables",
+  "solver": "CaDiCaL 1.9.5 (with_proof=True, budget=None, 8 worker shards)",
+  "rup_verifier": "Compiled C# 2-watched-literal DRUP checker (RupCheck.cs)",
+  "all_cubes_unsat": true,
+  "all_cubes_rup_verified": true,
+  "total_proof_lines": 25011349,
+  "total_proof_bytes": 1618505204,
+  "wall_clock_seconds": 416.71,
+  "total_solve_cpu_seconds": 792.86,
+  "total_rup_verify_cpu_seconds": 2962.5,
+  "conclusion": "No C_4-flip equivariant corner-free 2-colouring exists on T_14^(4): all 64 exhaustive cubes proved UNSAT unconditionally (budget=None) and every cube's DRUP proof (25,011,349 total lines) passed independent 2WL RUP verification.",
+  "cubes": [
+    {
+      "cube_id": 0,
+      "assumptions": [
+        -167,
+        -163,
+        -142,
+        -131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 2.3094,
+      "rup_verify_seconds": 7.6484,
+      "n_proof_lines": 106602,
+      "proof_bytes": 6291184,
+      "proof_sha256": "0f88ddb9a8903d8dbc2d3b36ae338b266e935d23440dd42b40725f18daea568c",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=57710 deleted=48892"
+    },
+    {
+      "cube_id": 1,
+      "assumptions": [
+        167,
+        -163,
+        -142,
+        -131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 15.7829,
+      "rup_verify_seconds": 60.6824,
+      "n_proof_lines": 452500,
+      "proof_bytes": 29255854,
+      "proof_sha256": "5cafcbfda660535114422998411a3e4cb41892042c893e6b64efcf3bb60d4770",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=233039 deleted=219461"
+    },
+    {
+      "cube_id": 2,
+      "assumptions": [
+        -167,
+        163,
+        -142,
+        -131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 12.939,
+      "rup_verify_seconds": 40.4385,
+      "n_proof_lines": 351552,
+      "proof_bytes": 22441463,
+      "proof_sha256": "7db038b1c35c5aa25cdaf22bd2d32febe8f932a8b6d983fb7f67b0ef6a1def50",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=181921 deleted=169631"
+    },
+    {
+      "cube_id": 3,
+      "assumptions": [
+        167,
+        163,
+        -142,
+        -131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 3.4777,
+      "rup_verify_seconds": 6.5533,
+      "n_proof_lines": 109560,
+      "proof_bytes": 6398597,
+      "proof_sha256": "7a0610f3bc5c9180456c93308714dde3401bf36758b9fe9e313ce54a83784700",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=60366 deleted=49194"
+    },
+    {
+      "cube_id": 4,
+      "assumptions": [
+        -167,
+        -163,
+        142,
+        -131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 11.3738,
+      "rup_verify_seconds": 54.9659,
+      "n_proof_lines": 388198,
+      "proof_bytes": 26617690,
+      "proof_sha256": "ee8718d54601d958f5200e72c1b7db71d8e97223298bb24a9b52304d1ddbad42",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=204568 deleted=183630"
+    },
+    {
+      "cube_id": 5,
+      "assumptions": [
+        167,
+        -163,
+        142,
+        -131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 21.5521,
+      "rup_verify_seconds": 87.158,
+      "n_proof_lines": 507827,
+      "proof_bytes": 35090344,
+      "proof_sha256": "dac90259dc15bacbfe58f9f396eaaf257e9fcc705482b38003ee928d4f5fc8a7",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=261649 deleted=246178"
+    },
+    {
+      "cube_id": 6,
+      "assumptions": [
+        -167,
+        163,
+        142,
+        -131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 32.1933,
+      "rup_verify_seconds": 175.7343,
+      "n_proof_lines": 819683,
+      "proof_bytes": 56072339,
+      "proof_sha256": "9a0731a2e53a19f908bf85bb0b1bec14c307d891b94d3be19ec5fcde59d18331",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=422390 deleted=397293"
+    },
+    {
+      "cube_id": 7,
+      "assumptions": [
+        167,
+        163,
+        142,
+        -131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 16.7067,
+      "rup_verify_seconds": 58.0761,
+      "n_proof_lines": 413546,
+      "proof_bytes": 24422463,
+      "proof_sha256": "cf159cbaeb5f805ce0091631d5b10e66bfae7241744ffc747756b10a95fc93fd",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=214853 deleted=198693"
+    },
+    {
+      "cube_id": 8,
+      "assumptions": [
+        -167,
+        -163,
+        -142,
+        131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 10.7077,
+      "rup_verify_seconds": 32.7571,
+      "n_proof_lines": 285419,
+      "proof_bytes": 15700849,
+      "proof_sha256": "377997640143f8f5c492ec5394c587ae90a476d141509e990d06b78049db70ff",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=148485 deleted=136934"
+    },
+    {
+      "cube_id": 9,
+      "assumptions": [
+        167,
+        -163,
+        -142,
+        131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 14.4319,
+      "rup_verify_seconds": 56.627,
+      "n_proof_lines": 388660,
+      "proof_bytes": 25571616,
+      "proof_sha256": "df5f82321398b45e119deede4a22634fcdee82a545a3a269b8f2b7c98185a300",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=202174 deleted=186486"
+    },
+    {
+      "cube_id": 10,
+      "assumptions": [
+        -167,
+        163,
+        -142,
+        131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 14.3834,
+      "rup_verify_seconds": 47.2793,
+      "n_proof_lines": 334088,
+      "proof_bytes": 21044730,
+      "proof_sha256": "045e581642eb8e8176df3482c7cad8dc5192cf8223aa7232c51abf0f5d67dcd4",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=174225 deleted=159863"
+    },
+    {
+      "cube_id": 11,
+      "assumptions": [
+        167,
+        163,
+        -142,
+        131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 11.5983,
+      "rup_verify_seconds": 34.4521,
+      "n_proof_lines": 291567,
+      "proof_bytes": 18611926,
+      "proof_sha256": "f913f4c6e8b2f9ff26032c8e81436f4576dc863f3ef2f2961229a20c8e96394a",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=152858 deleted=138709"
+    },
+    {
+      "cube_id": 12,
+      "assumptions": [
+        -167,
+        -163,
+        142,
+        131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 15.6886,
+      "rup_verify_seconds": 76.1379,
+      "n_proof_lines": 488854,
+      "proof_bytes": 30051067,
+      "proof_sha256": "ba2ef7560a48e47d5dbb71d063d9abe91cc62a5a905eb482dc90c58a48e6395d",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=253989 deleted=234865"
+    },
+    {
+      "cube_id": 13,
+      "assumptions": [
+        167,
+        -163,
+        142,
+        131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 16.776,
+      "rup_verify_seconds": 73.9804,
+      "n_proof_lines": 462001,
+      "proof_bytes": 32497469,
+      "proof_sha256": "d0b48666040dd505515b376bd38b7f5c20b71f934d53d144baebda9ff051dd63",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=235837 deleted=226164"
+    },
+    {
+      "cube_id": 14,
+      "assumptions": [
+        -167,
+        163,
+        142,
+        131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 27.9379,
+      "rup_verify_seconds": 116.57,
+      "n_proof_lines": 725357,
+      "proof_bytes": 47552130,
+      "proof_sha256": "b894364cf65065610fcecfa75e6ed417dc63fb80e932ed4ca3bec3ac9b3b4dce",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=371579 deleted=353778"
+    },
+    {
+      "cube_id": 15,
+      "assumptions": [
+        167,
+        163,
+        142,
+        131,
+        -129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 11.581,
+      "rup_verify_seconds": 53.7869,
+      "n_proof_lines": 378496,
+      "proof_bytes": 25301326,
+      "proof_sha256": "59c8b96dc4a285ac17f6ce2e88e267f2b2fd6eb8c8a91fbb6e17882458d5476a",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=198757 deleted=179739"
+    },
+    {
+      "cube_id": 16,
+      "assumptions": [
+        -167,
+        -163,
+        -142,
+        -131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 9.312,
+      "rup_verify_seconds": 41.8277,
+      "n_proof_lines": 305739,
+      "proof_bytes": 19714447,
+      "proof_sha256": "8a0cdfe91233c44095b0ab56821a29141ddb244e9b96adc94aa7a529caef84b5",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=160957 deleted=144782"
+    },
+    {
+      "cube_id": 17,
+      "assumptions": [
+        167,
+        -163,
+        -142,
+        -131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 25.1315,
+      "rup_verify_seconds": 135.9643,
+      "n_proof_lines": 716875,
+      "proof_bytes": 48775612,
+      "proof_sha256": "8fd254e681f802077b91041740f6d5bc33ce0979864b1443732b577e4d14f5a5",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=374977 deleted=341898"
+    },
+    {
+      "cube_id": 18,
+      "assumptions": [
+        -167,
+        163,
+        -142,
+        -131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 10.0458,
+      "rup_verify_seconds": 35.1377,
+      "n_proof_lines": 297660,
+      "proof_bytes": 17079546,
+      "proof_sha256": "8ca9c7de295de03df9af34d81a564fe7a0c5e3f09a36489efd6018355d33fc71",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=154938 deleted=142722"
+    },
+    {
+      "cube_id": 19,
+      "assumptions": [
+        167,
+        163,
+        -142,
+        -131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 8.989,
+      "rup_verify_seconds": 23.5953,
+      "n_proof_lines": 286706,
+      "proof_bytes": 15210189,
+      "proof_sha256": "d19c069176180c2dd303c6e3fdedc9a095c4b9b45baf31c9cee28c536f862eac",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=149967 deleted=136739"
+    },
+    {
+      "cube_id": 20,
+      "assumptions": [
+        -167,
+        -163,
+        142,
+        -131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 10.9401,
+      "rup_verify_seconds": 38.5201,
+      "n_proof_lines": 317979,
+      "proof_bytes": 20950017,
+      "proof_sha256": "c776dd90035e2ba3cf23a10a2f3cf80d9efa8efb6d92ae30d373973f702fd01d",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=162569 deleted=155410"
+    },
+    {
+      "cube_id": 21,
+      "assumptions": [
+        167,
+        -163,
+        142,
+        -131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 19.7604,
+      "rup_verify_seconds": 86.2615,
+      "n_proof_lines": 505025,
+      "proof_bytes": 34959975,
+      "proof_sha256": "4900602fc14ce671c07b758516cb9d4c5c5f92006645efdd33e6cb4f18c51258",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=267080 deleted=237945"
+    },
+    {
+      "cube_id": 22,
+      "assumptions": [
+        -167,
+        163,
+        142,
+        -131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 11.9769,
+      "rup_verify_seconds": 35.7005,
+      "n_proof_lines": 437936,
+      "proof_bytes": 29586601,
+      "proof_sha256": "337ee7b7f0d9fa6f9740e9737037f3ebc3bdd650275080e36161121859c93c79",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=230291 deleted=207645"
+    },
+    {
+      "cube_id": 23,
+      "assumptions": [
+        167,
+        163,
+        142,
+        -131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 6.242,
+      "rup_verify_seconds": 17.2755,
+      "n_proof_lines": 220630,
+      "proof_bytes": 12231809,
+      "proof_sha256": "8336aa75827cf25c4a8769eadb71fc8d26da16c234dabb8f85fa8de7eafb639b",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=115702 deleted=104928"
+    },
+    {
+      "cube_id": 24,
+      "assumptions": [
+        -167,
+        -163,
+        -142,
+        131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 12.5193,
+      "rup_verify_seconds": 70.3682,
+      "n_proof_lines": 461926,
+      "proof_bytes": 32762950,
+      "proof_sha256": "f2538511ef4dd0f51945859882fca3cc458da5120210195166f2ff97aa01d2a0",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=239853 deleted=222073"
+    },
+    {
+      "cube_id": 25,
+      "assumptions": [
+        167,
+        -163,
+        -142,
+        131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 20.5093,
+      "rup_verify_seconds": 74.3121,
+      "n_proof_lines": 737669,
+      "proof_bytes": 50359970,
+      "proof_sha256": "f0ea87aaa995d9123241e79164c14fa90726a58636813d31f1fdde44c7dfc1d1",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=379539 deleted=358130"
+    },
+    {
+      "cube_id": 26,
+      "assumptions": [
+        -167,
+        163,
+        -142,
+        131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 10.2013,
+      "rup_verify_seconds": 28.3354,
+      "n_proof_lines": 293902,
+      "proof_bytes": 16009960,
+      "proof_sha256": "2a0aaf6480192fe6a983e4a9d7345cf9571974144a0fd44c35f4de0d0e1d2e13",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=151466 deleted=142436"
+    },
+    {
+      "cube_id": 27,
+      "assumptions": [
+        167,
+        163,
+        -142,
+        131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 8.8208,
+      "rup_verify_seconds": 42.5232,
+      "n_proof_lines": 337244,
+      "proof_bytes": 21278666,
+      "proof_sha256": "795acee096da420cafbe432d27ba0192b7315fb97a8f8495140f45f7a4ff9f6c",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=174745 deleted=162499"
+    },
+    {
+      "cube_id": 28,
+      "assumptions": [
+        -167,
+        -163,
+        142,
+        131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 2.7469,
+      "rup_verify_seconds": 6.986,
+      "n_proof_lines": 101645,
+      "proof_bytes": 5815862,
+      "proof_sha256": "69beb7943a6243068b93e42f7fa64e45987b409dc38b8d0bf4e4e171525ccafd",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=54425 deleted=47220"
+    },
+    {
+      "cube_id": 29,
+      "assumptions": [
+        167,
+        -163,
+        142,
+        131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 14.2082,
+      "rup_verify_seconds": 47.0557,
+      "n_proof_lines": 417731,
+      "proof_bytes": 26715623,
+      "proof_sha256": "9fb8d67a21b931851fe4d1d706b5c548ad9e1d27e0f71631fc4d474e2ba14335",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=217779 deleted=199952"
+    },
+    {
+      "cube_id": 30,
+      "assumptions": [
+        -167,
+        163,
+        142,
+        131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 7.5253,
+      "rup_verify_seconds": 20.006,
+      "n_proof_lines": 320637,
+      "proof_bytes": 18992499,
+      "proof_sha256": "cf0ae56300f09968ce580d93410ba5b40b9f22a4e22c71d57ce214f2e3c813cb",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=166859 deleted=153778"
+    },
+    {
+      "cube_id": 31,
+      "assumptions": [
+        167,
+        163,
+        142,
+        131,
+        129,
+        -81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 2.9089,
+      "rup_verify_seconds": 7.2091,
+      "n_proof_lines": 108630,
+      "proof_bytes": 6387375,
+      "proof_sha256": "ec784ff9804afce1d1b1b57e09385369bed4903d49ad33973bd9993a63bd9ec8",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=57308 deleted=51322"
+    },
+    {
+      "cube_id": 32,
+      "assumptions": [
+        -167,
+        -163,
+        -142,
+        -131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 4.3098,
+      "rup_verify_seconds": 9.1596,
+      "n_proof_lines": 117032,
+      "proof_bytes": 7475998,
+      "proof_sha256": "247f6d4ca1c63666a0df554950d47c8f50cbd00ecc227f62c850b3e07fc36c87",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=62942 deleted=54090"
+    },
+    {
+      "cube_id": 33,
+      "assumptions": [
+        167,
+        -163,
+        -142,
+        -131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 7.7554,
+      "rup_verify_seconds": 23.0896,
+      "n_proof_lines": 324877,
+      "proof_bytes": 20046575,
+      "proof_sha256": "3e6f6655ad027e275089bcd2652318eb5dc9a02eb649ad9a1e7cdaa08f45e120",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=173501 deleted=151376"
+    },
+    {
+      "cube_id": 34,
+      "assumptions": [
+        -167,
+        163,
+        -142,
+        -131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 16.9461,
+      "rup_verify_seconds": 51.272,
+      "n_proof_lines": 412770,
+      "proof_bytes": 26722987,
+      "proof_sha256": "d67f407ab30692f10902bf235f970ca96e4e8882bef13e2dff5ec388b873175c",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=218321 deleted=194449"
+    },
+    {
+      "cube_id": 35,
+      "assumptions": [
+        167,
+        163,
+        -142,
+        -131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 3.5814,
+      "rup_verify_seconds": 8.4256,
+      "n_proof_lines": 104212,
+      "proof_bytes": 5941095,
+      "proof_sha256": "e795fe74bf5e4e0e9cbba333e00a3c73baf5762f41a9d6cc1922a94acd5f022d",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=57404 deleted=46808"
+    },
+    {
+      "cube_id": 36,
+      "assumptions": [
+        -167,
+        -163,
+        142,
+        -131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 11.8052,
+      "rup_verify_seconds": 44.9212,
+      "n_proof_lines": 353858,
+      "proof_bytes": 22638516,
+      "proof_sha256": "027241f8c7fbfb1ffbdcd082b303686e773e9bebd61ad7986c8617516b1e7e22",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=179342 deleted=174516"
+    },
+    {
+      "cube_id": 37,
+      "assumptions": [
+        167,
+        -163,
+        142,
+        -131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 6.8413,
+      "rup_verify_seconds": 17.772,
+      "n_proof_lines": 291234,
+      "proof_bytes": 16418494,
+      "proof_sha256": "0ffae952e25dd9696b11f378e0c4921fc4c9c8a8fa720a3bed7add5833e1264f",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=153085 deleted=138149"
+    },
+    {
+      "cube_id": 38,
+      "assumptions": [
+        -167,
+        163,
+        142,
+        -131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 21.4715,
+      "rup_verify_seconds": 67.618,
+      "n_proof_lines": 681242,
+      "proof_bytes": 47148337,
+      "proof_sha256": "36d11f771c8a298e29ed04b64bb9d5ed922f68c4351c9ddcd4fc11789b400952",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=348212 deleted=333030"
+    },
+    {
+      "cube_id": 39,
+      "assumptions": [
+        167,
+        163,
+        142,
+        -131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 9.984,
+      "rup_verify_seconds": 30.3366,
+      "n_proof_lines": 307393,
+      "proof_bytes": 17495704,
+      "proof_sha256": "bde7747e8f471604f6abc74dbfe9a848bebc4e4fba8f5ce29fb8e73e88ee1083",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=161659 deleted=145734"
+    },
+    {
+      "cube_id": 40,
+      "assumptions": [
+        -167,
+        -163,
+        -142,
+        131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 10.0634,
+      "rup_verify_seconds": 37.8202,
+      "n_proof_lines": 342532,
+      "proof_bytes": 19240242,
+      "proof_sha256": "8e8a8a5dad92266b4cb589a21a08b1d2ce99563b5a139671ea95e0e1d6166a76",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=178538 deleted=163994"
+    },
+    {
+      "cube_id": 41,
+      "assumptions": [
+        167,
+        -163,
+        -142,
+        131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 10.9212,
+      "rup_verify_seconds": 30.9075,
+      "n_proof_lines": 439673,
+      "proof_bytes": 30205819,
+      "proof_sha256": "1aa9e6dc960135780bde71073bd3441c0945347706547c1038a6c20154876c52",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=229630 deleted=210043"
+    },
+    {
+      "cube_id": 42,
+      "assumptions": [
+        -167,
+        163,
+        -142,
+        131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 20.0205,
+      "rup_verify_seconds": 70.8138,
+      "n_proof_lines": 526573,
+      "proof_bytes": 36111210,
+      "proof_sha256": "cc85c660306fea700b359bf8931499659c925888333400230d2df29849ffb9ca",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=269657 deleted=256916"
+    },
+    {
+      "cube_id": 43,
+      "assumptions": [
+        167,
+        163,
+        -142,
+        131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 9.945,
+      "rup_verify_seconds": 49.3339,
+      "n_proof_lines": 330232,
+      "proof_bytes": 22956506,
+      "proof_sha256": "4f982433e1b9585680292d665a8ceaa4eb6ad23e45c1c3cd1a14524ecf772970",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=177146 deleted=153086"
+    },
+    {
+      "cube_id": 44,
+      "assumptions": [
+        -167,
+        -163,
+        142,
+        131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 10.951,
+      "rup_verify_seconds": 45.2888,
+      "n_proof_lines": 417466,
+      "proof_bytes": 23934564,
+      "proof_sha256": "1452dbcf5fbdf3306ba3057f80c8e466e9a324479582b6fe6ec24596e86975e1",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=216486 deleted=200980"
+    },
+    {
+      "cube_id": 45,
+      "assumptions": [
+        167,
+        -163,
+        142,
+        131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 9.2401,
+      "rup_verify_seconds": 26.9659,
+      "n_proof_lines": 389899,
+      "proof_bytes": 23248880,
+      "proof_sha256": "0c46ca3398f19090504d8da1410cf8b66c1a16ba25ce9926be6812dcaa2e4182",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=199708 deleted=190191"
+    },
+    {
+      "cube_id": 46,
+      "assumptions": [
+        -167,
+        163,
+        142,
+        131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 24.2762,
+      "rup_verify_seconds": 88.2969,
+      "n_proof_lines": 800096,
+      "proof_bytes": 53001043,
+      "proof_sha256": "de33e2abbcc9e6d0168dc07217781cac580c7665b81532770513556810f7116b",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=412476 deleted=387620"
+    },
+    {
+      "cube_id": 47,
+      "assumptions": [
+        167,
+        163,
+        142,
+        131,
+        -129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 10.8269,
+      "rup_verify_seconds": 42.1864,
+      "n_proof_lines": 323796,
+      "proof_bytes": 21498384,
+      "proof_sha256": "10d035856ba1c5f75abdd6b63790b2d90c28bdea3bac9385909413840511493b",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=170669 deleted=153127"
+    },
+    {
+      "cube_id": 48,
+      "assumptions": [
+        -167,
+        -163,
+        -142,
+        -131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 9.3801,
+      "rup_verify_seconds": 44.4974,
+      "n_proof_lines": 374382,
+      "proof_bytes": 23364141,
+      "proof_sha256": "4b308f49af9b02d2d2c89d8b520394abd04ba6fbde3249b5303d7c89e8e45fa3",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=194470 deleted=179912"
+    },
+    {
+      "cube_id": 49,
+      "assumptions": [
+        167,
+        -163,
+        -142,
+        -131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 21.0928,
+      "rup_verify_seconds": 72.1358,
+      "n_proof_lines": 725499,
+      "proof_bytes": 51479356,
+      "proof_sha256": "c399e46ac322e973afa5c00eb407a1a22eff10a8744dc6be6351881e70bccb1e",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=376086 deleted=349413"
+    },
+    {
+      "cube_id": 50,
+      "assumptions": [
+        -167,
+        163,
+        -142,
+        -131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 9.357,
+      "rup_verify_seconds": 28.4681,
+      "n_proof_lines": 380842,
+      "proof_bytes": 22449466,
+      "proof_sha256": "069b61ea2ca147e42134de4440d738f59c3fb8d776e7762c63d26433773b166f",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=199008 deleted=181834"
+    },
+    {
+      "cube_id": 51,
+      "assumptions": [
+        167,
+        163,
+        -142,
+        -131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 17.1061,
+      "rup_verify_seconds": 58.7779,
+      "n_proof_lines": 419274,
+      "proof_bytes": 27477943,
+      "proof_sha256": "4be18b580a536d534cbf2893fd7a0f379e11c1eee2be7ca09685c5f7cf501142",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=220656 deleted=198618"
+    },
+    {
+      "cube_id": 52,
+      "assumptions": [
+        -167,
+        -163,
+        142,
+        -131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 7.4869,
+      "rup_verify_seconds": 23.8923,
+      "n_proof_lines": 273181,
+      "proof_bytes": 16838896,
+      "proof_sha256": "699b3cac29bd688c60e5bc10f0102e0ba4375a6990ae90e414cedc7d7086a744",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=141404 deleted=131777"
+    },
+    {
+      "cube_id": 53,
+      "assumptions": [
+        167,
+        -163,
+        142,
+        -131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 8.2868,
+      "rup_verify_seconds": 26.7017,
+      "n_proof_lines": 351859,
+      "proof_bytes": 21938362,
+      "proof_sha256": "61cb2489ce5e9fbf53eb4a6d3cd1ef7bc900eb9bd86ceda92108ad9904d8c678",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=183160 deleted=168699"
+    },
+    {
+      "cube_id": 54,
+      "assumptions": [
+        -167,
+        163,
+        142,
+        -131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 10.7553,
+      "rup_verify_seconds": 32.6837,
+      "n_proof_lines": 409482,
+      "proof_bytes": 26808457,
+      "proof_sha256": "7300c13b52f665dd44ff5ae9558a882138945951d44af2132e55422e2e4fc3bd",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=212294 deleted=197188"
+    },
+    {
+      "cube_id": 55,
+      "assumptions": [
+        167,
+        163,
+        142,
+        -131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 5.387,
+      "rup_verify_seconds": 20.0023,
+      "n_proof_lines": 265112,
+      "proof_bytes": 14542091,
+      "proof_sha256": "e9b17d93708ad86e0189def873f9ea63dae65c95d36845ef511c8c364b8eb96c",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=139051 deleted=126061"
+    },
+    {
+      "cube_id": 56,
+      "assumptions": [
+        -167,
+        -163,
+        -142,
+        131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 17.1768,
+      "rup_verify_seconds": 62.3328,
+      "n_proof_lines": 510951,
+      "proof_bytes": 31572728,
+      "proof_sha256": "7ca2b82c0bb0b6f6f23f1b40438d2fc7d44bffbee9c824638fcf3e7728c5cb11",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=265752 deleted=245199"
+    },
+    {
+      "cube_id": 57,
+      "assumptions": [
+        167,
+        -163,
+        -142,
+        131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 26.6032,
+      "rup_verify_seconds": 88.9132,
+      "n_proof_lines": 875548,
+      "proof_bytes": 57154654,
+      "proof_sha256": "afbefb45e1e4fd317f9eddb4f79df16a36e99f0c24ad01054a86a60776d49686",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=444170 deleted=431378"
+    },
+    {
+      "cube_id": 58,
+      "assumptions": [
+        -167,
+        163,
+        -142,
+        131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 14.0964,
+      "rup_verify_seconds": 47.8773,
+      "n_proof_lines": 492119,
+      "proof_bytes": 34284150,
+      "proof_sha256": "2703dcbe67ee589c09f62946f67d6bec9f78a7243a81e3ffd1a5b7632f352f81",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=255922 deleted=236197"
+    },
+    {
+      "cube_id": 59,
+      "assumptions": [
+        167,
+        163,
+        -142,
+        131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 10.8283,
+      "rup_verify_seconds": 46.2644,
+      "n_proof_lines": 352126,
+      "proof_bytes": 24593166,
+      "proof_sha256": "36262c19345293205ccab3ab6ecb95309ebe1318438377366ef63379e4e5b52c",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=188608 deleted=163518"
+    },
+    {
+      "cube_id": 60,
+      "assumptions": [
+        -167,
+        -163,
+        142,
+        131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 2.6294,
+      "rup_verify_seconds": 6.4459,
+      "n_proof_lines": 121640,
+      "proof_bytes": 7906213,
+      "proof_sha256": "31764ea9e15eeaebc00016bd4085099e20921bc4d1fcd717fd9866288378a542",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=64844 deleted=56796"
+    },
+    {
+      "cube_id": 61,
+      "assumptions": [
+        167,
+        -163,
+        142,
+        131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 8.6232,
+      "rup_verify_seconds": 24.7724,
+      "n_proof_lines": 346221,
+      "proof_bytes": 23348095,
+      "proof_sha256": "0766b1e23066534dbb56a31768ebf407440437183dd6de52cfc1e05207f55222",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=183969 deleted=162252"
+    },
+    {
+      "cube_id": 62,
+      "assumptions": [
+        -167,
+        163,
+        142,
+        131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 11.8534,
+      "rup_verify_seconds": 32.2761,
+      "n_proof_lines": 470448,
+      "proof_bytes": 34107496,
+      "proof_sha256": "1b8197b798cc9c628d03ff1a4ed2c6b388dba02204e35e08159a2c1d020fd1fb",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=246817 deleted=223631"
+    },
+    {
+      "cube_id": 63,
+      "assumptions": [
+        167,
+        163,
+        142,
+        131,
+        129,
+        81
+      ],
+      "status": "UNSAT",
+      "solve_seconds": 1.9849,
+      "rup_verify_seconds": 8.3243,
+      "n_proof_lines": 107936,
+      "proof_bytes": 6803488,
+      "proof_sha256": "80229f626cfe4112a9f729272f7963b6f09eea6abc5eba1378639f228a64deca",
+      "rup_verified": true,
+      "verifier_msg": "VERIFIED added=59101 deleted=48835"
+    }
+  ]
+}

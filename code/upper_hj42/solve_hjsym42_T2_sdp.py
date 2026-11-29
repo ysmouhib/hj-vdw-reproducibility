@@ -15,6 +15,7 @@ import argparse
 import json
 import math
 import time
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -102,6 +103,149 @@ def make_profile(n: int, c_r: float, sig_r: float, left_pow: float = 0.0) -> np.
         f = f * (((u + 1.0) / (n + 1.0)) ** left_pow)
     f /= float(f.max())
     return np.maximum(f, 1e-300)
+
+
+def make_dirichlet_profile(n: int, alpha: float, delta: float = 0.5, beta: float = 0.0, mu_frac: float = 0.25) -> np.ndarray:
+    u = np.arange(n + 1, dtype=np.float64)
+    f = np.power((u + delta) / (0.25 * n), alpha)
+    if beta != 0.0:
+        f = f * np.exp(-beta * (((u - mu_frac * n) / n) ** 2))
+    f /= float(f.max())
+    return np.maximum(f, 1e-300)
+
+
+def fast_rl_tvmd_tv(
+    n: int, f_prof: np.ndarray, c: np.ndarray, n_rl: int = 60, n_tvmd: int = 60
+) -> tuple[float, np.ndarray]:
+    """~0.9s RL + TVMD pooled-TV evaluator for outer cutting-plane rounds (exact LP runs at final audit)."""
+    D = len(c)
+    active_ds = [d for d in range(1, D + 1) if c[d - 1] > 1e-12]
+    if not active_ds:
+        return 1e9, np.ones(D, dtype=np.float64)
+    cache = {}
+
+    def get_M(M: int):
+        if M not in cache:
+            orbs, mults, off = build_orbits(M)
+            raw = f_prof[orbs[:, 0]] * f_prof[orbs[:, 1]] * f_prof[orbs[:, 2]] * f_prof[orbs[:, 3]]
+            hM = raw / float(np.dot(mults, raw))
+            cache[M] = (orbs, mults, off, hM)
+        return cache[M]
+
+    p_k = {}
+    smaps = {}
+    for d in active_ds:
+        p_k[d] = p_k.get(d, 0.0) + 0.8 * c[d - 1]
+        p_k[2 * d] = p_k.get(2 * d, 0.0) + 0.2 * c[d - 1]
+        o1, _, _, _ = get_M(n - d)
+        _, _, off2, _ = get_M(n - 2 * d)
+        get_M(n - 2 * d)
+        pre = np.full((o1.shape[0], 4), -1, dtype=np.int32)
+        for r in range(4):
+            ok = o1[:, r] >= d
+            if np.any(ok):
+                y = [o1[ok, j].copy() for j in range(4)]
+                y[r] -= d
+                s0, s1, s2, _ = sort4_vec(*y)
+                pre[ok, r] = off2[s0, s1] + (s2 - s1)
+        smaps[d] = pre
+
+    gs = {d: get_M(n - 2 * d)[3].copy() for d in active_ds}
+    best_gs = {d: g.copy() for d, g in gs.items()}
+
+    def eval_pooled(cur_gs):
+        mu = {k: np.zeros(len(get_M(n - k)[0]), dtype=np.float64) for k in p_k}
+        for d in active_ds:
+            gd = cur_gs[d]
+            mu[2 * d] += 0.2 * c[d - 1] * gd
+            pre = smaps[d]
+            acc = np.zeros(len(pre), dtype=np.float64)
+            for r in range(4):
+                ok = pre[:, r] >= 0
+                acc[ok] += gd[pre[ok, r]]
+            mu[d] += 0.2 * c[d - 1] * acc
+        tv = 0.0
+        for k, pk in p_k.items():
+            _, mM, _, hM = get_M(n - k)
+            diff = pk * hM - mu[k]
+            pos = diff > 0.0
+            if np.any(pos):
+                tv += float(np.dot(mM[pos], diff[pos]))
+        return tv, mu
+
+    best_tv, mu = eval_pooled(gs)
+    for _ in range(n_rl):
+        sig = {k: np.clip((p_k[k] * get_M(n - k)[3]) / np.maximum(mu[k], 1e-300), 0.0, 1e8) for k in p_k}
+        for d in active_ds:
+            _, m2, _, _ = get_M(n - 2 * d)
+            _, m1, _, _ = get_M(n - d)
+            pull = 0.2 * sig[2 * d].copy()
+            pre = smaps[d]
+            s1 = sig[d]
+            for r in range(4):
+                ok = pre[:, r] >= 0
+                if np.any(ok):
+                    pull += np.bincount(pre[ok, r], weights=0.2 * m1[ok] * s1[ok] / m2[pre[ok, r]], minlength=len(m2))
+            g_new = np.maximum(0.0, gs[d] * pull)
+            s = float(np.dot(m2, g_new))
+            if s > 0.0 and np.isfinite(s):
+                gs[d] = g_new / s
+        tv_cur, mu = eval_pooled(gs)
+        if tv_cur < best_tv:
+            best_tv = tv_cur
+            best_gs = {d: g.copy() for d, g in gs.items()}
+
+    gs = {d: g.copy() for d, g in best_gs.items()}
+    _, mu = eval_pooled(gs)
+    eta = 0.08
+    for _ in range(n_tvmd):
+        sig = {k: np.where(p_k[k] * get_M(n - k)[3] > mu[k], 1.0, -1.0) for k in p_k}
+        cand = {}
+        for d in active_ds:
+            _, m2, _, _ = get_M(n - 2 * d)
+            _, m1, _, _ = get_M(n - d)
+            pull = 0.2 * sig[2 * d].copy()
+            pre = smaps[d]
+            s1 = sig[d]
+            for r in range(4):
+                ok = pre[:, r] >= 0
+                if np.any(ok):
+                    pull += np.bincount(pre[ok, r], weights=0.2 * m1[ok] * s1[ok] / m2[pre[ok, r]], minlength=len(m2))
+            ea = eta * pull
+            ea -= float(np.max(ea))
+            g_new = gs[d] * np.exp(ea)
+            cand[d] = g_new / float(np.dot(m2, g_new))
+        tv_cur, mu_cur = eval_pooled(cand)
+        if tv_cur < best_tv:
+            best_tv = tv_cur
+            best_gs = {d: g.copy() for d, g in cand.items()}
+            gs = cand
+            mu = mu_cur
+            eta = min(0.12, eta * 1.03)
+        else:
+            eta *= 0.65
+            if eta < 2e-4:
+                break
+
+    per_d_tv = np.zeros(D, dtype=np.float64)
+    for d in range(1, D + 1):
+        if d in best_gs:
+            gd = best_gs[d]
+            _, m2, _, h2 = get_M(n - 2 * d)
+            _, m1, _, h1 = get_M(n - d)
+            d2 = np.maximum(0.0, h2 - gd)
+            pre = smaps[d]
+            acc = np.zeros(len(m1), dtype=np.float64)
+            for r in range(4):
+                ok = pre[:, r] >= 0
+                acc[ok] += gd[pre[ok, r]]
+            d1 = np.maximum(0.0, h1 - 0.25 * acc)
+            per_d_tv[d - 1] = 0.2 * float(np.dot(m2, d2)) + 0.8 * float(np.dot(m1, d1))
+        else:
+            _, m2, _, h2 = get_M(n - 2 * d)
+            _, m1, _, h1 = get_M(n - d)
+            per_d_tv[d - 1] = 0.8 * float(np.sum(m1 * np.maximum(0.0, h1 - 0.25)))
+    return best_tv, per_d_tv
 
 
 def exact_lp_nonparam_tv(n: int, f_prof: np.ndarray, c: np.ndarray, return_g: bool = False):
@@ -202,15 +346,18 @@ def exact_lp_nonparam_tv(n: int, f_prof: np.ndarray, c: np.ndarray, return_g: bo
         ev.extend(m2.tolist())
     A_eq = csc_matrix((ev, (er, ec)), shape=(len(active_ds), nv))
 
-    res = linprog(
-        obj,
-        A_ub=A_ub,
-        b_ub=np.array(b_ub),
-        A_eq=A_eq,
-        b_eq=np.ones(len(active_ds)),
-        bounds=(0, None),
-        method="highs",
-    )
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        res = linprog(
+            obj,
+            A_ub=A_ub,
+            b_ub=np.array(b_ub),
+            A_eq=A_eq,
+            b_eq=np.ones(len(active_ds)),
+            bounds=(0, None),
+            method="highs-ipm",
+            options={"run_crossover": "off"},
+        )
     if not res.success:
         return 1e9, None, None
 
@@ -519,7 +666,7 @@ def optimize_finite_sdp_joint(
 
         sum_R = float(t_vec.sum()) - 1.0
         lhs_cur = tot_half - tot_lam - 0.5 * sum_R
-        tv_cur, per_d, _ = exact_lp_nonparam_tv(n, f_prof, c, return_g=False)
+        tv_cur, per_d = fast_rl_tvmd_tv(n, f_prof, c, n_rl=60, n_tvmd=60)
         mgn_cur = lhs_cur - (7.0 / 15.0 + tv_cur / 6.0)
         if mgn_cur > best_mgn:
             best_mgn = mgn_cur
@@ -598,36 +745,29 @@ def optimize_finite_sdp_joint(
     return best_mgn, best_state
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description="Finite-slice SDP + exact LP TV solver for HJ_sym(4, 2) <= 48.")
-    ap.add_argument("--n", type=int, default=48, help="Target dimension n (default: 48).")
-    ap.add_argument("--K", type=int, default=None, help="Optional bracket scale cap K_R = K (default: n).")
-    ap.add_argument("--D", type=int, default=None, help="Optional dilation support D (default: 16 at n=48).")
-    ap.add_argument("--out-dir", type=Path, default=Path("out_sym42_sdp"), help="Output directory.")
-    args = ap.parse_args()
-
-    n = args.n
-    K_R = args.K if args.K is not None else n
-    D = args.D if args.D is not None else (16 if (n == 48 and K_R == 48) else min(K_R // 2, n // 2, max(10, int(round(0.40 * n)))))
-    f_prof = make_profile(n, c_r=0.30, sig_r=0.55, left_pow=0.0)
+def try_profile_and_audit(n: int, K_R: int, D: int, label: str, f_prof: np.ndarray, out_dir: Path | None = None, audit_thresh: float = -3e-4):
     t0 = time.perf_counter()
-    mgn, st = optimize_finite_sdp_joint(n, f_prof, D=D, K_R=K_R, outer_rounds=4, cp_rounds=12, tv_weight=0.80)
+    mgn_fast, st = optimize_finite_sdp_joint(n, f_prof, D=D, K_R=K_R, outer_rounds=4, cp_rounds=12, tv_weight=0.80)
     if st is None:
-        raise RuntimeError("LP failed to converge")
+        return -1.0, None
     _, _, c_opt, t_opt = st
+    if mgn_fast < audit_thresh:
+        print(f"  [fast n={n}, K={K_R}, D={D}, {label}] fast_mgn={mgn_fast:+.6f} [{time.perf_counter()-t0:.1f}s]", flush=True)
+        return mgn_fast, None
     lhs_a, d_a, eps_a = eval_sdp_lhs(n, f_prof, c_opt, t_opt, sdp_iters=120, full_audit=True)
     tv_a, _, g_a = exact_lp_nonparam_tv(n, f_prof, c_opt, return_g=True)
     mgn_a = lhs_a - (7.0 / 15.0 + tv_a / 6.0)
     print(
-        f"[n={n}, K_R={K_R}, D={D}] LHS={lhs_a:.8f}, RHS={7/15+tv_a/6:.8f} "
-        f"(TV={tv_a:.6f}), MARGIN={mgn_a:+.8f}, Gersh={eps_a:.2e} [{time.perf_counter()-t0:.1f}s]"
+        f"  [AUDIT n={n}, K={K_R}, D={D}, {label}] LHS={lhs_a:.8f}, RHS={7/15+tv_a/6:.8f} "
+        f"(TV={tv_a:.6f}), MARGIN={mgn_a:+.8f}, Gersh={eps_a:.2e} [{time.perf_counter()-t0:.1f}s]",
+        flush=True,
     )
-    if mgn_a > 1e-6:
-        args.out_dir.mkdir(parents=True, exist_ok=True)
-        stem = f"CERT_HJsym42_T2_FINSDP_n{n}" if args.K is None else f"CERT_HJsym42_BRACKET_K{K_R}_n{n}"
+    if mgn_a > 1e-6 and out_dir is not None:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        stem = f"CERT_HJsym42_T2_FINSDP_n{n}" if K_R == n else f"CERT_HJsym42_BRACKET_K{K_R}_n{n}"
         cert = {
             "method": "symmetric_T2_finite_sdp_cp_exactLP",
-            "kind": "gauss(c=0.30,sig=0.55,lp=0.0)",
+            "kind": label,
             "n": n,
             "D": D,
             "K_R": K_R,
@@ -641,9 +781,86 @@ def main() -> None:
             "gershgorin_pad": eps_a,
             "d_vecs": {str(k): v for k, v in d_a.items()},
         }
-        (args.out_dir / f"{stem}.json").write_bytes(json.dumps(cert).encode("utf-8"))
-        np.savez_compressed(args.out_dir / f"{stem}_g.npz", **{f"g_{d}": arr for d, arr in g_a.items()})
-        print(f"Saved certificate to {args.out_dir / f'{stem}.json'}")
+        with open(out_dir / f"{stem}.json", "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(cert, fh)
+        np.savez_compressed(out_dir / f"{stem}_g.npz", **{f"g_{d}": arr for d, arr in g_a.items()})
+        print(f"  *** SAVED {out_dir / f'{stem}.json'} (MARGIN={mgn_a:+.8f}) ***", flush=True)
+        return mgn_a, out_dir / f"{stem}.json"
+    return mgn_a, None
+
+
+def run_sweep(out_dir: Path) -> None:
+    def profiles(n: int):
+        return [
+            ("gauss(c=0.30,sig=0.55,lp=0.0)", make_profile(n, 0.30, 0.55, 0.0)),
+            ("gauss(c=0.28,sig=0.50,lp=0.15)", make_profile(n, 0.28, 0.50, 0.15)),
+            ("gauss(c=0.26,sig=0.45,lp=0.30)", make_profile(n, 0.26, 0.45, 0.30)),
+            ("gauss(c=0.32,sig=0.60,lp=0.0)", make_profile(n, 0.32, 0.60, 0.0)),
+            ("dirichlet(a=1.1,d=0.6)", make_dirichlet_profile(n, 1.1, 0.6)),
+            ("dirichlet(a=1.4,d=0.6)", make_dirichlet_profile(n, 1.4, 0.6)),
+            ("dirichlet(a=1.75,d=0.6)", make_dirichlet_profile(n, 1.75, 0.6)),
+        ]
+
+    # 1. Push full HJ_sym(4,2) below 49
+    for n in (48, 47, 46):
+        print(f"\n=== SWEEP FULL HJ_sym(4,2) <= {n} ===", flush=True)
+        found = False
+        for D in sorted({min(n // 2, max(10, int(round(0.42 * n)))), n // 2}):
+            for lbl, fp in profiles(n):
+                mgn, saved = try_profile_and_audit(n, n, D, lbl, fp, out_dir=out_dir)
+                if saved is not None:
+                    found = True
+                    break
+            if found:
+                break
+        if not found:
+            print(f"Stopping full sweep at n={n} (not certified).", flush=True)
+            break
+
+    # 2. Push symmetric brackets K = 40 (base 56), 35 (base 56), 30 (base 72)
+    bracket_targets = [
+        (40, [55, 54, 53, 52, 51]),
+        (35, [55, 54, 53, 52]),
+        (30, [71, 70, 68, 66, 64, 62]),
+    ]
+    for K_R, n_list in bracket_targets:
+        D = K_R // 2
+        for n in n_list:
+            print(f"\n=== SWEEP BRACKET K={K_R}, n={n} (D={min(D, n // 2)}) ===", flush=True)
+            found = False
+            for lbl, fp in profiles(n):
+                _, saved = try_profile_and_audit(n, K_R, min(D, n // 2), lbl, fp, out_dir=out_dir)
+                if saved is not None:
+                    found = True
+                    break
+            if not found:
+                break
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Finite-slice SDP + exact LP TV solver for HJ_sym(4, 2) and brackets.")
+    ap.add_argument("--n", type=int, default=48, help="Target dimension n (default: 48).")
+    ap.add_argument("--K", type=int, default=None, help="Optional bracket scale cap K_R = K (default: n).")
+    ap.add_argument("--D", type=int, default=None, help="Optional max dilation D.")
+    ap.add_argument("--c-r", type=float, default=0.30, help="Gaussian center ratio (default: 0.30).")
+    ap.add_argument("--sig-r", type=float, default=0.55, help="Gaussian width ratio (default: 0.55).")
+    ap.add_argument("--left-pow", type=float, default=0.0, help="Left-skew exponent (default: 0.0).")
+    ap.add_argument("--out-dir", type=Path, default=Path("out_sym42_sdp"), help="Output directory.")
+    ap.add_argument("--sweep", action="store_true", help="Sweep tighter n < 49 and K=40,35,30 brackets.")
+    args = ap.parse_args()
+
+    if args.sweep:
+        run_sweep(args.out_dir)
+        return
+
+    n = args.n
+    K_R = args.K if args.K is not None else n
+    D = args.D if args.D is not None else (16 if (n == 48 and K_R == 48) else min(K_R // 2, n // 2, max(10, int(round(0.40 * n)))))
+    f_prof = make_profile(n, c_r=args.c_r, sig_r=args.sig_r, left_pow=args.left_pow)
+    lbl = f"gauss(c={args.c_r:.2f},sig={args.sig_r:.2f},lp={args.left_pow:.2f})"
+    _, saved = try_profile_and_audit(n, K_R, D, lbl, f_prof, out_dir=args.out_dir, audit_thresh=-1.0)
+    if saved is None:
+        print(f"Did not certify n={n}, K_R={K_R} with positive margin.", flush=True)
 
 
 if __name__ == "__main__":

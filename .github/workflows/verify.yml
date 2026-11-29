@@ -49,11 +49,16 @@ jobs:
           python code/nof/verify_nof_two_sided.py
           cc -O2 -o kim_w46_check code/review/kim_w46_check.c && ./kim_w46_check 1
 
-      - name: Independent Audits of HJ_sym(4,2) <= 48, kappa_sym(3,3) <= 159 & Classic HJ(4,2) <= 150
+      - name: Independent Audits of HJ_sym(4,2) <= 48, Zero-Float Brackets, kappa_sym(3,3) <= 159 & Classic HJ(4,2) <= 150
         run: |
           python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n48.json
           python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n49.json
-          python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K40_n56.json
+          python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K40_n51.json
+          python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K35_n52.json
+          python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K30_n62.json
+          python code/independent_audit_hj42_zero_float.py --sym-only
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T11s18_exact_sos_K160.json
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T10s18_exact_sos_le_175.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T11s18_ge7_le_159.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T10s18_ge5_le_175.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T10s19_ge5_le_190.json

@@ -1,0 +1,317 @@
+{
+  "description": "Unconditional RUP-verified V4-flip proof on T_13^(4) and high-budget CaDiCaL 1.9.5 probes on C_2^diag orbits.",
+  "t13_V4_flip_unconditional_drup": {
+    "label": "t13_V4_flip",
+    "t": 4,
+    "r": 2,
+    "n": 13,
+    "symmetry": "V_4 = <(12)(34), (13)(24)> with flip on (13)(24)",
+    "n_orbits": 140,
+    "n_clauses": 897,
+    "branching_vars": [
+      132,
+      118,
+      103,
+      117
+    ],
+    "n_cubes": 16,
+    "budget": null,
+    "status": "UNSAT",
+    "all_cubes_rup_verified": true,
+    "total_proof_lines": 4749715,
+    "wall_clock_seconds": 76.34,
+    "cubes": [
+      {
+        "cube_id": 0,
+        "assumptions": [
+          -132,
+          -118,
+          -103,
+          -117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 8.0605,
+        "rup_verify_seconds": 23.9677,
+        "n_proof_lines": 268532,
+        "proof_sha256": "6035ea5d81f7aa8c9146adcfc7fcdd5780b40226d54f9af64de82467cf39eccc",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 1,
+        "assumptions": [
+          132,
+          -118,
+          -103,
+          -117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 4.0976,
+        "rup_verify_seconds": 7.1059,
+        "n_proof_lines": 116647,
+        "proof_sha256": "035fb0d63ba3eb771739b4576b482d3c1ac2b87d57271b0d9eac1c3604cacc1a",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 2,
+        "assumptions": [
+          -132,
+          118,
+          -103,
+          -117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 15.0151,
+        "rup_verify_seconds": 65.4097,
+        "n_proof_lines": 454217,
+        "proof_sha256": "df440d601230ee7baad6982a2c86cebb32af058736df8bf0e451e0beb8f1c240",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 3,
+        "assumptions": [
+          132,
+          118,
+          -103,
+          -117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 9.8926,
+        "rup_verify_seconds": 41.5169,
+        "n_proof_lines": 321794,
+        "proof_sha256": "f4117dae3f149519169a1b89c69b0e0d33d9e39abdd785a914e357be38f21b92",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 4,
+        "assumptions": [
+          -132,
+          -118,
+          103,
+          -117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 8.4915,
+        "rup_verify_seconds": 26.1118,
+        "n_proof_lines": 257821,
+        "proof_sha256": "75e0713d617d32e1589c00aacc29b5b457890d4c61831aa0c1bbafe882b15fcd",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 5,
+        "assumptions": [
+          132,
+          -118,
+          103,
+          -117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 5.9464,
+        "rup_verify_seconds": 15.992,
+        "n_proof_lines": 224963,
+        "proof_sha256": "4054097329168a80e1d28adec6889c1748c36a1aeec7e90b44a840d51393b73d",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 6,
+        "assumptions": [
+          -132,
+          118,
+          103,
+          -117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 9.41,
+        "rup_verify_seconds": 37.8842,
+        "n_proof_lines": 301172,
+        "proof_sha256": "308d9752c1308bd46be1e0c8631f11abb8c4302de85b691d57bc6437206730d1",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 7,
+        "assumptions": [
+          132,
+          118,
+          103,
+          -117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 12.7391,
+        "rup_verify_seconds": 52.5574,
+        "n_proof_lines": 413999,
+        "proof_sha256": "2c1ba62fada5b28fb7a21b80648009980da4db12b3dedcf18c1799594c93a6a5",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 8,
+        "assumptions": [
+          -132,
+          -118,
+          -103,
+          117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 16.7063,
+        "rup_verify_seconds": 42.0295,
+        "n_proof_lines": 436205,
+        "proof_sha256": "f26d05ce510febe93b604accf7be538e7488982e35def2349d6b4750a4a6b497",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 9,
+        "assumptions": [
+          132,
+          -118,
+          -103,
+          117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 8.0398,
+        "rup_verify_seconds": 33.1629,
+        "n_proof_lines": 329113,
+        "proof_sha256": "ce6aaf3b66c25d163bbbc255fbec2fe5f84d5c948ced9967ebf71adbab14ef99",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 10,
+        "assumptions": [
+          -132,
+          118,
+          -103,
+          117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 4.4103,
+        "rup_verify_seconds": 10.0183,
+        "n_proof_lines": 232083,
+        "proof_sha256": "acd869de8edf64ed64c6a7d43e2b0cba5e6ad2c8efaae2bcdd08524e7d298eea",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 11,
+        "assumptions": [
+          132,
+          118,
+          -103,
+          117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 5.2705,
+        "rup_verify_seconds": 17.7853,
+        "n_proof_lines": 238798,
+        "proof_sha256": "234709d962061f2632755bc3279ba5e4cca710e1d8fc6a7b1feb033a18b1948f",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 12,
+        "assumptions": [
+          -132,
+          -118,
+          103,
+          117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 8.408,
+        "rup_verify_seconds": 34.8882,
+        "n_proof_lines": 355266,
+        "proof_sha256": "1620dfcdfcff1f0565039f8a91f945fd06aa78e23d5b7c48566dc36faf1795ae",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 13,
+        "assumptions": [
+          132,
+          -118,
+          103,
+          117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 13.2125,
+        "rup_verify_seconds": 42.7411,
+        "n_proof_lines": 421357,
+        "proof_sha256": "570c900247282793aa8774ac0ea763b24a82aef09edb8f35cf8597b3fd8a1ae0",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 14,
+        "assumptions": [
+          -132,
+          118,
+          103,
+          117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 2.8204,
+        "rup_verify_seconds": 7.255,
+        "n_proof_lines": 117749,
+        "proof_sha256": "c21d8a11cdf5f772e5d5aef827de3f6689ad5affc7aa90590759179492162df7",
+        "rup_verified": true
+      },
+      {
+        "cube_id": 15,
+        "assumptions": [
+          132,
+          118,
+          103,
+          117
+        ],
+        "status": "UNSAT",
+        "solve_seconds": 5.5802,
+        "rup_verify_seconds": 14.1845,
+        "n_proof_lines": 259999,
+        "proof_sha256": "7a5cd5d8b8012716998be5602a7d3dcd1e5642d15e5f40d31fc061d531c6e9a5",
+        "rup_verified": true
+      }
+    ]
+  },
+  "probes": [
+    {
+      "label": "t13_C2d_inv",
+      "t": 4,
+      "r": 2,
+      "n": 13,
+      "symmetry": "C_2^diag = <(12)(34)> color-preserving",
+      "n_orbits": 280,
+      "n_clauses": 1849,
+      "conf_budget": 250000,
+      "status": "UNKNOWN",
+      "seconds": 15.56
+    },
+    {
+      "label": "t13_C2d_flip",
+      "t": 4,
+      "r": 2,
+      "n": 13,
+      "symmetry": "C_2^diag = <(12)(34)> with color flip",
+      "n_orbits": 280,
+      "n_clauses": 1793,
+      "conf_budget": 250000,
+      "status": "UNKNOWN",
+      "seconds": 13.53
+    },
+    {
+      "label": "T14_C2d_inv",
+      "t": 4,
+      "r": 2,
+      "n": 14,
+      "symmetry": "C_2^diag = <(12)(34)> color-preserving",
+      "n_orbits": 344,
+      "n_clauses": 2409,
+      "branching_vars": [
+        343,
+        342,
+        341,
+        338,
+        335,
+        333
+      ],
+      "n_cubes": 64,
+      "conf_budget_per_cube": 250000,
+      "wall_clock_seconds": 307.88,
+      "cube_counts": {
+        "UNKNOWN": 62,
+        "UNSAT": 2
+      },
+      "status": "INCONCLUSIVE_BUDGETED"
+    }
+  ]
+}

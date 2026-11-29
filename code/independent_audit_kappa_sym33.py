@@ -16,10 +16,12 @@ Verifies from scratch:
        min_{theta in [0, pi]} sum_{k=1}^K t_k cos(k * theta) + min_rb / (2 * C) > 0 strictly.
 """
 import argparse
+import gzip
 import itertools
 import json
 import math
 import time
+from fractions import Fraction
 from pathlib import Path
 import numpy as np
 
@@ -599,8 +601,310 @@ def verify_T11_s18_ge7():
     return 276, n_subcases, sc, time.perf_counter() - t0
 
 
+def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[bool, int]:
+    """Standalone zero-dependency 2-watched-literal (2WL) RUP proof checker."""
+    max_v = 0
+    for cl in orig_clauses:
+        for l in cl:
+            if abs(l) > max_v:
+                max_v = abs(l)
+
+    clauses_db: list[list[int] | None] = []
+    key_to_cids: dict[tuple[int, ...], list[int]] = {}
+    watches: dict[int, list[int]] = {}
+    unit_cids: dict[int, int] = {}
+    empty_cids: set[int] = set()
+
+    def add_clause(lits_seq: list[int]) -> None:
+        nonlocal max_v
+        s = set(lits_seq)
+        for l in s:
+            if -l in s:
+                return
+            if abs(l) > max_v:
+                max_v = abs(l)
+        cl = sorted(s)
+        key = tuple(cl)
+        cid = len(clauses_db)
+        clauses_db.append(cl)
+        key_to_cids.setdefault(key, []).append(cid)
+        if len(cl) == 0:
+            empty_cids.add(cid)
+        elif len(cl) == 1:
+            unit_cids[cid] = cl[0]
+        else:
+            watches.setdefault(cl[0], []).append(cid)
+            watches.setdefault(cl[1], []).append(cid)
+
+    def del_clause(lits_seq: list[int]) -> None:
+        key = tuple(sorted(set(lits_seq)))
+        cids = key_to_cids.get(key)
+        if not cids:
+            return
+        cid = cids.pop()
+        if not cids:
+            del key_to_cids[key]
+        unit_cids.pop(cid, None)
+        empty_cids.discard(cid)
+        clauses_db[cid] = None
+
+    for cl in orig_clauses:
+        add_clause(cl)
+
+    def check_rup(cl: list[int]) -> bool:
+        if empty_cids:
+            return True
+        assign = [0] * (max_v + 1)
+        queue: list[int] = []
+
+        def enqueue(lit: int) -> bool:
+            av = abs(lit)
+            s = 1 if lit > 0 else -1
+            cur = assign[av]
+            if cur == -s:
+                return False
+            if cur == 0:
+                assign[av] = s
+                queue.append(lit)
+            return True
+
+        for u_lit in unit_cids.values():
+            if not enqueue(u_lit):
+                return True
+        for l in cl:
+            if not enqueue(-l):
+                return True
+
+        q_head = 0
+        while q_head < len(queue):
+            p = queue[q_head]
+            q_head += 1
+            neg_p = -p
+            ws = watches.get(neg_p)
+            if not ws:
+                continue
+            new_ws: list[int] = []
+            idx = 0
+            n_ws = len(ws)
+            while idx < n_ws:
+                cid = ws[idx]
+                idx += 1
+                c = clauses_db[cid]
+                if c is None:
+                    continue
+                if c[0] == neg_p:
+                    c[0], c[1] = c[1], c[0]
+                first = c[0]
+                f_av = assign[abs(first)]
+                f_s = 1 if first > 0 else -1
+                if f_av == f_s:
+                    new_ws.append(cid)
+                    continue
+                moved = False
+                for k in range(2, len(c)):
+                    lk = c[k]
+                    lk_av = assign[abs(lk)]
+                    lk_s = 1 if lk > 0 else -1
+                    if lk_av != -lk_s:
+                        c[1], c[k] = c[k], c[1]
+                        watches.setdefault(c[1], []).append(cid)
+                        moved = True
+                        break
+                if moved:
+                    continue
+                new_ws.append(cid)
+                if f_av == -f_s:
+                    new_ws.extend(ws[idx:])
+                    watches[neg_p] = new_ws
+                    return True
+                if f_av == 0:
+                    if not enqueue(first):
+                        new_ws.extend(ws[idx:])
+                        watches[neg_p] = new_ws
+                        return True
+            watches[neg_p] = new_ws
+        return False
+
+    n_add = 0
+    derived_empty = False
+    with gzip.open(gz_path, "rt", encoding="ascii") as fh:
+        for line in fh:
+            s = line.strip()
+            if not s:
+                continue
+            toks = s.split()
+            if toks[0] == "d":
+                del_clause([int(x) for x in toks[1:] if x != "0"])
+            else:
+                lits = [int(x) for x in toks if x != "0"]
+                if not check_rup(lits):
+                    return False, n_add
+                add_clause(lits)
+                n_add += 1
+                if len(lits) == 0:
+                    derived_empty = True
+                    break
+    return derived_empty, n_add
+
+
+def audit_T11s18_exact_sos(cert: dict, cert_path: Path, skip_sat: bool = False) -> None:
+    t0 = time.perf_counter()
+    K = int(cert["K"])
+    C = int(cert["corners"])
+    min_rb = int(cert["min_rainbows"])
+    assert (K, C, min_rb) == (160, 276, 7)
+
+    print("=" * 78, flush=True)
+    print("INDEPENDENT ZERO-FLOAT AUDIT: T_11^(3)|_{1..8} >= 7 + Exact Rational SOS + RUP", flush=True)
+    print(f"  Certificate : {cert_path}", flush=True)
+    print(f"  Target      : kappa_sym(3, 3) <= {K - 1}  (K={K}, D=20, 8*D=160 <= 160)", flush=True)
+    print("=" * 78, flush=True)
+
+    # Potts 120-degree corner dichotomy check on all 27 triples
+    for c0, c1, c2 in itertools.product(range(3), repeat=3):
+        J = sum(Fraction(1) if a == b else Fraction(-1, 2) for a, b in ((c0, c1), (c0, c2), (c1, c2))) / 3
+        dist = len({c0, c1, c2})
+        assert J == (Fraction(1) if dist == 1 else Fraction(0) if dist == 2 else Fraction(-1, 2))
+
+    # Standalone 2WL RUP verification of base gadget T8_s16_ge1.drup.gz (if present)
+    drup_gz = cert_path.parent.parent / "sat_unsat" / "T8_s16_ge1.drup.gz"
+    if drup_gz.exists():
+        _, idx8, c8, cl8, rv8, _, v8 = _make_base_sat(8, 6)
+        assert len(c8) == 116
+        cl8.append([v8(idx8[(0, 0, 8)], 0)])
+        for r in rv8:
+            cl8.append([-r])
+        ok_rup, n_steps = verify_rup_stream(cl8, drup_gz)
+        assert ok_rup and n_steps == 37329
+        print(f"[CHECK 0 PASS] Standalone 2WL RUP verified {n_steps:,d} steps of T8_s16_ge1.drup.gz", flush=True)
+
+    _, _, c11 = build_Tm_independent(11, 8)
+    assert len(c11) == C
+    sc: dict[int, int] = {}
+    for k, *_ in c11:
+        sc[k] = sc.get(k, 0) + 1
+    assert sc == {int(k): int(v) for k, v in cert["scale_counts"].items()}
+
+    if skip_sat:
+        print(f"[CHECK 1 SKIP-SAT] Verified T_11^(3)|_{{1..8}} geometry ({C} corners, scales {dict(sorted(sc.items()))})", flush=True)
+    else:
+        n_c, n_sub, sc_sat, dt_sat = verify_T11_s18_ge7()
+        assert n_c == C and sc_sat == sc
+        print(f"[CHECK 1 PASS] Independent SAT proof: T_8->T_9->T_10->T_11 ({n_sub} S_3 cases) UNSAT [{dt_sat:.1f}s]", flush=True)
+
+    C_DEN = int(cert["C_DEN"])
+    c_int = [int(x) for x in cert["c_int"]]
+    R_int = [int(x) for x in cert["R_int"]]
+    Q_DEN = int(cert["Q_DEN"])
+    q_int = [int(x) for x in cert["q_int"]]
+    D = K // 8
+    assert len(c_int) == D and sum(c_int) == C_DEN and all(x >= 0 for x in c_int)
+    assert len(R_int) == K and all(x >= 0 for x in R_int)
+    assert len(q_int) == K + 1
+
+    T_DEN = C_DEN * C
+    t_num = [0] * K
+    for d, cd in enumerate(c_int, start=1):
+        for s_k, cnt in sc.items():
+            t_num[s_k * d - 1] += cd * cnt
+    for k in range(K):
+        t_num[k] += R_int[k]
+
+    q0_sq = sum(x * x for x in q_int)
+    l1_err = Fraction(0)
+    for k in range(1, K + 1):
+        corr_k = sum(q_int[j] * q_int[j + k] for j in range(K + 1 - k))
+        l1_err += abs(Fraction(t_num[k - 1], T_DEN) - Fraction(corr_k, Q_DEN * Q_DEN))
+    lhs_eq5 = Fraction(min_rb, 2 * C) - Fraction(q0_sq, 2 * Q_DEN * Q_DEN) - l1_err
+    assert lhs_eq5 > 0
+    assert lhs_eq5 == Fraction(int(cert["exact_margin_num"]), int(cert["exact_margin_den"]))
+    print(
+        f"[CHECK 2 PASS] Zero-Float Exact Rational SOS: margin = +{float(lhs_eq5):.6e} [{time.perf_counter()-t0:.2f}s]",
+        flush=True,
+    )
+    print(f"  STATUS: *** ZERO-FLOAT EXACT SOS CERTIFIED: kappa_sym(3, 3) <= {K - 1} ***", flush=True)
+    print("=" * 78, flush=True)
+
+
+def audit_T10s18_exact_sos(cert: dict, cert_path: Path, skip_sat: bool = False) -> None:
+    t0 = time.perf_counter()
+    m = int(cert["m"])
+    ms = int(cert["max_scale"])
+    fs = int(cert["forbid_scale"])
+    C_tot = int(cert["corners"])
+    B_min = int(cert["min_rainbows"])
+    K = int(cert["K"])
+    D = int(cert["D"])
+    assert (m, ms, fs, C_tot, B_min) == (10, 8, 8, 216, 5)
+    assert fs * D <= K
+
+    print("=" * 78, flush=True)
+    print("INDEPENDENT ZERO-FLOAT AUDIT: T_10^(3)|_{1..8} >= 5 + Exact Rational SOS", flush=True)
+    print(f"  Certificate : {cert_path}", flush=True)
+    print(f"  Target      : kappa_sym(3, 3) <= {K - 1}  (K={K}, D={D}, forbid*D={fs*D} <= {K})", flush=True)
+    print("=" * 78, flush=True)
+
+    cells, _, corners = build_Tm_independent(10, 8)
+    assert len(cells) == 66 and len(corners) == 216
+    sc: dict[int, int] = {}
+    for k, *_ in corners:
+        sc[k] = sc.get(k, 0) + 1
+    assert sc == {1: 55, 2: 45, 3: 36, 4: 28, 5: 21, 6: 15, 7: 10, 8: 6}
+    assert {int(k): int(v) for k, v in cert["scale_counts"].items()} == sc
+
+    wit = [int(x) for x in cert["witness_coloring"]]
+    assert len(wit) == 66 and all(x in (0, 1, 2) for x in wit)
+    for _, _, p, q, r in corners:
+        assert len({wit[p], wit[q], wit[r]}) >= 2, "Witness has monochromatic corner!"
+    wit_rb = sum(1 for _, _, p, q, r in corners if len({wit[p], wit[q], wit[r]}) == 3)
+    assert wit_rb >= 5
+
+    if skip_sat:
+        print(f"[CHECK 1 SKIP-SAT] Verified T_10^(3)|_{{1..8}} geometry (216 corners) & valid witness (rb={wit_rb})", flush=True)
+    else:
+        n_c, n_sub, sc_sat, dt_sat = verify_T10_s18_ge5()
+        assert n_c == 216 and sc_sat == sc
+        print(f"[CHECK 1 PASS] Independent SAT proof: T_8->T_9->T_10 ({n_sub} S_3 cases) UNSAT [{dt_sat:.1f}s]", flush=True)
+
+    den_c = int(cert["den_c"])
+    den_p = int(cert["den_p"])
+    c_nums = [int(x) for x in cert["c_nums"]]
+    p_nums = [int(x) for x in cert["p_nums"]]
+    assert len(c_nums) == D and sum(c_nums) == den_c and all(x >= 0 for x in c_nums)
+    assert len(p_nums) == K + 1
+
+    c_fracs = [Fraction(x, den_c) for x in c_nums]
+    p_fracs = [Fraction(x, den_p) for x in p_nums]
+    Pc_frac = [Fraction(0)] * K
+    for d in range(1, D + 1):
+        for s_k, cnt in sc.items():
+            if s_k * d <= K:
+                Pc_frac[s_k * d - 1] += c_fracs[d - 1] * Fraction(cnt, 216)
+
+    a0_ex = sum(x * x for x in p_fracs)
+    t_ex = [2 * sum(p_fracs[j] * p_fracs[j + k] for j in range(K + 1 - k)) for k in range(1, K + 1)]
+    for k in range(K):
+        assert t_ex[k] >= Pc_frac[k], f"Exact SOS dominance failed at k={k + 1}"
+    bonus_f = Fraction(5, 432)
+    margin_f = bonus_f - a0_ex
+    assert margin_f > 0, f"Exact SOS margin <= 0: {float(margin_f)}"
+    print(
+        f"[CHECK 2 PASS] Exact Fraction SOS (den={den_c:,d}): a0={float(a0_ex):.10f} < 5/432={float(bonus_f):.10f} "
+        f"(exact margin +{float(margin_f):.3e}) [{time.perf_counter()-t0:.2f}s]",
+        flush=True,
+    )
+    print(f"  STATUS: *** ZERO-FLOAT EXACT SOS CERTIFIED: kappa_sym(3, 3) <= {K - 1} ***", flush=True)
+    print("=" * 78, flush=True)
+
+
 def audit_kappa_sym33(cert_path: Path, skip_sat: bool = False):
     cert = json.loads(cert_path.read_text(encoding="utf-8"))
+    if "q_int" in cert and "c_int" in cert:
+        audit_T11s18_exact_sos(cert, cert_path, skip_sat=skip_sat)
+        return
+    if cert.get("method") == "T10_scales1to8_216_ge5_exact_sos":
+        audit_T10s18_exact_sos(cert, cert_path, skip_sat=skip_sat)
+        return
     K = int(cert["K"])
     m_gad = int(cert["m_gad"])
     C = int(cert["corners"])

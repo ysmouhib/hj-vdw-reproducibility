@@ -308,13 +308,16 @@ def verify_hj42_upper(all_certs: bool) -> None:
     sym_certs = [
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_T2_FINSDP_n48.json",
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_T2_FINSDP_n49.json",
-        CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K40_n56.json",
-        CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K35_n56.json",
-        CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K30_n72.json",
+        CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K40_n51.json",
+        CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K35_n52.json",
+        CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K30_n62.json",
     ]
     for sc in sym_certs:
         if sc.exists() and sym_auditor.exists():
             subprocess.run([sys.executable, "-u", str(sym_auditor), str(sc)], check=True)
+    zf_auditor = ROOT / "code" / "independent_audit_hj42_zero_float.py"
+    if zf_auditor.exists():
+        subprocess.run([sys.executable, "-u", str(zf_auditor), "--sym-only"], check=True)
     classic_auditor = ROOT / "code" / "independent_audit_classic_hj42_sdp.py"
     c150 = CERT_DIR / "hj42_upper" / "CERT_HJ42_CLASSIC_SDP_n150.json"
     if c150.exists() and classic_auditor.exists():
@@ -446,6 +449,8 @@ def verify_hj3r_upper() -> None:
         try:
             import numpy  # noqa: F401
             for kname in (
+                "CERT_kappa_sym_3_3_T11s18_exact_sos_K160.json",
+                "CERT_kappa_sym_3_3_T10s18_exact_sos_le_175.json",
                 "CERT_kappa_sym_3_3_T11s18_ge7_le_159.json",
                 "CERT_kappa_sym_3_3_T10s18_ge5_le_175.json",
                 "CERT_kappa_sym_3_3_T10s19_ge5_le_190.json",
@@ -776,25 +781,55 @@ def verify_s4_phj_and_nof() -> None:
             assert len(fixed) == 0
     c4_sum = json.loads((CERT_DIR / "sat_unsat" / "T14_C4flip_64cubes_unsat.json").read_text(encoding="utf-8"))
     assert c4_sum["n_orbits"] == 172 and c4_sum["n_clauses"] == 1190 and c4_sum["all_cubes_unsat"] is True
-    print("  [OK] S_4 x Z_2 fixed-cell obstructions & 64-cube UNSAT metadata verified on T_14^(4)")
+
+    c4_rup = json.loads((CERT_DIR / "sat_unsat" / "T14_C4flip_drup_verified.json").read_text(encoding="utf-8"))
+    bvars6 = c4_rup["branching_vars"]
+    assert len(bvars6) == 6 and c4_rup["n_orbits"] == 172 and c4_rup["n_cubes"] == 64
+    assert c4_rup["all_cubes_unsat"] is True and c4_rup["all_cubes_rup_verified"] is True
+    assert sum(c["n_proof_lines"] for c in c4_rup["cubes"]) == c4_rup["total_proof_lines"] == 25011349
+    signs6 = {tuple(1 if x > 0 else -1 for x in c["assumptions"]) for c in c4_rup["cubes"]}
+    assert len(signs6) == 64 and all(
+        [abs(x) for x in c["assumptions"]] == bvars6 and c["rup_verified"] is True and len(c["proof_sha256"]) == 64
+        for c in c4_rup["cubes"]
+    )
+
+    v4_doc = json.loads((CERT_DIR / "sat_unsat" / "equivariant_probes_v4_c2d.json").read_text(encoding="utf-8"))
+    v4 = v4_doc["t13_V4_flip_unconditional_drup"]
+    bvars4 = v4["branching_vars"]
+    assert v4["n"] == 13 and v4["n_orbits"] == 140 and len(bvars4) == 4 and v4["n_cubes"] == 16
+    assert v4["status"] == "UNSAT" and v4["all_cubes_rup_verified"] is True
+    assert sum(c["n_proof_lines"] for c in v4["cubes"]) == v4["total_proof_lines"] == 4749715
+    signs4 = {tuple(1 if x > 0 else -1 for x in c["assumptions"]) for c in v4["cubes"]}
+    assert len(signs4) == 16 and all(
+        [abs(x) for x in c["assumptions"]] == bvars4 and c["rup_verified"] is True and len(c["proof_sha256"]) == 64
+        for c in v4["cubes"]
+    )
+    print(
+        "  [OK] S_4 x Z_2 obstructions, T_14^(4) C4-flip 64-cube RUP metadata (25.01M lines), "
+        "& T_13^(4) V4-flip 16-cube RUP metadata (4.75M lines) verified"
+    )
 
     wscan = json.loads((CERT_DIR / "sat_unsat" / "wscan_D3_12_n14_exact.json").read_text(encoding="utf-8"))
-    canon_tups = []
-    for D in range(3, 13):
+    wscan13 = json.loads((CERT_DIR / "sat_unsat" / "T14_oneweight_D3_to_13_unsat.json").read_text(encoding="utf-8"))
+    canon_tups_13 = []
+    for D in range(3, 14):
         for w1 in range(1, D - 1):
             for w2 in range(w1 + 1, D):
                 if math.gcd(math.gcd(w1, w2), D) == 1:
                     w = (0, w1, w2, D)
                     w_rev = (0, D - w2, D - w1, D)
                     if w <= w_rev:
-                        canon_tups.append(list(w))
+                        canon_tups_13.append(list(w))
+    canon_tups_12 = [w for w in canon_tups_13 if w[3] <= 12]
     assert wscan["n"] == 14 and wscan["D_range"] == [3, 12] and wscan["all_unsat"] is True
-    assert wscan["total_cases"] == len(canon_tups) == 109
-    assert [r["w"] for r in wscan["records"]] == canon_tups and all(
+    assert wscan["total_cases"] == len(canon_tups_12) == 109 and [r["w"] for r in wscan["records"]] == canon_tups_12
+    assert wscan13["n"] == 14 and wscan13["D_range"] == [3, 13] and wscan13["all_unsat"] is True
+    assert wscan13["total_cases"] == len(canon_tups_13) == 145
+    assert [r["w"] for r in wscan13["records"]] == canon_tups_13 and all(
         r["status"] == "UNSAT" and 1 <= r["n_levels"] <= 14 * r["D"] + 1 and r["n_homs"] > 0
-        for r in wscan["records"]
+        for r in wscan13["records"]
     )
-    print("  [OK] One-weight canonical coprime tuple completeness (109 tuples for 3 <= D <= 12, all UNSAT at n=14) verified")
+    print("  [OK] One-weight canonical coprime tuple completeness (145 tuples for 3 <= D <= 13, all UNSAT at n=14) verified")
 
     phj = json.loads((CERT_DIR / "phj" / "phj_certificates.json").read_text(encoding="utf-8"))
     for c in phj["cyclic"]:
