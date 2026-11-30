@@ -8,8 +8,8 @@ authors:
     affiliation: "Independent Researcher"
     email: "ysmouhib@gmail.com"
 repository-code: "https://github.com/ysmouhib/hj-vdw-reproducibility"
-version: "2.4.0"
-date-released: "2026-11-29"
+version: "2.6.0"
+date-released: "2026-11-30"
 license: MIT
 keywords:
   - Hales-Jewett theorem
@@ -24,16 +24,24 @@ keywords:
   - frame valid-pair disjointness
   - cyclic zippers
   - polychromatic blow-up
+  - off-diagonal Hales-Jewett
   - Number-On-Forehead communication complexity
   - Lean 4
 abstract: >-
-  Pure-kernel Lean 4.35.0 formal core (HJBounds, 14 Tier-1 modules, zero sorry, zero native_decide),
-  75 indexed certificate, DRUP, and CNF files, standalone zero-float rational and full-dense Gershgorin
-  auditors, and C++/Python search algorithms for upper and lower bounds on Hales-Jewett and van der Waerden
-  numbers, including HJ(4, 2) <= 150, HJ_sym(4, 2) <= 48, symmetric bracket curve HJ_sym^[40](4,2) <= 51,
-  HJ_sym^[35](4,2) <= 52, HJ_sym^[30](4,2) <= 62, pure-kernel zero-float HJ(4, 2) <= 10,688
-  and HJ_sym(4, 2) <= 1,266, HJ(3, 3) <= 571, kappa_sym(3, 3) <= 159 (exact rational SOS + RUP),
-  kappa_all(3, 3..5), subgroup m-fold cyclic zippers, 19 polychromatic blocks, decoupled simplex blow-ups
+  Pure-kernel Lean 4.35.0 formal core (HJBounds, 15 Tier-1 modules, 220 theorems, zero sorry, zero native_decide),
+  82 indexed certificate, DRUP, and CNF files (103,869,526 bytes), standalone zero-float rational and
+  full-dense Gershgorin auditors, and C/Python search algorithms for upper and lower bounds on Hales-Jewett
+  and van der Waerden numbers, including HJ(4, 2) <= HJ^[118](4, 2) <= 134 (and milestones 136, 150),
+  HJ_sym(4, 2) <= 48, symmetric bracket curve HJ_sym^[40](4,2) <= 51, HJ_sym^[35](4,2) <= 52,
+  HJ_sym^[30](4,2) <= 62, pure-kernel zero-float HJ(4, 2) <= 10,688 and HJ_sym(4, 2) <= 1,266,
+  HJ(3, 3) <= 571, kappa_sym(3, 3) <= 159 with HJ_sym^[160](3, 3) <= 70,996 (exact rational SOS + RUP),
+  kappa_all(3, 3..5), off-diagonal HJ(10, 2) >= 8 > 7 = G(10, 2) refuting CFR arXiv:2607.18111 Open Question D
+  alongside HJ(9, 2) >= 8, HJ(11, 2) >= 9, HJ(12, 2) >= 9, HJ(3, 3, 2, 2; 4) >= 12, exact HJ_sym(4, 3) = 8,
+  HJ(5, 3) >= 11, and HJ(6, 3) >= 13, pure-kernel Universal Carry-Free r-Adic Torus Theorem
+  (radic_torus_bracket_hj_infinite: HJ^[r^(t-1)-1](t, r) = infinity for all t, r >= 2), exact
+  kappa_sym(3, 2) = kappa_all(3, 2) = 3, K_inf(4, 2) >= 10, and 56,846-palette K=13 1D census,
+  subgroup m-fold cyclic zippers, 40 polychromatic blocks (h = 3..7, first septimic h = 7 blocks),
+  46 decoupled simplex blow-ups up to HJ(18, 7), HJ(18, 8) >= 1,918,695,312,053,969,231,914
   (incorporating 10 larger-prime Rabung certificates contributed by Alexander LaVerdi),
   RUP-verified T_14^(4) C_4-flip and T_13^(4) V_4-flip equivariant proofs, D <= 13 one-weight census,
   and two-sided corner-free Number-On-Forehead communication certificates.

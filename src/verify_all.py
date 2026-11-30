@@ -111,8 +111,8 @@ def main() -> None:
     print(
         f"ALL CERTIFICATES VERIFIED: {n_alg} algebraic, {n_simp} t=3 simplex, "
         f"{n_vdw} van der Waerden; zero violations.\n"
-        f"(For the full suite including Lean 4, HJ(4,2)<=150, HJ_sym(4,2)<=48, HJ(3,3)<=571, "
-        f"16 m-fold zippers, 19 blocks, 32 blow-ups, and PHJ, run: python3 code/verify_all.py)"
+        f"(For the full suite including Lean 4, HJ(4,2)<=134, HJ_sym(4,2)<=48, HJ(3,3)<=571, "
+        f"kappa_sym(3,3)<=159 (HJ_sym^[160]<=70,996), 16 m-fold zippers, 40 blocks, 46 blow-ups, and PHJ, run: python3 code/verify_all.py)"
     )
 
 

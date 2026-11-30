@@ -818,11 +818,50 @@ def audit_T11s18_exact_sos(cert: dict, cert_path: Path, skip_sat: bool = False) 
     lhs_eq5 = Fraction(min_rb, 2 * C) - Fraction(q0_sq, 2 * Q_DEN * Q_DEN) - l1_err
     assert lhs_eq5 > 0
     assert lhs_eq5 == Fraction(int(cert["exact_margin_num"]), int(cert["exact_margin_den"]))
+
+    # Explicit zero-boundary triangular finite-N bound on T_N^(3):
+    # Every scale-k pair sum on T_N^(3) equals sum of all interior corners J(gamma) with ZERO boundary error,
+    # and zero-padded SOS on T_N^(3) has zero boundary error, giving:
+    #   (b / (2*C)) * sum_{d=1}^D c_d * C(N - 11*d + 2, 2) / C(N + 2, 2) > q0^2/2 + l1_err
+    # => HJ_sym^[160](3, 3) <= N. At N = 70,996 this holds strictly (while N = 70,995 does not).
+    V_den_rhs = Fraction(q0_sq, 2 * Q_DEN * Q_DEN) + l1_err
+    def _tri_gap(N_val: int) -> Fraction:
+        V_N = (N_val + 1) * (N_val + 2) // 2
+        lhs_N = Fraction(0)
+        for d, cd in enumerate(c_int, start=1):
+            rem = N_val - 11 * d
+            if rem >= 0:
+                lhs_N += Fraction(min_rb * cd, 2 * C * C_DEN) * Fraction((rem + 1) * (rem + 2) // 2, V_N)
+        return lhs_N - V_den_rhs
+
+    gap_70995 = _tri_gap(70995)
+    gap_70996 = _tri_gap(70996)
+    assert gap_70995 <= 0 and gap_70996 > 0
+
+    # Verify explicit monochromatic-corner-free 3-colourings achieving exact equality 1, 3, 5, 7
+    sharpness_witnesses = [
+        (8, 6, 1, "121201200221211020112200102121022222110201212"),
+        (9, 8, 3, "0112012011121002210110221110000222121210111112002220020"),
+        (10, 8, 5, "002102102212011221201012200121111220112220000012121111112002022200"),
+        (11, 8, 7, "122200100000000010022111120120122220112011101212020212210222021102020000211122"),
+    ]
+    for m_w, ms_w, rb_w, s_w in sharpness_witnesses:
+        cells_w, _, corners_w = build_Tm_independent(m_w, ms_w)
+        assert len(s_w) == len(cells_w)
+        rb_cnt = 0
+        for _, _, p0, p1, p2 in corners_w:
+            t_w = (s_w[p0], s_w[p1], s_w[p2])
+            assert len(set(t_w)) >= 2
+            if len(set(t_w)) == 3:
+                rb_cnt += 1
+        assert rb_cnt == rb_w
+
     print(
-        f"[CHECK 2 PASS] Zero-Float Exact Rational SOS: margin = +{float(lhs_eq5):.6e} [{time.perf_counter()-t0:.2f}s]",
+        f"[CHECK 2 PASS] Zero-Float Exact Rational SOS: margin = +{float(lhs_eq5):.6e}, "
+        f"HJ_sym^[160](3,3) <= 70,996 (gap +{float(gap_70996):.6e}), sharpness 1,3,5,7 exact [{time.perf_counter()-t0:.2f}s]",
         flush=True,
     )
-    print(f"  STATUS: *** ZERO-FLOAT EXACT SOS CERTIFIED: kappa_sym(3, 3) <= {K - 1} ***", flush=True)
+    print(f"  STATUS: *** ZERO-FLOAT EXACT SOS CERTIFIED: kappa_sym(3, 3) <= {K - 1} & HJ_sym^[{K}](3,3) <= 70,996 ***", flush=True)
     print("=" * 78, flush=True)
 
 

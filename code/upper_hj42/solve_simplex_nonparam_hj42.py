@@ -13,13 +13,22 @@ Combines ALL winning elements confirmed across exp11-exp29:
   5. Compact bfloat16-masked IEEE-754 float32 .npz storage (~6-8 MB, standard float32 array,
      exact round-trip TV verified AFTER masking & float64 renormalization!).
 """
+import ctypes
 import itertools
 import json
 import math
+import os
+import shutil
+import subprocess
+import tempfile
 import time
 from pathlib import Path
 import numpy as np
-from numba import njit, prange
+try:
+    from numba import njit, prange
+    _HAS_NUMBA = True
+except ImportError:
+    _HAS_NUMBA = False
 from scipy.linalg import cholesky_banded, LinAlgError
 from scipy.optimize import linprog
 from scipy.sparse import csc_matrix, lil_matrix, hstack, vstack, eye
@@ -29,81 +38,209 @@ OUT = Path("out")
 OUT.mkdir(exist_ok=True)
 
 
-@njit
-def build_simplex_orbits(M):
-    cnt = 0
-    for u0 in range(M // 4 + 1):
-        rem1 = M - u0
-        for u1 in range(u0, rem1 // 3 + 1):
-            rem2 = rem1 - u1
-            cnt += (rem2 // 2) - u1 + 1
-    orbs = np.empty((cnt, 4), dtype=np.int32)
-    mults = np.empty(cnt, dtype=np.float64)
-    off = np.full((M // 4 + 2, M // 3 + 3), -1, dtype=np.int32)
-    idx = 0
-    for u0 in range(M // 4 + 1):
-        rem1 = M - u0
-        for u1 in range(u0, rem1 // 3 + 1):
-            off[u0, u1] = idx
-            rem2 = rem1 - u1
-            for u2 in range(u1, rem2 // 2 + 1):
-                u3 = rem2 - u2
-                orbs[idx, 0] = u0; orbs[idx, 1] = u1; orbs[idx, 2] = u2; orbs[idx, 3] = u3
-                e01 = (u0 == u1); e12 = (u1 == u2); e23 = (u2 == u3)
-                if e01 and e12 and e23: m = 1.0
-                elif (e01 and e12) or (e12 and e23): m = 4.0
-                elif e01 and e23: m = 6.0
-                elif e01 or e12 or e23: m = 12.0
-                else: m = 24.0
-                mults[idx] = m
-                idx += 1
-    return orbs, mults, off
+def _load_c99_simplex_lib():
+    c_src = Path(__file__).resolve().parents[1] / "algebraic_search" / "c99_search_kernels.c"
+    if not c_src.exists():
+        return None
+    cc = shutil.which("clang") or shutil.which("gcc")
+    if cc is None:
+        elan_cc = Path(r"C:\Users\youne\.elan\toolchains\leanprover--lean4---v4.35.0\bin\clang.exe")
+        if elan_cc.exists():
+            cc = str(elan_cc)
+    if cc is None:
+        return None
+    import hashlib
+    ext = ".dll" if os.name == "nt" else ".so"
+    src_hash = hashlib.sha256(c_src.read_bytes()).hexdigest()[:12]
+    out_dll = Path(tempfile.gettempdir()) / f"hj_c99_{src_hash}{ext}"
+    if not out_dll.exists():
+        flags = ["-O3", "-fno-builtin", "-shared"]
+        if os.name == "nt" and "clang" in Path(cc).name.lower():
+            flags.append("-nostdlib")
+        res = subprocess.run([cc] + flags + [str(c_src), "-o", str(out_dll)], capture_output=True, text=True)
+        if res.returncode != 0:
+            return None
+    lib = ctypes.CDLL(str(out_dll))
+    for fn, restype in (("simplex_forward_push_accum", None), ("simplex_backward_pull", None)):
+        f = getattr(lib, fn)
+        f.argtypes = [
+            ctypes.c_int32, ctypes.c_int32, ctypes.c_int32,
+            ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+            ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+        ]
+        f.restype = restype
+    for fn in ("simplex_batch_forward", "simplex_batch_backward"):
+        fb = getattr(lib, fn)
+        fb.argtypes = [
+            ctypes.c_int32,
+            ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+            ctypes.c_void_p, ctypes.c_void_p,
+            ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+            ctypes.c_void_p, ctypes.c_void_p,
+        ]
+        fb.restype = None
+    return lib
 
 
-@njit
-def sort4_and_lookup(a, b, c, d, off):
-    if a > b: a, b = b, a
-    if c > d: c, d = d, c
-    if a > c: a, c = c, a
-    if b > d: b, d = d, b
-    if b > c: b, c = c, b
-    return off[a, b] + (c - b)
+_C99_LIB = None if _HAS_NUMBA else _load_c99_simplex_lib()
 
 
-@njit(parallel=True)
-def forward_push_accum(orbs_M, off_b, g_orb, shifts, shift_wts, mu_out):
-    n_M = orbs_M.shape[0]; n_s = shifts.shape[0]
-    for i in prange(n_M):
-        u0 = orbs_M[i, 0]; u1 = orbs_M[i, 1]; u2 = orbs_M[i, 2]; u3 = orbs_M[i, 3]
-        s_val = 0.0
-        for s in range(n_s):
-            y0 = u0 - shifts[s, 0]
-            if y0 < 0: continue
-            y1 = u1 - shifts[s, 1]
-            if y1 < 0: continue
-            y2 = u2 - shifts[s, 2]
-            if y2 < 0: continue
-            y3 = u3 - shifts[s, 3]
-            if y3 < 0: continue
-            oid = sort4_and_lookup(y0, y1, y2, y3, off_b)
-            s_val += shift_wts[s] * g_orb[oid]
-        mu_out[i] += s_val
+def has_c99_batch() -> bool:
+    return _C99_LIB is not None
 
 
-@njit(parallel=True)
-def backward_pull(orbs_b, off_M, signal_M, shifts, shift_wts):
-    n_b = orbs_b.shape[0]; n_s = shifts.shape[0]
-    grad = np.zeros(n_b, dtype=np.float64)
-    for i in prange(n_b):
-        y0 = orbs_b[i, 0]; y1 = orbs_b[i, 1]; y2 = orbs_b[i, 2]; y3 = orbs_b[i, 3]
-        acc = 0.0
-        for s in range(n_s):
-            u0 = y0 + shifts[s, 0]; u1 = y1 + shifts[s, 1]
-            u2 = y2 + shifts[s, 2]; u3 = y3 + shifts[s, 3]
-            oid = sort4_and_lookup(u0, u1, u2, u3, off_M)
-            acc += shift_wts[s] * signal_M[oid]
-        grad[i] = acc
-    return grad
+def get_c99_lib():
+    return _C99_LIB
+
+
+if _HAS_NUMBA:
+    @njit
+    def build_simplex_orbits(M):
+        cnt = 0
+        for u0 in range(M // 4 + 1):
+            rem1 = M - u0
+            for u1 in range(u0, rem1 // 3 + 1):
+                rem2 = rem1 - u1
+                cnt += (rem2 // 2) - u1 + 1
+        orbs = np.empty((cnt, 4), dtype=np.int32)
+        mults = np.empty(cnt, dtype=np.float64)
+        off = np.full((M // 4 + 2, M // 3 + 3), -1, dtype=np.int32)
+        idx = 0
+        for u0 in range(M // 4 + 1):
+            rem1 = M - u0
+            for u1 in range(u0, rem1 // 3 + 1):
+                off[u0, u1] = idx
+                rem2 = rem1 - u1
+                for u2 in range(u1, rem2 // 2 + 1):
+                    u3 = rem2 - u2
+                    orbs[idx, 0] = u0; orbs[idx, 1] = u1; orbs[idx, 2] = u2; orbs[idx, 3] = u3
+                    e01 = (u0 == u1); e12 = (u1 == u2); e23 = (u2 == u3)
+                    if e01 and e12 and e23: m = 1.0
+                    elif (e01 and e12) or (e12 and e23): m = 4.0
+                    elif e01 and e23: m = 6.0
+                    elif e01 or e12 or e23: m = 12.0
+                    else: m = 24.0
+                    mults[idx] = m
+                    idx += 1
+        return orbs, mults, off
+
+    @njit
+    def sort4_and_lookup(a, b, c, d, off):
+        if a > b: a, b = b, a
+        if c > d: c, d = d, c
+        if a > c: a, c = c, a
+        if b > d: b, d = d, b
+        if b > c: b, c = c, b
+        return off[a, b] + (c - b)
+
+    @njit(parallel=True)
+    def forward_push_accum(orbs_M, off_b, g_orb, shifts, shift_wts, mu_out):
+        n_M = orbs_M.shape[0]; n_s = shifts.shape[0]
+        for i in prange(n_M):
+            u0 = orbs_M[i, 0]; u1 = orbs_M[i, 1]; u2 = orbs_M[i, 2]; u3 = orbs_M[i, 3]
+            s_val = 0.0
+            for s in range(n_s):
+                y0 = u0 - shifts[s, 0]
+                if y0 < 0: continue
+                y1 = u1 - shifts[s, 1]
+                if y1 < 0: continue
+                y2 = u2 - shifts[s, 2]
+                if y2 < 0: continue
+                y3 = u3 - shifts[s, 3]
+                if y3 < 0: continue
+                oid = sort4_and_lookup(y0, y1, y2, y3, off_b)
+                s_val += shift_wts[s] * g_orb[oid]
+            mu_out[i] += s_val
+
+    @njit(parallel=True)
+    def backward_pull(orbs_b, off_M, signal_M, shifts, shift_wts):
+        n_b = orbs_b.shape[0]; n_s = shifts.shape[0]
+        grad = np.zeros(n_b, dtype=np.float64)
+        for i in prange(n_b):
+            y0 = orbs_b[i, 0]; y1 = orbs_b[i, 1]; y2 = orbs_b[i, 2]; y3 = orbs_b[i, 3]
+            acc = 0.0
+            for s in range(n_s):
+                u0 = y0 + shifts[s, 0]; u1 = y1 + shifts[s, 1]
+                u2 = y2 + shifts[s, 2]; u3 = y3 + shifts[s, 3]
+                oid = sort4_and_lookup(u0, u1, u2, u3, off_M)
+                acc += shift_wts[s] * signal_M[oid]
+            grad[i] = acc
+        return grad
+else:
+    def build_simplex_orbits(M):
+        u0_c, u1_c, u2_c, u3_c = [], [], [], []
+        off = np.full((M // 4 + 2, M // 3 + 3), -1, dtype=np.int32)
+        cur = 0
+        for u0 in range(M // 4 + 1):
+            rem1 = M - u0
+            for u1 in range(u0, rem1 // 3 + 1):
+                off[u0, u1] = cur
+                rem2 = rem1 - u1
+                u2_hi = rem2 // 2
+                L = u2_hi - u1 + 1
+                if L <= 0:
+                    continue
+                u2 = np.arange(u1, u2_hi + 1, dtype=np.int32)
+                u0_c.append(np.full(L, u0, dtype=np.int32))
+                u1_c.append(np.full(L, u1, dtype=np.int32))
+                u2_c.append(u2)
+                u3_c.append(rem2 - u2)
+                cur += L
+        orbs = np.ascontiguousarray(np.column_stack([
+            np.concatenate(u0_c), np.concatenate(u1_c),
+            np.concatenate(u2_c), np.concatenate(u3_c),
+        ]), dtype=np.int32)
+        e01 = orbs[:, 0] == orbs[:, 1]
+        e12 = orbs[:, 1] == orbs[:, 2]
+        e23 = orbs[:, 2] == orbs[:, 3]
+        mults = np.full(orbs.shape[0], 24.0, dtype=np.float64)
+        mults[e01 | e12 | e23] = 12.0
+        mults[e01 & e23] = 6.0
+        mults[(e01 & e12) | (e12 & e23)] = 4.0
+        mults[e01 & e12 & e23] = 1.0
+        return orbs, mults, off
+
+    def forward_push_accum(orbs_M, off_b, g_orb, shifts, shift_wts, mu_out):
+        if _C99_LIB is not None:
+            oM = np.ascontiguousarray(orbs_M, dtype=np.int32)
+            ob = np.ascontiguousarray(off_b, dtype=np.int32)
+            g = np.ascontiguousarray(g_orb, dtype=np.float64)
+            sh = np.ascontiguousarray(shifts, dtype=np.int32)
+            sw = np.ascontiguousarray(shift_wts, dtype=np.float64)
+            _C99_LIB.simplex_forward_push_accum(
+                oM.shape[0], sh.shape[0], ob.shape[1],
+                oM.ctypes.data, ob.ctypes.data, g.ctypes.data,
+                sh.ctypes.data, sw.ctypes.data, mu_out.ctypes.data,
+            )
+            return
+        for s in range(shifts.shape[0]):
+            y = orbs_M - shifts[s]
+            m = np.all(y >= 0, axis=1)
+            if not np.any(m):
+                continue
+            ys = np.sort(y[m], axis=1)
+            oid = off_b[ys[:, 0], ys[:, 1]] + (ys[:, 2] - ys[:, 1])
+            mu_out[m] += shift_wts[s] * g_orb[oid]
+
+    def backward_pull(orbs_b, off_M, signal_M, shifts, shift_wts):
+        grad = np.zeros(orbs_b.shape[0], dtype=np.float64)
+        if _C99_LIB is not None:
+            ob = np.ascontiguousarray(orbs_b, dtype=np.int32)
+            oM = np.ascontiguousarray(off_M, dtype=np.int32)
+            sig = np.ascontiguousarray(signal_M, dtype=np.float64)
+            sh = np.ascontiguousarray(shifts, dtype=np.int32)
+            sw = np.ascontiguousarray(shift_wts, dtype=np.float64)
+            _C99_LIB.simplex_backward_pull(
+                ob.shape[0], sh.shape[0], oM.shape[1],
+                ob.ctypes.data, oM.ctypes.data, sig.ctypes.data,
+                sh.ctypes.data, sw.ctypes.data, grad.ctypes.data,
+            )
+            return grad
+        for s in range(shifts.shape[0]):
+            us = np.sort(orbs_b + shifts[s], axis=1)
+            oid = off_M[us[:, 0], us[:, 1]] + (us[:, 2] - us[:, 1])
+            grad += shift_wts[s] * signal_M[oid]
+        return grad
 
 
 def mask_f32_compact(arr_f64, keep_mantissa_bits=11):

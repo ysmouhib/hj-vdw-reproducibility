@@ -5,23 +5,24 @@ verify_all.py -- Master One-Command Verification Suite for hj-vdw-reproducibilit
 Independently verifies EVERY mathematical certificate, theorem computation, and formal proof
 in the unified repository:
   0. Byte-for-byte sizes and SHA-256 digests of every file under `certificates/` (`manifest.json`).
-  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 14 Tier-1 modules
+  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 15 Tier-1 modules
      (zero `sorryAx`, zero `Lean.ofReduceBool` / `native_decide`) + Tier-2 `AlgebraicCertificates`
-     (16 m-fold zippers, negative control, and 19 polychromatic blocks).
+     (16 m-fold zippers, negative control, and 40 polychromatic blocks).
   2. Exact Zero-Float Rational Fejér (K=46 -> HJ^[46](4,2) <= 128,335; K=90 -> HJ(4,2) <= 10,688)
      and Exact Rational T_2^(4) Fejér-Riesz SOS (K=20 -> HJ_sym^[20](4,2) <= 16,499;
      K=60 -> HJ_sym(4,2) <= 1,266) certificates.
   3. Zero-shared-code full-dense N x N Cholesky-Gershgorin audits of HJ_sym(4,2) <= 48,
-     unrestricted classic HJ(4,2) <= 150, simplex nonparametric HJ(4,2) <= 276, and analytic
-     milestone HJ(4,2) <= 6,931.
+     unrestricted classic HJ(4,2) <= 134, <= 136, <= 150, simplex nonparametric HJ(4,2) <= 276,
+     and analytic milestone HJ(4,2) <= 6,931.
   4. Exact Frame Valid-Pair Disjointness Upper Bounds for HJ(3, r) (r = 2..6), Harmonic-Gap
      bracket bounds kappa_all(3, 3) <= 464, kappa_all(3, 4) <= 21,669,473, and
      kappa_all(3, 5) <= 3,240,088,745,232,689,175, plus rainbow-forcing spectral/FFT audits
-     of kappa_sym(3, 3) <= 159 (T_11^(3) s1..8 >= 7 rainbows) and <= 175 / 190 / 260.
+     of kappa_sym(3, 3) <= 159 (with explicit HJ_sym^[160](3, 3) <= 70,996 and T_11^(3) s1..8
+     exact rainbow minimum 7) and <= 175 / 190 / 260.
   5. All 16 Subgroup m-Fold Cyclic Zipper certificates (Condition (Z) + Condition (G), CRT lift,
      and direct palette checks up to mp <= 1600).
-  6. All 19 Higher Power-Residue Polychromatic Blocks (h = 3, 4, 5), Simplex Quotient Projection
-     Lemma, and all 32 Decoupled Simplex Blow-Up records + full `blowup_chain.json` verification.
+  6. All 40 Higher Power-Residue Polychromatic Blocks (h = 3..7), Simplex Quotient Projection
+     Lemma, and all 46 Decoupled Simplex Blow-Up records + full `blowup_chain.json` verification.
   7. All 46 Generalized Rabung algebraic certificates (arXiv:2611.22205, the lower-bounds
      preprint, and 10 contributed records by Alexander LaVerdi; translates checked for
      p <= 100,000, all 61,445,656 by code/review/verify_rabung.py).
@@ -101,7 +102,7 @@ def power_character(p: int, r: int, g: int) -> list[int | None]:
 
 
 def verify_lean() -> None:
-    print("\n=== [1/12] Lean 4.35.0 Formal Build + Pure-Kernel Axiom Audit (14 Tier-1 Modules) ===")
+    print("\n=== [1/12] Lean 4.35.0 Formal Build + Pure-Kernel Axiom Audit (15 Tier-1 Modules) ===")
     if shutil.which("lake") is None:
         print("  [SKIP] `lake` not found on PATH; run `cd lean && lake build HJBounds` when Lean 4.35.0 is installed.")
         return
@@ -196,6 +197,16 @@ def verify_lean() -> None:
         "HJBounds.crt_lift_mod_m",
         "HJBounds.gr_divisible_scales_tight",
         "HJBounds.pencil_size_ge_4_all",
+        "HJBounds.hasBlueAdj2_iff_partial2",
+        "HJBounds.offdiag_simplex_lift",
+        "HJBounds.offdiag_oneWeight_lift",
+        "HJBounds.offdiag_ell_simplex_lift",
+        "HJBounds.offdiag_k3_simplex_lift",
+        "HJBounds.HJ4_3322_Lower",
+        "HJBounds.offdiag_3322_simplex_lift",
+        "HJBounds.modular_ap_to_bracket_hj_infinite",
+        "HJBounds.radic_torus_bracket_hj_infinite",
+        "HJBounds.hj_sym_bracket4_3_2_unsat",
     ]
     audit_code = "import HJBounds\n" + "\n".join(f"#print axioms {t}" for t in audit_thms) + "\n"
     proc = subprocess.run(
@@ -221,7 +232,7 @@ def verify_lean() -> None:
     assert n_checked == len(audit_thms), f"Expected {len(audit_thms)} audited Tier-1 theorems, got {n_checked}"
     print(f"  [OK] Lean 4 `lake build HJBounds` PASSED + {n_checked} theorems audited: ZERO sorry, ZERO native_decide!")
     subprocess.run(["lake", "build", "HJBounds.AlgebraicCertificates"], cwd=lean_dir, check=True)
-    print("  [OK] Lean 4 Tier-2 `lake build HJBounds.AlgebraicCertificates` PASSED (16 zippers, negative control, 19 blocks)!")
+    print("  [OK] Lean 4 Tier-2 `lake build HJBounds.AlgebraicCertificates` PASSED (16 zippers, negative control, 40 blocks)!")
 
 
 def verify_exact_rational_fejer_and_sos() -> None:
@@ -321,6 +332,12 @@ def verify_hj42_upper(all_certs: bool) -> None:
     if zf_auditor.exists():
         subprocess.run([sys.executable, "-u", str(zf_auditor), "--sym-only"], check=True)
     classic_auditor = ROOT / "code" / "independent_audit_classic_hj42_sdp.py"
+    c134 = CERT_DIR / "hj42_upper" / "CERT_HJ42_CLASSIC_SDP_n134.json"
+    if c134.exists() and classic_auditor.exists():
+        subprocess.run([sys.executable, "-u", str(classic_auditor), str(c134)], check=True)
+    c136 = CERT_DIR / "hj42_upper" / "CERT_HJ42_CLASSIC_SDP_n136.json"
+    if c136.exists() and classic_auditor.exists():
+        subprocess.run([sys.executable, "-u", str(classic_auditor), str(c136)], check=True)
     c150 = CERT_DIR / "hj42_upper" / "CERT_HJ42_CLASSIC_SDP_n150.json"
     if c150.exists() and classic_auditor.exists():
         subprocess.run([sys.executable, "-u", str(classic_auditor), str(c150)], check=True)
@@ -916,14 +933,22 @@ def main() -> None:
     verify_weil_and_fourier()
     verify_graph_coherence()
     verify_s4_phj_and_nof()
+    offdiag_checker = ROOT / "code" / "off_diagonal" / "verify_offdiag_hj.py"
+    if offdiag_checker.exists():
+        print("\n=== [Extra] Off-Diagonal Hales-Jewett Certificates (Question D Refutation) ===", flush=True)
+        subprocess.run([sys.executable, "-u", str(offdiag_checker)], check=True)
+    bracket_checker = ROOT / "code" / "sat_equivariant" / "verify_bracket_phase_transition.py"
+    if bracket_checker.exists():
+        print("\n=== [Extra] Finite-Bracket Phase Transition Certificates ===", flush=True)
+        subprocess.run([sys.executable, "-u", str(bracket_checker)], check=True)
 
     dt = time.perf_counter() - t0
     print("\n" + "=" * 80)
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
-        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else ''}"
+        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=134 & HJ_sym(4,2)<=48, '}"
         f"exact Fejer/SOS (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
-        f"HJ(3,r) r=2..6 + kappa_all(3,3)<=464 + kappa_all(3,4)<=21,669,473 + kappa_sym(3,3)<=159, "
+        f"HJ(3,r) r=2..6 + kappa_all(3,3)<=464 + kappa_all(3,4)<=21,669,473 + kappa_sym(3,3)<=159 (HJ_sym^[160]<=70,996), "
         f"{n_zip} zippers, {n_blk} blocks, {n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, "
         f"{n_vdw} vdW, Weil/Fourier-L1, G([t]^n) coherence, T_14^(4) symmetry/wscan, PHJ, and NOF."
     )

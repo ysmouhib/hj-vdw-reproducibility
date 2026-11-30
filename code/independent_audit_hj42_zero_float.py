@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 independent_audit_hj42_zero_float.py -- 100% ZERO-FLOAT EXACT INTEGER/RATIONAL AUDITOR
-for HJ(4, 2) <= 150, HJ_sym(4, 2) <= 48, and the symmetric bracket curve
+for classic unrestricted HJ(4, 2) <= 134 (and milestones <= 136, <= 138, legacy <= 150),
+HJ_sym(4, 2) <= 48, and the symmetric bracket curve
 HJ_sym^[40](4, 2) <= 51, HJ_sym^[35](4, 2) <= 52, HJ_sym^[30](4, 2) <= 62.
 
 Verifies from scratch with zero shared solver code:
@@ -11,8 +12,9 @@ Verifies from scratch with zero shared solver code:
      - Product-Target Slice Decoupling Identity
   2. 100% exact integer/rational verification of HJ_sym(4, 2) <= 48 and the bracket curve
      K = 40 -> 51, K = 35 -> 52 (in fact 2*D = 34), K = 30 -> 62 (~8s total).
-  3. 100% exact integer/rational verification of unrestricted HJ(4, 2) <= HJ^[126](4, 2) <= 150
-     (CERT_HJ42_CLASSIC_SDP_n150.json + _g.npz; ~2.5-3 min and ~0.2 GB RAM; pass --sym-only to skip).
+  3. 100% exact integer/rational verification of unrestricted HJ(4, 2) <= HJ^[118](4, 2) <= 134
+     (CERT_HJ42_CLASSIC_SDP_n134.json + _g.npz; ~2 min and < 1 GB RAM; pass --sym-only to skip,
+     --include-n136 for n=136, or --include-n150 for the legacy n=150 certificate).
 
 Floating-point numbers in the raw certificate files and numpy.linalg.cholesky are used
 solely as untrusted hints to construct integer/rational objects (F_int, w_int, t_num,
@@ -384,15 +386,27 @@ def verify_sym_t2_cert_exact(cert_path: Path, expected_K_cap: int | None = None)
     return margin_exact
 
 
-def verify_hj42_n150_exact(cert_path: Path | None = None) -> Fraction:
+def _dec_floor(fr: Fraction, d: int = 10) -> str:
+    q = (fr.numerator * (10**d)) // fr.denominator
+    s = str(q).zfill(d + 1)
+    return s[:-d] + "." + s[-d:]
+
+
+def _dec_ceil(fr: Fraction, d: int = 10) -> str:
+    q = (fr.numerator * (10**d) + fr.denominator - 1) // fr.denominator
+    s = str(q).zfill(d + 1)
+    return s[:-d] + "." + s[-d:]
+
+
+def verify_classic_hj42_exact(cert_path: Path | None = None, expected_n: int | None = None) -> Fraction:
     t0 = time.perf_counter()
     if cert_path is None:
-        cert_path = CERT_HJ42 / "CERT_HJ42_CLASSIC_SDP_n150.json"
+        cert_path = CERT_HJ42 / "CERT_HJ42_CLASSIC_SDP_n134.json"
     cert = json.loads(cert_path.read_text(encoding="utf-8"))
     npz = np.load(cert_path.parent / cert["g_npz"])
     n = int(cert["n"])
     K_R = int(cert["K_R"])
-    assert n == 150 and 1 <= K_R <= n
+    assert (expected_n is None or n == expected_n) and 1 <= K_R <= n
 
     F_SCALE = 1 << 24
     F_int = [max(1, int(round(float(x) * F_SCALE))) for x in cert["f_profile"]]
@@ -439,7 +453,7 @@ def verify_hj42_n150_exact(cert_path: Path | None = None) -> Fraction:
         return cache_M[M]
 
     # Group active tuples by Mb = n - |a| so pooling per (k, bp) holds only one Mb slice in RAM at a time
-    # (~0.2 GB peak RSS instead of > 6 GB, while cutting orbit scatters from 231,683 to 129,994; integer
+    # (< 1 GB peak RSS, ~0.87 GB on n=150/136 instead of > 6 GB, while cutting orbit scatters; integer
     # addition commutes so E_tv_int_upper is bit-identical to global pooling).
     p_k_num: dict[int, int] = {}
     mu_i64: dict[int, np.ndarray] = {}
@@ -583,17 +597,31 @@ def verify_hj42_n150_exact(cert_path: Path | None = None) -> Fraction:
     lhs_exact_lower = tot_half_exact - tot_lam_q_exact - sum_R_exact / 2
     margin_exact = lhs_exact_lower - rhs_exact_upper
     assert margin_exact > 0
+    K_eff = max(max(active_ks), max(p_k_num))
+    k_lbl = f"{K_eff} (K_R={K_R})" if K_eff < K_R else f"{K_R}"
     print(
-        f"  [ZERO-FLOAT OK] HJ(4,2) <= HJ^[{K_R}](4,2) <= {n} ({cert_path.name}, {len(tups)} tuples): "
-        f"E_TV<={float(E_tv_exact_upper):.10f}, LHS>={float(lhs_exact_lower):.10f} > RHS<={float(rhs_exact_upper):.10f} "
-        f"(exact rational margin +{float(margin_exact):.6e}) [{time.perf_counter()-t0:.2f}s]"
+        f"  [ZERO-FLOAT OK] HJ(4,2) <= HJ^[{K_eff}](4,2) <= {n} ({cert_path.name}, K={k_lbl}, {len(tups)} tuples, {pos_slices if 'pos_slices' in locals() else len(slice_lams)}/{n} slices): "
+        f"R<={_dec_ceil(sum_R_exact, 14)}, E_TV<={_dec_ceil(E_tv_exact_upper, 10)}, "
+        f"LHS>={_dec_floor(lhs_exact_lower, 10)} > RHS<={_dec_ceil(rhs_exact_upper, 10)} "
+        f"(exact rational margin +{float(margin_exact):.6e}, floor6={_dec_floor(margin_exact, 10)}) [{time.perf_counter()-t0:.2f}s]"
     )
     return margin_exact
 
 
+def verify_hj42_n150_exact(cert_path: Path | None = None) -> Fraction:
+    """Backward-compatible wrapper for auditing the milestone HJ(4,2) <= 150 certificate."""
+    return verify_classic_hj42_exact(
+        cert_path or (CERT_HJ42 / "CERT_HJ42_CLASSIC_SDP_n150.json"),
+        expected_n=150,
+    )
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="100% zero-float exact rational auditor for HJ(4,2) & HJ_sym(4,2).")
-    ap.add_argument("--sym-only", action="store_true", help="Skip the ~3-minute n=150 sweep.")
+    ap.add_argument("--sym-only", action="store_true", help="Skip the ~2-minute classic sweep.")
+    ap.add_argument("--include-n136", action="store_true", help="Also re-verify the n=136 classic certificate.")
+    ap.add_argument("--include-n150", action="store_true", help="Also re-verify the milestone n=150 classic certificate.")
+    ap.add_argument("--cert", type=Path, default=None, help="Audit a specific classic HJ(4,2) certificate JSON.")
     args = ap.parse_args()
     check_identities_bruteforce()
     verify_sym_t2_cert_exact(CERT_HJ42 / "CERT_HJsym42_T2_FINSDP_n48.json", expected_K_cap=None)
@@ -601,8 +629,15 @@ def main() -> None:
         p = CERT_HJ42 / f"CERT_HJsym42_BRACKET_K{k_cap}_n{n_ub}.json"
         if p.exists():
             verify_sym_t2_cert_exact(p, expected_K_cap=k_cap)
-    if not args.sym_only:
-        verify_hj42_n150_exact()
+    if args.cert is not None:
+        verify_classic_hj42_exact(args.cert)
+    elif not args.sym_only:
+        c134 = CERT_HJ42 / "CERT_HJ42_CLASSIC_SDP_n134.json"
+        verify_classic_hj42_exact(c134, expected_n=134)
+        if args.include_n136:
+            verify_classic_hj42_exact(CERT_HJ42 / "CERT_HJ42_CLASSIC_SDP_n136.json", expected_n=136)
+        if args.include_n150:
+            verify_hj42_n150_exact()
     print("  [ALL HJ(4,2) ZERO-FLOAT EXACT RATIONAL AUDITS PASSED]")
 
 

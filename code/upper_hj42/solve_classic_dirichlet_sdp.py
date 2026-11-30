@@ -32,6 +32,8 @@ from solve_simplex_nonparam_hj42 import (
     build_simplex_orbits,
     exact_deconv_inf_tv,
     forward_push_accum,
+    get_c99_lib,
+    has_c99_batch,
     mask_f32_compact,
 )
 
@@ -591,6 +593,187 @@ def solve_nonparam_clean(n: int, f_prof: np.ndarray, active_list, n_rl: int = 10
         tup_info.append([tup, wt, Mb, g_init, masks])
 
     ks_all = sorted(p_k_map.keys())
+    c99_lib = get_c99_lib() if has_c99_batch() else None
+
+    if c99_lib is not None:
+        import os
+        from concurrent.futures import ThreadPoolExecutor
+
+        nt = len(tup_info)
+        n_ks = len(ks_all)
+        k_to_idx = {k: i for i, k in enumerate(ks_all)}
+        n_threads = min(8, max(1, (os.cpu_count() or 4)))
+
+        orbsM_list = [cache_M[n - k][0] for k in ks_all]
+        offM_list = [cache_M[n - k][2] for k in ks_all]
+        orbsM_len = np.array([a.shape[0] for a in orbsM_list], dtype=np.int32)
+        offM_stride = np.array([a.shape[1] for a in offM_list], dtype=np.int32)
+        orbsM_ptrs = np.array([a.ctypes.data for a in orbsM_list], dtype=np.uint64)
+        offM_ptrs = np.array([a.ctypes.data for a in offM_list], dtype=np.uint64)
+
+        orbsb_list = [cache_M[ti[2]][0] for ti in tup_info]
+        offb_list = [cache_M[ti[2]][2] for ti in tup_info]
+        orbsb_len = np.array([a.shape[0] for a in orbsb_list], dtype=np.int32)
+        offb_stride = np.array([a.shape[1] for a in offb_list], dtype=np.int32)
+        orbsb_ptrs = np.array([a.ctypes.data for a in orbsb_list], dtype=np.uint64)
+        offb_ptrs = np.array([a.ctypes.data for a in offb_list], dtype=np.uint64)
+
+        all_sh_parts = []
+        all_sw_parts = []
+        all_sw_div_parts = []
+        sh_cursor = 0
+        jobs_raw = []
+        for ti_idx, (_, wt, _, _, masks) in enumerate(tup_info):
+            for k, shifts, smults in masks:
+                ki = k_to_idx[k]
+                n_s = shifts.shape[0]
+                all_sh_parts.append(shifts)
+                all_sw_parts.append(smults)
+                all_sw_div_parts.append(smults / wt)
+                jobs_raw.append((ti_idx, ki, sh_cursor, n_s))
+                sh_cursor += n_s
+        all_shifts = np.ascontiguousarray(np.vstack(all_sh_parts), dtype=np.int32)
+        all_smults = np.ascontiguousarray(np.concatenate(all_sw_parts), dtype=np.float64)
+        all_smults_div = np.ascontiguousarray(np.concatenate(all_sw_div_parts), dtype=np.float64)
+
+        def make_buckets(jobs, key_idx, n_keys):
+            cost = [0] * n_keys
+            by_key = [[] for _ in range(n_keys)]
+            for job in jobs:
+                key = job[key_idx]
+                c_est = orbsM_len[job[1]] * job[3] if key_idx == 1 else orbsb_len[job[0]] * job[3]
+                cost[key] += int(c_est)
+                by_key[key].append(job)
+            order = sorted(range(n_keys), key=lambda kk: cost[kk], reverse=True)
+            loads = [0] * n_threads
+            b_jobs = [[] for _ in range(n_threads)]
+            for kk in order:
+                if not by_key[kk]:
+                    continue
+                bi = min(range(n_threads), key=lambda b: loads[b])
+                loads[bi] += cost[kk]
+                b_jobs[bi].extend(by_key[kk])
+            out = []
+            for bj in b_jobs:
+                if not bj:
+                    continue
+                arr = np.asarray(bj, dtype=np.int32)
+                out.append((
+                    len(bj),
+                    np.ascontiguousarray(arr[:, 0]),
+                    np.ascontiguousarray(arr[:, 1]),
+                    np.ascontiguousarray(arr[:, 2]),
+                    np.ascontiguousarray(arr[:, 3]),
+                ))
+            return out
+
+        fwd_buckets = make_buckets(jobs_raw, 1, n_ks)
+        bwd_buckets = make_buckets(jobs_raw, 0, nt)
+        mu_by_k_buf = {k: np.zeros(orbsM_len[k_to_idx[k]], dtype=np.float64) for k in ks_all}
+        sig_by_k_buf = {k: np.zeros(orbsM_len[k_to_idx[k]], dtype=np.float64) for k in ks_all}
+        acc_list = [np.zeros(orbsb_len[ti_idx], dtype=np.float64) for ti_idx in range(nt)]
+        g_ptrs = np.array([ti[3].ctypes.data for ti in tup_info], dtype=np.uint64)
+        mu_ptrs = np.array([mu_by_k_buf[k].ctypes.data for k in ks_all], dtype=np.uint64)
+        sig_ptrs = np.array([sig_by_k_buf[k].ctypes.data for k in ks_all], dtype=np.uint64)
+        acc_ptrs = np.array([a.ctypes.data for a in acc_list], dtype=np.uint64)
+        pool = ThreadPoolExecutor(max_workers=n_threads)
+
+        def eval_pooled():
+            for k in ks_all:
+                mu_by_k_buf[k].fill(0.0)
+            for ti_idx in range(nt):
+                g_ptrs[ti_idx] = tup_info[ti_idx][3].ctypes.data
+            def run_b(b):
+                nj, jt, jk, js, jl = b
+                c99_lib.simplex_batch_forward(
+                    nj, jt.ctypes.data, jk.ctypes.data, js.ctypes.data, jl.ctypes.data,
+                    orbsM_len.ctypes.data, offb_stride.ctypes.data,
+                    orbsM_ptrs.ctypes.data, offb_ptrs.ctypes.data, g_ptrs.ctypes.data, mu_ptrs.ctypes.data,
+                    all_shifts.ctypes.data, all_smults.ctypes.data,
+                )
+            list(pool.map(run_b, fwd_buckets))
+            E_tv = 0.0
+            for k in ks_all:
+                pk = p_k_map[k]
+                _, mM, _, hM = cache_M[n - k]
+                diff = pk * hM - mu_by_k_buf[k]
+                pos = diff > 0.0
+                E_tv += float(np.dot(mM[pos], diff[pos]))
+            return E_tv, mu_by_k_buf
+
+        def run_backward_all():
+            for a in acc_list:
+                a.fill(0.0)
+            def run_b(b):
+                nj, jt, jk, js, jl = b
+                c99_lib.simplex_batch_backward(
+                    nj, jt.ctypes.data, jk.ctypes.data, js.ctypes.data, jl.ctypes.data,
+                    orbsb_len.ctypes.data, offM_stride.ctypes.data,
+                    orbsb_ptrs.ctypes.data, offM_ptrs.ctypes.data, sig_ptrs.ctypes.data, acc_ptrs.ctypes.data,
+                    all_shifts.ctypes.data, all_smults_div.ctypes.data,
+                )
+            list(pool.map(run_b, bwd_buckets))
+
+        t_np0 = time.perf_counter()
+        tv_init, mu_by_k = eval_pooled()
+        best_tv = tv_init
+        best_gs = [ti[3].copy() for ti in tup_info]
+
+        for it in range(n_rl):
+            for k in ks_all:
+                np.divide(p_k_map[k] * cache_M[n - k][3], np.maximum(mu_by_k[k], 1e-300), out=sig_by_k_buf[k])
+            run_backward_all()
+            for ti_idx, ti in enumerate(tup_info):
+                mb = cache_M[ti[2]][1]
+                g_new = ti[3] * acc_list[ti_idx]
+                g_new /= float(np.dot(mb, g_new))
+                ti[3] = g_new
+            tv_cur, mu_by_k = eval_pooled()
+            if tv_cur < best_tv:
+                best_tv = tv_cur
+                best_gs = [ti[3].copy() for ti in tup_info]
+            if (it + 1) % 30 == 0 or it == n_rl - 1:
+                print(f"    [C99 {n_threads}T] RL {it+1}/{n_rl} TV/6={best_tv/6:.6f} [{time.perf_counter()-t_np0:.1f}s]", flush=True)
+
+        for idx_t, ti in enumerate(tup_info):
+            ti[3] = best_gs[idx_t].copy()
+        _, mu_by_k = eval_pooled()
+        eta = 0.08
+        for it in range(n_tvmd):
+            for k in ks_all:
+                sig_by_k_buf[k][:] = np.where(p_k_map[k] * cache_M[n - k][3] > mu_by_k[k], 1.0, -1.0)
+            run_backward_all()
+            cand_gs = []
+            for ti_idx, ti in enumerate(tup_info):
+                mb = cache_M[ti[2]][1]
+                g_new = ti[3] * np.exp(eta * acc_list[ti_idx])
+                g_new /= float(np.dot(mb, g_new))
+                cand_gs.append(g_new)
+                ti[3] = g_new
+            tv_cur, mu_by_k = eval_pooled()
+            if tv_cur < best_tv:
+                best_tv = tv_cur
+                best_gs = [g.copy() for g in cand_gs]
+                eta = min(0.12, eta * 1.03)
+            else:
+                eta *= 0.65
+                for idx_t, ti in enumerate(tup_info):
+                    ti[3] = best_gs[idx_t].copy()
+                _, mu_by_k = eval_pooled()
+                if eta < 1.5e-4:
+                    break
+            if (it + 1) % 30 == 0 or it == n_tvmd - 1:
+                print(f"    [C99 {n_threads}T] TVMD {it+1}/{n_tvmd} TV/6={best_tv/6:.6f} [{time.perf_counter()-t_np0:.1f}s]", flush=True)
+
+        gs_compact = [mask_f32_compact(g, keep_mantissa_bits=11) for g in best_gs]
+        for idx_t, ti in enumerate(tup_info):
+            mb = cache_M[ti[2]][1]
+            g64 = gs_compact[idx_t].astype(np.float64)
+            g64 /= float(np.dot(mb, g64))
+            ti[3] = g64
+        tv_compact, _ = eval_pooled()
+        pool.shutdown(wait=True)
+        return best_tv, tv_compact, gs_compact
 
     def eval_pooled():
         mu_by_k = {k: np.zeros(cache_M[n - k][0].shape[0], dtype=np.float64) for k in ks_all}

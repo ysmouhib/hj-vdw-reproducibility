@@ -177,5 +177,31 @@ theorem thm_poly_block_15_5_71 : verifyPolychromaticBlock 15 5 71 7 [0, 3, 4, 5,
 theorem thm_poly_block_16_5_131 : verifyPolychromaticBlock 16 5 131 2 [10, 16, 36, 39, 41, 54, 55, 61, 70, 76, 77, 90, 92, 95, 115, 121] = true := by native_decide
 theorem thm_poly_block_17_5_151 : verifyPolychromaticBlock 17 5 151 6 [0, 9, 17, 30, 33, 47, 63, 72, 73, 78, 79, 88, 104, 118, 121, 134, 142] = true := by native_decide
 theorem thm_poly_block_18_5_241 : verifyPolychromaticBlock 18 5 241 7 [17, 23, 29, 55, 58, 75, 76, 77, 105, 136, 164, 165, 166, 183, 186, 212, 218, 224] = true := by native_decide
+theorem thm_poly_block_13_6_19 : verifyPolychromaticBlock 13 6 19 2 [0, 1, 3, 6, 7, 8, 9, 10, 11, 12, 13, 16, 18] = true := by native_decide
+theorem thm_poly_block_14_6_31 : verifyPolychromaticBlock 14 6 31 3 [1, 2, 6, 7, 8, 9, 13, 18, 22, 23, 24, 25, 29, 30] = true := by native_decide
+theorem thm_poly_block_15_6_67 : verifyPolychromaticBlock 15 6 67 2 [8, 15, 22, 26, 28, 29, 31, 35, 37, 38, 44, 49, 51, 56, 58] = true := by native_decide
+theorem thm_poly_block_16_6_79 : verifyPolychromaticBlock 16 6 79 3 [3, 5, 10, 12, 20, 25, 26, 28, 51, 53, 54, 59, 67, 69, 74, 76] = true := by native_decide
+theorem thm_poly_block_17_6_157 : verifyPolychromaticBlock 17 6 157 5 [2, 12, 27, 47, 51, 55, 62, 65, 97, 98, 107, 111, 115, 130, 135, 150, 152] = true := by native_decide
+theorem thm_poly_block_18_6_199 : verifyPolychromaticBlock 18 6 199 3 [7, 19, 28, 31, 40, 57, 68, 92, 99, 100, 107, 131, 142, 159, 168, 171, 180, 192] = true := by native_decide
+theorem thm_poly_block_14_5_101 : verifyPolychromaticBlock 14 5 101 2 [1, 7, 24, 26, 39, 48, 57, 63, 64, 76, 79, 95, 96, 97] = true := by native_decide
+theorem thm_poly_block_15_5_151 : verifyPolychromaticBlock 15 5 151 6 [14, 31, 38, 44, 53, 61, 91, 92, 95, 97, 105, 128, 129, 132, 138] = true := by native_decide
+theorem thm_poly_block_16_5_211 : verifyPolychromaticBlock 16 5 211 2 [5, 22, 46, 48, 51, 64, 102, 124, 130, 133, 135, 146, 184, 197, 200, 208] = true := by native_decide
+theorem thm_poly_block_17_5_311 : verifyPolychromaticBlock 17 5 311 17 [3, 5, 6, 23, 91, 125, 147, 151, 160, 187, 203, 213, 239, 246, 275, 278, 296] = true := by native_decide
+theorem thm_poly_block_18_5_401 : verifyPolychromaticBlock 18 5 401 3 [26, 35, 51, 65, 67, 171, 178, 192, 214, 216, 297, 303, 305, 308, 317, 327, 341, 366] = true := by native_decide
+theorem thm_poly_block_18_4_1321 : verifyPolychromaticBlock 18 4 1321 13 [60, 168, 215, 236, 348, 469, 486, 493, 759, 815, 1029, 1037, 1052, 1079, 1094, 1146, 1225, 1303] = true := by native_decide
+theorem thm_poly_block_12_3_1213 : verifyPolychromaticBlock 12 3 1213 2 [4, 199, 249, 268, 298, 502, 723, 874, 913, 1007, 1011, 1199] = true := by native_decide
+theorem thm_poly_block_13_3_1759 : verifyPolychromaticBlock 13 3 1759 6 [48, 72, 467, 487, 538, 542, 910, 929, 1070, 1367, 1380, 1499, 1558] = true := by native_decide
+theorem thm_poly_block_14_3_2557 : verifyPolychromaticBlock 14 3 2557 2 [48, 88, 509, 681, 692, 1086, 1263, 1520, 1608, 1828, 1836, 1901, 2263, 2555] = true := by native_decide
+theorem thm_poly_block_17_3_9619 : verifyPolychromaticBlock 17 3 9619 2 [404, 1024, 3178, 3239, 3438, 4057, 4200, 4315, 4599, 4634, 5339, 5593, 6133, 6192, 6589, 8608, 8996] = true := by native_decide
+
+theorem thm_poly_block_16_7_29 : verifyPolychromaticBlock 16 7 29 2 [0, 1, 3, 4, 5, 7, 9, 10, 12, 13, 15, 17, 18, 19, 21, 22] = true := by native_decide
+
+theorem thm_poly_block_17_7_43 : verifyPolychromaticBlock 17 7 43 3 [2, 5, 6, 7, 11, 12, 13, 14, 20, 23, 25, 29, 31, 33, 37, 39, 42] = true := by native_decide
+
+theorem thm_poly_block_18_7_43 : verifyPolychromaticBlock 18 7 43 3 [0, 2, 5, 7, 9, 13, 21, 22, 23, 24, 27, 28, 29, 30, 33, 35, 40, 41] = true := by native_decide
+
+theorem thm_poly_block_12_6_13 : verifyPolychromaticBlock 12 6 13 2 [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12] = true := by native_decide
+
+theorem thm_poly_block_12_5_31 : verifyPolychromaticBlock 12 5 31 3 [0, 4, 5, 7, 9, 10, 13, 15, 17, 23, 27, 28] = true := by native_decide
 
 end HJBounds.AlgebraicCertificates

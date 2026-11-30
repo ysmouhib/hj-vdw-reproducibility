@@ -94,7 +94,8 @@ def exact_tv_nonparam_pure_numpy(n, sig, active_list, npz, f_prof=None):
             cache_M[M] = (orbs, mults, off, hM)
         return cache_M[M]
 
-    g_by_k_Mb_bp = {}
+    G_list = []
+    jobs_by_k = {}
     p_k_map = {}
     max_g_err = 0.0
 
@@ -108,6 +109,7 @@ def exact_tv_nonparam_pure_numpy(n, sig, active_list, npz, f_prof=None):
         assert tot_g > 0.0
         g_orb = g_raw / tot_g
         max_g_err = max(max_g_err, abs(float(np.dot(mb, g_orb)) - 1.0))
+        G_list.append(g_orb)
 
         for mask in range(1, 16):
             k = sum(tup[r] for r in range(4) if (mask >> r) & 1)
@@ -119,30 +121,10 @@ def exact_tv_nonparam_pure_numpy(n, sig, active_list, npz, f_prof=None):
             for pi in PERMS4:
                 bp = (b_pad[pi[0]], b_pad[pi[1]], b_pad[pi[2]], b_pad[pi[3]])
                 uniq[bp] = uniq.get(bp, 0) + 1
+            k_jobs = jobs_by_k.setdefault(k, {})
             for bp, cnt in uniq.items():
-                key = (k, Mb, bp)
                 fac = (wt / 15.0) * (cnt / 24.0)
-                if key not in g_by_k_Mb_bp:
-                    g_by_k_Mb_bp[key] = fac * g_orb
-                else:
-                    g_by_k_Mb_bp[key] += fac * g_orb
-
-    mu_by_k = {k: np.zeros(cache_M[n - k][0].shape[0], dtype=np.float64) for k in p_k_map}
-    for (k, Mb, bp), g_acc in g_by_k_Mb_bp.items():
-        oM = cache_M[n - k][0]
-        offb = cache_M[Mb][2]
-        b0, b1, b2, b3 = bp
-        lo = int(np.searchsorted(oM[:, 0], b0, side="left"))
-        if lo >= oM.shape[0]:
-            continue
-        sub = oM[lo:]
-        ok_sub = (sub[:, 1] >= b1) & (sub[:, 2] >= b2) & (sub[:, 3] >= b3)
-        if not np.any(ok_sub):
-            continue
-        valid = sub[ok_sub]
-        s0, s1, s2, _ = sort4_vec(valid[:, 0] - b0, valid[:, 1] - b1, valid[:, 2] - b2, valid[:, 3] - b3)
-        oid = offb[s0, s1] + (s2 - s1)
-        mu_by_k[k][lo + np.flatnonzero(ok_sub)] += g_acc[oid]
+                k_jobs.setdefault((Mb, bp), []).append((idx_t, fac))
 
     E_tv = 0.0
     max_h_err = 0.0
@@ -150,9 +132,27 @@ def exact_tv_nonparam_pure_numpy(n, sig, active_list, npz, f_prof=None):
     for k in sorted(p_k_map.keys()):
         pk = p_k_map[k]
         oM, mM, _, hM = cache_M[n - k]
+        mu_k = np.zeros(oM.shape[0], dtype=np.float64)
+        for (Mb, bp), terms in jobs_by_k[k].items():
+            b0, b1, b2, b3 = bp
+            lo = int(np.searchsorted(oM[:, 0], b0, side="left"))
+            if lo >= oM.shape[0]:
+                continue
+            sub = oM[lo:]
+            ok_sub = (sub[:, 1] >= b1) & (sub[:, 2] >= b2) & (sub[:, 3] >= b3)
+            if not np.any(ok_sub):
+                continue
+            valid = sub[ok_sub]
+            offb = cache_M[Mb][2]
+            s0, s1, s2, _ = sort4_vec(valid[:, 0] - b0, valid[:, 1] - b1, valid[:, 2] - b2, valid[:, 3] - b3)
+            oid = offb[s0, s1] + (s2 - s1)
+            g_acc = terms[0][1] * G_list[terms[0][0]]
+            for idx_t, fac in terms[1:]:
+                g_acc += fac * G_list[idx_t]
+            mu_k[lo + np.flatnonzero(ok_sub)] += g_acc[oid]
         max_h_err = max(max_h_err, abs(float(np.dot(mM, hM)) - 1.0))
-        max_mu_err = max(max_mu_err, abs(float(np.dot(mM, mu_by_k[k])) / pk - 1.0))
-        diff = pk * hM - mu_by_k[k]
+        max_mu_err = max(max_mu_err, abs(float(np.dot(mM, mu_k)) / pk - 1.0))
+        diff = pk * hM - mu_k
         pos = diff > 0.0
         if np.any(pos):
             E_tv += float(np.dot(mM[pos], diff[pos]))
@@ -371,11 +371,16 @@ def audit_certificate(cert_path: Path):
 
 
 if __name__ == "__main__":
+    cert_dir = Path(__file__).resolve().parent.parent / "certificates" / "hj42_upper"
     if len(sys.argv) < 2:
-        default_cert = Path(__file__).resolve().parent.parent / "certificates" / "hj42_upper" / "CERT_HJ42_CLASSIC_SDP_n220.json"
-        if default_cert.exists():
-            audit_certificate(default_cert)
-            sys.exit(0)
-        print("Usage: python independent_audit_classic_hj42_sdp.py <CERT_JSON>")
-        sys.exit(2)
+        ran = False
+        for name in ("CERT_HJ42_CLASSIC_SDP_n136.json", "CERT_HJ42_CLASSIC_SDP_n150.json"):
+            p = cert_dir / name
+            if p.exists():
+                audit_certificate(p)
+                ran = True
+        if not ran:
+            print("Usage: python independent_audit_classic_hj42_sdp.py <CERT_JSON>")
+            sys.exit(2)
+        sys.exit(0)
     audit_certificate(Path(sys.argv[1]))

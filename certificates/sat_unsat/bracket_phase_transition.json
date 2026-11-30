@@ -1,0 +1,606 @@
+{
+  "schema": "bracket-phase-transition-v1",
+  "description": "Exact and witness-backed mapping of the Finite-Bracket Phase Transition between HJ^[K](t, r) = infinity (via modular AP-free / torus pullbacks) and finite collapse HJ^[K](t, r) < infinity.",
+  "author": "Younes Mouhib (Independent Researcher, ysmouhib@gmail.com)",
+  "curve_t3_r2": [
+    {
+      "K": 1,
+      "regime": "INFINITE_1D_CYCLIC",
+      "M": 2,
+      "palette": [
+        1,
+        0
+      ]
+    },
+    {
+      "K": 2,
+      "regime": "INFINITE_2D_TORUS",
+      "M": 3,
+      "torus_bits": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "K": 3,
+      "regime": "INFINITE_2D_TORUS",
+      "M": 4,
+      "torus_bits": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "K": 4,
+      "regime": "EXACT_FINITE",
+      "HJ_sym_K": 4,
+      "max_sat_n": 3,
+      "simplex_size_sat": 10,
+      "witness_hex": "0x31c"
+    },
+    {
+      "K": 5,
+      "regime": "EXACT_FINITE",
+      "HJ_sym_K": 4,
+      "max_sat_n": 3,
+      "simplex_size_sat": 10,
+      "witness_hex": "0x31c"
+    },
+    {
+      "K": 6,
+      "regime": "EXACT_FINITE",
+      "HJ_sym_K": 4,
+      "max_sat_n": 3,
+      "simplex_size_sat": 10,
+      "witness_hex": "0x31c"
+    }
+  ],
+  "infinite_torus_t4_r2": [
+    {
+      "K": 1,
+      "mode": "1D_CYCLIC",
+      "M": 2,
+      "palette": [
+        1,
+        0
+      ]
+    },
+    {
+      "K": 2,
+      "mode": "1D_CYCLIC",
+      "M": 3,
+      "palette": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "K": 3,
+      "mode": "1D_CYCLIC",
+      "M": 4,
+      "palette": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "K": 4,
+      "mode": "1D_CYCLIC",
+      "M": 5,
+      "palette": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "K": 5,
+      "mode": "1D_CYCLIC",
+      "M": 6,
+      "palette": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "K": 6,
+      "mode": "1D_CYCLIC",
+      "M": 7,
+      "palette": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "K": 7,
+      "mode": "1D_CYCLIC",
+      "M": 11,
+      "palette": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "K": 8,
+      "mode": "1D_CYCLIC",
+      "M": 11,
+      "palette": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "K": 9,
+      "mode": "1D_CYCLIC",
+      "M": 11,
+      "palette": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "K": 10,
+      "mode": "1D_CYCLIC",
+      "M": 11,
+      "palette": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "general_weight_1d_rabung_t4_r2": {
+    "p": 13,
+    "period": 26,
+    "g": 2,
+    "S": [
+      0,
+      1,
+      3,
+      11
+    ],
+    "K_inf_sym_corollary": 12
+  },
+  "finite_lower_bounds_t4_r2": [
+    {
+      "K": 11,
+      "max_sat_n": 13,
+      "lower_bound_HJ_sym_K": 14,
+      "simplex_size": 560,
+      "witness_hex": "0xe6e9ac170c530d736c32339b61dd614ceb0eab01afa2ec1bac06aecb86ac1a6c86ead61878dd8355b0cddac30dd8f1ab06bb619ab5861bb7602b1ab87ab611b95c61bb76361a",
+      "next_n_status": "UNKNOWN"
+    },
+    {
+      "K": 13,
+      "max_sat_n": 13,
+      "lower_bound_HJ_sym_K": 14,
+      "simplex_size": 560,
+      "witness_hex": "0xe6e9ac170c530d736c32339b61dd614ceb0eab01afa2ec1bac06aecb86ac1a6c86ead61878dd8355b0cddac30dd8f1ab06bb619ab5861bb7602b1ab87ab611b95c61bb76361a",
+      "next_n_status": "UNKNOWN"
+    },
+    {
+      "K": 14,
+      "max_sat_n": 13,
+      "lower_bound_HJ_sym_K": 14,
+      "simplex_size": 560,
+      "witness_hex": "0xe6e9ac170c530d736c32339b61dd614ceb0eab01afa2ec1bac06aecb86ac1a6c86ead61878dd8355b0cddac30dd8f1ab06bb619ab5861bb7602b1ab87ab611b95c61bb76361a",
+      "next_n_status": "UNKNOWN"
+    },
+    {
+      "K": 18,
+      "max_sat_n": 13,
+      "lower_bound_HJ_sym_K": 14,
+      "simplex_size": 560,
+      "witness_hex": "0xe6e9ac170c530d736c32339b61dd614ceb0eab01afa2ec1bac06aecb86ac1a6c86ead61878dd8355b0cddac30dd8f1ab06bb619ab5861bb7602b1ab87ab611b95c61bb76361a",
+      "next_n_status": "UNKNOWN"
+    }
+  ],
+  "rabung_infinite_bracket_corollaries": [
+    {
+      "t": 4,
+      "r": 2,
+      "prime_p": 13,
+      "K_inf_corollary": 12
+    },
+    {
+      "t": 4,
+      "r": 3,
+      "prime_p": 163,
+      "K_inf_corollary": 162
+    },
+    {
+      "t": 4,
+      "r": 4,
+      "prime_p": 761,
+      "K_inf_corollary": 760
+    },
+    {
+      "t": 4,
+      "r": 5,
+      "prime_p": 1301,
+      "K_inf_corollary": 1300
+    },
+    {
+      "t": 4,
+      "r": 6,
+      "prime_p": 3547,
+      "K_inf_corollary": 3546
+    },
+    {
+      "t": 5,
+      "r": 2,
+      "prime_p": 83,
+      "K_inf_corollary": 82
+    },
+    {
+      "t": 5,
+      "r": 3,
+      "prime_p": 1291,
+      "K_inf_corollary": 1290
+    },
+    {
+      "t": 5,
+      "r": 4,
+      "prime_p": 7417,
+      "K_inf_corollary": 7416
+    },
+    {
+      "t": 5,
+      "r": 6,
+      "prime_p": 34033,
+      "K_inf_corollary": 34032
+    },
+    {
+      "t": 6,
+      "r": 2,
+      "prime_p": 503,
+      "K_inf_corollary": 502
+    },
+    {
+      "t": 6,
+      "r": 3,
+      "prime_p": 8011,
+      "K_inf_corollary": 8010
+    },
+    {
+      "t": 6,
+      "r": 4,
+      "prime_p": 31469,
+      "K_inf_corollary": 31468
+    },
+    {
+      "t": 7,
+      "r": 2,
+      "prime_p": 1361,
+      "K_inf_corollary": 1360
+    },
+    {
+      "t": 7,
+      "r": 3,
+      "prime_p": 22621,
+      "K_inf_corollary": 22620
+    },
+    {
+      "t": 8,
+      "r": 2,
+      "prime_p": 4001,
+      "K_inf_corollary": 4000
+    },
+    {
+      "t": 8,
+      "r": 3,
+      "prime_p": 72019,
+      "K_inf_corollary": 72018
+    },
+    {
+      "t": 9,
+      "r": 2,
+      "prime_p": 9109,
+      "K_inf_corollary": 9108
+    },
+    {
+      "t": 9,
+      "r": 3,
+      "prime_p": 193147,
+      "K_inf_corollary": 193146
+    },
+    {
+      "t": 10,
+      "r": 2,
+      "prime_p": 29311,
+      "K_inf_corollary": 29310
+    },
+    {
+      "t": 10,
+      "r": 3,
+      "prime_p": 592597,
+      "K_inf_corollary": 592596
+    },
+    {
+      "t": 11,
+      "r": 2,
+      "prime_p": 63611,
+      "K_inf_corollary": 63610
+    },
+    {
+      "t": 12,
+      "r": 2,
+      "prime_p": 99991,
+      "K_inf_corollary": 99990
+    },
+    {
+      "t": 13,
+      "r": 2,
+      "prime_p": 340687,
+      "K_inf_corollary": 340686
+    },
+    {
+      "t": 14,
+      "r": 2,
+      "prime_p": 448169,
+      "K_inf_corollary": 448168
+    },
+    {
+      "t": 15,
+      "r": 2,
+      "prime_p": 1560539,
+      "K_inf_corollary": 1560538
+    },
+    {
+      "t": 16,
+      "r": 2,
+      "prime_p": 5652649,
+      "K_inf_corollary": 5652648
+    },
+    {
+      "t": 17,
+      "r": 2,
+      "prime_p": 11766217,
+      "K_inf_corollary": 11766216
+    },
+    {
+      "t": 18,
+      "r": 2,
+      "prime_p": 23646673,
+      "K_inf_corollary": 23646672
+    }
+  ],
+  "elapsed_s": 26.7,
+  "radic_torus_universal_theorem": {
+    "lean_theorem": "HJBounds.radic_torus_bracket_hj_infinite",
+    "formula": "chi_{t,r}(w) = (sum_{j=1}^{t-1} floor(count_j(w) / r^(j-1))) mod r",
+    "bound": "HJ^[r^(t-1)-1](t, r) = infinity (and kappa_sym(t, r) >= r^(t-1) - 1) for all t >= 2, r >= 2 (prime or composite)",
+    "exact_3_2": "kappa_sym(3, 2) = kappa_all(3, 2) = 3 verified in pure Lean 4 kernel (radic_torus + hj_sym_bracket4_3_2_unsat)"
+  },
+  "general_weight_1d_k13_census_t4_r2": {
+    "description": "Exhaustive CaDiCaL census over ALL ordered 4-element 1D weight palettes 0 = s_0 < s_1 < s_2 < s_3 < M (with collision rejection when M/gcd <= 13) for (t=4, r=2) at bracket K=13.",
+    "K": 13,
+    "M_range": [
+      14,
+      36
+    ],
+    "all_unsat": true,
+    "total_palettes_tested": 56846,
+    "total_collision_pruned": 1344,
+    "standard_weights_all_M_ceiling": {
+      "weights": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "K_max_infinite": 10,
+      "proof_summary": "Z_11 gives K >= 10 unconditionally; W(4,2) = 35 guarantees a non-wrapping monochromatic 4-AP in {0..34} of step d <= floor(34/3) = 11 for every M >= 35, while exhaustive SAT proved M = 12..34 all UNSAT at K = 11."
+    },
+    "records": [
+      {
+        "M": 14,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 266,
+        "collision_pruned": 20
+      },
+      {
+        "M": 15,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 360,
+        "collision_pruned": 4
+      },
+      {
+        "M": 16,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 420,
+        "collision_pruned": 35
+      },
+      {
+        "M": 17,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 560,
+        "collision_pruned": 0
+      },
+      {
+        "M": 18,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 614,
+        "collision_pruned": 66
+      },
+      {
+        "M": 19,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 816,
+        "collision_pruned": 0
+      },
+      {
+        "M": 20,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 884,
+        "collision_pruned": 85
+      },
+      {
+        "M": 21,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 1120,
+        "collision_pruned": 20
+      },
+      {
+        "M": 22,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 1210,
+        "collision_pruned": 120
+      },
+      {
+        "M": 23,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 1540,
+        "collision_pruned": 0
+      },
+      {
+        "M": 24,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 1572,
+        "collision_pruned": 199
+      },
+      {
+        "M": 25,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 2020,
+        "collision_pruned": 4
+      },
+      {
+        "M": 26,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 2080,
+        "collision_pruned": 220
+      },
+      {
+        "M": 27,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 2544,
+        "collision_pruned": 56
+      },
+      {
+        "M": 28,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 2904,
+        "collision_pruned": 21
+      },
+      {
+        "M": 29,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 3276,
+        "collision_pruned": 0
+      },
+      {
+        "M": 30,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 3560,
+        "collision_pruned": 94
+      },
+      {
+        "M": 31,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 4060,
+        "collision_pruned": 0
+      },
+      {
+        "M": 32,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 4460,
+        "collision_pruned": 35
+      },
+      {
+        "M": 33,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 4840,
+        "collision_pruned": 120
+      },
+      {
+        "M": 34,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 5456,
+        "collision_pruned": 0
+      },
+      {
+        "M": 35,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 5960,
+        "collision_pruned": 24
+      },
+      {
+        "M": 36,
+        "status": "UNSAT_EXHAUSTIVE",
+        "tested_palettes": 6324,
+        "collision_pruned": 221
+      }
+    ]
+  }
+}

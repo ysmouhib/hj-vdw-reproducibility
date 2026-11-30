@@ -23,7 +23,9 @@ Every bound in these tables is tied directly to an archived certificate or forma
 | `HJ(4, 2) ≤ 380` | Simplex-Reweighted Deconvolved (`K_R=145`) | Archived (superseded by `n = 340, 276`) | [`CERT_HJ42_DECONV_n380.json`](../certificates/hj42_upper/CERT_HJ42_DECONV_n380.json) | `—` |
 | `HJ(4, 2) ≤ 340` | Simplex-Reweighted Chev10 (`17.6 KB` pure JSON) | Numerical (margin `+2.687895 × 10⁻⁴`; `+3.757 × 10⁻⁴` with review auditor's own diagonal certificates) | [`CERT_HJ42_CHEV10_n340.json`](../certificates/hj42_upper/CERT_HJ42_CHEV10_n340.json) | [`code/independent_audit_simplex_hj42.py`](../code/independent_audit_simplex_hj42.py), [`code/review/audit_hj42_independent.py`](../code/review/audit_hj42_independent.py) |
 | `HJ(4, 2) ≤ 276` | Simplex-Reweighted Nonparametric `S₄`-orbit | Numerical (margin `+7.921458 × 10⁻⁶`; `+2.986 × 10⁻⁴` with review auditor's own diagonal certificates) | [`CERT_HJ42_NONPARAM_n276.json`](../certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json) + [`.npz`](../certificates/hj42_upper/CERT_HJ42_NONPARAM_n276_g.npz) | [`code/independent_audit_simplex_hj42.py`](../code/independent_audit_simplex_hj42.py), [`code/review/audit_hj42_independent.py`](../code/review/audit_hj42_independent.py) |
-| **`HJ(4, 2) ≤ HJ^[126](4, 2) ≤ 150`** | Dirichlet `((u+0.5)/150.5)^{0.90}` Product Target + Flat-Cap Bridge-Pooling (`cap=0.00072`, `th=4`, `1,423` tuples, `K_R=126`) + Exact Per-Slice Diagonal SDP | Exact (`Fraction` / int margin `+8.5597 × 10⁻⁵`) + Numerical (`+8.9235 × 10⁻⁵`; `+2.310 × 10⁻⁴` with review auditor's own diagonal certificates) | [`CERT_HJ42_CLASSIC_SDP_n150.json`](../certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150.json) + [`.npz`](../certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150_g.npz) | [`code/independent_audit_hj42_zero_float.py`](../code/independent_audit_hj42_zero_float.py), [`code/independent_audit_classic_hj42_sdp.py`](../code/independent_audit_classic_hj42_sdp.py), [`code/review/audit_hj42_independent.py`](../code/review/audit_hj42_independent.py) |
+| `HJ(4, 2) ≤ HJ^[126](4, 2) ≤ 150` | Dirichlet `((u+0.5)/150.5)^{0.90}` Product Target + Flat-Cap Bridge-Pooling (`cap=0.00072`, `th=4`, `1,423` tuples, `K_R=126`) + Exact Per-Slice Diagonal SDP | Exact (`Fraction` / int margin `+8.5597 × 10⁻⁵`) + Numerical (`+8.9235 × 10⁻⁵`; `+2.310 × 10⁻⁴` with review auditor's own diagonal certificates) | [`CERT_HJ42_CLASSIC_SDP_n150.json`](../certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150.json) + [`.npz`](../certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150_g.npz) | [`code/independent_audit_hj42_zero_float.py`](../code/independent_audit_hj42_zero_float.py), [`code/independent_audit_classic_hj42_sdp.py`](../code/independent_audit_classic_hj42_sdp.py), [`code/review/audit_hj42_independent.py`](../code/review/audit_hj42_independent.py) |
+| `HJ(4, 2) ≤ HJ^[114](4, 2) ≤ 136` *(archived `144`, `HJ^[104] ≤ 138`)* | Shifted-Dirichlet `((u+22)/158)^{2.28}` Product Target (`max_sa=78`, `max_single=24`, `1,418` tuples, `K_R=120`, `K_eff=114`) + Deep C99 RL/TVMD + Exact Per-Slice Diagonal SDP | Exact (`Fraction` / int margin `+6.508723 × 10⁻⁵`) + Numerical (`+6.738730 × 10⁻⁵`; `+1.274 × 10⁻⁴` with review auditor's own diagonal certificates) | [`CERT_HJ42_CLASSIC_SDP_n136.json`](../certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n136.json) + [`.npz`](../certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n136_g.npz) | [`code/independent_audit_hj42_zero_float.py`](../code/independent_audit_hj42_zero_float.py), [`code/independent_audit_classic_hj42_sdp.py`](../code/independent_audit_classic_hj42_sdp.py), [`code/review/audit_hj42_independent.py`](../code/review/audit_hj42_independent.py) |
+| **`HJ(4, 2) ≤ HJ^[118](4, 2) ≤ 134`** *(new global record)* | Wall-Law Shifted-Dirichlet `((u+20)/154)^{2.07}` Product Target (`max_sa=78`, `max_single=24`, `1,419` tuples, `K_R=127`, `K_eff=118`) + Deep C99 RL/TVMD + Exact Per-Slice Diagonal SDP | Exact (`Fraction` / int margin `+8.807450 × 10⁻⁵`; `E_TV ≤ 0.0033407989`, `LHS ≥ 0.4895337631 > RHS ≤ 0.4894456887`) + Numerical (`+9.162772 × 10⁻⁵`; `+1.768 × 10⁻⁴` with review auditor's own diagonal certificates) | [`CERT_HJ42_CLASSIC_SDP_n134.json`](../certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n134.json) + [`.npz`](../certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n134_g.npz) | [`code/independent_audit_hj42_zero_float.py`](../code/independent_audit_hj42_zero_float.py), [`code/independent_audit_classic_hj42_sdp.py`](../code/independent_audit_classic_hj42_sdp.py), [`code/review/audit_hj42_independent.py`](../code/review/audit_hj42_independent.py) |
 
 ### 1B. Symmetric / One-Weight Bounds and Bracket-Line Ceilings (`κ_sym`, `κ_all`)
 
@@ -38,7 +40,7 @@ Let `HJ^[K](t, r)` denote the `K`-bounded active-length Hales–Jewett threshold
 | **`κ_all(4, 2) ≤ 45`** (`HJ^[46](4, 2) ≤ 128,335`) | Exact 46-tuple Rational Fejér Realization (`P c = t^Fej(46)`, `1/92 < 1/90`) | Lean kernel (`cert_fejer_K46_n128335`) + Exact `Fraction` | [`EXACT_FEJER_K46_n128335.json`](../certificates/hj42_upper/EXACT_FEJER_K46_n128335.json) | [`code/verify_all.py`](../code/verify_all.py), [`ExactFejerKappaAll.lean`](../lean/HJBounds/ExactFejerKappaAll.lean) |
 | **`κ_all(3, 3) ≤ 464`** (`HJ^[465](3, 3) ≤ 1,169,998`) + bracket curve `K = 470..550` | Harmonic-Gap Spaced-Set Frame Theorem on `(138, 58)` (`E₂ = 98,461,206`) | Paper proof + Lean kernel (`cert_kappa_all_3_3_le_464`) + Exact | [`harmonic_gap_bracket_hj33.json`](../certificates/hj3r_upper/harmonic_gap_bracket_hj33.json) | [`code/verify_all.py`](../code/verify_all.py), [`HarmonicGapFrame.lean`](../lean/HJBounds/HarmonicGapFrame.lean) |
 | **`κ_all(3, 4) ≤ 21,669,473`** (`-315,898` below `HJ(3,4)-1`) & **`κ_all(3, 5) ≤ 3,240,088,745,232,689,175`** (`-64.97T` below `HJ(3,5)-1`) | `O(1)` 2nd-Moment Harmonic-Gap Frame Theorem (`harmonic_second_moment_bound`) | Paper proof + Lean kernel (`cert_kappa_all_3_4_le_21669473`, `cert_kappa_all_3_5_le_3240088745232689175`) + Exact | [`harmonic_gap_bracket_hj34.json`](../certificates/hj3r_upper/harmonic_gap_bracket_hj34.json), [`hj35.json`](../certificates/hj3r_upper/harmonic_gap_bracket_hj35.json) | [`code/verify_all.py`](../code/verify_all.py), [`HarmonicGapFrame.lean`](../lean/HJBounds/HarmonicGapFrame.lean) |
-| **`κ_sym(3, 3) ≤ 159`** (`K = 160`; also `≤ 175, 190, 260`) + bracket curve `K = 160..300` (`HJ_sym^[160] ≤ 5,467,358` down to `HJ_sym^[300] ≤ 127,871`) | Rainbow forcing `\|R(T₁₁⁽³⁾|_{1..8})\| ≥ 7` (`276` corners; base `T₈|_{1..6} ≥ 1` 2WL RUP-verified) + Exact Rational SOS | Exact `Fraction` SOS (`+3.953 × 10⁻⁵`) + 2WL RUP (`T₈`) + SAT replay (`T₉..T₁₁`) | [`CERT_kappa_sym_3_3_T11s18_exact_sos_K160.json`](../certificates/hj3r_upper/CERT_kappa_sym_3_3_T11s18_exact_sos_K160.json), [`T8_s16_ge1.drup.gz`](../certificates/sat_unsat/T8_s16_ge1.drup.gz), [`T10s18_exact_sos_le_175.json`](../certificates/hj3r_upper/CERT_kappa_sym_3_3_T10s18_exact_sos_le_175.json) | [`code/independent_audit_kappa_sym33.py`](../code/independent_audit_kappa_sym33.py) |
+| **`κ_sym(3, 3) ≤ 159`** (`K = 160`; zero-boundary **`HJ_sym^[160](3, 3) ≤ 70,996`**; also `≤ 175, 190, 260`) + bracket curve `K = 160..300` | Rainbow forcing `\|R(T₁₁⁽³⁾|_{1..8})\| ≥ 7` (`276` corners; base `T₈|_{1..6} ≥ 1` 2WL RUP-verified; exact `1, 3, 5, 7` sharpness witnesses on `T₈..T₁₁`) + Zero-Boundary Triangular Potts + Exact Rational SOS | Exact `Fraction` SOS (`+3.953 × 10⁻⁵`, finite gap `70,996` `+9.516 × 10⁻¹¹`) + 2WL RUP (`T₈`, `37,329` steps) + SAT replay (`T₉..T₁₁`) | [`CERT_kappa_sym_3_3_T11s18_exact_sos_K160.json`](../certificates/hj3r_upper/CERT_kappa_sym_3_3_T11s18_exact_sos_K160.json), [`T8_s16_ge1.drup.gz`](../certificates/sat_unsat/T8_s16_ge1.drup.gz), [`T10s18_exact_sos_le_175.json`](../certificates/hj3r_upper/CERT_kappa_sym_3_3_T10s18_exact_sos_le_175.json) | [`code/independent_audit_kappa_sym33.py`](../code/independent_audit_kappa_sym33.py) |
 
 ### 1C. Frame Valid-Pair Upper Bounds for `HJ(3, r)`
 
@@ -50,7 +52,7 @@ All frame partitions below are archived in [`certificates/hj3r_upper/frame_upper
 | `3` | `HJ(3, 3) ≤ 571` | `3³⁶ + 732` (Conlon scheme) | `[446, 85, 40]` | `hj33_level_bound` |
 | `4` | `HJ(3, 4) ≤ 21,985,372` | `≈ 1.1 × 10¹³⁰` (Conlon scheme) | `[21607805, 316101, 45296, 16170]` | `hj34_level_bound` |
 | `5` | `HJ(3, 5) ≤ 3,240,153,710,264,187,520` | `≈ 7.3 × 10⁹⁰⁵` (Conlon scheme) | `[3240076884632112528, 76338741782769, 440888111201, 35819949496, 10182231526]` | `hj35_level_bound` |
-| `6` | `HJ(3, 6) ≤ 2.578606... × 10⁴³` (`44`-digit exact integer) | `≈ 8.4 × 10⁶⁰⁵⁰` (Conlon scheme) | 6-block partition in `frame_upper_bounds.json` | `hj36_level_bound` |
+| `6` | `HJ(3, 6) ≤ 2.578606... × 10⁴³` (`44`-digit exact integer) | `≈ 8.0 × 10⁶⁰⁵⁰` (Conlon scheme) | 6-block partition in `frame_upper_bounds.json` | `hj36_level_bound` |
 
 ---
 
@@ -70,9 +72,9 @@ The bounds use the `p`-adic palette `f(p^ν u) = χ(u mod p) + (r/m)(u mod m)` (
 | `(5, 6)` | `6` | `6,073` | `36,439` | `36,437` | `34,034` | Superseded by the blow-up `107,236` |
 | `(5, 6)` | `2` | `19,507` | `39,015` | `39,013` | `34,034` | Superseded by the blow-up `107,236` |
 
-### 2B. Power-Residue Polychromatic Blocks (`19` Blocks) and Decoupled Blow-Ups
+### 2B. Power-Residue Polychromatic Blocks (`40` Blocks, `h = 3..7`) and Decoupled Blow-Ups (`46` Records)
 
-All `19` modular polychromatic blocks (`h = 3, 4, 5`, `t = 6..18`) are verified in pure integer Python ([`code/verify_all.py`](../code/verify_all.py), [`code/review/verify_blowup_chain.py`](../code/review/verify_blowup_chain.py)) and in Lean 4 Tier 2 (`AlgebraicCertificates.lean`):
+All `40` modular polychromatic blocks (`h = 3, 4, 5, 6, 7`, `t = 6..18`, including non-symmetric `t = 12` `h = 5, 6` blocks and first-ever `h = 7` septimic blocks `q = 29, 43`) are verified in pure integer Python ([`code/verify_all.py`](../code/verify_all.py), [`code/review/verify_blowup_chain.py`](../code/review/verify_blowup_chain.py)) and in Lean 4 Tier 2 (`AlgebraicCertificates.lean`):
 
 | Block `(t, h, q)` | `g` | Weight Vector `S` | Lean 4 Tier-2 Lemma |
 | :--- | :--- | :--- | :--- |
@@ -95,8 +97,29 @@ All `19` modular polychromatic blocks (`h = 3, 4, 5`, `t = 6..18`) are verified 
 | `(16, 5, 131)` | `2` | `[10, 16, 36, 39, 41, 54, 55, 61, 70, 76, 77, 90, 92, 95, 115, 121]` | `thm_poly_block_16_5_131` |
 | `(17, 5, 151)` | `6` | `[0, 9, 17, 30, 33, 47, 63, 72, 73, 78, 79, 88, 104, 118, 121, 134, 142]` | `thm_poly_block_17_5_151` |
 | `(18, 5, 241)` | `7` | `[17, 23, 29, 55, 58, 75, 76, 77, 105, 136, 164, 165, 166, 183, 186, 212, 218, 224]` | `thm_poly_block_18_5_241` |
+| `(13, 6, 19)` | `2` | `[0, 1, 3, 6, 7, 8, 9, 10, 11, 12, 13, 16, 18]` | `thm_poly_block_13_6_19` |
+| `(14, 6, 31)` | `3` | `[1, 2, 6, 7, 8, 9, 13, 18, 22, 23, 24, 25, 29, 30]` | `thm_poly_block_14_6_31` |
+| `(15, 6, 67)` | `2` | `[8, 15, 22, 26, 28, 29, 31, 35, 37, 38, 44, 49, 51, 56, 58]` | `thm_poly_block_15_6_67` |
+| `(16, 6, 79)` | `3` | `[3, 5, 10, 12, 20, 25, 26, 28, 51, 53, 54, 59, 67, 69, 74, 76]` | `thm_poly_block_16_6_79` |
+| `(17, 6, 157)` | `5` | `[2, 12, 27, 47, 51, 55, 62, 65, 97, 98, 107, 111, 115, 130, 135, 150, 152]` | `thm_poly_block_17_6_157` |
+| `(18, 6, 199)` | `3` | `[7, 19, 28, 31, 40, 57, 68, 92, 99, 100, 107, 131, 142, 159, 168, 171, 180, 192]` | `thm_poly_block_18_6_199` |
+| `(14, 5, 101)` | `2` | `[1, 7, 24, 26, 39, 48, 57, 63, 64, 76, 79, 95, 96, 97]` | `thm_poly_block_14_5_101` |
+| `(15, 5, 151)` | `6` | `[14, 31, 38, 44, 53, 61, 91, 92, 95, 97, 105, 128, 129, 132, 138]` | `thm_poly_block_15_5_151` |
+| `(16, 5, 211)` | `2` | `[5, 22, 46, 48, 51, 64, 102, 124, 130, 133, 135, 146, 184, 197, 200, 208]` | `thm_poly_block_16_5_211` |
+| `(17, 5, 311)` | `17` | `[3, 5, 6, 23, 91, 125, 147, 151, 160, 187, 203, 213, 239, 246, 275, 278, 296]` | `thm_poly_block_17_5_311` |
+| `(18, 5, 401)` | `3` | `[26, 35, 51, 65, 67, 171, 178, 192, 214, 216, 297, 303, 305, 308, 317, 327, 341, 366]` | `thm_poly_block_18_5_401` |
+| `(18, 4, 1321)` | `13` | `[60, 168, 215, 236, 348, 469, 486, 493, 759, 815, 1029, 1037, 1052, 1079, 1094, 1146, 1225, 1303]` | `thm_poly_block_18_4_1321` |
+| `(12, 3, 1213)` | `2` | `[4, 199, 249, 268, 298, 502, 723, 874, 913, 1007, 1011, 1199]` | `thm_poly_block_12_3_1213` |
+| `(13, 3, 1759)` | `6` | `[48, 72, 467, 487, 538, 542, 910, 929, 1070, 1367, 1380, 1499, 1558]` | `thm_poly_block_13_3_1759` |
+| `(14, 3, 2557)` | `2` | `[48, 88, 509, 681, 692, 1086, 1263, 1520, 1608, 1828, 1836, 1901, 2263, 2555]` | `thm_poly_block_14_3_2557` |
+| `(17, 3, 9619)` | `2` | `[404, 1024, 3178, 3239, 3438, 4057, 4200, 4315, 4599, 4634, 5339, 5593, 6133, 6192, 6589, 8608, 8996]` | `thm_poly_block_17_3_9619` |
+| `(12, 5, 31)` | `3` | `[0, 4, 5, 7, 9, 10, 13, 15, 17, 23, 27, 28]` | `thm_poly_block_12_5_31` |
+| `(12, 6, 13)` | `2` | `[0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12]` | `thm_poly_block_12_6_13` |
+| `(16, 7, 29)` | `2` | `[0, 1, 3, 4, 5, 7, 9, 10, 12, 13, 15, 17, 18, 19, 21, 22]` | `thm_poly_block_16_7_29` |
+| `(17, 7, 43)` | `3` | `[2, 5, 6, 7, 11, 12, 13, 14, 20, 23, 25, 29, 31, 33, 37, 39, 42]` | `thm_poly_block_17_7_43` |
+| `(18, 7, 43)` | `3` | `[0, 2, 5, 7, 9, 13, 21, 22, 23, 24, 27, 28, 29, 30, 33, 35, 40, 41]` | `thm_poly_block_18_7_43` |
 
-[`polychromatic_blocks_and_blowups.json`](../certificates/algebraic/polychromatic_blocks_and_blowups.json) (`32` explicit blow-up records) and [`blowup_chain.json`](../certificates/algebraic/blowup_chain.json) (every cell `3 ≤ t ≤ 18, 2 ≤ r ≤ 6`, incorporating the 10 improved Rabung bases/blocks contributed by **Alexander LaVerdi**, checked by [`code/review/verify_blowup_chain.py`](../code/review/verify_blowup_chain.py)) establish:
+[`polychromatic_blocks_and_blowups.json`](../certificates/algebraic/polychromatic_blocks_and_blowups.json) (`46` explicit blow-up records) and [`blowup_chain.json`](../certificates/algebraic/blowup_chain.json) (`81` cells across `3 ≤ t ≤ 18, 2 ≤ r ≤ 8`, incorporating the 10 improved Rabung bases/blocks contributed by **Alexander LaVerdi** plus our `21` C99-discovered `h = 3..7` blocks, checked by [`code/review/verify_blowup_chain.py`](../code/review/verify_blowup_chain.py)) establish:
 
 | `(t, r)` | `HJ(t, r) ≥` | `κ_ow(t, r) ≥` | Multiplier `(h, q) × Base` | Previous Baseline |
 | :--- | :--- | :--- | :--- | :--- |
@@ -107,7 +130,28 @@ All `19` modular polychromatic blocks (`h = 3, 4, 5`, `t = 6..18`) are verified 
 | `(8, 3..6)` | `436,218` / `16,012,002` / `112,084,014` / `1,745,308,218` | `436,108` .. `1,744,872,108` | `(3, 109)`, `(2, 4001)`, `(5, 7)` | `62,402` .. `86,017,085` |
 | `(9, 3)` & `(9, 6)` | `2,195,510` & `19,998,900,590` | `2,195,268` & `19,996,705,320` | `(3, 241) × HJ(9, 2)` & `(2, 9109) × HJ(9, 3)` | `992,990` & `9,045,145,890` |
 | `(10, 3..6)` | `14,626,688` / `892,227,968` / `9,814,507,648` / `445,221,756,032` | `14,626,188` .. `445,206,566,970` | `(3, 499)`, `(4, 61)`, `(5, 11)` on LaVerdi `HJ(10,2) ≥ 29,312` | `1,115,220` .. `12,821,681,786` (`34.72×` at `r=6`) |
-| `(11..18, 3..6)` | Up to `HJ(18, 5) ≥ 134,758,805,395,360,082` & `HJ(18, 6) ≥ 9,948,107,497,049,175,182` | `1.348 × 10¹⁷` & `9.948 × 10¹⁸` | `Q11_89`, `Q12_113`, `Q14_257`, `P13_h5_71`..`P18_h5_241`, `K11_h3_1087`..`K18_h3_17791`, & LaVerdi `R13`/`R15`/`R17`/`R18` | Kim ([arXiv:2610.32000](https://arxiv.org/abs/2610.32000)) |
+| `(11..18, 3..6)` | Up to `HJ(17, 6) ≥ 7,189,590,474,754,289,234`, `HJ(18, 5) ≥ 224,225,232,213,856,402` & `HJ(18, 6) ≥ 44,620,821,210,557,423,998` | Up to `4.462 × 10¹⁹` | `C12_1213`, `C13_1759`, `C14_2557`, `C17_9619`, `P14_h5_101`..`P18_h5_401`, `S14_h6_31`..`S18_h6_199`, & LaVerdi `R13`/`R15`/`R17`/`R18` | Kim ([arXiv:2610.32000](https://arxiv.org/abs/2610.32000)) |
+| `(16, 7..8)` | `24,703,543,220,690,059,850` | `24,703,538,850,431,292,600` | `S16_h7_29` (`h=7, q=29`) × `HJ(16, 6)` | First septimic `r = 7, 8` blow-up |
+| `(17, 7..8)` | `309,152,390,414,434,437,062` | `309,152,364,139,858,323,102` | `S17_h7_43` (`h=7, q=43`) × `HJ(17, 6)` | First septimic `r = 7, 8` blow-up |
+| `(18, 7..8)` | `1,918,695,312,053,969,231,914` | `1,918,695,230,913,792,306,652` | `S18_h7_43` (`h=7, q=43`) × `HJ(18, 6)` | First septimic `r = 7, 8` blow-up |
+
+### 2D. Off-Diagonal Contiguous-Line Witnesses (`HJ(k, 2)`, `HJ(3, 3, 2, 2; 4)`, and `HJ(k, 3)`)
+
+Symmetry-reduced simplex certificates in [`certificates/off_diagonal/offdiag_hj_k2_certificates.json`](../certificates/off_diagonal/offdiag_hj_k2_certificates.json) and [`certificates/off_diagonal/offdiag_hj_extensions.json`](../certificates/off_diagonal/offdiag_hj_extensions.json) (all `28 SAT, 3 UNSAT` verified by [`code/off_diagonal/verify_offdiag_hj.py`](../code/off_diagonal/verify_offdiag_hj.py) and formalized in [`lean/HJBounds/OffDiagonalHJ.lean`](../lean/HJBounds/OffDiagonalHJ.lean)):
+
+| Pair / Tuple | Certified Bound | Comparison with CFR `arXiv:2607.18111` | Verification |
+| :--- | :--- | :--- | :--- |
+| `(4, 2)` | `HJ_sym(4, 2) = 4` (`T_3^(4)` SAT, `T_4^(4)` UNSAT) | Matches `G(4, 2) = 4` | Full `[4]³` brute force (`61` lines) + CaDiCaL UNSAT + Lean lift |
+| `(6, 2)` | `HJ_sym(6, 2) = 6` (`T_5^(6)` SAT, `T_6^(6)` UNSAT) | Matches `G(6, 2) = 6` | Full `[6]⁵` brute force (`9,031` lines) + CaDiCaL UNSAT + Lean lift |
+| `(8, 2)` | `HJ(8, 2) ≥ HJ_sym(8, 2) ≥ 7` | Equals `G(8, 2) = 7` (CFR Conjecture A borderline; `T_7^(8)` open) | Full `[8]⁶` brute force (`269,297` lines) + Lean lift |
+| `(9, 2)` | `HJ(9, 2) ≥ HJ_sym(9, 2) ≥ 8` | `Z_2`-rev `T_7^(9)` SAT (`6,435` cells) | Full `[9]^7` C99 brute force (`5,217,031` lines) + Lean lift |
+| **`(10, 2)`** | **`HJ(10, 2) ≥ HJ_sym(10, 2) ≥ 8`** | **Refutes Open Question D (`HJ(10, 2) > 7 = G(10, 2)`)** | Full `[10]^7` C99 brute force (`9,487,171` lines) + Lean lift |
+| `(11, 2)` | `HJ(11, 2) ≥ HJ_sym(11, 2) ≥ 9` | `Z_2`-rev `T_8^(11)` SAT (`43,758` cells; `T_9^(11)` open) | Simplex (`31,824` corners) + `100,000` `[11]^8` lines + Lean lift |
+| `(12, 2)` | `HJ(12, 2) ≥ HJ_sym(12, 2) ≥ 9` | `Z_2`-rev `T_8^(12)` SAT (`75,582` cells; `T_9^(12)` open) | Simplex (`50,388` corners) + `100,000` `[12]^8` lines + Lean lift |
+| **`(3, 3, 2, 2; 4)`** | **`HJ(3, 3, 2, 2; 4) ≥ 12`** (`T_11^(3)` SAT) | **Improves CFR Section 5.3 (`≥ 11`)** (`T_12^(3)` open) | Full `[3]^11` C99 brute force (`4,017,157` lines) + `HJ4_3322_Lower` |
+| `(4, 3)` | `HJ_sym(4, 3) = 8` (`T_7^(4)` SAT, `T_8^(4)` UNSAT) | First exact off-diagonal `l = 3` simplex threshold | Full `[4]^7` C99 brute force (`61,741` lines) + CaDiCaL UNSAT (`27.94s`) + `offdiag_k3_simplex_lift` |
+| `(5, 3)` | `HJ(5, 3) ≥ HJ_sym(5, 3) ≥ 11` (`T_10^(5)` SAT) | First simplex lower bound (`T_11^(5)` open) | Full `[5]^8` at `n = 8` (`1,288,991` lines) + simplex `T_9^(5), T_10^(5)` + `offdiag_k3_simplex_lift` |
+| `(6, 3)` | `HJ(6, 3) ≥ HJ_sym(6, 3) ≥ 13` (`T_12^(6)` SAT) | First simplex lower bound (`T_13^(6)` open) | Full `[6]^7` at `n = 7` (`543,607` lines) + simplex `T_8^(6)..T_12^(6)` + `offdiag_k3_simplex_lift` |
 
 ### 2C. `C₃`-Rotation Simplex Colourings for `HJ(3, r)`
 
@@ -132,6 +176,15 @@ All `19` modular polychromatic blocks (`h = 3, 4, 5`, `t = 6..18`) are verified 
 | Normalizer `D₄` & `120°` Potts bridge | `τ₀₂` normalizer symmetry breaking on `C₄-flip` / `C2d_inv` + rationalized Potts `0/-6` dichotomy & 2D Gram PSD | Lean kernel | [`PottsAndNormalizer.lean`](../lean/HJBounds/PottsAndNormalizer.lean) |
 | NOF `Exactly-N_t` communication | Two-sided corner-free bijection (`nof_cylinder_bijection_3`) + `24` SAT witnesses + protocol simulator (`p=7,13`, `mp=111`, `N=23`) | Lean kernel + Exact | [`NOFCommunication.lean`](../lean/HJBounds/NOFCommunication.lean), [`nof_two_sided_certificates.json`](../certificates/nof/nof_two_sided_certificates.json), [`verify_nof_two_sided.py`](../code/nof/verify_nof_two_sided.py) |
 | `C2d_inv` (`T₁₄⁽⁴⁾`) & `C₃-rot` (`T₂₂⁽³⁾`) | **Open** (`344` orbits / standalone CNF) | SAT benchmark encoding | [`equivariant_atlas.py`](../code/sat_equivariant/equivariant_atlas.py), [`t22rot_independent.cnf`](../certificates/sat_unsat/t22rot_independent.cnf) |
+
+### 3B. Finite-Bracket Phase Transition (`bracket_phase_transition.json`)
+
+Certificates in [`certificates/sat_unsat/bracket_phase_transition.json`](../certificates/sat_unsat/bracket_phase_transition.json) (verified by [`code/sat_equivariant/verify_bracket_phase_transition.py`](../code/sat_equivariant/verify_bracket_phase_transition.py) and formalized in [`RadixAndBlowUp.lean`](../lean/HJBounds/RadixAndBlowUp.lean)):
+
+* **Universal Carry-Free `r`-Adic Torus Theorem (`radic_torus_bracket_hj_infinite`, pure Lean 4 kernel):** For every `t ≥ 2` and `r ≥ 2` (prime or composite), `χ_{t,r}(w) = (∑_{j=1}^{t-1} ⌊count_j(w)/r^{j-1}⌋) mod r` proves **`HJ^[r^(t-1)-1](t, r) = ∞`** and `κ_sym(t, r) ≥ r^{t-1} - 1`.
+* **`(t = 3, r = 2)` exact transition (`K = 1..6`):** `K = 1` (`1D cyclic Z_2`, `∞`), `K = 2` (`2D torus Z_3^2`, `∞`), `K = 3` (`2D torus Z_4^2`, `∞`), followed by exact collapse `HJ_sym^[4](3, 2) = HJ_sym^[5](3, 2) = HJ_sym^[6](3, 2) = 4` (`T_3^(3)` SAT, `T_4^(3)` UNSAT via CaDiCaL AND formally proved by the 12-leaf DPLL Lean 4 kernel theorem `hj_sym_bracket4_3_2_unsat`, establishing exact **`κ_sym(3, 2) = κ_all(3, 2) = 3`**).
+* **`(t = 4, r = 2)` critical window & exhaustive 1D `Z_M` census (`K = 13`):** `K = 1..10` admit explicit `1D cyclic Z_M` witnesses (`M = 2..7` for `K = 1..6`, and `M = 11` for `K = 7..10`), proving `HJ^[10](4, 2) = ∞` (`K_inf(4, 2) ≥ 10`); using `W(4, 2) = 35`, standard weights `(0, 1, 2, 3)` have exact all-`M` ceiling `K_max = 10` (`M = 12..34` UNSAT at `K = 11`, and every `M ≥ 35` forced by `d ≤ ⌊34/3⌋ = 11`); general-weight `p = 13` Rabung on `Z_26` (`S = [0, 1, 3, 11]`) proves `HJ_sym^[12](4, 2) = ∞` (`κ_sym(4, 2) ≥ 12`); an exhaustive CaDiCaL census over all `56,846` non-colliding ordered general-weight 1D `Z_M` palettes `(0, s_1, s_2, s_3)` (`M = 14..36`) shows all `23` moduli UNSAT at `K = 13`; and above `K_inf`, `T_13^(4)` witnesses confirm `HJ_sym^[K](4, 2) ≥ 14` at `K ∈ {11, 13, 14, 18}`.
+* **Generalized Rabung infinity corollaries:** Every Rabung prime `p` in [`algebraic.json`](../certificates/algebraic.json) satisfies `HJ^[p-1](t, r) = ∞` (up to `HJ^[23,646,672](18, 2) = ∞`).
 
 ---
 
