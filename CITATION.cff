@@ -8,6 +8,7 @@ authors:
     affiliation: "Independent Researcher"
     email: "ysmouhib@gmail.com"
 repository-code: "https://github.com/ysmouhib/hj-vdw-reproducibility"
+doi: "10.5281/zenodo.24297573"
 version: "2.6.0"
 date-released: "2026-11-30"
 license: MIT
