@@ -23,11 +23,11 @@ Every bound in these tables is tied directly to an archived certificate or forma
 | `HJ(4, 2) ≤ 380` | Simplex-Reweighted Deconvolved (`K_R=145`) | Archived (superseded by `n = 340, 276`) | [`CERT_HJ42_DECONV_n380.json`](../certificates/hj42_upper/CERT_HJ42_DECONV_n380.json) | `—` |
 | `HJ(4, 2) ≤ 340` | Simplex-Reweighted Chev10 (`17.6 KB` pure JSON) | Numerical (margin `+2.687895 × 10⁻⁴`; `+3.757 × 10⁻⁴` with review auditor's own diagonal certificates) | [`CERT_HJ42_CHEV10_n340.json`](../certificates/hj42_upper/CERT_HJ42_CHEV10_n340.json) | [`code/independent_audit_simplex_hj42.py`](../code/independent_audit_simplex_hj42.py), [`code/review/audit_hj42_independent.py`](../code/review/audit_hj42_independent.py) |
 | `HJ(4, 2) ≤ 276` | Simplex-Reweighted Nonparametric `S₄`-orbit | Numerical (margin `+7.921458 × 10⁻⁶`; `+2.986 × 10⁻⁴` with review auditor's own diagonal certificates) | [`CERT_HJ42_NONPARAM_n276.json`](../certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json) + [`.npz`](../certificates/hj42_upper/CERT_HJ42_NONPARAM_n276_g.npz) | [`code/independent_audit_simplex_hj42.py`](../code/independent_audit_simplex_hj42.py), [`code/review/audit_hj42_independent.py`](../code/review/audit_hj42_independent.py) |
-| **`HJ(4, 2) ≤ 150`** | Dirichlet `(u+0.5)^{0.90}` Product Target + Flat-Cap Bridge-Pooling (`cap=0.00072`, `th=4`, `1,423` tuples, `K_R=126`) + Exact Per-Slice Diagonal SDP | Exact (`Fraction` / int margin `+8.5597 × 10⁻⁵`) + Numerical (`+8.9235 × 10⁻⁵`; `+2.310 × 10⁻⁴` with review auditor's own diagonal certificates) | [`CERT_HJ42_CLASSIC_SDP_n150.json`](../certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150.json) + [`.npz`](../certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150_g.npz) | [`code/independent_audit_hj42_zero_float.py`](../code/independent_audit_hj42_zero_float.py), [`code/independent_audit_classic_hj42_sdp.py`](../code/independent_audit_classic_hj42_sdp.py), [`code/review/audit_hj42_independent.py`](../code/review/audit_hj42_independent.py) |
+| **`HJ(4, 2) ≤ HJ^[126](4, 2) ≤ 150`** | Dirichlet `((u+0.5)/150.5)^{0.90}` Product Target + Flat-Cap Bridge-Pooling (`cap=0.00072`, `th=4`, `1,423` tuples, `K_R=126`) + Exact Per-Slice Diagonal SDP | Exact (`Fraction` / int margin `+8.5597 × 10⁻⁵`) + Numerical (`+8.9235 × 10⁻⁵`; `+2.310 × 10⁻⁴` with review auditor's own diagonal certificates) | [`CERT_HJ42_CLASSIC_SDP_n150.json`](../certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150.json) + [`.npz`](../certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150_g.npz) | [`code/independent_audit_hj42_zero_float.py`](../code/independent_audit_hj42_zero_float.py), [`code/independent_audit_classic_hj42_sdp.py`](../code/independent_audit_classic_hj42_sdp.py), [`code/review/audit_hj42_independent.py`](../code/review/audit_hj42_independent.py) |
 
 ### 1B. Symmetric / One-Weight Bounds and Bracket-Line Ceilings (`κ_sym`, `κ_all`)
 
-Let `HJ^[K](t, r)` denote the `K`-bounded active-length Hales–Jewett threshold (`1 ≤ |γ| ≤ K`) and `κ_all(t, r) = sup{K : HJ^[K](t, r) = ∞}` (with `κ_sym(t, r) = κ_ow(t, r)` its coordinate-symmetric restriction).
+Let `HJ^[K](t, r)` denote the `K`-bounded active-length Hales–Jewett threshold (`1 ≤ |γ| ≤ K`) and `κ_all(t, r) = sup{K : HJ^[K](t, r) = ∞}` (with `κ_ow(t, r) ≤ κ_sym(t, r) ≤ κ_all(t, r)`).
 
 | Bound | Method | Verification | Certificate / Lean Theorem | Auditor |
 | :--- | :--- | :--- | :--- | :--- |
@@ -49,8 +49,8 @@ All frame partitions below are archived in [`certificates/hj3r_upper/frame_upper
 | `2` | `HJ(3, 2) ≤ 8` | `4` (exact `HJ(3, 2)`) | `[6, 2]` | `hj32_level_bound` |
 | `3` | `HJ(3, 3) ≤ 571` | `3³⁶ + 732` (Conlon scheme) | `[446, 85, 40]` | `hj33_level_bound` |
 | `4` | `HJ(3, 4) ≤ 21,985,372` | `≈ 1.1 × 10¹³⁰` (Conlon scheme) | `[21607805, 316101, 45296, 16170]` | `hj34_level_bound` |
-| `5` | `HJ(3, 5) ≤ 3,240,153,710,264,187,520` | Double-exponential (Conlon scheme) | `[3240076884632112528, 76338741782769, 440888111201, 35819949496, 10182231526]` | `hj35_level_bound` |
-| `6` | `HJ(3, 6) ≤ 2.578606... × 10⁴³` (`44`-digit exact integer) | Double-exponential (Conlon scheme) | 6-block partition in `frame_upper_bounds.json` | `hj36_level_bound` |
+| `5` | `HJ(3, 5) ≤ 3,240,153,710,264,187,520` | `≈ 7.3 × 10⁹⁰⁵` (Conlon scheme) | `[3240076884632112528, 76338741782769, 440888111201, 35819949496, 10182231526]` | `hj35_level_bound` |
+| `6` | `HJ(3, 6) ≤ 2.578606... × 10⁴³` (`44`-digit exact integer) | `≈ 8.4 × 10⁶⁰⁵⁰` (Conlon scheme) | 6-block partition in `frame_upper_bounds.json` | `hj36_level_bound` |
 
 ---
 

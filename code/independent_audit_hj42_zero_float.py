@@ -11,7 +11,7 @@ Verifies from scratch with zero shared solver code:
      - Product-Target Slice Decoupling Identity
   2. 100% exact integer/rational verification of HJ_sym(4, 2) <= 48 and the bracket curve
      K = 40 -> 51, K = 35 -> 52 (in fact 2*D = 34), K = 30 -> 62 (~8s total).
-  3. 100% exact integer/rational verification of unrestricted HJ(4, 2) <= 150
+  3. 100% exact integer/rational verification of unrestricted HJ(4, 2) <= HJ^[126](4, 2) <= 150
      (CERT_HJ42_CLASSIC_SDP_n150.json + _g.npz; ~2.5-3 min and ~0.2 GB RAM; pass --sym-only to skip).
 
 Floating-point numbers in the raw certificate files and numpy.linalg.cholesky are used
@@ -409,7 +409,7 @@ def verify_hj42_n150_exact(cert_path: Path | None = None) -> Fraction:
     assert sum(w_int) == W_DEN and all(x > 0 for x in w_int)
     tups = [tuple(int(x) for x in e[0]) for e in raw_active]
     max_sa = max(sum(t) for t in tups)
-    assert max_sa <= n and all(len(t) == 4 and min(t) >= 1 for t in tups)
+    assert max_sa <= K_R <= n and all(len(t) == 4 and min(t) >= 1 for t in tups)
 
     T_DEN = 15 * W_DEN
     Pc_num = [0] * K_R
@@ -584,7 +584,7 @@ def verify_hj42_n150_exact(cert_path: Path | None = None) -> Fraction:
     margin_exact = lhs_exact_lower - rhs_exact_upper
     assert margin_exact > 0
     print(
-        f"  [ZERO-FLOAT OK] HJ(4,2) <= 150 ({cert_path.name}, {len(tups)} tuples): "
+        f"  [ZERO-FLOAT OK] HJ(4,2) <= HJ^[{K_R}](4,2) <= {n} ({cert_path.name}, {len(tups)} tuples): "
         f"E_TV<={float(E_tv_exact_upper):.10f}, LHS>={float(lhs_exact_lower):.10f} > RHS<={float(rhs_exact_upper):.10f} "
         f"(exact rational margin +{float(margin_exact):.6e}) [{time.perf_counter()-t0:.2f}s]"
     )
@@ -593,7 +593,7 @@ def verify_hj42_n150_exact(cert_path: Path | None = None) -> Fraction:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="100% zero-float exact rational auditor for HJ(4,2) & HJ_sym(4,2).")
-    ap.add_argument("--sym-only", action="store_true", help="Skip the ~4.5-minute n=150 sweep.")
+    ap.add_argument("--sym-only", action="store_true", help="Skip the ~3-minute n=150 sweep.")
     args = ap.parse_args()
     check_identities_bruteforce()
     verify_sym_t2_cert_exact(CERT_HJ42 / "CERT_HJsym42_T2_FINSDP_n48.json", expected_K_cap=None)

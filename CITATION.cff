@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Mouhib
     given-names: Younes
-    affiliation: "MSc Mathematics, ETH Zurich"
+    affiliation: "Independent Researcher"
     email: "ysmouhib@gmail.com"
 repository-code: "https://github.com/ysmouhib/hj-vdw-reproducibility"
 version: "2.4.0"
