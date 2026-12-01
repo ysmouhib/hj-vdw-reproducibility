@@ -20,6 +20,8 @@ import ctypes
 import hashlib
 import json
 import math
+import os
+import tempfile
 import time
 from pathlib import Path
 
@@ -28,7 +30,7 @@ from pysat.solvers import Cadical195, Glucose42
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_PATH = ROOT / "certificates" / "off_diagonal" / "offdiag_hj_k2_certificates.json"
-DLL_PATH = Path(r"C:\Users\youne\.gemini\antigravity\brain\35135398-fc6d-4130-b5c6-5274cedceb07\scratch\c99_search_kernels.dll")
+DLL_PATH = Path(tempfile.gettempdir()) / "hj_c99_build" / ("c99_search_kernels.dll" if os.name == "nt" else "c99_search_kernels.so")
 
 
 def simplex_tuples(k: int, n: int):

@@ -1,7 +1,7 @@
 {
   "schema": "hj-vdw-manifest-v1",
-  "file_count": 96,
-  "total_bytes": 106402330,
+  "file_count": 104,
+  "total_bytes": 106746803,
   "files": [
     {
       "path": "algebraic.json",
@@ -287,6 +287,46 @@
       "path": "hj42_upper/CERT_HJsym42_T2_FINSDP_n49_g.npz",
       "size_bytes": 51803,
       "sha256": "a69477b109871212a474fb9095acd97a2253e54bd7e7296e0a229c011b9e972a"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_ZEROTV3D_n38.json",
+      "size_bytes": 15712,
+      "sha256": "948f871815a4cefa3dd78f647e84622bab3197bda98783d80b3e5e0bfc63747b"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_ZEROTV3D_n38_weights.npz",
+      "size_bytes": 61005,
+      "sha256": "28c716e9815f6030865485ba60d24b938fb72cc003366d40af44990c3ec72aad"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_ZEROTV3D_n40.json",
+      "size_bytes": 17511,
+      "sha256": "d5d393bdc0fc0342d098fc12d0d1ca7990eaf53b8e92785c7e7c9d36a9027a1f"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_ZEROTV3D_n40_weights.npz",
+      "size_bytes": 68350,
+      "sha256": "9f7c4cc51ccb3de0dbaa1ac14246eb57f341fc1c4611246f6d2d56d31415d807"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_ZEROTV3D_n42.json",
+      "size_bytes": 19941,
+      "sha256": "c4dfc2eb4622d4fed16dc3e09fdf586aacece670a5219b37629e0ff47cdbda16"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_ZEROTV3D_n42_weights.npz",
+      "size_bytes": 76890,
+      "sha256": "b9076fc5c29315422c604ac38913a0593a774966d94cfd4b2ece9a875a51dd82"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_ZEROTV3D_n44.json",
+      "size_bytes": 22593,
+      "sha256": "242a7dfd5e325b3a0fcfdfcb5e1c4a3d6098919e80f411ecdfe5c1bdefafd9cc"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_ZEROTV3D_n44_weights.npz",
+      "size_bytes": 62471,
+      "sha256": "4a32e898ea88417c191733ff6f9f2fba14d8fb174c03e8732f62bbc87a87d6c2"
     },
     {
       "path": "hj42_upper/CERT_tau_max_42_le_16_ZERO_FLOAT.json",

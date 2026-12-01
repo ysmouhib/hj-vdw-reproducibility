@@ -44,7 +44,14 @@ def _load_c99_simplex_lib():
         return None
     cc = shutil.which("clang") or shutil.which("gcc")
     if cc is None:
-        elan_cc = Path(r"C:\Users\youne\.elan\toolchains\leanprover--lean4---v4.35.0\bin\clang.exe")
+        elan_cc = (
+            Path.home()
+            / ".elan"
+            / "toolchains"
+            / "leanprover--lean4---v4.35.0"
+            / "bin"
+            / ("clang.exe" if os.name == "nt" else "clang")
+        )
         if elan_cc.exists():
             cc = str(elan_cc)
     if cc is None:

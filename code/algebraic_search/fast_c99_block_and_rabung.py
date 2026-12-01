@@ -17,25 +17,42 @@ from __future__ import annotations
 import ctypes
 import hashlib
 import json
+import os
+import shutil
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
-CLANG = Path(r"C:\Users\youne\.elan\toolchains\leanprover--lean4---v4.35.0\bin\clang.exe")
+CLANG = (
+    shutil.which("clang")
+    or shutil.which("gcc")
+    or str(
+        Path.home()
+        / ".elan"
+        / "toolchains"
+        / "leanprover--lean4---v4.35.0"
+        / "bin"
+        / ("clang.exe" if os.name == "nt" else "clang")
+    )
+)
 C_SRC = Path(__file__).resolve().parent / "c99_search_kernels.c"
-SCRATCH = Path(r"C:\Users\youne\.gemini\antigravity\brain\35135398-fc6d-4130-b5c6-5274cedceb07\scratch")
-DLL_PATH = SCRATCH / "c99_search_kernels.dll"
+SCRATCH = Path(tempfile.gettempdir()) / "hj_c99_build"
+DLL_PATH = SCRATCH / ("c99_search_kernels.dll" if os.name == "nt" else "c99_search_kernels.so")
 OUT_JSON = SCRATCH / "c99_search_discoveries.json"
 
 
 def load_lib() -> ctypes.CDLL:
     SCRATCH.mkdir(parents=True, exist_ok=True)
     if not DLL_PATH.exists() or C_SRC.stat().st_mtime > DLL_PATH.stat().st_mtime:
+        flags = ["-O3", "-fno-builtin", "-shared"]
+        if os.name == "nt" and "clang" in Path(CLANG).name.lower():
+            flags.append("-nostdlib")
         subprocess.run(
-            [str(CLANG), "-O3", "-fno-builtin", "-shared", "-nostdlib", str(C_SRC), "-o", str(DLL_PATH)],
+            [str(CLANG)] + flags + [str(C_SRC), "-o", str(DLL_PATH)],
             check=True,
         )
     lib = ctypes.CDLL(str(DLL_PATH))

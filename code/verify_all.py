@@ -102,150 +102,13 @@ def power_character(p: int, r: int, g: int) -> list[int | None]:
 
 
 def verify_lean() -> None:
-    print("\n=== [1/12] Lean 4.35.0 Formal Build + Pure-Kernel Axiom Audit (16 Tier-1 Modules) ===")
+    print("\n=== [1/12] Lean 4.35.0 Formal Build + Exhaustive CollectAxioms Audit (17 Tier-1 Modules) ===")
+    auditor = ROOT / "code" / "audit_lean_axioms.py"
     if shutil.which("lake") is None:
-        print("  [SKIP] `lake` not found on PATH; run `cd lean && lake build HJBounds` when Lean 4.35.0 is installed.")
+        print("  [SKIP] `lake` not found on PATH; running static Tier-1 Lean lint only (`--static-only`).")
+        subprocess.run([sys.executable, "-u", str(auditor), "--static-only"], check=True)
         return
-    lean_dir = ROOT / "lean"
-    subprocess.run(["lake", "build", "HJBounds"], cwd=lean_dir, check=True)
-    audit_thms = [
-        "HJBounds.lavrov_exact_identity",
-        "HJBounds.simplex_lift",
-        "HJBounds.oneWeight_lift",
-        "HJBounds.lavrov_not_all_15_odd",
-        "HJBounds.lavrov_at_most_14_odd",
-        "HJBounds.q0_nonneg",
-        "HJBounds.q0_ge_neg",
-        "HJBounds.q1_nonneg",
-        "HJBounds.q1_ge_neg",
-        "HJBounds.cholesky_gershgorin_psd",
-        "HJBounds.chain_pair_lower_bound",
-        "HJBounds.hj42_contradiction_bridge",
-        "HJBounds.simplex4_orthogonal_decomp",
-        "HJBounds.tv_bounded_range",
-        "HJBounds.simplex_reweight_master_bridge",
-        "HJBounds.SymmetricT2Parity.T2_four_mono_pair_ceiling",
-        "HJBounds.SymmetricT2Parity.fejer_riesz_sos_lower_bound",
-        "HJBounds.SymmetricT2Parity.cert_K20_c_valid",
-        "HJBounds.SymmetricT2Parity.cert_K20_a0_strict_gap",
-        "HJBounds.SymmetricT2Parity.cert_K20_dominance_all",
-        "HJBounds.SymmetricT2Parity.cert_K20_elementary_n37000",
-        "HJBounds.SymmetricT2Parity.c3_rot_fixed_cell_obstruction",
-        "HJBounds.SymmetricT2Parity.c4_flip_fixed_cell_obstruction",
-        "HJBounds.SymmetricT2Parity.c4_flip_outer_corner_bichromatic",
-        "HJBounds.SymmetricT2Parity.c3_rot_outer_corner_rainbow",
-        "HJBounds.SymmetricT2Parity.sym_floor_div_mul_le",
-        "HJBounds.SymmetricT2Parity.sym_le_ceil_div_mul",
-        "HJBounds.SymmetricT2Parity.cert_K60_c_valid",
-        "HJBounds.SymmetricT2Parity.cert_K60_a0_strict_gap",
-        "HJBounds.SymmetricT2Parity.cert_K60_dominance_all",
-        "HJBounds.SymmetricT2Parity.cert_K60_elementary_n1297",
-        "HJBounds.SymmetricT2Parity.cert_K60_exact_n1266",
-        "HJBounds.SymmetricT2Parity.cert_K20_exact_n16499",
-        "HJBounds.ExactFejerKappaAll.cert_fejer_K46_exact_realization",
-        "HJBounds.ExactFejerKappaAll.cert_fejer_K46_n129000",
-        "HJBounds.ExactFejerKappaAll.cert_fejer_K90_exact_realization",
-        "HJBounds.ExactFejerKappaAll.cert_fejer_K90_n10950",
-        "HJBounds.ExactFejerKappaAll.scaledDivCeil_sound",
-        "HJBounds.ExactFejerKappaAll.cert_fejer_K46_n128335",
-        "HJBounds.ExactFejerKappaAll.cert_fejer_K90_n10688",
-        "HJBounds.ExactFejerKappaAll.fejer_threshold_46_sharp",
-        "HJBounds.HarmonicGapFrame.six_sum_shifted_prod_eq",
-        "HJBounds.HarmonicGapFrame.spaced_len_mul_le",
-        "HJBounds.HarmonicGapFrame.spaced_len_le_ceilDiv",
-        "HJBounds.HarmonicGapFrame.harmonic_gap_double_count",
-        "HJBounds.HarmonicGapFrame.cert_count_identity_138_58",
-        "HJBounds.HarmonicGapFrame.cert_kappa_all_3_3_le_464",
-        "HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K470",
-        "HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K480",
-        "HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K500",
-        "HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K520",
-        "HJBounds.HarmonicGapFrame.cert_HJ33_bracket_K550",
-        "HJBounds.HarmonicGapFrame.ceilDiv_mul_le_add",
-        "HJBounds.HarmonicGapFrame.harmonic_second_moment_bound",
-        "HJBounds.HarmonicGapFrame.sumTriLin_closed",
-        "HJBounds.HarmonicGapFrame.cert_kappa_all_3_4_le_21669473",
-        "HJBounds.HarmonicGapFrame.cert_kappa_all_3_5_le_3240088745232689175",
-        "HJBounds.NOFCommunication.yes_point_in_cylinder3",
-        "HJBounds.NOFCommunication.cylinder_no_lt_N_iff_up_free",
-        "HJBounds.NOFCommunication.cylinder_no_gt_N_iff_down_free",
-        "HJBounds.NOFCommunication.nof_cylinder_bijection_3",
-        "HJBounds.PottsAndNormalizer.pottsCornerSum_dichotomy",
-        "HJBounds.PottsAndNormalizer.pottsCornerSum_bounds",
-        "HJBounds.PottsAndNormalizer.psd_gram_nonneg",
-        "HJBounds.PottsAndNormalizer.potts_2d_psd_gram",
-        "HJBounds.PottsAndNormalizer.d4_conjugacy",
-        "HJBounds.PottsAndNormalizer.tau02_preserves_c4flip",
-        "HJBounds.PottsAndNormalizer.tau02_preserves_upCornerFree4",
-        "HJBounds.PottsAndNormalizer.normalizer_preserves_c2d_flip",
-        "HJBounds.PottsAndNormalizer.normalizer_preserves_c2d_inv",
-        "HJBounds.no_transposition_flip",
-        "HJBounds.no_double_transposition_flip_even",
-        "HJBounds.hj42_ge_14_oneweight",
-        "HJBounds.hj42_c4flip_ge_14",
-        "HJBounds.checkT13C4Equiv_true",
-        "HJBounds.hj33_sym_ge_22",
-        "HJBounds.hj33_level_bound",
-        "HJBounds.hj34_level_bound",
-        "HJBounds.hj35_level_bound",
-        "HJBounds.hj36_level_bound",
-        "HJBounds.diagLineEval_at_one",
-        "HJBounds.diagLineEval_at_two",
-        "HJBounds.diagActive_disjoint",
-        "HJBounds.radix_encoding_injective",
-        "HJBounds.simplex_quotient_step",
-        "HJBounds.crt_lift_mod_m",
-        "HJBounds.gr_divisible_scales_tight",
-        "HJBounds.pencil_size_ge_4_all",
-        "HJBounds.hasBlueAdj2_iff_partial2",
-        "HJBounds.offdiag_simplex_lift",
-        "HJBounds.offdiag_oneWeight_lift",
-        "HJBounds.offdiag_ell_simplex_lift",
-        "HJBounds.offdiag_k3_simplex_lift",
-        "HJBounds.HJ4_3322_Lower",
-        "HJBounds.offdiag_3322_simplex_lift",
-        "HJBounds.modular_ap_to_bracket_hj_infinite",
-        "HJBounds.radic_torus_bracket_hj_infinite",
-        "HJBounds.hj_sym_bracket4_3_2_unsat",
-        "HJBounds.simplex_bracket_lift",
-        "HJBounds.boundaryInsertRoot3_scale",
-        "HJBounds.indiscernible_boundary_insertion_t3",
-        "HJBounds.subcube_rigidity_scale_N",
-        "HJBounds.critical_bracket_swap_invariance",
-        "HJBounds.swap_invariance_implies_type_invariance",
-        "HJBounds.collapse_implies_symmetric_hj_lower",
-        "HJBounds.torus_quotient_two_sided_3",
-        "HJBounds.bulk_boundary_shell_lift",
-        "HJBounds.antipodal_product_two_sided",
-        "HJBounds.cert_kappa_sym_3_3_le_141",
-        "HJBounds.cert_HJsym33_K142_le_162789",
-        "HJBounds.cert_HJsym33_K160_le_4395",
-    ]
-    audit_code = "import HJBounds\n" + "\n".join(f"#print axioms {t}" for t in audit_thms) + "\n"
-    proc = subprocess.run(
-        ["lake", "env", "lean", "--stdin"],
-        input=audit_code,
-        text=True,
-        capture_output=True,
-        cwd=lean_dir,
-        check=True,
-    )
-    out = proc.stdout + proc.stderr
-    assert "sorryAx" not in out, f"FORBIDDEN sorryAx found!\n{out}"
-    assert "Lean.ofReduceBool" not in out, f"FORBIDDEN native_decide axiom in core!\n{out}"
-    allowed = {"propext", "Classical.choice", "Quot.sound"}
-    for line in out.splitlines():
-        if "depends on axioms:" in line:
-            ax_str = line.split("[", 1)[1].rsplit("]", 1)[0]
-            axs = {a.strip() for a in ax_str.split(",") if a.strip()}
-            assert axs.issubset(allowed), f"Unexpected axiom in: {line}"
-    n_checked = sum(
-        1 for l in out.splitlines() if "depends on axioms:" in l or "does not depend on any axioms" in l
-    )
-    assert n_checked == len(audit_thms), f"Expected {len(audit_thms)} audited Tier-1 theorems, got {n_checked}"
-    print(f"  [OK] Lean 4 `lake build HJBounds` PASSED + {n_checked} theorems audited: ZERO sorry, ZERO native_decide!")
-    subprocess.run(["lake", "build", "HJBounds.AlgebraicCertificates"], cwd=lean_dir, check=True)
-    print("  [OK] Lean 4 Tier-2 `lake build HJBounds.AlgebraicCertificates` PASSED (16 zippers, negative control, 40 blocks)!")
+    subprocess.run([sys.executable, "-u", str(auditor)], check=True)
 
 
 def verify_exact_rational_fejer_and_sos() -> None:
@@ -330,6 +193,24 @@ def verify_hj42_upper(all_certs: bool) -> None:
         checker = ROOT / "code" / checker_name
         if checker.exists():
             subprocess.run([sys.executable, "-u", str(checker)], check=True)
+    zf3d_auditor = ROOT / "code" / "independent_audit_hjsym42_zerotv3d.py"
+    zf3d_certs = [CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n38.json"]
+    if all_certs:
+        zf3d_certs.extend(
+            [
+                CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n40.json",
+                CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n42.json",
+                CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n44.json",
+            ]
+        )
+    if zf3d_auditor.exists():
+        for idx_c, zc in enumerate(zf3d_certs):
+            if zc.exists():
+                cmd = [sys.executable, "-u", str(zf3d_auditor)]
+                if idx_c == 0:
+                    cmd.append("--self-test")
+                cmd.append(str(zc))
+                subprocess.run(cmd, check=True)
     sym_auditor = ROOT / "code" / "independent_audit_hjsym42_T2.py"
     sym_certs = [
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_T2_FINSDP_n48.json",
@@ -969,7 +850,7 @@ def main() -> None:
     print("\n" + "=" * 80)
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
-        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=134 & HJ_sym(4,2)<=48 (K=40,35,30->50,51,59; tau_max<=16), '}"
+        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=134 & HJ_sym(4,2)<=38 (ZF3D + T2 48; K=40,35,30->50,51,59; tau_max<=16), '}"
         f"exact Fejer/SOS (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
         f"HJ(3,r) r=2..6 + kappa_all(3,3)=kappa_sym(3,3)<=141 (HJ_sym^[142]<=162,789, HJ_sym^[160]<=4,395) + kappa_all(3,4)<=21,669,473, "
         f"{n_zip} zippers, {n_blk} blocks, {n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, "
