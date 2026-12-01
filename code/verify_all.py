@@ -102,7 +102,7 @@ def power_character(p: int, r: int, g: int) -> list[int | None]:
 
 
 def verify_lean() -> None:
-    print("\n=== [1/12] Lean 4.35.0 Formal Build + Pure-Kernel Axiom Audit (15 Tier-1 Modules) ===")
+    print("\n=== [1/12] Lean 4.35.0 Formal Build + Pure-Kernel Axiom Audit (16 Tier-1 Modules) ===")
     if shutil.which("lake") is None:
         print("  [SKIP] `lake` not found on PATH; run `cd lean && lake build HJBounds` when Lean 4.35.0 is installed.")
         return
@@ -207,6 +207,19 @@ def verify_lean() -> None:
         "HJBounds.modular_ap_to_bracket_hj_infinite",
         "HJBounds.radic_torus_bracket_hj_infinite",
         "HJBounds.hj_sym_bracket4_3_2_unsat",
+        "HJBounds.simplex_bracket_lift",
+        "HJBounds.boundaryInsertRoot3_scale",
+        "HJBounds.indiscernible_boundary_insertion_t3",
+        "HJBounds.subcube_rigidity_scale_N",
+        "HJBounds.critical_bracket_swap_invariance",
+        "HJBounds.swap_invariance_implies_type_invariance",
+        "HJBounds.collapse_implies_symmetric_hj_lower",
+        "HJBounds.torus_quotient_two_sided_3",
+        "HJBounds.bulk_boundary_shell_lift",
+        "HJBounds.antipodal_product_two_sided",
+        "HJBounds.cert_kappa_sym_3_3_le_141",
+        "HJBounds.cert_HJsym33_K142_le_162789",
+        "HJBounds.cert_HJsym33_K160_le_4395",
     ]
     audit_code = "import HJBounds\n" + "\n".join(f"#print axioms {t}" for t in audit_thms) + "\n"
     proc = subprocess.run(
@@ -321,6 +334,9 @@ def verify_hj42_upper(all_certs: bool) -> None:
     sym_certs = [
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_T2_FINSDP_n48.json",
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_T2_FINSDP_n49.json",
+        CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K40_n50.json",
+        CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K35_n51.json",
+        CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K30_n59.json",
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K40_n51.json",
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K35_n52.json",
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_BRACKET_K30_n62.json",
@@ -468,6 +484,9 @@ def verify_hj3r_upper() -> None:
         try:
             import numpy  # noqa: F401
             for kname in (
+                "CERT_kappa33_MULTISCALE_SOS.json",
+                "CERT_kappa33_MULTISCALE_SOS_K160.json",
+                "CERT_kappa33_PURE_DRUP_SOS.json",
                 "CERT_kappa_sym_3_3_T11s18_exact_sos_K160.json",
                 "CERT_kappa_sym_3_3_T10s18_exact_sos_le_175.json",
                 "CERT_kappa_sym_3_3_T11s18_ge7_le_159.json",
@@ -941,16 +960,20 @@ def main() -> None:
     if bracket_checker.exists():
         print("\n=== [Extra] Finite-Bracket Phase Transition Certificates ===", flush=True)
         subprocess.run([sys.executable, "-u", str(bracket_checker)], check=True)
+    collapse_checker = ROOT / "code" / "sat_equivariant" / "verify_collapse_and_6_invariants.py"
+    if collapse_checker.exists() and (CERT_DIR / "sat_unsat" / "collapse_torus_and_6_invariants.json").exists():
+        print("\n=== [Extra] Collapse/Torus Rigidity & 6-Invariant Certificates ===", flush=True)
+        subprocess.run([sys.executable, "-u", str(collapse_checker)], check=True)
 
     dt = time.perf_counter() - t0
     print("\n" + "=" * 80)
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
-        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=134 & HJ_sym(4,2)<=48, '}"
+        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=134 & HJ_sym(4,2)<=48 (K=40,35,30->50,51,59; tau_max<=16), '}"
         f"exact Fejer/SOS (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
-        f"HJ(3,r) r=2..6 + kappa_all(3,3)<=464 + kappa_all(3,4)<=21,669,473 + kappa_sym(3,3)<=159 (HJ_sym^[160]<=70,996), "
+        f"HJ(3,r) r=2..6 + kappa_all(3,3)=kappa_sym(3,3)<=141 (HJ_sym^[142]<=162,789, HJ_sym^[160]<=4,395) + kappa_all(3,4)<=21,669,473, "
         f"{n_zip} zippers, {n_blk} blocks, {n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, "
-        f"{n_vdw} vdW, Weil/Fourier-L1, G([t]^n) coherence, T_14^(4) symmetry/wscan, PHJ, and NOF."
+        f"{n_vdw} vdW, Weil/Fourier-L1, G([t]^n) coherence, T_14^(4) symmetry/wscan, PHJ, NOF, and Collapse/Torus."
     )
     print("=" * 80)
 

@@ -9,8 +9,8 @@ authors:
     email: "ysmouhib@gmail.com"
 repository-code: "https://github.com/ysmouhib/hj-vdw-reproducibility"
 doi: "10.5281/zenodo.24297573"
-version: "2.6.0"
-date-released: "2026-11-30"
+version: "2.7.0"
+date-released: "2026-12-01"
 license: MIT
 keywords:
   - Hales-Jewett theorem
@@ -29,16 +29,21 @@ keywords:
   - Number-On-Forehead communication complexity
   - Lean 4
 abstract: >-
-  Pure-kernel Lean 4.35.0 formal core (HJBounds, 15 Tier-1 modules, 220 theorems, zero sorry, zero native_decide),
-  82 indexed certificate, DRUP, and CNF files (103,869,526 bytes), standalone zero-float rational and
+  Pure-kernel Lean 4.35.0 formal core (HJBounds, 16 Tier-1 modules, 251 theorems, zero sorry, zero native_decide),
+  96 indexed certificate, DRUP, and CNF files (106,402,330 bytes), standalone zero-float rational and
   full-dense Gershgorin auditors, and C/Python search algorithms for upper and lower bounds on Hales-Jewett
   and van der Waerden numbers, including HJ(4, 2) <= HJ^[118](4, 2) <= 134 (and milestones 136, 150),
-  HJ_sym(4, 2) <= 48, symmetric bracket curve HJ_sym^[40](4,2) <= 51, HJ_sym^[35](4,2) <= 52,
-  HJ_sym^[30](4,2) <= 62, pure-kernel zero-float HJ(4, 2) <= 10,688 and HJ_sym(4, 2) <= 1,266,
-  HJ(3, 3) <= 571, kappa_sym(3, 3) <= 159 with HJ_sym^[160](3, 3) <= 70,996 (exact rational SOS + RUP),
-  kappa_all(3, 3..5), off-diagonal HJ(10, 2) >= 8 > 7 = G(10, 2) refuting CFR arXiv:2607.18111 Open Question D
-  alongside HJ(9, 2) >= 8, HJ(11, 2) >= 9, HJ(12, 2) >= 9, HJ(3, 3, 2, 2; 4) >= 12, exact HJ_sym(4, 3) = 8,
-  HJ(5, 3) >= 11, and HJ(6, 3) >= 13, pure-kernel Universal Carry-Free r-Adic Torus Theorem
+  HJ_sym(4, 2) <= 48, symmetric bracket curve HJ_sym^[40](4,2) <= 50, HJ_sym^[35](4,2) <= 51,
+  HJ_sym^[30](4,2) <= 59 (plus archived 51, 52, 62), zero-float Machin-pi 3D torus ceiling tau_max(4, 2) <= 16,
+  exhaustive 105/105 rank-2 (Z/14Z)^2 UNSAT at K = 13, pure-kernel zero-float HJ(4, 2) <= 10,688 and
+  HJ_sym(4, 2) <= 1,266, HJ(3, 3) <= 571, Theorem 1 (kappa_all(3, r) = kappa_sym(3, r) for all r >= 2),
+  Theorem 2 (Collapse => HJ_sym = HJ_sym^pm = tau_max = HJ), multi-scale Potts SOS
+  kappa_all(3, 3) = kappa_sym(3, 3) <= 141 with sharp HJ_sym^[142](3, 3) <= 162,789 and
+  HJ_sym^[160](3, 3) <= 4,395 (exact rational SOS + 1,026,335-step C99 2WL RUP proofs), tau_max(3, 3) >= 12,
+  HJ_sym^pm(3, 3) >= 18 (exact HJ_rot^pm(3, 3) = 18), kappa_all(3, 4..5), off-diagonal
+  HJ(10, 2) >= 8 > 7 = G(10, 2) refuting CFR arXiv:2607.18111 Open Question D alongside HJ(9, 2) >= 8,
+  HJ(11, 2) >= 9, HJ(12, 2) >= 9, HJ(3, 3, 2, 2; 4) >= 12, exact HJ_sym(4, 3) = 8, HJ(5, 3) >= 11, and
+  HJ(6, 3) >= 13, pure-kernel Universal Carry-Free r-Adic Torus Theorem
   (radic_torus_bracket_hj_infinite: HJ^[r^(t-1)-1](t, r) = infinity for all t, r >= 2), exact
   kappa_sym(3, 2) = kappa_all(3, 2) = 3, K_inf(4, 2) >= 10, and 56,846-palette K=13 1D census,
   subgroup m-fold cyclic zippers, 40 polychromatic blocks (h = 3..7, first septimic h = 7 blocks),

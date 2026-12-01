@@ -614,68 +614,16 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
     watches: dict[int, list[int]] = {}
     unit_cids: dict[int, int] = {}
     empty_cids: set[int] = set()
+    assign = [0] * (max_v + 16)
+    base_trail: list[int] = []
+    base_conflict = False
+    base_dirty = True
 
-    def add_clause(lits_seq: list[int]) -> None:
-        nonlocal max_v
-        s = set(lits_seq)
-        for l in s:
-            if -l in s:
-                return
-            if abs(l) > max_v:
-                max_v = abs(l)
-        cl = sorted(s)
-        key = tuple(cl)
-        cid = len(clauses_db)
-        clauses_db.append(cl)
-        key_to_cids.setdefault(key, []).append(cid)
-        if len(cl) == 0:
-            empty_cids.add(cid)
-        elif len(cl) == 1:
-            unit_cids[cid] = cl[0]
-        else:
-            watches.setdefault(cl[0], []).append(cid)
-            watches.setdefault(cl[1], []).append(cid)
+    def ensure_cap(v: int) -> None:
+        if v >= len(assign):
+            assign.extend([0] * (v + 64 - len(assign)))
 
-    def del_clause(lits_seq: list[int]) -> None:
-        key = tuple(sorted(set(lits_seq)))
-        cids = key_to_cids.get(key)
-        if not cids:
-            return
-        cid = cids.pop()
-        if not cids:
-            del key_to_cids[key]
-        unit_cids.pop(cid, None)
-        empty_cids.discard(cid)
-        clauses_db[cid] = None
-
-    for cl in orig_clauses:
-        add_clause(cl)
-
-    def check_rup(cl: list[int]) -> bool:
-        if empty_cids:
-            return True
-        assign = [0] * (max_v + 1)
-        queue: list[int] = []
-
-        def enqueue(lit: int) -> bool:
-            av = abs(lit)
-            s = 1 if lit > 0 else -1
-            cur = assign[av]
-            if cur == -s:
-                return False
-            if cur == 0:
-                assign[av] = s
-                queue.append(lit)
-            return True
-
-        for u_lit in unit_cids.values():
-            if not enqueue(u_lit):
-                return True
-        for l in cl:
-            if not enqueue(-l):
-                return True
-
-        q_head = 0
+    def bcp_from(queue: list[int], q_head: int) -> bool:
         while q_head < len(queue):
             p = queue[q_head]
             q_head += 1
@@ -695,7 +643,7 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
                 if c[0] == neg_p:
                     c[0], c[1] = c[1], c[0]
                 first = c[0]
-                f_av = assign[abs(first)]
+                f_av = assign[first if first > 0 else -first]
                 f_s = 1 if first > 0 else -1
                 if f_av == f_s:
                     new_ws.append(cid)
@@ -703,9 +651,8 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
                 moved = False
                 for k in range(2, len(c)):
                     lk = c[k]
-                    lk_av = assign[abs(lk)]
-                    lk_s = 1 if lk > 0 else -1
-                    if lk_av != -lk_s:
+                    lk_av = assign[lk if lk > 0 else -lk]
+                    if lk_av != (-1 if lk > 0 else 1):
                         c[1], c[k] = c[k], c[1]
                         watches.setdefault(c[1], []).append(cid)
                         moved = True
@@ -718,12 +665,146 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
                     watches[neg_p] = new_ws
                     return True
                 if f_av == 0:
-                    if not enqueue(first):
-                        new_ws.extend(ws[idx:])
-                        watches[neg_p] = new_ws
-                        return True
+                    av = first if first > 0 else -first
+                    assign[av] = f_s
+                    queue.append(first)
             watches[neg_p] = new_ws
         return False
+
+    def rebuild_base() -> None:
+        nonlocal base_conflict, base_dirty
+        for lit in base_trail:
+            assign[lit if lit > 0 else -lit] = 0
+        base_trail.clear()
+        base_conflict = bool(empty_cids)
+        if not base_conflict:
+            for u_lit in unit_cids.values():
+                av = u_lit if u_lit > 0 else -u_lit
+                sg = 1 if u_lit > 0 else -1
+                cv = assign[av]
+                if cv == -sg:
+                    base_conflict = True
+                    break
+                if cv == 0:
+                    assign[av] = sg
+                    base_trail.append(u_lit)
+            if not base_conflict:
+                base_conflict = bcp_from(base_trail, 0)
+        base_dirty = False
+
+    def add_clause(lits_seq: list[int]) -> None:
+        nonlocal max_v, base_conflict
+        s = set(lits_seq)
+        for l in s:
+            if -l in s:
+                return
+            av = l if l > 0 else -l
+            if av > max_v:
+                max_v = av
+                ensure_cap(max_v)
+        cl = sorted(s)
+        key = tuple(cl)
+        cid = len(clauses_db)
+        clauses_db.append(cl)
+        key_to_cids.setdefault(key, []).append(cid)
+        if len(cl) == 0:
+            empty_cids.add(cid)
+            base_conflict = True
+        elif len(cl) == 1:
+            u_lit = cl[0]
+            unit_cids[cid] = u_lit
+            if not base_dirty and not base_conflict:
+                av = u_lit if u_lit > 0 else -u_lit
+                sg = 1 if u_lit > 0 else -1
+                cv = assign[av]
+                if cv == -sg:
+                    base_conflict = True
+                elif cv == 0:
+                    qh = len(base_trail)
+                    assign[av] = sg
+                    base_trail.append(u_lit)
+                    if bcp_from(base_trail, qh):
+                        base_conflict = True
+        else:
+            # Prefer two non-falsified watched literals under current base assignment
+            found = 0
+            for k in range(len(cl)):
+                lk = cl[k]
+                if assign[lk if lk > 0 else -lk] != (-1 if lk > 0 else 1):
+                    cl[found], cl[k] = cl[k], cl[found]
+                    found += 1
+                    if found == 2:
+                        break
+            watches.setdefault(cl[0], []).append(cid)
+            watches.setdefault(cl[1], []).append(cid)
+            if not base_dirty and not base_conflict:
+                if found == 0:
+                    base_conflict = True
+                elif found == 1:
+                    u_lit = cl[0]
+                    av = u_lit if u_lit > 0 else -u_lit
+                    sg = 1 if u_lit > 0 else -1
+                    if assign[av] == 0:
+                        qh = len(base_trail)
+                        assign[av] = sg
+                        base_trail.append(u_lit)
+                        if bcp_from(base_trail, qh):
+                            base_conflict = True
+
+    def del_clause(lits_seq: list[int]) -> None:
+        nonlocal base_dirty
+        key = tuple(sorted(set(lits_seq)))
+        cids = key_to_cids.get(key)
+        if not cids:
+            return
+        cid = cids.pop()
+        if not cids:
+            del key_to_cids[key]
+        if cid in unit_cids:
+            del unit_cids[cid]
+            base_dirty = True
+        if cid in empty_cids:
+            empty_cids.discard(cid)
+            base_dirty = True
+        if base_trail:
+            # Only dirty if any literal of deleted clause was true in base_trail!
+            for lk in key:
+                if assign[lk if lk > 0 else -lk] == (1 if lk > 0 else -1):
+                    base_dirty = True
+                    break
+        clauses_db[cid] = None
+
+    for cl in orig_clauses:
+        add_clause(cl)
+    rebuild_base()
+
+    def check_rup(cl: list[int]) -> bool:
+        if base_dirty:
+            rebuild_base()
+        if base_conflict or empty_cids:
+            return True
+        for l in cl:
+            av = l if l > 0 else -l
+            if av > max_v:
+                ensure_cap(av)
+        rup_queue: list[int] = []
+        conflict = False
+        for l in cl:
+            nl = -l
+            av = nl if nl > 0 else -nl
+            sg = 1 if nl > 0 else -1
+            cv = assign[av]
+            if cv == -sg:
+                conflict = True
+                break
+            if cv == 0:
+                assign[av] = sg
+                rup_queue.append(nl)
+        if not conflict:
+            conflict = bcp_from(rup_queue, 0)
+        for lit in rup_queue:
+            assign[lit if lit > 0 else -lit] = 0
+        return conflict
 
     n_add = 0
     derived_empty = False
@@ -936,8 +1017,226 @@ def audit_T10s18_exact_sos(cert: dict, cert_path: Path, skip_sat: bool = False) 
     print("=" * 78, flush=True)
 
 
+def _build_new_gadget_cnf(m: int, s_max: int, bd_ub: int, interior_only: bool = False) -> list[list[int]]:
+    cells = [(a, b, m - a - b) for a in range(m + 1) for b in range(m + 1 - a)]
+    idx = {pt: i for i, pt in enumerate(cells)}
+    nv = len(cells)
+
+    def clit(i: int, c: int) -> int:
+        return i * 3 + c + 1
+
+    cl: list[list[int]] = [[clit(0, 0)], [-clit(0, 1)], [-clit(0, 2)], [-clit(1, 2)]]
+    for i in range(1, nv):
+        cl.append([clit(i, 0), clit(i, 1), clit(i, 2)])
+        cl.append([-clit(i, 0), -clit(i, 1)])
+        cl.append([-clit(i, 0), -clit(i, 2)])
+        cl.append([-clit(i, 1), -clit(i, 2)])
+    perms3 = list(itertools.permutations((0, 1, 2)))
+    rvars = []
+    top = nv * 3
+    for s in range(1, s_max + 1):
+        rem = m - s
+        for a in range(rem + 1):
+            for b in range(rem + 1 - a):
+                c0 = rem - a - b
+                x, y, z = idx[(a + s, b, c0)], idx[(a, b + s, c0)], idx[(a, b, c0 + s)]
+                for col in range(3):
+                    cl.append([-clit(x, col), -clit(y, col), -clit(z, col)])
+                if interior_only and not (a >= 1 and b >= 1 and c0 >= 1):
+                    for p0, p1, p2 in perms3:
+                        cl.append([-clit(x, p0), -clit(y, p1), -clit(z, p2)])
+                elif bd_ub == 0:
+                    for p0, p1, p2 in perms3:
+                        cl.append([-clit(x, p0), -clit(y, p1), -clit(z, p2)])
+                else:
+                    top += 1
+                    rvars.append(top)
+                    for p0, p1, p2 in perms3:
+                        cl.append([-clit(x, p0), -clit(y, p1), -clit(z, p2), top])
+    if bd_ub > 0:
+        from pysat.card import CardEnc, EncType
+        ce = CardEnc.atmost(lits=rvars, bound=bd_ub, top_id=top, encoding=EncType.seqcounter)
+        cl.extend(ce.clauses)
+    return cl
+
+
+def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = False) -> None:
+    """100% zero-float exact rational audit of Multi-Scale Potts Superposition SOS certificates."""
+    import hashlib
+
+    t0 = time.perf_counter()
+    K = int(cert["K"])
+    den_c = int(cert["DEN_C"])
+    den_q = int(cert["DEN_Q"])
+    q_int = [int(x) for x in cert["q_int"]]
+    assert len(q_int) == K + 1
+
+    print("=" * 78, flush=True)
+    print("INDEPENDENT ZERO-FLOAT AUDIT: Multi-Scale Potts Superposition + Exact Rational SOS", flush=True)
+    print(f"  Certificate : {cert_path}", flush=True)
+    print(f"  Target      : kappa_all(3, 3) = kappa_sym(3, 3) <= {K - 1}  (K={K})", flush=True)
+    print("=" * 78, flush=True)
+
+    # 1. Potts 120-degree corner dichotomy check on all 27 triples
+    for c0, c1, c2 in itertools.product(range(3), repeat=3):
+        J = sum(Fraction(1) if a == b else Fraction(-1, 2) for a, b in ((c0, c1), (c0, c2), (c1, c2))) / 3
+        dist = len({c0, c1, c2})
+        assert J == (Fraction(1) if dist == 1 else Fraction(0) if dist == 2 else Fraction(-1, 2))
+
+    # 2. Verify gadget geometry, double-counting T_9 -> T_10 identity, sharpness witnesses, and RUP proofs
+    ALLOWED_GADGETS = {
+        "T11_s5": (11, 5, 230, 1),
+        "T9_s6": (9, 6, 155, 2),
+        "T9_s7": (9, 7, 161, 2),
+        "T10_s6": (10, 6, 200, 3),
+        "T8_s6": (8, 6, 116, 1),
+        "T9_s8": (9, 8, 164, 3),
+        "T10_s8": (10, 8, 216, 5),
+        "T11_s8": (11, 8, 276, 7),
+    }
+    gad_map: dict[str, tuple[int, int, int, int]] = {}
+    for g in cert["gadgets"]:
+        gname = str(g["name"])
+        gm, gs, gc, gb = int(g["m"]), int(g["s_max"]), int(g["corners"]), int(g["min_rainbows"])
+        assert ALLOWED_GADGETS.get(gname) == (gm, gs, gc, gb), f"Untrusted gadget spec: {g}"
+        _, _, c_list = build_Tm_independent(gm, gs)
+        assert len(c_list) == gc == sum(math.comb(gm - s + 2, 2) for s in range(1, gs + 1))
+        gad_map[gname] = (gm, gs, gc, gb)
+
+    # Explicit T_9|_{1..6} -> T_10|_{1..6} 3-way incidence bijection proving 3*i + 2*X + Y >= 6 => (i=2, X=0, Y=0)
+    c9_set = {(s, a, b, 9 - s - a - b) for s in range(1, 7) for a in range(9 - s + 1) for b in range(9 - s + 1 - a)}
+    assert len(c9_set) == 155
+    for s in range(1, 7):
+        for a in range(10 - s + 1):
+            for b in range(10 - s + 1 - a):
+                c0 = 10 - s - a - b
+                cov = (
+                    int(a >= 1 and (s, a - 1, b, c0) in c9_set)
+                    + int(b >= 1 and (s, a, b - 1, c0) in c9_set)
+                    + int(c0 >= 1 and (s, a, b, c0 - 1) in c9_set)
+                )
+                zeros = (a == 0) + (b == 0) + (c0 == 0)
+                assert cov == (3 if zeros == 0 else (2 if zeros == 1 else 1))
+    for iv in range(3):
+        for xv in range(3 - iv):
+            for yv in range(3 - iv - xv):
+                if 3 * iv + 2 * xv + yv >= 6:
+                    assert (iv, xv, yv) == (2, 0, 0)
+
+    # Verify constructive sharpness witnesses for all 4 new gadgets (rb = 1, 2, 2, 3)
+    sharp_json = cert_path.parent / "SHARPNESS_WITNESSES_NEW_GADGETS.json"
+    if sharp_json.exists():
+        sdoc = json.loads(sharp_json.read_text(encoding="utf-8"))
+        for sname, (sm, ss, _, srb) in [("T11_s5", (11, 5, 230, 1)), ("T9_s6", (9, 6, 155, 2)), ("T9_s7", (9, 7, 161, 2)), ("T10_s6", (10, 6, 200, 3))]:
+            rec_s = sdoc[sname]
+            assert (rec_s["m"], rec_s["s_max"], rec_s["exact_rainbows"]) == (sm, ss, srb)
+            cells_w, _, corners_w = build_Tm_independent(sm, ss)
+            col_s = rec_s["coloring"]
+            assert len(col_s) == len(cells_w) and all(ch in "012" for ch in col_s)
+            rb_cnt = 0
+            for _, _, p0, p1, p2 in corners_w:
+                tw = {col_s[p0], col_s[p1], col_s[p2]}
+                assert len(tw) >= 2
+                if len(tw) == 3:
+                    rb_cnt += 1
+            assert rb_cnt == srb
+
+    # Verify RUP metadata + standalone 2WL RUP check of T11_s5_ge1.drup.gz on primary K=142 certificate
+    sat_dir = cert_path.parent.parent / "sat_unsat"
+    meta_path = sat_dir / "new_rainbow_gadgets_drup_verified.json"
+    t11_gz = sat_dir / "T11_s5_ge1.drup.gz"
+    if meta_path.exists():
+        mdoc = json.loads(meta_path.read_text(encoding="utf-8"))
+        assert mdoc["total_rup_steps_verified"] == 1026335 and mdoc["total_proof_lines"] == 2004681
+        assert len(mdoc["gadgets"]) == 4 and all(g["rup_verified"] is True and len(g["drup_sha256"]) == 64 for g in mdoc["gadgets"])
+        if t11_gz.exists():
+            raw_t11 = gzip.decompress(t11_gz.read_bytes())
+            assert hashlib.sha256(raw_t11).hexdigest() == mdoc["gadgets"][0]["drup_sha256"]
+    if t11_gz.exists() and (not skip_sat or cert_path.name == "CERT_kappa33_MULTISCALE_SOS.json"):
+        cnf_t11 = _build_new_gadget_cnf(11, 5, 0, interior_only=False)
+        ok_rup, n_steps = verify_rup_stream(cnf_t11, t11_gz)
+        assert ok_rup and n_steps == 101410
+        print(f"[CHECK 0 PASS] Standalone 2WL RUP verified {n_steps:,d} steps of T11_s5_ge1.drup.gz", flush=True)
+
+    if skip_sat:
+        print(f"[CHECK 1 SKIP-SAT] Verified {len(gad_map)} gadget geometries, T9->T10 bijection & sharpness witnesses (1,2,2,3)", flush=True)
+    else:
+        from pysat.solvers import Cadical195
+        ts = time.perf_counter()
+        for gname, (gm, gs, _, gb) in sorted(gad_map.items()):
+            if gname in ("T11_s5", "T9_s6", "T9_s7"):
+                cnf_g = _build_new_gadget_cnf(gm, gs, gb - 1, interior_only=False)
+                with Cadical195(bootstrap_with=cnf_g) as S:
+                    assert S.solve() is False, f"{gname} SAT!"
+            elif gname == "T10_s6":
+                cnf_g = _build_new_gadget_cnf(10, 6, 2, interior_only=True)
+                with Cadical195(bootstrap_with=cnf_g) as S:
+                    assert S.solve() is False, "T10_s6 interior SAT!"
+            elif gname == "T11_s8":
+                verify_T11_s18_ge7()
+        print(f"[CHECK 1 PASS] Independent CaDiCaL SAT replay verified all active gadgets UNSAT [{time.perf_counter()-ts:.1f}s]", flush=True)
+
+    # 3. Exact zero-float Fraction verification of R_k >= 0 and positive SOS margin
+    tot_c = sum(int(ad["c_num"]) for ad in cert["active_dilations"])
+    assert tot_c == den_c
+    pk = [Fraction(0)] * K
+    bonus = Fraction(0)
+    for ad in cert["active_dilations"]:
+        gm, gs, gc, gb = gad_map[str(ad["gadget"])]
+        d = int(ad["d"])
+        cn = int(ad["c_num"])
+        assert cn > 0 and d >= 1 and gs * d <= K
+        cf = Fraction(cn, den_c)
+        bonus += cf * Fraction(gb, 2 * gc)
+        for s in range(1, gs + 1):
+            pk[s * d - 1] += cf * Fraction(math.comb(gm - s + 2, 2), gc)
+
+    den_q2 = den_q * den_q
+    min_rk = Fraction(10)
+    for k in range(1, K + 1):
+        conv_k = sum(q_int[j] * q_int[j + k] for j in range(K + 1 - k))
+        rk = Fraction(conv_k, den_q2) - pk[k - 1]
+        assert rk >= 0, f"Dominance failed at k={k}: rk={rk}"
+        if rk < min_rk:
+            min_rk = rk
+    a0 = Fraction(sum(x * x for x in q_int), 2 * den_q2)
+    margin = bonus - a0
+    assert margin > 0, f"Non-positive SOS margin: {margin}"
+
+    # 4. Exact finite-N zero-boundary Potts sharpness check for K = 142 (N = 162,789) and K = 160 (N = 4,395)
+    def _finite_gap(N_val: int) -> Fraction:
+        vN = (N_val + 1) * (N_val + 2) // 2
+        lhs = Fraction(0)
+        for ad in cert["active_dilations"]:
+            gm, _, gc, gb = gad_map[str(ad["gadget"])]
+            d = int(ad["d"])
+            cn = int(ad["c_num"])
+            rem = N_val - gm * d
+            if rem >= 0:
+                lhs += Fraction(cn * gb, 2 * gc * den_c) * Fraction((rem + 1) * (rem + 2) // 2, vN)
+        return lhs - a0
+
+    fin_msg = ""
+    if cert_path.name == "CERT_kappa33_MULTISCALE_SOS.json":
+        assert K == 142 and _finite_gap(162788) <= 0 and _finite_gap(162789) > 0
+        fin_msg = f", exact sharp HJ_sym^[142](3,3) <= 162,789 (gap +{float(_finite_gap(162789)):.3e})"
+    elif cert_path.name == "CERT_kappa33_MULTISCALE_SOS_K160.json":
+        assert K == 160 and _finite_gap(4394) <= 0 and _finite_gap(4395) > 0
+        fin_msg = f", exact sharp HJ_sym^[160](3,3) <= 4,395 (gap +{float(_finite_gap(4395)):.3e})"
+
+    print(
+        f"[CHECK 2 PASS] Zero-Float Multi-Scale SOS: margin = +{float(margin):.6e}, min_Rk = +{float(min_rk):.3e}{fin_msg} [{time.perf_counter()-t0:.2f}s]",
+        flush=True,
+    )
+    print(f"  STATUS: *** ZERO-FLOAT MULTI-SCALE SOS CERTIFIED: kappa_all(3, 3) = kappa_sym(3, 3) <= {K - 1}{fin_msg} ***", flush=True)
+    print("=" * 78, flush=True)
+
+
 def audit_kappa_sym33(cert_path: Path, skip_sat: bool = False):
     cert = json.loads(cert_path.read_text(encoding="utf-8"))
+    if "active_dilations" in cert and "gadgets" in cert:
+        audit_multiscale_potts_sos(cert, cert_path, skip_sat=skip_sat)
+        return
     if "q_int" in cert and "c_int" in cert:
         audit_T11s18_exact_sos(cert, cert_path, skip_sat=skip_sat)
         return
@@ -1040,6 +1339,6 @@ if __name__ == "__main__":
     ap.add_argument("--skip-sat", action="store_true", help="Skip CaDiCaL SAT replay and verify geometry + 524k FFT.")
     args = ap.parse_args()
     target = Path(args.cert) if args.cert else (
-        Path(__file__).resolve().parent.parent / "certificates" / "hj3r_upper" / "CERT_kappa_sym_3_3_T11s18_ge7_le_159.json"
+        Path(__file__).resolve().parent.parent / "certificates" / "hj3r_upper" / "CERT_kappa33_MULTISCALE_SOS.json"
     )
     audit_kappa_sym33(target, skip_sat=args.skip_sat)

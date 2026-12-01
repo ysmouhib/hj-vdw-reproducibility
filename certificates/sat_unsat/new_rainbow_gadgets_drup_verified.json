@@ -1,0 +1,59 @@
+{
+  "verifier": "Freestanding C99 2-Watched-Literal DRUP checker (fast_drup_v2.c) + explicit T9->T10 double-counting bijection",
+  "total_rup_steps_verified": 1026335,
+  "total_proof_lines": 2004681,
+  "gadgets": [
+    {
+      "name": "T11_s5_ge1",
+      "m": 11,
+      "s_max": 5,
+      "bd_ub": 0,
+      "interior_only": false,
+      "rup_verified": true,
+      "n_rup_steps": 101410,
+      "n_proof_lines": 200051,
+      "drup_bytes": 9773338,
+      "drup_sha256": "166af4789311e9b1d8edeacb90e72ce5f51d540979a759cd11449d49feaaf78e",
+      "archived_in_git": "certificates/sat_unsat/T11_s5_ge1.drup.gz"
+    },
+    {
+      "name": "T9_s6_ge2",
+      "m": 9,
+      "s_max": 6,
+      "bd_ub": 1,
+      "interior_only": false,
+      "rup_verified": true,
+      "n_rup_steps": 344127,
+      "n_proof_lines": 661458,
+      "drup_bytes": 43401307,
+      "drup_sha256": "92187e81d6745eef1f85afc1a19ba82f08a9cc1974c3f4bef6d852c46bbbadb8",
+      "archived_in_git": null
+    },
+    {
+      "name": "T9_s7_ge2",
+      "m": 9,
+      "s_max": 7,
+      "bd_ub": 1,
+      "interior_only": false,
+      "rup_verified": true,
+      "n_rup_steps": 304238,
+      "n_proof_lines": 589741,
+      "drup_bytes": 37932700,
+      "drup_sha256": "c222d1a5fe9e405e8e11f715b20eb68c9e0bce2bf643f1964671ce94f4143d71",
+      "archived_in_git": null
+    },
+    {
+      "name": "T10_s6_int_le2_bdry0",
+      "m": 10,
+      "s_max": 6,
+      "bd_ub": 2,
+      "interior_only": true,
+      "rup_verified": true,
+      "n_rup_steps": 276560,
+      "n_proof_lines": 553431,
+      "drup_bytes": 37142107,
+      "drup_sha256": "bfe8f481007ac8de89a6dfbac4c499418ffadd57828a31f4d8bf6b9c8f890700",
+      "archived_in_git": null
+    }
+  ]
+}

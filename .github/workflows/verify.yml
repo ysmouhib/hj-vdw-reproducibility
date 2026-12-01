@@ -49,18 +49,25 @@ jobs:
           python code/review/identities_symmetric_T2.py
           python code/review/verify_kim_w46.py
           python code/nof/verify_nof_two_sided.py
+          python code/sat_equivariant/verify_collapse_and_6_invariants.py
           python code/review/verify_recursion.py
           python code/review/verify_rabung.py
           cc -O2 -o kim_w46_check code/review/kim_w46_check.c && ./kim_w46_check 1
 
-      - name: Independent Audits of HJ_sym(4,2) <= 48, Zero-Float Brackets, kappa_sym(3,3) <= 159 & Classic HJ(4,2) <= 134, 136, 150
+      - name: Independent Audits of HJ_sym(4,2) <= 48, Zero-Float Brackets & Torus Ceiling, kappa_all(3,3) = kappa_sym(3,3) <= 141 & Classic HJ(4,2) <= 134, 136, 150
         run: |
           python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n48.json
           python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n49.json
+          python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K40_n50.json
+          python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K35_n51.json
+          python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K30_n59.json
           python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K40_n51.json
           python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K35_n52.json
           python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K30_n62.json
           python code/independent_audit_hj42_zero_float.py --sym-only
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_MULTISCALE_SOS.json
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_MULTISCALE_SOS_K160.json
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_PURE_DRUP_SOS.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T11s18_exact_sos_K160.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T10s18_exact_sos_le_175.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T11s18_ge7_le_159.json
@@ -78,6 +85,9 @@ jobs:
           python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150.json
           python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n48.json
           python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n49.json
+          python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K40_n50.json
+          python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K35_n51.json
+          python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K30_n59.json
           python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K40_n51.json
           python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json
           python code/review/audit_hj42_independent.py certificates/hj42_upper/CERT_HJ42_CHEV10_n340.json

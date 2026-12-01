@@ -347,6 +347,7 @@ def verify_sym_t2_cert_exact(cert_path: Path, expected_K_cap: int | None = None)
         d_frac = [Fraction(di, sum_d_int) for di in d_int]
 
         lam_try = float(lam_raw)
+        step = 1e-11
         while True:
             P_fl = Q_fl.copy()
             P_fl[np.arange(N), np.arange(N)] = lam_try * np.array([float(x) for x in d_frac])
@@ -354,7 +355,8 @@ def verify_sym_t2_cert_exact(cert_path: Path, expected_K_cap: int | None = None)
                 L_fl = np.linalg.cholesky(P_fl)
                 break
             except np.linalg.LinAlgError:
-                lam_try = lam_try * (1.0 + 1e-11) + 1e-13
+                lam_try = lam_try * (1.0 + step) + step
+                step = min(0.5, step * 2.0)
 
         L_int = np.rint(L_fl * L_SCALE).astype(object)
         LLT_int = L_int @ L_int.T
@@ -616,6 +618,125 @@ def verify_hj42_n150_exact(cert_path: Path | None = None) -> Fraction:
     )
 
 
+def _machin_pi_interval() -> tuple[Fraction, Fraction]:
+    """Derive [pi_lo, pi_hi] from scratch via Machin's formula pi = 16*arctan(1/5) - 4*arctan(1/239)."""
+    def arctan_inv_bounds(q: int, terms: int) -> tuple[Fraction, Fraction]:
+        q2 = q * q
+        qk = q
+        s = Fraction(0)
+        lo_v = None
+        hi_v = None
+        for j in range(2 * terms):
+            term = Fraction(1, (2 * j + 1) * qk)
+            s = s + term if (j % 2 == 0) else s - term
+            if j == 2 * terms - 2:
+                hi_v = s
+            elif j == 2 * terms - 1:
+                lo_v = s
+            qk *= q2
+        assert lo_v is not None and hi_v is not None and lo_v < hi_v
+        return lo_v, hi_v
+
+    a5_lo, a5_hi = arctan_inv_bounds(5, 22)
+    a239_lo, a239_hi = arctan_inv_bounds(239, 8)
+    raw_lo, raw_hi = 16 * a5_lo - 4 * a239_hi, 16 * a5_hi - 4 * a239_lo
+    D = 10**40
+    pi_lo = Fraction((raw_lo.numerator * D) // raw_lo.denominator, D)
+    pi_hi = Fraction((raw_hi.numerator * D + raw_hi.denominator - 1) // raw_hi.denominator, D)
+    assert pi_lo <= raw_lo < raw_hi <= pi_hi
+    return pi_lo, pi_hi
+
+
+def verify_tau_max_42_zero_float(cert_path: Path | None = None) -> None:
+    """100% zero-float exact rational verification of tau_max(4, 2) <= 16 via N = 17, 18, 19, 20."""
+    t0 = time.perf_counter()
+    path = cert_path or (CERT_HJ42 / "CERT_tau_max_42_le_16_ZERO_FLOAT.json")
+    if not path.exists():
+        return
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    pi_lo, pi_hi = _machin_pi_interval()
+    D_COS = 10**36
+    margins = []
+    for n_str in ("17", "18", "19", "20"):
+        rec = doc[n_str]
+        N = int(rec["N"])
+        assert str(N) == n_str
+        ds = [int(x) for x in rec["ds"]]
+        DEN = int(rec["DEN"])
+        c_int = [int(x) for x in rec["c_int"]]
+        R_int = [int(x) for x in rec["R_int"]]
+        assert sum(c_int) == DEN and all(x >= 0 for x in c_int) and len(c_int) == len(ds)
+        assert len(R_int) == N - 1 and all(x >= 0 for x in R_int)
+        t_num = [5 * x for x in R_int]
+        for d, ci in zip(ds, c_int):
+            assert 1 <= d < N and (2 * d) % N != 0
+            t_num[d - 1] += 4 * ci
+            t_num[((2 * d) % N) - 1] += ci
+
+        def cos_lo_int(r: int) -> int:
+            r %= N
+            Nn = N
+            if r == 0:
+                return D_COS
+            if 2 * r == Nn:
+                return -D_COS
+            if 4 * r == Nn or 4 * r == 3 * Nn:
+                return 0
+            if 2 * r > Nn:
+                r = Nn - r
+            neg = False
+            if 4 * r > Nn:
+                r = Nn - 2 * r
+                Nn = 2 * Nn
+                neg = True
+            x_lo = Fraction(2 * r, Nn) * pi_lo
+            x_hi = Fraction(2 * r, Nn) * pi_hi
+
+            def cb(y: Fraction):
+                y2 = y * y
+                term = Fraction(1)
+                s = Fraction(1)
+                lo_ = None
+                hi_ = None
+                for k in range(1, 21):
+                    term = -term * y2 / Fraction((2 * k - 1) * (2 * k))
+                    s += term
+                    if k == 19:
+                        lo_ = s
+                    elif k == 20:
+                        hi_ = s
+                return lo_, hi_
+
+            if not neg:
+                clo, _ = cb(x_hi)
+                return (clo.numerator * D_COS) // clo.denominator
+            _, chi = cb(x_lo)
+            return -((chi.numerator * D_COS + chi.denominator - 1) // chi.denominator)
+
+        clo_arr = [cos_lo_int(r) for r in range(N)]
+        worst_num = None
+        for x1 in range(N):
+            for x2 in range(x1, N):
+                for x3 in range(x2, N):
+                    if x1 == 0 and x2 == 0 and x3 == 0:
+                        continue
+                    tup = (0, x1, x2, x3)
+                    v_num = 0
+                    for k in range(1, N):
+                        tk = t_num[k - 1]
+                        if tk == 0:
+                            continue
+                        ps = sum(clo_arr[(k * (tup[b] - tup[a])) % N] for a in range(4) for b in range(a + 1, 4))
+                        v_num += tk * ps
+                    if worst_num is None or v_num < worst_num:
+                        worst_num = v_num
+        assert worst_num is not None
+        mgn = Fraction(worst_num, 30 * DEN * D_COS) - Fraction(-1, 15)
+        assert mgn > 0, f"Torus margin <= 0 at N={N}: {mgn}"
+        margins.append(f"N={N}:+{float(mgn):.6f}")
+    print(f"  [ZERO-FLOAT OK] tau_max(4,2) <= 16 (Machin-pi exact rational Fourier, {', '.join(margins)}) [{time.perf_counter()-t0:.2f}s]")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="100% zero-float exact rational auditor for HJ(4,2) & HJ_sym(4,2).")
     ap.add_argument("--sym-only", action="store_true", help="Skip the ~2-minute classic sweep.")
@@ -625,10 +746,11 @@ def main() -> None:
     args = ap.parse_args()
     check_identities_bruteforce()
     verify_sym_t2_cert_exact(CERT_HJ42 / "CERT_HJsym42_T2_FINSDP_n48.json", expected_K_cap=None)
-    for k_cap, n_ub in ((40, 51), (35, 52), (30, 62)):
+    for k_cap, n_ub in ((40, 50), (35, 51), (30, 59), (40, 51), (35, 52), (30, 62)):
         p = CERT_HJ42 / f"CERT_HJsym42_BRACKET_K{k_cap}_n{n_ub}.json"
         if p.exists():
             verify_sym_t2_cert_exact(p, expected_K_cap=k_cap)
+    verify_tau_max_42_zero_float()
     if args.cert is not None:
         verify_classic_hj42_exact(args.cert)
     elif not args.sym_only:
