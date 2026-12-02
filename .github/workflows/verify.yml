@@ -54,12 +54,12 @@ jobs:
           python code/review/verify_rabung.py
           cc -O2 -o kim_w46_check code/review/kim_w46_check.c && ./kim_w46_check 1
 
-      - name: Independent Audits of Theorem III HJ(4,2) <= 94, Theorem III-3D HJ_sym(4,2) <= 37, Theorems IV/IVb/V HJ_sym^[20] <= 483, 448, 280, HJ_sym(4,2) <= 48, kappa_all(3,3) = kappa_sym(3,3) <= 137 & Classic HJ(4,2) <= 134, 136, 150
+      - name: Independent Audits of Theorem III HJ(4,2) <= 92, Theorem III-3D HJ_sym(4,2) <= 37, Theorems IV/IVb/V HJ_sym^[20] <= 483, 448, 215, HJ_sym(4,2) <= 48, kappa_all(3,3) = kappa_sym(3,3) <= 137 & Classic HJ(4,2) <= 134, 136, 150
         run: |
-          python code/independent_audit_hj42_thm3_zerotv.py --self-test certificates/hj42_upper/CERT_HJ42_THM3_ZEROTV_n94.json
-          python code/independent_audit_hjsym42_zerotv3d.py --self-test certificates/hj42_upper/CERT_HJsym42_ZEROTV3D_n37.json certificates/hj42_upper/CERT_HJsym42_ZEROTV3D_K35_n39.json certificates/hj42_upper/CERT_HJsym42_ZEROTV3D_K30_n40.json
+          python code/independent_audit_hj42_thm3_zerotv.py --self-test certificates/hj42_upper/CERT_HJ42_THM3_ZEROTV_n92.json
+          python code/independent_audit_hjsym42_zerotv3d.py --self-test certificates/hj42_upper/CERT_HJsym42_ZEROTV3D_n37.json certificates/hj42_upper/CERT_HJsym42_ZEROTV3D_K35_n37.json certificates/hj42_upper/CERT_HJsym42_ZEROTV3D_K30_n40.json
           python code/independent_audit_hjsym42_thm4b.py --self-test
-          python code/independent_audit_hjsym42_thm5.py --self-test certificates/hj42_upper/CERT_HJsym42_THM5_1D_K20_n280.json
+          python code/independent_audit_hjsym42_thm5.py --self-test certificates/hj42_upper/CERT_HJsym42_THM5_1D_K20_n215.json
           python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n48.json
           python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_T2_FINSDP_n49.json
           python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K40_n50.json

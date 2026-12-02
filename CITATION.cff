@@ -9,7 +9,7 @@ authors:
     email: "ysmouhib@gmail.com"
 repository-code: "https://github.com/ysmouhib/hj-vdw-reproducibility"
 doi: "10.5281/zenodo.24297573"
-version: "2.9.0"
+version: "2.10.0"
 date-released: "2026-12-02"
 license: MIT
 keywords:
@@ -31,14 +31,15 @@ keywords:
 abstract: >-
   Pure-kernel Lean 4.35.0 formal core (HJBounds, 17 Tier-1 modules, 311 source theorems [232 public,
   79 helper] and 740 kernel thmInfo declarations audited dynamically via Lean.collectAxioms with zero
-  sorry and zero native_decide, plus 61 Tier-2 declarations), 128 indexed certificate, DRUP, and CNF
-  files (196,474,487 bytes), standalone zero-float rational and integer Cholesky-Gershgorin auditors, and
+  sorry and zero native_decide, plus 61 Tier-2 declarations), 129 indexed certificate, DRUP, and CNF
+  files (including compacted NPZ data), standalone zero-float rational and integer Cholesky-Gershgorin auditors, and
   C/C++/Python search algorithms for upper and lower bounds on Hales-Jewett and van der Waerden numbers,
-  including unrestricted HJ(4, 2) <= HJ^[91](4, 2) <= 94 (Theorem III profile-free zero-TV 1D slice-mixing
-  Cholesky; archived milestones 134, 136, 150, 276, 340, 6931, 10688), symmetric HJ_sym(4, 2) = HJ_ow(4, 2)
-  <= 37 (Theorem III-3D profile-free zero-TV 3D S_4-block 10-SYT Jucys-Murphy Cholesky, plus K=35->39,
+  including unrestricted HJ(4, 2) <= HJ^[89](4, 2) <= 92 (Theorem III profile-free zero-TV 1D slice-mixing
+  Cholesky; archived milestones 94, 134, 136, 150, 276, 340, 6931, 10688), symmetric HJ_sym(4, 2) = HJ_ow(4, 2)
+  <= 37 (Theorem III-3D profile-free zero-TV 3D S_4-block 10-SYT Jucys-Murphy Cholesky, plus K=35->37,
   K=30->40, K=25->50, K=22->66 and archived 38, 40, 42, 44, 48), Theorems IV/IVb/V HJ_sym^[20](4, 2)
-  <= 483, <= 448, and <= 280 (zero-TV Szego Fejer-Riesz, finite-slice Toeplitz, and S_4-orbit 1D Cholesky),
+  <= 483, <= 448, and <= 215 (zero-TV Szego Fejer-Riesz, finite-slice Toeplitz, and S_4-orbit 1D Cholesky),
+  exact [4]^4 minimax sharpness Phi*([4]^4) = 1/15 (24 Lavrov parity stars + 4 XOR witnesses),
   zero-float Machin-pi 3D torus ceiling tau_max(4, 2) <= 16, exhaustive 105/105 rank-2 (Z/14Z)^2 UNSAT
   at K = 13, pure-kernel zero-float HJ(4, 2) <= 10,688 and HJ_sym(4, 2) <= 1,266, HJ(3, 3) <= 571,
   Theorem 1 (unconditional kappa_all(3, r) = kappa_sym(3, r) via formalized finite hypergraph Ramsey),

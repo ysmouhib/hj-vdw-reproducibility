@@ -12,9 +12,10 @@ in the unified repository:
      and Exact Rational T_2^(4) Fejér-Riesz SOS (K=20 -> HJ_sym^[20](4,2) <= 16,499;
      K=60 -> HJ_sym(4,2) <= 1,266) certificates.
   3. Zero-float & zero-shared-code Cholesky-Gershgorin audits of unrestricted Theorem III
-     HJ(4,2) <= 94, Theorem III-3D HJ_sym(4,2) <= 37 (and K=35->39, K=30->40, K=25->50,
-     K=22->66, n=38..44), Theorems IV/IVb/V HJ_sym^[20](4,2) <= 483, 448 & 280, HJ_sym(4,2) <= 48,
-     classic HJ(4,2) <= 134, 136, 150, simplex HJ(4,2) <= 276, and analytic HJ(4,2) <= 6,931.
+     HJ(4,2) <= 92, Theorem III-3D HJ_sym(4,2) <= 37 (and K=35->37, K=30->40, K=25->50,
+     K=22->66, n=38..44), Theorems IV/IVb/V HJ_sym^[20](4,2) <= 483, 448 & 215, exact
+     [4]^4 minimax sharpness Phi*([4]^4) = 1/15, HJ_sym(4,2) <= 48, classic HJ(4,2) <= 134,
+     136, 150, simplex HJ(4,2) <= 276, and analytic HJ(4,2) <= 6,931.
   4. Exact Frame Valid-Pair Disjointness Upper Bounds for HJ(3, r) (r = 2..6), Harmonic-Gap
      bracket bounds kappa_all(3, 3) <= 464, kappa_all(3, 4) <= 21,669,473, and
      kappa_all(3, 5) <= 3,240,088,745,232,689,175, plus pruned & unpruned multi-scale Potts
@@ -187,6 +188,50 @@ def verify_exact_rational_fejer_and_sos() -> None:
             f"HJ^[{Kf}](4,2) <= {nf:,d} (exact margin +{float(lhs_f - rhs_f):.3e})"
         )
 
+    phi_path = CERT_DIR / "hj42_upper" / "CERT_CUBE4_PHI_EXACT_1_15.json"
+    if phi_path.exists():
+        phi = json.loads(phi_path.read_text(encoding="utf-8"))
+        pts4 = list(itertools.product(range(4), repeat=4))
+        pidx4 = {pt: i for i, pt in enumerate(pts4)}
+        orb_map4, orb_list4, lines4 = {}, [], []
+        for pat in itertools.product((0, 1, 2, 3, -1), repeat=4):
+            k = pat.count(-1)
+            if k == 0:
+                continue
+            key = (k, tuple(sorted(pat.count(a) for a in range(4))))
+            if key not in orb_map4:
+                orb_map4[key] = len(orb_list4)
+                orb_list4.append((key, 0))
+            oid = orb_map4[key]
+            orb_list4[oid] = (key, orb_list4[oid][1] + 1)
+            lines4.append((oid, [pidx4[tuple(a if x == -1 else x for x in pat)] for a in range(4)]))
+        assert len(lines4) == 369 and len(orb_list4) == 7
+        for pi in itertools.permutations(range(4)):
+            deg = [0] * 256
+            for mask in range(1, 16):
+                for a in range(4):
+                    pt = tuple(a if (mask >> j) & 1 else pi[j] for j in range(4))
+                    deg[pidx4[pt]] += 1
+            assert all(d % 2 == 0 for d in deg)
+        mults = [Fraction(m) for m in phi["dual_multipliers"]]
+        assert sum(mults) == 1 and len(mults) == len(phi["witnesses"]) == 4
+        orb_sizes4 = [sz for _, sz in orb_list4]
+        for j, w in enumerate(phi["witnesses"]):
+            bits = [int(ch) for ch in w["coloring_bits"]]
+            assert len(bits) == 256
+            cnts = [0] * 7
+            for oid, lpts in lines4:
+                sm = sum(bits[p] for p in lpts)
+                assert sm in (1, 2, 3), f"Monochromatic line in {w['name']}"
+                if sm == 2:
+                    cnts[oid] += 1
+            assert cnts == w["counts"]
+            assert [str(Fraction(cnts[o], orb_sizes4[o])) for o in range(7)] == w["exact_r"]
+        for o in range(7):
+            cs = sum(mults[j] * Fraction(phi["witnesses"][j]["counts"][o], orb_sizes4[o]) for j in range(4))
+            assert cs <= Fraction(1, 15) and str(cs) == phi["orbit_dual_bounds"][o]
+        print("  [OK] Exact Sharpness Theorem on [4]^4: Phi*([4]^4) = 1/15 (24 Lavrov parity stars + 4 XOR witnesses over all 369 lines)")
+
 
 def verify_hj42_upper(all_certs: bool) -> None:
     print("\n=== [3/12] Zero-Shared-Code Full-Dense Gershgorin Audits of HJ(4, 2) & HJ_sym(4, 2) ===")
@@ -195,13 +240,13 @@ def verify_hj42_upper(all_certs: bool) -> None:
         if checker.exists():
             subprocess.run([sys.executable, "-u", str(checker)], check=True)
     thm3_auditor = ROOT / "code" / "independent_audit_hj42_thm3_zerotv.py"
-    c94 = CERT_DIR / "hj42_upper" / "CERT_HJ42_THM3_ZEROTV_n94.json"
-    if thm3_auditor.exists() and c94.exists():
-        subprocess.run([sys.executable, "-u", str(thm3_auditor), "--self-test", str(c94)], check=True)
+    c92 = CERT_DIR / "hj42_upper" / "CERT_HJ42_THM3_ZEROTV_n92.json"
+    if thm3_auditor.exists() and c92.exists():
+        subprocess.run([sys.executable, "-u", str(thm3_auditor), "--self-test", str(c92)], check=True)
     zf3d_auditor = ROOT / "code" / "independent_audit_hjsym42_zerotv3d.py"
     zf3d_certs = [
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n37.json",
-        CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K35_n39.json",
+        CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K35_n37.json",
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K30_n40.json",
     ]
     if all_certs:
@@ -227,9 +272,9 @@ def verify_hj42_upper(all_certs: bool) -> None:
     if thm4b_auditor.exists():
         subprocess.run([sys.executable, "-u", str(thm4b_auditor), "--self-test"], check=True)
     thm5_auditor = ROOT / "code" / "independent_audit_hjsym42_thm5.py"
-    c280 = CERT_DIR / "hj42_upper" / "CERT_HJsym42_THM5_1D_K20_n280.json"
-    if thm5_auditor.exists() and c280.exists():
-        subprocess.run([sys.executable, "-u", str(thm5_auditor), "--self-test", str(c280)], check=True)
+    c215 = CERT_DIR / "hj42_upper" / "CERT_HJsym42_THM5_1D_K20_n215.json"
+    if thm5_auditor.exists() and c215.exists():
+        subprocess.run([sys.executable, "-u", str(thm5_auditor), "--self-test", str(c215)], check=True)
     sym_auditor = ROOT / "code" / "independent_audit_hjsym42_T2.py"
     sym_certs = [
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_T2_FINSDP_n48.json",
@@ -873,8 +918,8 @@ def main() -> None:
     print("\n" + "=" * 80)
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
-        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=94 & HJ_sym(4,2)<=37 & HJ_sym^[20](4,2)<=280 (ZF3D + Thm IV/IVb <=483,448 + T2 48; K=40,35,30->50,51,59), '}"
-        f"exact Fejer/SOS (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
+        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=92 & HJ_sym(4,2)<=37 (K=35<=37) & HJ_sym^[20](4,2)<=215 (ZF3D + Thm IV/IVb <=483,448 + T2 48; K=30..22->40..66), '}"
+        f"exact Fejer/SOS + Phi*([4]^4)=1/15 (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
         f"HJ(3,r) r=2..6 + kappa_all(3,3)=kappa_sym(3,3)<=137 (HJ_sym^[138]<=51,626, HJ_sym^[142]<=7,578, HJ_sym^[160]<=1,839) + kappa_all(3,4)<=21,669,473, "
         f"{n_zip} zippers, {n_blk} blocks, {n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, "
         f"{n_vdw} vdW, Weil/Fourier-L1, G([t]^n) coherence, T_14^(4) symmetry/wscan, PHJ, NOF, and Collapse/Torus."
