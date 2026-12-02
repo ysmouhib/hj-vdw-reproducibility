@@ -23,6 +23,7 @@
 - Y. Mouhib, *Lower bounds for the Hales–Jewett numbers via symmetric and one-weight colorings* (2026): <https://arxiv.org/abs/2606.22155>.
 - Y. Mouhib, *One-weight colorings, the symmetric class, and lower bounds for Hales–Jewett numbers* (2026): <https://arxiv.org/abs/2607.02226>.
 - Y. Mouhib, *More lower bounds for Hales–Jewett and van der Waerden numbers* (2026): <https://arxiv.org/abs/2611.22205>.
+- Y. Mouhib, *Upper bounds and bracket ceilings for Hales–Jewett numbers: HJ(4, 2) ≤ 134, HJ_sym(4, 2) ≤ 48, and HJ(3, r) < r^(2^r)* (2026): <https://arxiv.org/abs/2612.00469>.
 - Y. Mouhib, *Improving bounds on Hales–Jewett numbers: symmetric colorings, SAT solvers, line-family variants, and forcing structures*, Master's thesis, ETH Zürich (2026).
 - J. R. Rabung, *Some progression-free partitions constructed using Folkman's method*, Canadian Mathematical Bulletin 22 (1979), 87–91.
 - J. Rabung and M. Lotts, *Improving the use of cyclic zippers in finding lower bounds for van der Waerden numbers*, Electronic Journal of Combinatorics 19(2) (2012), #P35.

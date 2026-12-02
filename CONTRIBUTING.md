@@ -12,4 +12,4 @@ Contributions (new certificates, tighter bounds, independent auditors, and Lean 
      ```
    - For new certificate files under `certificates/`: update `certificates/manifest.json` (LF line endings, exact byte length and SHA-256) and include a standalone zero-shared-code verifier plus a soundness/negative-control check against known tight witnesses.
    - Keep `CITATION.cff`, `.zenodo.json`, `docs/BLUEPRINT.md`, `docs/RESULTS_AND_TABLES.md`, and `README.md` synchronized with exact verified bounds and counts.
-3. **Attribution & Citations:** Clearly credit prior literature (`arXiv:1504.02753`, `arXiv:1810.09767`, `arXiv:2606.22155`, `arXiv:2607.18111`, `arXiv:2609.31798`, `arXiv:2610.32000`, `arXiv:2611.22205`) and external contributors.
+3. **Attribution & Citations:** Clearly credit prior literature (`arXiv:1504.02753`, `arXiv:1810.09767`, `arXiv:2606.22155`, `arXiv:2607.02226`, `arXiv:2607.18111`, `arXiv:2609.31798`, `arXiv:2610.32000`, `arXiv:2611.22205`, `arXiv:2612.00469`) and external contributors.

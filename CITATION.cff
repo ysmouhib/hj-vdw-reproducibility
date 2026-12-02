@@ -9,7 +9,7 @@ authors:
     email: "ysmouhib@gmail.com"
 repository-code: "https://github.com/ysmouhib/hj-vdw-reproducibility"
 doi: "10.5281/zenodo.24297573"
-version: "2.10.0"
+version: "2.10.1"
 date-released: "2026-12-02"
 license: MIT
 keywords:
@@ -29,6 +29,7 @@ keywords:
   - Number-On-Forehead communication complexity
   - Lean 4
 abstract: >-
+  Companion to arXiv:2612.00469 and arXiv:2611.22205 (plus arXiv:2606.22155 and arXiv:2607.02226).
   Pure-kernel Lean 4.35.0 formal core (HJBounds, 17 Tier-1 modules, 311 source theorems [232 public,
   79 helper] and 740 kernel thmInfo declarations audited dynamically via Lean.collectAxioms with zero
   sorry and zero native_decide, plus 61 Tier-2 declarations), 129 indexed certificate, DRUP, and CNF
@@ -58,3 +59,48 @@ abstract: >-
   HJ(18, 9) >= 1,119,937,991,563,780,784,925,802 (incorporating 10 larger-prime Rabung certificates
   contributed by Alexander LaVerdi), RUP-verified T_14^(4) C_4-flip and T_13^(4) V_4-flip equivariant
   proofs, D <= 13 one-weight census, and two-sided corner-free Number-On-Forehead certificates.
+references:
+  - type: article
+    title: "Upper bounds and bracket ceilings for Hales-Jewett numbers: HJ(4, 2) <= 134, HJ_sym(4, 2) <= 48, and HJ(3, r) < r^(2^r)"
+    authors:
+      - family-names: Mouhib
+        given-names: Younes
+    year: 2026
+    journal: "arXiv preprint arXiv:2612.00469"
+    url: "https://arxiv.org/abs/2612.00469"
+    identifiers:
+      - type: doi
+        value: "10.48550/arXiv.2612.00469"
+  - type: article
+    title: "More lower bounds for Hales-Jewett and van der Waerden numbers"
+    authors:
+      - family-names: Mouhib
+        given-names: Younes
+    year: 2026
+    journal: "arXiv preprint arXiv:2611.22205"
+    url: "https://arxiv.org/abs/2611.22205"
+    identifiers:
+      - type: doi
+        value: "10.48550/arXiv.2611.22205"
+  - type: article
+    title: "One-weight colorings, the symmetric class, and lower bounds for Hales-Jewett numbers"
+    authors:
+      - family-names: Mouhib
+        given-names: Younes
+    year: 2026
+    journal: "arXiv preprint arXiv:2607.02226"
+    url: "https://arxiv.org/abs/2607.02226"
+    identifiers:
+      - type: doi
+        value: "10.48550/arXiv.2607.02226"
+  - type: article
+    title: "Lower bounds for the Hales-Jewett numbers via symmetric and one-weight colorings"
+    authors:
+      - family-names: Mouhib
+        given-names: Younes
+    year: 2026
+    journal: "arXiv preprint arXiv:2606.22155"
+    url: "https://arxiv.org/abs/2606.22155"
+    identifiers:
+      - type: doi
+        value: "10.48550/arXiv.2606.22155"
