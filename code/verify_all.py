@@ -5,24 +5,25 @@ verify_all.py -- Master One-Command Verification Suite for hj-vdw-reproducibilit
 Independently verifies EVERY mathematical certificate, theorem computation, and formal proof
 in the unified repository:
   0. Byte-for-byte sizes and SHA-256 digests of every file under `certificates/` (`manifest.json`).
-  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 15 Tier-1 modules
+  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 17 Tier-1 modules
      (zero `sorryAx`, zero `Lean.ofReduceBool` / `native_decide`) + Tier-2 `AlgebraicCertificates`
-     (16 m-fold zippers, negative control, and 40 polychromatic blocks).
+     (16 m-fold zippers, negative control, and 44 polychromatic blocks).
   2. Exact Zero-Float Rational Fejér (K=46 -> HJ^[46](4,2) <= 128,335; K=90 -> HJ(4,2) <= 10,688)
      and Exact Rational T_2^(4) Fejér-Riesz SOS (K=20 -> HJ_sym^[20](4,2) <= 16,499;
      K=60 -> HJ_sym(4,2) <= 1,266) certificates.
-  3. Zero-shared-code full-dense N x N Cholesky-Gershgorin audits of HJ_sym(4,2) <= 48,
-     unrestricted classic HJ(4,2) <= 134, <= 136, <= 150, simplex nonparametric HJ(4,2) <= 276,
-     and analytic milestone HJ(4,2) <= 6,931.
+  3. Zero-float & zero-shared-code Cholesky-Gershgorin audits of unrestricted Theorem III
+     HJ(4,2) <= 94, Theorem III-3D HJ_sym(4,2) <= 37 (and K=35->39, K=30->40, K=25->50,
+     K=22->66, n=38..44), Theorems IV/IVb/V HJ_sym^[20](4,2) <= 483, 448 & 280, HJ_sym(4,2) <= 48,
+     classic HJ(4,2) <= 134, 136, 150, simplex HJ(4,2) <= 276, and analytic HJ(4,2) <= 6,931.
   4. Exact Frame Valid-Pair Disjointness Upper Bounds for HJ(3, r) (r = 2..6), Harmonic-Gap
      bracket bounds kappa_all(3, 3) <= 464, kappa_all(3, 4) <= 21,669,473, and
-     kappa_all(3, 5) <= 3,240,088,745,232,689,175, plus rainbow-forcing spectral/FFT audits
-     of kappa_sym(3, 3) <= 159 (with explicit HJ_sym^[160](3, 3) <= 70,996 and T_11^(3) s1..8
-     exact rainbow minimum 7) and <= 175 / 190 / 260.
+     kappa_all(3, 5) <= 3,240,088,745,232,689,175, plus pruned & unpruned multi-scale Potts
+     SOS audits of kappa_all(3, 3) = kappa_sym(3, 3) <= 137 (HJ_sym^[138] <= 51,626,
+     HJ_sym^[142] <= 7,578, HJ_sym^[160] <= 1,839) and <= 141 / 159 / 175 / 190 / 260.
   5. All 16 Subgroup m-Fold Cyclic Zipper certificates (Condition (Z) + Condition (G), CRT lift,
      and direct palette checks up to mp <= 1600).
-  6. All 40 Higher Power-Residue Polychromatic Blocks (h = 3..7), Simplex Quotient Projection
-     Lemma, and all 46 Decoupled Simplex Blow-Up records + full `blowup_chain.json` verification.
+  6. All 44 Higher Power-Residue Polychromatic Blocks (h = 3..9), Simplex Quotient Projection
+     Lemma, and all 50 Decoupled Simplex Blow-Up records + full 90-cell `blowup_chain.json`.
   7. All 46 Generalized Rabung algebraic certificates (arXiv:2611.22205, the lower-bounds
      preprint, and 10 contributed records by Alexander LaVerdi; translates checked for
      p <= 100,000, all 61,445,656 by code/review/verify_rabung.py).
@@ -193,11 +194,22 @@ def verify_hj42_upper(all_certs: bool) -> None:
         checker = ROOT / "code" / checker_name
         if checker.exists():
             subprocess.run([sys.executable, "-u", str(checker)], check=True)
+    thm3_auditor = ROOT / "code" / "independent_audit_hj42_thm3_zerotv.py"
+    c94 = CERT_DIR / "hj42_upper" / "CERT_HJ42_THM3_ZEROTV_n94.json"
+    if thm3_auditor.exists() and c94.exists():
+        subprocess.run([sys.executable, "-u", str(thm3_auditor), "--self-test", str(c94)], check=True)
     zf3d_auditor = ROOT / "code" / "independent_audit_hjsym42_zerotv3d.py"
-    zf3d_certs = [CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n38.json"]
+    zf3d_certs = [
+        CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n37.json",
+        CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K35_n39.json",
+        CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K30_n40.json",
+    ]
     if all_certs:
         zf3d_certs.extend(
             [
+                CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K25_n50.json",
+                CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K22_n66.json",
+                CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n38.json",
                 CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n40.json",
                 CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n42.json",
                 CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n44.json",
@@ -211,6 +223,13 @@ def verify_hj42_upper(all_certs: bool) -> None:
                     cmd.append("--self-test")
                 cmd.append(str(zc))
                 subprocess.run(cmd, check=True)
+    thm4b_auditor = ROOT / "code" / "independent_audit_hjsym42_thm4b.py"
+    if thm4b_auditor.exists():
+        subprocess.run([sys.executable, "-u", str(thm4b_auditor), "--self-test"], check=True)
+    thm5_auditor = ROOT / "code" / "independent_audit_hjsym42_thm5.py"
+    c280 = CERT_DIR / "hj42_upper" / "CERT_HJsym42_THM5_1D_K20_n280.json"
+    if thm5_auditor.exists() and c280.exists():
+        subprocess.run([sys.executable, "-u", str(thm5_auditor), "--self-test", str(c280)], check=True)
     sym_auditor = ROOT / "code" / "independent_audit_hjsym42_T2.py"
     sym_certs = [
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_T2_FINSDP_n48.json",
@@ -365,6 +384,9 @@ def verify_hj3r_upper() -> None:
         try:
             import numpy  # noqa: F401
             for kname in (
+                "CERT_kappa33_PRUNED_SOS_K138.json",
+                "CERT_kappa33_PRUNED_SOS_K142.json",
+                "CERT_kappa33_PRUNED_SOS_K160.json",
                 "CERT_kappa33_MULTISCALE_SOS.json",
                 "CERT_kappa33_MULTISCALE_SOS_K160.json",
                 "CERT_kappa33_PURE_DRUP_SOS.json",
@@ -558,36 +580,37 @@ def verify_simplex_and_oneweight() -> int:
             cells = [tuple(c[0]) if isinstance(c[0], list) else tuple(c) for c in raw_cells]
             colours = rec["colours"]
             n = sum(cells[0])
+            assert len(cells) == math.comb(n + t - 1, t - 1) == len(colours)
             cmap = dict(zip(cells, colours))
+            assert len(cmap) == len(cells) and all(0 <= col < r for col in colours)
+
+            def _iter_simplex(dim: int, rem_sum: int):
+                if dim == 1:
+                    yield (rem_sum,)
+                    return
+                for v0 in range(rem_sum + 1):
+                    for rest_v in _iter_simplex(dim - 1, rem_sum - v0):
+                        yield (v0,) + rest_v
+
             corners = 0
-            if t == 4:
-                for k in range(1, n + 1):
-                    rem = n - k
-                    for a in range(rem + 1):
-                        for b in range(rem + 1 - a):
-                            for c in range(rem + 1 - a - b):
-                                d = rem - a - b - c
-                                assert len({
-                                    cmap[(a + k, b, c, d)], cmap[(a, b + k, c, d)],
-                                    cmap[(a, b, c + k, d)], cmap[(a, b, c, d + k)],
-                                }) >= 2
-                                corners += 1
-                is_c4 = "c4" in path.name.lower() or "C4_flip" in path.name
-                if is_c4:
-                    for (a, b, c, d), col in cmap.items():
-                        assert cmap[(b, c, d, a)] == 1 - col
-                extra = " + exact C4-flip" if is_c4 else ""
-                print(f"  [OK] Simplex {path.name}: T_{n}^(4) ({len(cells)} cells, {corners} corners{extra})")
-            elif t == 3:
-                for k in range(1, n + 1):
-                    rem = n - k
-                    for a in range(rem + 1):
-                        for b in range(rem + 1 - a):
-                            c = rem - a - b
-                            assert len({cmap[(a + k, b, c)], cmap[(a, b + k, c)], cmap[(a, b, c + k)]}) >= 2
-                            corners += 1
-                print(f"  [OK] Simplex {path.name}: T_{n}^(3) ({len(cells)} cells, {corners} corners)")
+            for k in range(1, n + 1):
+                for base_u in _iter_simplex(t, n - k):
+                    c_set = set()
+                    for ax in range(t):
+                        pt = base_u[:ax] + (base_u[ax] + k,) + base_u[ax + 1 :]
+                        c_set.add(cmap[pt])
+                    assert len(c_set) >= 2
+                    corners += 1
+            assert corners == math.comb(n + t - 1, t)
+            is_c4 = t == 4 and ("c4" in path.name.lower() or "C4_flip" in path.name)
+            if is_c4:
+                for (a, b, c, d), col in cmap.items():
+                    assert cmap[(b, c, d, a)] == 1 - col
+            extra = " + exact C4-flip" if is_c4 else ""
+            print(f"  [OK] Simplex {path.name}: T_{n}^({t}) ({len(cells)} cells, {corners} corners{extra})")
             count += 1
+        else:
+            raise AssertionError(f"Unrecognized simplex certificate schema in {path.name}")
     return count
 
 
@@ -850,9 +873,9 @@ def main() -> None:
     print("\n" + "=" * 80)
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
-        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=134 & HJ_sym(4,2)<=38 (ZF3D + T2 48; K=40,35,30->50,51,59; tau_max<=16), '}"
+        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=94 & HJ_sym(4,2)<=37 & HJ_sym^[20](4,2)<=280 (ZF3D + Thm IV/IVb <=483,448 + T2 48; K=40,35,30->50,51,59), '}"
         f"exact Fejer/SOS (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
-        f"HJ(3,r) r=2..6 + kappa_all(3,3)=kappa_sym(3,3)<=141 (HJ_sym^[142]<=162,789, HJ_sym^[160]<=4,395) + kappa_all(3,4)<=21,669,473, "
+        f"HJ(3,r) r=2..6 + kappa_all(3,3)=kappa_sym(3,3)<=137 (HJ_sym^[138]<=51,626, HJ_sym^[142]<=7,578, HJ_sym^[160]<=1,839) + kappa_all(3,4)<=21,669,473, "
         f"{n_zip} zippers, {n_blk} blocks, {n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, "
         f"{n_vdw} vdW, Weil/Fourier-L1, G([t]^n) coherence, T_14^(4) symmetry/wscan, PHJ, NOF, and Collapse/Torus."
     )

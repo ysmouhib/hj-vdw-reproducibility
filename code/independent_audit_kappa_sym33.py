@@ -614,6 +614,8 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
     watches: dict[int, list[int]] = {}
     unit_cids: dict[int, int] = {}
     empty_cids: set[int] = set()
+    reason_cids: set[int] = set()
+    n_dead_watches = 0
     assign = [0] * (max_v + 16)
     base_trail: list[int] = []
     base_conflict = False
@@ -623,7 +625,7 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
         if v >= len(assign):
             assign.extend([0] * (v + 64 - len(assign)))
 
-    def bcp_from(queue: list[int], q_head: int) -> bool:
+    def bcp_from(queue: list[int], q_head: int, record_reasons: bool = False) -> bool:
         while q_head < len(queue):
             p = queue[q_head]
             q_head += 1
@@ -631,7 +633,7 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
             ws = watches.get(neg_p)
             if not ws:
                 continue
-            new_ws: list[int] = []
+            write_i = 0
             idx = 0
             n_ws = len(ws)
             while idx < n_ws:
@@ -646,7 +648,8 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
                 f_av = assign[first if first > 0 else -first]
                 f_s = 1 if first > 0 else -1
                 if f_av == f_s:
-                    new_ws.append(cid)
+                    ws[write_i] = cid
+                    write_i += 1
                     continue
                 moved = False
                 for k in range(2, len(c)):
@@ -659,16 +662,20 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
                         break
                 if moved:
                     continue
-                new_ws.append(cid)
+                ws[write_i] = cid
+                write_i += 1
                 if f_av == -f_s:
-                    new_ws.extend(ws[idx:])
-                    watches[neg_p] = new_ws
+                    if write_i != idx:
+                        del ws[write_i:idx]
                     return True
                 if f_av == 0:
                     av = first if first > 0 else -first
                     assign[av] = f_s
+                    if record_reasons:
+                        reason_cids.add(cid)
                     queue.append(first)
-            watches[neg_p] = new_ws
+            if write_i != n_ws:
+                del ws[write_i:]
         return False
 
     def rebuild_base() -> None:
@@ -676,9 +683,10 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
         for lit in base_trail:
             assign[lit if lit > 0 else -lit] = 0
         base_trail.clear()
+        reason_cids.clear()
         base_conflict = bool(empty_cids)
         if not base_conflict:
-            for u_lit in unit_cids.values():
+            for u_cid, u_lit in unit_cids.items():
                 av = u_lit if u_lit > 0 else -u_lit
                 sg = 1 if u_lit > 0 else -1
                 cv = assign[av]
@@ -687,9 +695,10 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
                     break
                 if cv == 0:
                     assign[av] = sg
+                    reason_cids.add(u_cid)
                     base_trail.append(u_lit)
             if not base_conflict:
-                base_conflict = bcp_from(base_trail, 0)
+                base_conflict = bcp_from(base_trail, 0, record_reasons=True)
         base_dirty = False
 
     def add_clause(lits_seq: list[int]) -> None:
@@ -722,8 +731,9 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
                 elif cv == 0:
                     qh = len(base_trail)
                     assign[av] = sg
+                    reason_cids.add(cid)
                     base_trail.append(u_lit)
-                    if bcp_from(base_trail, qh):
+                    if bcp_from(base_trail, qh, record_reasons=True):
                         base_conflict = True
         else:
             # Prefer two non-falsified watched literals under current base assignment
@@ -747,12 +757,13 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
                     if assign[av] == 0:
                         qh = len(base_trail)
                         assign[av] = sg
+                        reason_cids.add(cid)
                         base_trail.append(u_lit)
-                        if bcp_from(base_trail, qh):
+                        if bcp_from(base_trail, qh, record_reasons=True):
                             base_conflict = True
 
     def del_clause(lits_seq: list[int]) -> None:
-        nonlocal base_dirty
+        nonlocal base_dirty, n_dead_watches
         key = tuple(sorted(set(lits_seq)))
         cids = key_to_cids.get(key)
         if not cids:
@@ -766,13 +777,15 @@ def verify_rup_stream(orig_clauses: list[list[int]], gz_path: Path) -> tuple[boo
         if cid in empty_cids:
             empty_cids.discard(cid)
             base_dirty = True
-        if base_trail:
-            # Only dirty if any literal of deleted clause was true in base_trail!
-            for lk in key:
-                if assign[lk if lk > 0 else -lk] == (1 if lk > 0 else -1):
-                    base_dirty = True
-                    break
+        if base_conflict or cid in reason_cids:
+            base_dirty = True
         clauses_db[cid] = None
+        if len(key) >= 2:
+            n_dead_watches += 2
+            if n_dead_watches >= 16384:
+                for w_lit, w_list in watches.items():
+                    watches[w_lit] = [ c_id for c_id in w_list if clauses_db[c_id] is not None ]
+                n_dead_watches = 0
 
     for cl in orig_clauses:
         add_clause(cl)
@@ -1060,8 +1073,95 @@ def _build_new_gadget_cnf(m: int, s_max: int, bd_ub: int, interior_only: bool = 
     return cl
 
 
+def _build_pruned_gadget_cnf(
+    m: int, s_max: int, dropped_orbits: tuple[tuple[int, tuple[int, int, int]], ...], bd_ub: int
+) -> list[list[int]]:
+    drop_set = set(dropped_orbits)
+    cells = [(a, b, m - a - b) for a in range(m + 1) for b in range(m + 1 - a)]
+    idx = {pt: i for i, pt in enumerate(cells)}
+    nv = len(cells)
+
+    def clit(i: int, c: int) -> int:
+        return i * 3 + c + 1
+
+    cl: list[list[int]] = [[clit(0, 0)], [-clit(0, 1)], [-clit(0, 2)], [-clit(1, 2)]]
+    for i in range(1, nv):
+        cl.append([clit(i, 0), clit(i, 1), clit(i, 2)])
+        cl.append([-clit(i, 0), -clit(i, 1)])
+        cl.append([-clit(i, 0), -clit(i, 2)])
+        cl.append([-clit(i, 1), -clit(i, 2)])
+    perms3 = list(itertools.permutations((0, 1, 2)))
+    rvars = []
+    top = nv * 3
+    for s in range(1, s_max + 1):
+        rem = m - s
+        for a in range(rem + 1):
+            for b in range(rem + 1 - a):
+                c0 = rem - a - b
+                x, y, z = idx[(a + s, b, c0)], idx[(a, b + s, c0)], idx[(a, b, c0 + s)]
+                for col in range(3):
+                    cl.append([-clit(x, col), -clit(y, col), -clit(z, col)])
+                if (s, tuple(sorted((a, b, c0)))) in drop_set:
+                    continue
+                if bd_ub == 0:
+                    for p0, p1, p2 in perms3:
+                        cl.append([-clit(x, p0), -clit(y, p1), -clit(z, p2)])
+                else:
+                    top += 1
+                    rvars.append(top)
+                    for p0, p1, p2 in perms3:
+                        cl.append([-clit(x, p0), -clit(y, p1), -clit(z, p2), top])
+    if bd_ub > 0:
+        from pysat.card import CardEnc, EncType
+        ce = CardEnc.atmost(lits=rvars, bound=bd_ub, top_id=top, encoding=EncType.seqcounter)
+        cl.extend(ce.clauses)
+    return cl
+
+
+def verify_T11_s6_ge4_fast() -> None:
+    """Fast S_3-orbit SAT proof of |R(T_11^(3)|_{1..6})| >= 4 (29 interior spatial orbits + 0-rainbow case)."""
+    from pysat.card import CardEnc, EncType
+    from pysat.solvers import Cadical195
+
+    verify_T9_all165_ge3()
+    cnf_t10 = _build_new_gadget_cnf(10, 6, 2, interior_only=True)
+    with Cadical195(bootstrap_with=cnf_t10) as s10:
+        assert s10.solve() is False, "T10_s6 interior SAT!"
+
+    _, _, corners, base_cl, rv, top, v = _make_base_sat(11, 6)
+    assert len(corners) == 251
+    int_js = []
+    bdry_js = []
+    for j, (_, (a, b, c0), *_) in enumerate(corners):
+        if a >= 1 and b >= 1 and c0 >= 1:
+            int_js.append(j)
+        else:
+            bdry_js.append(j)
+    assert len(int_js) == 116
+    for j in bdry_js:
+        base_cl.append([-rv[j]])
+    # Case 0: 0 interior rainbows
+    cl0 = list(base_cl) + [[v(0, 0)]] + [[-rv[j]] for j in int_js]
+    with Cadical195(bootstrap_with=cl0) as s0:
+        assert s0.solve() is False, "T11_s6 0-rainbow SAT!"
+    # Remaining cases: at least 1 interior rainbow pinned to canonical spatial S_3 orbit + <= 2 remaining
+    seen_orbs = set()
+    for j_star in int_js:
+        s_k, (a, b, c0), ps, qs, rs = corners[j_star]
+        okey = (s_k, tuple(sorted((a, b, c0))))
+        if okey in seen_orbs:
+            continue
+        seen_orbs.add(okey)
+        cl = list(base_cl) + [[v(ps, 0)], [v(qs, 1)], [v(rs, 2)]]
+        ce = CardEnc.atmost(lits=[rv[j] for j in int_js if j != j_star], bound=2, top_id=top, encoding=EncType.seqcounter)
+        cl.extend(ce.clauses)
+        with Cadical195(bootstrap_with=cl) as slv:
+            assert slv.solve() is False, f"T11_s6 orbit {okey} SAT!"
+    assert len(seen_orbs) == 29
+
+
 def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = False) -> None:
-    """100% zero-float exact rational audit of Multi-Scale Potts Superposition SOS certificates."""
+    """100% zero-float exact rational audit of Multi-Scale Potts Superposition SOS certificates (unpruned & S_3-orbit-pruned)."""
     import hashlib
 
     t0 = time.perf_counter()
@@ -1083,47 +1183,101 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
         dist = len({c0, c1, c2})
         assert J == (Fraction(1) if dist == 1 else Fraction(0) if dist == 2 else Fraction(-1, 2))
 
-    # 2. Verify gadget geometry, double-counting T_9 -> T_10 identity, sharpness witnesses, and RUP proofs
-    ALLOWED_GADGETS = {
-        "T11_s5": (11, 5, 230, 1),
-        "T9_s6": (9, 6, 155, 2),
-        "T9_s7": (9, 7, 161, 2),
-        "T10_s6": (10, 6, 200, 3),
-        "T8_s6": (8, 6, 116, 1),
-        "T9_s8": (9, 8, 164, 3),
-        "T10_s8": (10, 8, 216, 5),
-        "T11_s8": (11, 8, 276, 7),
+    # 2. Zero-trust whitelist of unpruned & S_3-orbit-pruned gadgets: (m, s_max, corners, min_rainbows, sorted_dropped_orbits)
+    ALLOWED_GADGETS: dict[str, tuple[int, int, int, int, tuple[tuple[int, tuple[int, int, int]], ...]]] = {
+        "T11_s5": (11, 5, 230, 1, ()),
+        "T9_s6": (9, 6, 155, 2, ()),
+        "T9_s7": (9, 7, 161, 2, ()),
+        "T10_s6": (10, 6, 200, 3, ()),
+        "T8_s6": (8, 6, 116, 1, ()),
+        "T9_s8": (9, 8, 164, 3, ()),
+        "T10_s8": (10, 8, 216, 5, ()),
+        "T11_s8": (11, 8, 276, 7, ()),
+        # v2.8.0 S_3-orbit-pruned & T11_s6 gadgets:
+        "T8_s6_p": (8, 6, 106, 1, ((1, (0, 3, 4)), (2, (2, 2, 2)), (5, (0, 0, 3)))),
+        "T9_s6_p": (9, 6, 145, 2, ((3, (0, 0, 6)), (3, (2, 2, 2)), (5, (1, 1, 2)), (6, (0, 0, 3)))),
+        "T9_s7_p": (9, 7, 142, 2, ((1, (0, 4, 4)), (3, (0, 0, 6)), (3, (0, 1, 5)), (3, (0, 3, 3)), (6, (0, 0, 3)), (6, (1, 1, 1)))),
+        "T11_s5_p": (
+            11,
+            5,
+            166,
+            1,
+            (
+                (1, (0, 0, 10)),
+                (2, (0, 0, 9)),
+                (2, (0, 1, 8)),
+                (3, (0, 0, 8)),
+                (3, (1, 2, 5)),
+                (3, (2, 3, 3)),
+                (4, (0, 0, 7)),
+                (4, (0, 1, 6)),
+                (4, (0, 2, 5)),
+                (4, (0, 3, 4)),
+                (4, (2, 2, 3)),
+                (5, (0, 0, 6)),
+                (5, (0, 1, 5)),
+                (5, (0, 2, 4)),
+                (5, (2, 2, 2)),
+            ),
+        ),
+        "T11_s6_p": (11, 6, 251, 4, ()),
+        "T10_s8_p": (10, 8, 216, 5, ()),
+        "T11_s8_p": (11, 8, 276, 7, ()),
     }
-    gad_map: dict[str, tuple[int, int, int, int]] = {}
+    gad_map: dict[str, tuple[int, int, int, int, dict[int, int], tuple[tuple[int, tuple[int, int, int]], ...]]] = {}
+    is_pruned_cert = False
     for g in cert["gadgets"]:
         gname = str(g["name"])
         gm, gs, gc, gb = int(g["m"]), int(g["s_max"]), int(g["corners"]), int(g["min_rainbows"])
-        assert ALLOWED_GADGETS.get(gname) == (gm, gs, gc, gb), f"Untrusted gadget spec: {g}"
+        raw_drop = g.get("dropped_orbits", [])
+        norm_drop = tuple(sorted((int(it[0]), tuple(sorted(int(x) for x in it[1]))) for it in raw_drop))
+        assert len(norm_drop) == len(raw_drop), f"Duplicate dropped orbit in {gname}"
+        for s_o, (a_o, b_o, c_o) in norm_drop:
+            assert 1 <= s_o <= gs and 0 <= a_o <= b_o <= c_o and a_o + b_o + c_o + s_o == gm
+        assert ALLOWED_GADGETS.get(gname) == (gm, gs, gc, gb, norm_drop), f"Untrusted gadget spec: {g}"
+        if gname.endswith("_p"):
+            is_pruned_cert = True
         _, _, c_list = build_Tm_independent(gm, gs)
-        assert len(c_list) == gc == sum(math.comb(gm - s + 2, 2) for s in range(1, gs + 1))
-        gad_map[gname] = (gm, gs, gc, gb)
+        assert len(c_list) == sum(math.comb(gm - s + 2, 2) for s in range(1, gs + 1))
+        drop_set = set(norm_drop)
+        surv_set = {(s_k, (a, b, c0)) for s_k, (a, b, c0), *_ in c_list if (s_k, tuple(sorted((a, b, c0)))) not in drop_set}
+        assert len(surv_set) == gc
+        # Verify spatial S_3 symmetry closure of surviving corners!
+        for s_k, (a, b, c0) in surv_set:
+            for p_abc in itertools.permutations((a, b, c0)):
+                assert (s_k, p_abc) in surv_set, f"S_3 closure violated at {(s_k, a, b, c0)} in {gname}"
+        sc_g = {s: 0 for s in range(1, gs + 1)}
+        for s_k, _ in surv_set:
+            sc_g[s_k] += 1
+        assert sum(sc_g.values()) == gc
+        if "scale_counts" in g:
+            assert {int(k): int(v) for k, v in g["scale_counts"].items()} == sc_g
+        gad_map[gname] = (gm, gs, gc, gb, sc_g, norm_drop)
 
-    # Explicit T_9|_{1..6} -> T_10|_{1..6} 3-way incidence bijection proving 3*i + 2*X + Y >= 6 => (i=2, X=0, Y=0)
-    c9_set = {(s, a, b, 9 - s - a - b) for s in range(1, 7) for a in range(9 - s + 1) for b in range(9 - s + 1 - a)}
-    assert len(c9_set) == 155
-    for s in range(1, 7):
-        for a in range(10 - s + 1):
-            for b in range(10 - s + 1 - a):
-                c0 = 10 - s - a - b
-                cov = (
-                    int(a >= 1 and (s, a - 1, b, c0) in c9_set)
-                    + int(b >= 1 and (s, a, b - 1, c0) in c9_set)
-                    + int(c0 >= 1 and (s, a, b, c0 - 1) in c9_set)
-                )
-                zeros = (a == 0) + (b == 0) + (c0 == 0)
-                assert cov == (3 if zeros == 0 else (2 if zeros == 1 else 1))
-    for iv in range(3):
-        for xv in range(3 - iv):
-            for yv in range(3 - iv - xv):
-                if 3 * iv + 2 * xv + yv >= 6:
-                    assert (iv, xv, yv) == (2, 0, 0)
+    # Explicit T_9|_{1..6} -> T_10|_{1..6} (3*i + 2*X + Y >= 6 => (2,0,0)) AND
+    # T_10|_{1..6} -> T_11|_{1..6} (3*i + 2*X + Y >= 9 => (3,0,0)) 3-way incidence bijections!
+    for m_lo, exp_lo, b_lo in ((9, 155, 2), (10, 200, 3)):
+        m_hi = m_lo + 1
+        c_lo_set = {(s, a, b, m_lo - s - a - b) for s in range(1, 7) for a in range(m_lo - s + 1) for b in range(m_lo - s + 1 - a)}
+        assert len(c_lo_set) == exp_lo
+        for s in range(1, 7):
+            for a in range(m_hi - s + 1):
+                for b in range(m_hi - s + 1 - a):
+                    c0 = m_hi - s - a - b
+                    cov = (
+                        int(a >= 1 and (s, a - 1, b, c0) in c_lo_set)
+                        + int(b >= 1 and (s, a, b - 1, c0) in c_lo_set)
+                        + int(c0 >= 1 and (s, a, b, c0 - 1) in c_lo_set)
+                    )
+                    zeros = (a == 0) + (b == 0) + (c0 == 0)
+                    assert cov == (3 if zeros == 0 else (2 if zeros == 1 else 1))
+        for iv in range(b_lo + 1):
+            for xv in range(b_lo + 1 - iv):
+                for yv in range(b_lo + 1 - iv - xv):
+                    if 3 * iv + 2 * xv + yv >= 3 * b_lo:
+                        assert (iv, xv, yv) == (b_lo, 0, 0)
 
-    # Verify constructive sharpness witnesses for all 4 new gadgets (rb = 1, 2, 2, 3)
+    # Verify constructive sharpness witnesses (unpruned & v2.8.0 pruned)
     sharp_json = cert_path.parent / "SHARPNESS_WITNESSES_NEW_GADGETS.json"
     if sharp_json.exists():
         sdoc = json.loads(sharp_json.read_text(encoding="utf-8"))
@@ -1141,7 +1295,30 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
                     rb_cnt += 1
             assert rb_cnt == srb
 
-    # Verify RUP metadata + standalone 2WL RUP check of T11_s5_ge1.drup.gz on primary K=142 certificate
+    sharp_v28 = cert_path.parent / "SHARPNESS_WITNESSES_PRUNED_V28.json"
+    if sharp_v28.exists():
+        sdoc28 = json.loads(sharp_v28.read_text(encoding="utf-8"))
+        for sname in ("T8_s6_p", "T9_s6_p", "T9_s7_p", "T11_s5_p"):
+            sm, ss, sc_tot, srb, drop_tup = ALLOWED_GADGETS[sname]
+            rec_s = sdoc28[sname]
+            assert (rec_s["m"], rec_s["s_max"], rec_s["corners"], rec_s["exact_rainbows"]) == (sm, ss, sc_tot, srb)
+            cells_w, _, corners_w = build_Tm_independent(sm, ss)
+            col_s = rec_s["coloring"]
+            assert len(col_s) == len(cells_w) and all(ch in "012" for ch in col_s)
+            assert hashlib.sha256(col_s.encode("ascii")).hexdigest() == rec_s["coloring_sha256"]
+            dset = set(drop_tup)
+            rb_cnt = 0
+            surv_cnt = 0
+            for k_w, (a_w, b_w, c_w), p0, p1, p2 in corners_w:
+                tw = {col_s[p0], col_s[p1], col_s[p2]}
+                assert len(tw) >= 2, f"Monochromatic corner in sharpness witness {sname}!"
+                if (k_w, tuple(sorted((a_w, b_w, c_w)))) not in dset:
+                    surv_cnt += 1
+                    if len(tw) == 3:
+                        rb_cnt += 1
+            assert surv_cnt == sc_tot and rb_cnt == srb
+
+    # Verify RUP metadata + standalone 2WL RUP checks on primary certificates
     sat_dir = cert_path.parent.parent / "sat_unsat"
     meta_path = sat_dir / "new_rainbow_gadgets_drup_verified.json"
     t11_gz = sat_dir / "T11_s5_ge1.drup.gz"
@@ -1152,18 +1329,40 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
         if t11_gz.exists():
             raw_t11 = gzip.decompress(t11_gz.read_bytes())
             assert hashlib.sha256(raw_t11).hexdigest() == mdoc["gadgets"][0]["drup_sha256"]
-    if t11_gz.exists() and (not skip_sat or cert_path.name == "CERT_kappa33_MULTISCALE_SOS.json"):
+    if t11_gz.exists() and not is_pruned_cert and (not skip_sat or cert_path.name == "CERT_kappa33_MULTISCALE_SOS.json"):
         cnf_t11 = _build_new_gadget_cnf(11, 5, 0, interior_only=False)
         ok_rup, n_steps = verify_rup_stream(cnf_t11, t11_gz)
         assert ok_rup and n_steps == 101410
         print(f"[CHECK 0 PASS] Standalone 2WL RUP verified {n_steps:,d} steps of T11_s5_ge1.drup.gz", flush=True)
 
+    meta_v28 = sat_dir / "pruned_rainbow_gadgets_v28_drup.json"
+    if meta_v28.exists() and is_pruned_cert:
+        mdoc28 = json.loads(meta_v28.read_text(encoding="utf-8"))
+        assert len(mdoc28["gadgets"]) == 5 and all(g["rup_verified"] is True and len(g["drup_sha256"]) == 64 for g in mdoc28["gadgets"])
+        assert sum(int(g["n_rup_steps"]) for g in mdoc28["gadgets"]) == int(mdoc28["total_rup_steps_verified"])
+        assert sum(int(g["n_proof_lines"]) for g in mdoc28["gadgets"]) == int(mdoc28["total_proof_lines"])
+        by_g28 = {g["name"]: g for g in mdoc28["gadgets"]}
+        for g_arch, fn_gz in [("T8_s6_p", "T8_s6_p106_ge1.drup.gz"), ("T11_s5_p", "T11_s5_p166_ge1.drup.gz")]:
+            gzp = sat_dir / fn_gz
+            assert gzp.exists(), f"Missing archived DRUP proof: {gzp}"
+            raw_b = gzip.decompress(gzp.read_bytes())
+            assert hashlib.sha256(raw_b).hexdigest() == by_g28[g_arch]["drup_sha256"]
+            if (not skip_sat) or (g_arch == "T8_s6_p" and cert_path.name == "CERT_kappa33_PRUNED_SOS_K138.json"):
+                gm_a, gs_a, _, gb_a, drop_a = ALLOWED_GADGETS[g_arch]
+                cnf_a = _build_pruned_gadget_cnf(gm_a, gs_a, drop_a, gb_a - 1)
+                ok_r, n_st = verify_rup_stream(cnf_a, gzp)
+                assert ok_r and n_st == int(by_g28[g_arch]["n_rup_steps"])
+                print(f"[CHECK 0 PASS] Standalone 2WL RUP verified {n_st:,d} steps of {fn_gz}", flush=True)
+
     if skip_sat:
-        print(f"[CHECK 1 SKIP-SAT] Verified {len(gad_map)} gadget geometries, T9->T10 bijection & sharpness witnesses (1,2,2,3)", flush=True)
+        print(
+            f"[CHECK 1 SKIP-SAT] Verified {len(gad_map)} gadget geometries, S_3 closures, T9->T10->T11 bijections & sharpness witnesses",
+            flush=True,
+        )
     else:
         from pysat.solvers import Cadical195
         ts = time.perf_counter()
-        for gname, (gm, gs, _, gb) in sorted(gad_map.items()):
+        for gname, (gm, gs, _, gb, _, drop_tup) in sorted(gad_map.items()):
             if gname in ("T11_s5", "T9_s6", "T9_s7"):
                 cnf_g = _build_new_gadget_cnf(gm, gs, gb - 1, interior_only=False)
                 with Cadical195(bootstrap_with=cnf_g) as S:
@@ -1172,7 +1371,15 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
                 cnf_g = _build_new_gadget_cnf(10, 6, 2, interior_only=True)
                 with Cadical195(bootstrap_with=cnf_g) as S:
                     assert S.solve() is False, "T10_s6 interior SAT!"
-            elif gname == "T11_s8":
+            elif gname in ("T8_s6_p", "T9_s6_p", "T9_s7_p", "T11_s5_p"):
+                cnf_g = _build_pruned_gadget_cnf(gm, gs, drop_tup, gb - 1)
+                with Cadical195(bootstrap_with=cnf_g) as S:
+                    assert S.solve() is False, f"{gname} SAT!"
+            elif gname == "T11_s6_p":
+                verify_T11_s6_ge4_fast()
+            elif gname in ("T10_s8", "T10_s8_p"):
+                verify_T10_s18_ge5()
+            elif gname in ("T11_s8", "T11_s8_p"):
                 verify_T11_s18_ge7()
         print(f"[CHECK 1 PASS] Independent CaDiCaL SAT replay verified all active gadgets UNSAT [{time.perf_counter()-ts:.1f}s]", flush=True)
 
@@ -1182,14 +1389,14 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
     pk = [Fraction(0)] * K
     bonus = Fraction(0)
     for ad in cert["active_dilations"]:
-        gm, gs, gc, gb = gad_map[str(ad["gadget"])]
+        gm, gs, gc, gb, sc_g, _ = gad_map[str(ad["gadget"])]
         d = int(ad["d"])
         cn = int(ad["c_num"])
         assert cn > 0 and d >= 1 and gs * d <= K
         cf = Fraction(cn, den_c)
         bonus += cf * Fraction(gb, 2 * gc)
         for s in range(1, gs + 1):
-            pk[s * d - 1] += cf * Fraction(math.comb(gm - s + 2, 2), gc)
+            pk[s * d - 1] += cf * Fraction(sc_g[s], gc)
 
     den_q2 = den_q * den_q
     min_rk = Fraction(10)
@@ -1203,12 +1410,12 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
     margin = bonus - a0
     assert margin > 0, f"Non-positive SOS margin: {margin}"
 
-    # 4. Exact finite-N zero-boundary Potts sharpness check for K = 142 (N = 162,789) and K = 160 (N = 4,395)
+    # 4. Exact finite-N zero-boundary Potts sharpness check
     def _finite_gap(N_val: int) -> Fraction:
         vN = (N_val + 1) * (N_val + 2) // 2
         lhs = Fraction(0)
         for ad in cert["active_dilations"]:
-            gm, _, gc, gb = gad_map[str(ad["gadget"])]
+            gm, _, gc, gb, _, _ = gad_map[str(ad["gadget"])]
             d = int(ad["d"])
             cn = int(ad["c_num"])
             rem = N_val - gm * d
@@ -1217,12 +1424,19 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
         return lhs - a0
 
     fin_msg = ""
-    if cert_path.name == "CERT_kappa33_MULTISCALE_SOS.json":
-        assert K == 142 and _finite_gap(162788) <= 0 and _finite_gap(162789) > 0
-        fin_msg = f", exact sharp HJ_sym^[142](3,3) <= 162,789 (gap +{float(_finite_gap(162789)):.3e})"
-    elif cert_path.name == "CERT_kappa33_MULTISCALE_SOS_K160.json":
-        assert K == 160 and _finite_gap(4394) <= 0 and _finite_gap(4395) > 0
-        fin_msg = f", exact sharp HJ_sym^[160](3,3) <= 4,395 (gap +{float(_finite_gap(4395)):.3e})"
+    sharp_checks = {
+        "CERT_kappa33_PRUNED_SOS_K138.json": (138, 51626),
+        "CERT_kappa33_PRUNED_SOS_K142.json": (142, 7578),
+        "CERT_kappa33_PRUNED_SOS_K160.json": (160, 1839),
+        "CERT_kappa33_MULTISCALE_SOS.json": (142, 162789),
+        "CERT_kappa33_MULTISCALE_SOS_K160.json": (160, 4395),
+    }
+    if cert_path.name in sharp_checks:
+        exp_K_sh, exp_N_sh = sharp_checks[cert_path.name]
+        assert K == exp_K_sh and _finite_gap(exp_N_sh - 1) <= 0 and _finite_gap(exp_N_sh) > 0
+        if "sharp_finite_N" in cert:
+            assert int(cert["sharp_finite_N"]) == exp_N_sh
+        fin_msg = f", exact sharp HJ_sym^[{K}](3,3) <= {exp_N_sh:,d} (gap +{float(_finite_gap(exp_N_sh)):.3e})"
 
     print(
         f"[CHECK 2 PASS] Zero-Float Multi-Scale SOS: margin = +{float(margin):.6e}, min_Rk = +{float(min_rk):.3e}{fin_msg} [{time.perf_counter()-t0:.2f}s]",
@@ -1339,6 +1553,6 @@ if __name__ == "__main__":
     ap.add_argument("--skip-sat", action="store_true", help="Skip CaDiCaL SAT replay and verify geometry + 524k FFT.")
     args = ap.parse_args()
     target = Path(args.cert) if args.cert else (
-        Path(__file__).resolve().parent.parent / "certificates" / "hj3r_upper" / "CERT_kappa33_MULTISCALE_SOS.json"
+        Path(__file__).resolve().parent.parent / "certificates" / "hj3r_upper" / "CERT_kappa33_PRUNED_SOS_K138.json"
     )
     audit_kappa_sym33(target, skip_sat=args.skip_sat)

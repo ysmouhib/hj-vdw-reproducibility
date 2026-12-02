@@ -1,0 +1,357 @@
+{
+  "verifier": "Freestanding C99 2-Watched-Literal DRUP checker (fast_drup_v2.c) + standalone Python 2WL RUP + T10->T11 3-way incidence bijection (3*i + 2*X + Y >= 9)",
+  "total_rup_steps_verified": 7207728,
+  "total_proof_lines": 14022334,
+  "gadgets": [
+    {
+      "name": "T8_s6_p",
+      "m": 8,
+      "s_max": 6,
+      "corners": 106,
+      "min_rainbows": 1,
+      "bd_ub": 0,
+      "interior_only": false,
+      "dropped_orbits": [
+        [
+          1,
+          [
+            0,
+            3,
+            4
+          ]
+        ],
+        [
+          2,
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        [
+          5,
+          [
+            0,
+            0,
+            3
+          ]
+        ]
+      ],
+      "scale_counts": {
+        "1": 30,
+        "2": 27,
+        "3": 21,
+        "4": 15,
+        "5": 7,
+        "6": 6
+      },
+      "rup_verified": true,
+      "n_rup_steps": 46896,
+      "n_proof_lines": 88055,
+      "drup_bytes": 3654700,
+      "drup_sha256": "f6fb502673f89b8259bf8e44592d44a2e5ddd75fa55633c4fe8da6f2f9fc06ee",
+      "archived_in_git": "certificates/sat_unsat/T8_s6_p106_ge1.drup.gz"
+    },
+    {
+      "name": "T11_s5_p",
+      "m": 11,
+      "s_max": 5,
+      "corners": 166,
+      "min_rainbows": 1,
+      "bd_ub": 0,
+      "interior_only": false,
+      "dropped_orbits": [
+        [
+          1,
+          [
+            0,
+            0,
+            10
+          ]
+        ],
+        [
+          2,
+          [
+            0,
+            0,
+            9
+          ]
+        ],
+        [
+          2,
+          [
+            0,
+            1,
+            8
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            0,
+            8
+          ]
+        ],
+        [
+          3,
+          [
+            1,
+            2,
+            5
+          ]
+        ],
+        [
+          3,
+          [
+            2,
+            3,
+            3
+          ]
+        ],
+        [
+          4,
+          [
+            0,
+            0,
+            7
+          ]
+        ],
+        [
+          4,
+          [
+            0,
+            1,
+            6
+          ]
+        ],
+        [
+          4,
+          [
+            0,
+            2,
+            5
+          ]
+        ],
+        [
+          4,
+          [
+            0,
+            3,
+            4
+          ]
+        ],
+        [
+          4,
+          [
+            2,
+            2,
+            3
+          ]
+        ],
+        [
+          5,
+          [
+            0,
+            0,
+            6
+          ]
+        ],
+        [
+          5,
+          [
+            0,
+            1,
+            5
+          ]
+        ],
+        [
+          5,
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        [
+          5,
+          [
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "scale_counts": {
+        "1": 63,
+        "2": 46,
+        "3": 33,
+        "4": 12,
+        "5": 12
+      },
+      "rup_verified": true,
+      "n_rup_steps": 182013,
+      "n_proof_lines": 360752,
+      "drup_bytes": 20315509,
+      "drup_sha256": "39845e922ffb57467f0a1c7f50c23ecfefcf4963fa93234c004e3c113a668081",
+      "archived_in_git": "certificates/sat_unsat/T11_s5_p166_ge1.drup.gz"
+    },
+    {
+      "name": "T9_s6_p",
+      "m": 9,
+      "s_max": 6,
+      "corners": 145,
+      "min_rainbows": 2,
+      "bd_ub": 1,
+      "interior_only": false,
+      "dropped_orbits": [
+        [
+          3,
+          [
+            0,
+            0,
+            6
+          ]
+        ],
+        [
+          3,
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        [
+          5,
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          6,
+          [
+            0,
+            0,
+            3
+          ]
+        ]
+      ],
+      "scale_counts": {
+        "1": 45,
+        "2": 36,
+        "3": 24,
+        "4": 21,
+        "5": 12,
+        "6": 7
+      },
+      "rup_verified": true,
+      "n_rup_steps": 348958,
+      "n_proof_lines": 648718,
+      "drup_bytes": 22484400,
+      "drup_sha256": "7b8acc12fbd4024234a0cf303ac2026fdb857a870fc430c0604c53a403e5f842",
+      "archived_in_git": null
+    },
+    {
+      "name": "T9_s7_p",
+      "m": 9,
+      "s_max": 7,
+      "corners": 142,
+      "min_rainbows": 2,
+      "bd_ub": 1,
+      "interior_only": false,
+      "dropped_orbits": [
+        [
+          1,
+          [
+            0,
+            4,
+            4
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            0,
+            6
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            1,
+            5
+          ]
+        ],
+        [
+          3,
+          [
+            0,
+            3,
+            3
+          ]
+        ],
+        [
+          6,
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          6,
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "scale_counts": {
+        "1": 42,
+        "2": 36,
+        "3": 16,
+        "4": 21,
+        "5": 15,
+        "6": 6,
+        "7": 6
+      },
+      "rup_verified": true,
+      "n_rup_steps": 427419,
+      "n_proof_lines": 832130,
+      "drup_bytes": 29036832,
+      "drup_sha256": "f093caed72b4f974dae6826dd42f23fad54fc2943289c971a7ec1bc9040fe4b0",
+      "archived_in_git": null
+    },
+    {
+      "name": "T11_s6_int_le3_bdry0_30orbs",
+      "gadget_name": "T11_s6_p",
+      "m": 11,
+      "s_max": 6,
+      "corners": 251,
+      "min_rainbows": 4,
+      "bd_ub": 3,
+      "n_s3_subcases": 30,
+      "interior_only": true,
+      "dropped_orbits": [],
+      "scale_counts": {
+        "1": 66,
+        "2": 55,
+        "3": 45,
+        "4": 36,
+        "5": 28,
+        "6": 21
+      },
+      "rup_verified": true,
+      "n_rup_steps": 6202442,
+      "n_proof_lines": 12092679,
+      "drup_bytes": 745842492,
+      "drup_sha256": "eba2ac13dcaa714a652b163567f8cbf8eeb6f5c78ee2860b1e755d08f3e5aaa6",
+      "archived_in_git": null
+    }
+  ]
+}

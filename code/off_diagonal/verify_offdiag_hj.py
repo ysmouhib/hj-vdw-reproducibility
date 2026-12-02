@@ -140,17 +140,14 @@ def _load_c99_cube_verifier():
     if not c_src.exists():
         return None
     cc = shutil.which("clang") or shutil.which("gcc")
-    if cc is None:
-        elan_cc = (
-            Path.home()
-            / ".elan"
-            / "toolchains"
-            / "leanprover--lean4---v4.35.0"
-            / "bin"
-            / ("clang.exe" if os.name == "nt" else "clang")
-        )
-        if elan_cc.exists():
-            cc = str(elan_cc)
+    if cc is None and os.name == "nt":
+        toolchains = Path.home() / ".elan" / "toolchains"
+        if toolchains.exists():
+            for td in sorted(toolchains.glob("*lean*"), reverse=True):
+                cand = td / "bin" / "clang.exe"
+                if cand.exists():
+                    cc = str(cand)
+                    break
     if cc is None:
         return None
     ext = ".dll" if os.name == "nt" else ".so"
@@ -361,6 +358,94 @@ def verify_extensions(c99_lib) -> tuple[int, int]:
             u_cnt += 1
         else:
             print(f"  [OPEN]     HJ({k}, 3) T_{n}^({k}) status={st}", flush=True)
+
+    t3_preds = {
+        "gallai_3_3": lambda a, b, c: (a == b == c) or (a != b and a != c and b != c),
+        "offdiag_3_3_2": lambda a, b, c: (a == 0 and b == 0 and c == 0) or (a == 1 and b == 1 and c == 1) or (a == 2 and b == 2) or (b == 2 and c == 2),
+        "offdiag_3_2_2": lambda a, b, c: (a == 0 and b == 0 and c == 0) or (a == 1 and b == 1) or (b == 1 and c == 1) or (a == 2 and b == 2) or (b == 2 and c == 2),
+    }
+    for rec in ext.get("t3_ordered_triple_thresholds", []):
+        kind = rec["kind"]
+        bfn = t3_preds[kind]
+        kap = int(rec["kappa_all_exact"])
+        assert kap == int(rec["kappa_sym_exact"]) and int(rec["bracket_upper_K"]) == kap + 1
+        P_mod = int(rec["torus_period"])
+        grid = rec["torus_grid"]
+        assert len(grid) == P_mod and all(len(row) == P_mod and all(x in (0, 1, 2) for x in row) for row in grid)
+        for k_step in range(1, kap + 1):
+            for x in range(P_mod):
+                for y in range(P_mod):
+                    assert not bfn(grid[x][y], grid[(x + k_step) % P_mod][y], grid[x][(y + k_step) % P_mod]), (kind, k_step, x, y)
+        sat_n = int(rec["HJ_sym_sat_n"])
+        assert int(rec["HJ_sym_exact"]) == sat_n + 1
+        w_str = rec["HJ_sym_sat_colors_base3"]
+        assert hashlib.sha256(w_str.encode("ascii")).hexdigest() == rec["HJ_sym_sat_sha256"]
+        cells_s = list(simplex_tuples(3, sat_n))
+        assert len(w_str) == len(cells_s) and all(ch in "012" for ch in w_str)
+        cols_s = [int(ch) for ch in w_str]
+        idx_s = {u: i for i, u in enumerate(cells_s)}
+        for d in range(1, sat_n + 1):
+            for u in simplex_tuples(3, sat_n - d):
+                p0, p1, p2 = idx_s[(u[0] + d, u[1], u[2])], idx_s[(u[0], u[1] + d, u[2])], idx_s[(u[0], u[1], u[2] + d)]
+                assert not bfn(cols_s[p0], cols_s[p1], cols_s[p2]), (kind, sat_n, d, u)
+        unsat_tag = "Lean kernel + recorded SAT"
+        if Cadical195 is not None:
+            for check_n, check_K in [(sat_n + 1, sat_n + 1), (int(rec["bracket_unsat_simplex_n"]), kap + 1)]:
+                cells_u = list(simplex_tuples(3, check_n))
+                idx_u = {u: i for i, u in enumerate(cells_u)}
+                cls_u = []
+                for i in range(len(cells_u)):
+                    b0 = 3 * i + 1
+                    cls_u.extend([[b0, b0 + 1, b0 + 2], [-b0, -(b0 + 1)], [-b0, -(b0 + 2)], [-(b0 + 1), -(b0 + 2)]])
+                for d in range(1, min(check_K, check_n) + 1):
+                    for u in simplex_tuples(3, check_n - d):
+                        pts = [idx_u[(u[0] + d, u[1], u[2])], idx_u[(u[0], u[1] + d, u[2])], idx_u[(u[0], u[1], u[2] + d)]]
+                        for c0, c1, c2 in itertools.product(range(3), repeat=3):
+                            if bfn(c0, c1, c2):
+                                cls_u.append(sorted({-(3 * pts[0] + c0 + 1), -(3 * pts[1] + c1 + 1), -(3 * pts[2] + c2 + 1)}))
+                with Cadical195(bootstrap_with=cls_u) as slv:
+                    assert slv.solve() is False, f"Expected UNSAT for {kind} (n={check_n}, K={check_K})"
+            unsat_tag = "independent CaDiCaL UNSAT"
+        print(
+            f"  [OK EXACT] {rec['problem']}: kappa_all = kappa_sym = {kap} (Z_{P_mod}^2 torus + K={kap+1} UNSAT at T_{rec['bracket_unsat_simplex_n']}^(3)), "
+            f"HJ_sym = {sat_n + 1} ({unsat_tag})",
+            flush=True,
+        )
+        s_cnt += 1
+        u_cnt += 1
+
+    census_path = ROOT / "certificates" / "off_diagonal" / "collapse_and_symmetry_census.json"
+    if census_path.exists():
+        cdoc = json.loads(census_path.read_text(encoding="utf-8"))
+        fams = cdoc["families"]
+        assert set(fams.keys()) == {"(3,2;3)", "(4,2;4)", "(5,2;5)", "(6,2;6)", "(3,3,2;3)", "(4,3;4)"}
+        for fk, kl_spec in [("(3,2;3)", (3, 2)), ("(4,2;4)", (4, 2)), ("(5,2;5)", (5, 2)), ("(6,2;6)", (6, 2)), ("(4,3;4)", (4, 3))]:
+            k_c, l_c = kl_spec
+            pw = fams[fk]["periodic_witness"]
+            p_m = int(pw["modulus_p"])
+            wts = [int(x) for x in pw["weights"]]
+            blue_r = set(int(x) for x in pw["blue_residues"])
+            red_r = set(int(x) for x in pw["red_residues"])
+            K_c = int(pw["certified_K"])
+            assert len(wts) == k_c and blue_r | red_r == set(range(p_m)) and not (blue_r & red_r)
+            assert K_c == int(fams[fk]["kappa_sym"]) == p_m - 1
+            for d_step in range(1, K_c + 1):
+                for b0 in range(p_m):
+                    line_cols = [1 if ((b0 + d_step * w) % p_m) in blue_r else 0 for w in wts]
+                    assert any(c == 1 for c in line_cols)
+                    for st_i in range(k_c - l_c + 1):
+                        assert not all(line_cols[st_i + j] == 1 for j in range(l_c))
+        pw332 = fams["(3,3,2;3)"]["periodic_witness"]
+        p7 = int(pw332["modulus_p"])
+        w332 = [int(x) for x in pw332["weights"]]
+        c0s, c1s, c2s = set(pw332["col0"]), set(pw332["col1"]), set(pw332["col2"])
+        assert p7 == 7 and len(w332) == 3 and (c0s | c1s | c2s) == set(range(7)) and len(c0s) + len(c1s) + len(c2s) == 7
+        for d_step in range(1, int(pw332["certified_K"]) + 1):
+            for b0 in range(p7):
+                lc = [0 if ((b0 + d_step * w) % p7) in c0s else (1 if ((b0 + d_step * w) % p7) in c1s else 2) for w in w332]
+                assert lc != [0, 0, 0] and lc != [1, 1, 1] and not (lc[0] == 2 and lc[1] == 2) and not (lc[1] == 2 and lc[2] == 2)
+        print("  [OK CENSUS] collapse_and_symmetry_census.json: all 6 periodic modular witnesses & collapse gaps verified", flush=True)
+
     return s_cnt, u_cnt
 
 

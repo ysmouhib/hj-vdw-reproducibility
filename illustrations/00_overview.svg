@@ -18,34 +18,34 @@
 
   <rect class="bg" width="960" height="330" rx="14"/>
 
-  <text x="32" y="38" class="title">Hales–Jewett &amp; Van der Waerden Bounds — Repository Architecture (v2.4.0)</text>
-  <text x="32" y="60" class="subtitle">75 indexed certificate/DRUP/CNF files · 14 Tier-1 pure-kernel Lean 4.35.0 modules · zero-float &amp; NumPy auditors · C++/Python solvers</text>
+  <text x="32" y="38" class="title">Hales–Jewett &amp; Van der Waerden Bounds — Repository Architecture (v2.9.0)</text>
+  <text x="32" y="60" class="subtitle">128 indexed certificate/DRUP/CNF files · 17 Tier-1 pure-kernel Lean 4.35.0 modules (311 thms) · zero-float &amp; NumPy auditors · C/C++/Python solvers</text>
 
   <rect x="28" y="80" width="290" height="230" class="card-gold"/>
   <text x="44" y="108" class="h2">1. Upper Bounds &amp; Bracket Ceilings</text>
-  <text x="44" y="132" class="mono">• HJ(4, 2) ≤ 150 (exact ℚ + SDP)</text>
-  <text x="44" y="151" class="mono">• HJ_sym(4, 2) ≤ 48 (exact ℚ + SDP)</text>
-  <text x="44" y="170" class="mono">• Zero-float: 10,688 &amp; 1,266 (Lean)</text>
+  <text x="44" y="132" class="mono">• HJ(4, 2) ≤ 94 (Zero-TV ℚ + SDP)</text>
+  <text x="44" y="151" class="mono">• HJ_sym(4, 2) ≤ 37 (Zero-TV 3D S₄)</text>
+  <text x="44" y="170" class="mono">• HJ_sym^[20](4,2) ≤ 280 (Thm IV/IVb/V)</text>
   <text x="44" y="189" class="mono">• κ_sym(4,2)≤19, κ_all(4,2)≤45 (Lean)</text>
-  <text x="44" y="208" class="mono">• HJ(3,3)≤571, κ_all≤464, κ_sym≤159</text>
+  <text x="44" y="208" class="mono">• HJ(3,3)≤571, κ_all=κ_sym≤137 (Lean)</text>
   <text x="44" y="227" class="mono">• κ_all(3,4)≤21,669,473 &amp; r=5 (Lean)</text>
-  <text x="44" y="252" class="body" fill="#9bb0c9">Auditors: independent_audit_classic_hj42_sdp,</text>
-  <text x="44" y="268" class="body" fill="#9bb0c9">_hjsym42_T2, _simplex_hj42, _kappa_sym33</text>
+  <text x="44" y="252" class="body" fill="#9bb0c9">Auditors: independent_audit_hj42_thm3_zerotv,</text>
+  <text x="44" y="268" class="body" fill="#9bb0c9">_hjsym42_zerotv3d, _thm4b, _thm5, _kappa_sym33</text>
   <text x="44" y="290" class="h2-green">certificates/hj42_upper/, hj3r_upper/</text>
 
   <rect x="335" y="80" width="290" height="230" class="card-cyan"/>
   <text x="351" y="108" class="h2-cyan">2. Lower Bounds, SAT &amp; NOF</text>
   <text x="351" y="132" class="mono">• 16 m-Fold Zippers (m | r) up to 39,015</text>
-  <text x="351" y="151" class="mono">• 19 Blocks &amp; Blow-ups: up to 9.95×10¹⁸</text>
-  <text x="351" y="170" class="mono">• C₃-Rot SAT: HJ(3, 4..7) ≥ 54..174</text>
+  <text x="351" y="151" class="mono">• 44 Blocks &amp; 50 Blow-ups: ≤1.12×10²⁴</text>
+  <text x="351" y="170" class="mono">• Off-diag: HJ(10,2)≥8, HJ(7,3)≥15</text>
   <text x="351" y="189" class="mono">• C₄-flip: T₁₃ SAT (Lean), T₁₄ UNSAT</text>
   <text x="351" y="208" class="mono">• 24 Two-Sided NOF Witnesses + Sim.</text>
-  <text x="351" y="227" class="mono">• 46 Rabung, 5 vdW, PHJ certificates</text>
+  <text x="351" y="227" class="mono">• 46 Rabung, 5 vdW, PHJ, C₃-Rot SAT</text>
   <text x="351" y="254" class="body" fill="#9bb0c9">Code: algebraic_search/, sat_equivariant/, nof/</text>
   <text x="351" y="290" class="h2-green">certificates/algebraic/, simplex/, nof/</text>
 
   <rect x="642" y="80" width="290" height="230" class="card-green"/>
-  <text x="658" y="108" class="h2-green">3. Lean 4.35.0 Kernel (14 Modules)</text>
+  <text x="658" y="108" class="h2-green">3. Lean 4.35.0 Kernel (17 Modules)</text>
   <text x="658" y="132" class="mono">• Basic, LavrovParity, SimplexReweight</text>
   <text x="658" y="151" class="mono">• SymmetricT2Parity (κ_sym≤19, 1266)</text>
   <text x="658" y="170" class="mono">• ExactFejerKappaAll (κ_all≤45, 10688)</text>

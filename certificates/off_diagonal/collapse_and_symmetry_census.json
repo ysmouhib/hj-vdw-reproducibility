@@ -1,0 +1,360 @@
+{
+  "schema": "hj-collapse-and-symmetry-census-v1",
+  "author": "Younes Mouhib",
+  "total_wall_seconds": 690.752,
+  "summary": {
+    "exact_full_cube_equality_verified": [
+      "(3,2;3)",
+      "(4,2;4)",
+      "(5,2;5)",
+      "(6,2;6)"
+    ],
+    "symmetric_and_2block_equality_verified": [
+      "(3,3,2;3) via T_8x[3],T_7x[3]^2,T_6x[3]^3",
+      "(4,3;4) via T_7x[4]"
+    ],
+    "generalized_bracket_collapse_refuted_cases": [
+      "(4,2;4)",
+      "(6,2;6)",
+      "(3,3,2;3)",
+      "(4,3;4)"
+    ],
+    "max_observed_collapse_gap_phi": 2,
+    "prime_modular_obstruction_law": "For off-diagonal (k, 2; k), every prime p <= k yields a Z/pZ periodic bracket witness valid for 1 <= d <= p - 1 across all n >= 1; composite k = 4, 6 stall at kappa = p_max(k) - 1 < k - 1."
+  },
+  "families": {
+    "(3,2;3)": {
+      "HJ_sym": 3,
+      "HJ": 3,
+      "kappa_sym": 2,
+      "kappa_all": 2,
+      "collapse_gap_phi": 0,
+      "symmetry_gap": 0,
+      "lower_witness_n2": {
+        "cube_verified": true,
+        "solve_s": 0.001
+      },
+      "upper_simplex_n3": {
+        "unsat": true,
+        "solve_s": 0.0053,
+        "rup": {
+          "proof_lines": 11,
+          "rup_msg": "VERIFIED added=11 deleted=0"
+        }
+      },
+      "upper_cube_n3": {
+        "unsat": true,
+        "solve_s": 0.0017,
+        "rup": {
+          "proof_lines": 21,
+          "rup_msg": "VERIFIED added=21 deleted=0"
+        }
+      },
+      "periodic_witness": {
+        "modulus_p": 3,
+        "weights": [
+          0,
+          1,
+          2
+        ],
+        "blue_residues": [
+          0
+        ],
+        "red_residues": [
+          1,
+          2
+        ],
+        "valid_all_d_not_div_p": true,
+        "certified_K": 2
+      }
+    },
+    "(4,2;4)": {
+      "HJ_sym": 4,
+      "HJ": 4,
+      "kappa_sym": 2,
+      "kappa_all": 2,
+      "collapse_gap_phi": 1,
+      "symmetry_gap": 0,
+      "lower_witness_n3": {
+        "cube_verified": true,
+        "solve_s": 0.0009
+      },
+      "upper_simplex_n4_full": {
+        "unsat": true,
+        "solve_s": 0.0024,
+        "rup": {
+          "proof_lines": 44,
+          "rup_msg": "VERIFIED added=41 deleted=3"
+        }
+      },
+      "upper_simplex_n4_K3": {
+        "unsat": true,
+        "solve_s": 0.002,
+        "rup": {
+          "proof_lines": 21,
+          "rup_msg": "VERIFIED added=20 deleted=1"
+        }
+      },
+      "upper_cube_n4_K3": {
+        "unsat": true,
+        "solve_s": 0.0042,
+        "rup": {
+          "proof_lines": 83,
+          "rup_msg": "VERIFIED added=80 deleted=3"
+        }
+      },
+      "periodic_witness": {
+        "modulus_p": 3,
+        "weights": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "blue_residues": [
+          0
+        ],
+        "red_residues": [
+          1,
+          2
+        ],
+        "valid_all_d_not_div_p": true,
+        "certified_K": 2
+      }
+    },
+    "(5,2;5)": {
+      "HJ_sym": 5,
+      "HJ": 5,
+      "kappa_sym": 4,
+      "kappa_all": 4,
+      "collapse_gap_phi": 0,
+      "symmetry_gap": 0,
+      "lower_witness_n4": {
+        "cube_verified": true,
+        "solve_s": 0.0013
+      },
+      "upper_simplex_n5_full": {
+        "unsat": true,
+        "solve_s": 0.0044,
+        "rup": {
+          "proof_lines": 252,
+          "rup_msg": "VERIFIED added=211 deleted=41"
+        }
+      },
+      "upper_cube_n5_full": {
+        "unsat": true,
+        "solve_s": 0.0741,
+        "rup": {
+          "proof_lines": 574,
+          "rup_msg": "VERIFIED added=544 deleted=30"
+        }
+      },
+      "periodic_witness": {
+        "modulus_p": 5,
+        "weights": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "blue_residues": [
+          0
+        ],
+        "red_residues": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "valid_all_d_not_div_p": true,
+        "certified_K": 4
+      }
+    },
+    "(6,2;6)": {
+      "HJ_sym": 6,
+      "HJ": 6,
+      "kappa_sym": 4,
+      "kappa_all": 4,
+      "collapse_gap_phi": 1,
+      "symmetry_gap": 0,
+      "lower_witness_n5": {
+        "cube_verified": true,
+        "solve_s": 0.0127
+      },
+      "upper_simplex_n6_full": {
+        "unsat": true,
+        "solve_s": 0.0646,
+        "rup": {
+          "proof_lines": 4945,
+          "rup_msg": "VERIFIED added=3333 deleted=1612"
+        }
+      },
+      "upper_simplex_n6_K5": {
+        "unsat": true,
+        "solve_s": 0.4808,
+        "rup": {
+          "proof_lines": 20762,
+          "rup_msg": "VERIFIED added=12634 deleted=8128"
+        }
+      },
+      "upper_cube_n6_full": {
+        "unsat": true,
+        "solve_s": 1.0125
+      },
+      "upper_cube_n6_K5_16cubes": {
+        "unsat": true,
+        "n_cubes": 16,
+        "wall_s": 101.791
+      },
+      "periodic_witness": {
+        "modulus_p": 5,
+        "weights": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          0
+        ],
+        "blue_residues": [
+          0
+        ],
+        "red_residues": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "valid_all_d_not_div_p": true,
+        "certified_K": 4
+      }
+    },
+    "(3,3,2;3)": {
+      "HJ_sym": 9,
+      "HJ_lower_bound": 9,
+      "kappa_sym": 6,
+      "kappa_all_lower_bound": 6,
+      "collapse_gap_phi_sym": 2,
+      "symmetry_gap_on_T8x3_T7x3pow2_T6x3pow3": 0,
+      "lower_witness_n8": {
+        "cube_verified": true,
+        "solve_s": 0.0106
+      },
+      "upper_simplex_n9": {
+        "unsat": true,
+        "solve_s": 3.9081,
+        "rup": {
+          "proof_lines": 129920,
+          "rup_msg": "VERIFIED added=69067 deleted=60853"
+        }
+      },
+      "upper_2block_T8x3": {
+        "unsat": true,
+        "solve_s": 1.8946
+      },
+      "upper_2block_T7x3pow2": {
+        "unsat": true,
+        "solve_s": 6.1189
+      },
+      "upper_2block_T6x3pow3": {
+        "unsat": true,
+        "solve_s": 16.3656
+      },
+      "upper_simplex_n10_K7": {
+        "unsat": true,
+        "solve_s": 3.6877,
+        "rup": {
+          "proof_lines": 145749,
+          "rup_msg": "VERIFIED added=76193 deleted=69556"
+        }
+      },
+      "upper_2block_T9x3_n10_K7": {
+        "unsat": true,
+        "solve_s": 2.8756
+      },
+      "periodic_witness": {
+        "modulus_p": 7,
+        "weights": [
+          0,
+          1,
+          2
+        ],
+        "col0": [
+          1,
+          2,
+          4
+        ],
+        "col1": [
+          3,
+          5,
+          6
+        ],
+        "col2": [
+          0
+        ],
+        "certified_K": 6
+      }
+    },
+    "(4,3;4)": {
+      "HJ_sym": 8,
+      "HJ_lower_bound": 8,
+      "kappa_sym": 6,
+      "kappa_all_lower_bound": 6,
+      "collapse_gap_phi_sym": 1,
+      "symmetry_gap_on_T7x4": 0,
+      "lower_witness_n7": {
+        "cube_verified": true,
+        "solve_s": 0.0814
+      },
+      "upper_simplex_n8": {
+        "unsat": true,
+        "solve_s": 37.1013,
+        "rup": {
+          "proof_lines": 655598,
+          "rup_msg": "VERIFIED added=340250 deleted=315348"
+        }
+      },
+      "upper_simplex_n8_K7": {
+        "unsat": true,
+        "solve_s": 47.3401,
+        "rup": {
+          "proof_lines": 837099,
+          "rup_msg": "VERIFIED added=431526 deleted=405573"
+        }
+      },
+      "upper_2block_T7x4_64cubes": {
+        "unsat": true,
+        "n_cubes": 64,
+        "wall_s": 45.14
+      },
+      "upper_2block_T7x4_K7_64cubes": {
+        "unsat": true,
+        "n_cubes": 64,
+        "wall_s": 43.661
+      },
+      "periodic_witness": {
+        "modulus_p": 7,
+        "weights": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "blue_residues": [
+          0,
+          1,
+          3
+        ],
+        "red_residues": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "valid_all_d_not_div_p": true,
+        "certified_K": 6
+      }
+    }
+  }
+}

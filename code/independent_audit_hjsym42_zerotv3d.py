@@ -34,9 +34,11 @@ import argparse
 import itertools
 import json
 import math
+import os
 import random
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
 from pathlib import Path
 
@@ -44,7 +46,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 CERT_DIR = ROOT / "certificates" / "hj42_upper"
-DEFAULT_CERT = CERT_DIR / "CERT_HJsym42_ZEROTV3D_n38.json"
+DEFAULT_CERT = CERT_DIR / "CERT_HJsym42_ZEROTV3D_n37.json"
 
 SYT_SHAPES_ZF = [
     ("4", 1, [(1, 2, 3)]),
@@ -518,27 +520,37 @@ def verify_zerotv_3d_zero_float(cert_path: Path) -> Fraction:
             Mb_fl[np.arange(N_b), np.arange(N_b)] += float(lam_frac) * np.array([float(df) for df in delta_frac])
             L_fl = np.linalg.cholesky(Mb_fl)
 
-            L_obj = np.rint(L_fl * L_SCALE).astype(object)
-            assert all(int(L_obj[i, i]) > 0 for i in range(N_b))
+            L_scaled_fl = np.rint(L_fl * L_SCALE)
+            assert float(np.max(np.abs(L_scaled_fl))) < float(1 << 60), "L_int64 scaling risk"
+            L_int64 = L_scaled_fl.astype(np.int64)
+            assert bool(np.all(np.diag(L_int64) > 0))
+            assert bool(np.all(np.triu(L_int64, 1) == 0))
+
             HALF_SH = 21
             MASK_LO = (1 << HALF_SH) - 1
-            L_lo = np.array([[int(x) & MASK_LO for x in row] for row in L_obj], dtype=np.int64)
-            L_hi = np.array([[int(x) >> HALF_SH for x in row] for row in L_obj], dtype=np.int64)
+            L_lo = np.ascontiguousarray(L_int64 & MASK_LO)
+            L_hi = np.ascontiguousarray(L_int64 >> HALF_SH)
+            L_lo_T = np.ascontiguousarray(L_lo.T)
+            L_hi_T = np.ascontiguousarray(L_hi.T)
             max_abs_lhi = int(np.max(np.abs(L_hi)))
             max_abs_llo = int(np.max(np.abs(L_lo)))
             assert max_abs_lhi < (1 << 23)
             assert max_abs_lhi * max_abs_llo * N_b < (1 << 62), "int64 overflow risk in L_hi @ L_lo.T"
 
-            G_hh = (L_hi @ L_hi.T).astype(object)
-            G_hl = L_hi @ L_lo.T
-            G_mid = (G_hl + G_hl.T).astype(object)
-            G_ll = (L_lo @ L_lo.T).astype(object)
-            LLT_obj = (G_hh << (2 * HALF_SH)) + (G_mid << HALF_SH) + G_ll
-
             sn_arr = np.array(s_num_list, dtype=object)
-            block_rel_eps = Fraction(0)
-            for r0 in range(0, N_b, 64):
-                r1 = min(N_b, r0 + 64)
+
+            def _audit_strip(r0: int) -> Fraction:
+                r1 = min(N_b, r0 + 128)
+                # L is strictly lower-triangular (L[i, k] == 0 for k >= r1 when i < r1).
+                G_hh = L_hi[r0:r1, :r1] @ L_hi_T[:r1, :]
+                G_hl1 = L_hi[r0:r1, :r1] @ L_lo_T[:r1, :]
+                G_hl2 = L_lo[r0:r1, :r1] @ L_hi_T[:r1, :]
+                G_ll = L_lo[r0:r1, :r1] @ L_lo_T[:r1, :]
+                LLT_sub = (
+                    (G_hh.astype(object) << (2 * HALF_SH))
+                    + ((G_hl1.astype(object) + G_hl2.astype(object)) << HALF_SH)
+                    + G_ll.astype(object)
+                )
                 S_sub = sn_arr[r0:r1, None] * sn_arr[None, :]
                 T_lo_sub = S_sub * Qb_lo[r0:r1].astype(object)
                 T_hi_sub = S_sub * Qb_hi[r0:r1].astype(object)
@@ -546,13 +558,23 @@ def verify_zerotv_3d_zero_float(cert_path: Path) -> Fraction:
                     diag_f = lam_frac * delta_frac[i]
                     T_lo_sub[loc_i, i] += (diag_f.numerator << TOT_SH) // diag_f.denominator
                     T_hi_sub[loc_i, i] += ((diag_f.numerator << TOT_SH) + diag_f.denominator - 1) // diag_f.denominator
-                G_sub = LLT_obj[r0:r1] << sh_g
+                G_sub = LLT_sub << sh_g
                 err_sub = np.maximum(np.abs(G_sub - T_lo_sub), np.abs(G_sub - T_hi_sub))
                 r_sums = np.sum(err_sub, axis=1)
+                strip_max = Fraction(0)
                 for loc_i, i in enumerate(range(r0, r1)):
                     re = Fraction(int(r_sums[loc_i]), 1 << TOT_SH) / delta_frac[i]
-                    if re > block_rel_eps:
-                        block_rel_eps = re
+                    if re > strip_max:
+                        strip_max = re
+                return strip_max
+
+            strips = list(range(0, N_b, 128))
+            if N_b > 512:
+                n_wk = min(len(strips), min(8, os.cpu_count() or 4))
+                with ThreadPoolExecutor(max_workers=n_wk) as ex:
+                    block_rel_eps = max(ex.map(_audit_strip, strips), default=Fraction(0))
+            else:
+                block_rel_eps = max((_audit_strip(r0) for r0 in strips), default=Fraction(0))
             if block_rel_eps > max_rel_eps:
                 max_rel_eps = block_rel_eps
 
@@ -584,7 +606,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.all:
-        targets = sorted(CERT_DIR.glob("CERT_HJsym42_ZEROTV3D_n*.json"))
+        targets = sorted(CERT_DIR.glob("CERT_HJsym42_ZEROTV3D_*.json"))
     elif args.certs:
         targets = [Path(p) for p in args.certs]
     else:

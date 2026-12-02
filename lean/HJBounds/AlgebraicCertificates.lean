@@ -9,8 +9,9 @@ Executable Lean 4.35.0 certificate verifiers for:
      for `1 ≤ q < m`), including the direct algebraic records `HJ(4, 5) ≥ 1,556` and
      `HJ(4, 6) ≥ 3,838` (plus `HJ_ow(5, 5) ≥ 15,512` and `HJ_ow(5, 6) ≥ 39,015`, superseded by
      decoupled simplex blow-ups).
-  2. All 4 Higher Power-Residue Polychromatic Blocks (`h = 3, 4`) underlying the Decoupled Simplex
-     Blow-Up records (`verifyPolychromaticBlock`).
+  2. All 44 Higher Power-Residue Polychromatic Blocks (`t = 6..18`, `h = 3..9`, including
+     first-ever septimic `h = 7`, octic `h = 8`, and nonic `h = 9` safe-prime blocks) underlying
+     the Decoupled Simplex Blow-Up records (`verifyPolychromaticBlock`).
 
 Note on axiom hygiene: This optional module uses `native_decide` for fast evaluation over primes up
 to `p = 19,507`. All core theoretical and witness modules imported by `HJBounds.lean` use strictly
@@ -203,5 +204,13 @@ theorem thm_poly_block_18_7_43 : verifyPolychromaticBlock 18 7 43 3 [0, 2, 5, 7,
 theorem thm_poly_block_12_6_13 : verifyPolychromaticBlock 12 6 13 2 [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12] = true := by native_decide
 
 theorem thm_poly_block_12_5_31 : verifyPolychromaticBlock 12 5 31 3 [0, 4, 5, 7, 9, 10, 13, 15, 17, 23, 27, 28] = true := by native_decide
+
+theorem thm_poly_block_10_5_11 : verifyPolychromaticBlock 10 5 11 2 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] = true := by native_decide
+
+theorem thm_poly_block_16_8_17 : verifyPolychromaticBlock 16 8 17 3 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16] = true := by native_decide
+
+theorem thm_poly_block_17_8_17 : verifyPolychromaticBlock 17 8 17 3 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] = true := by native_decide
+
+theorem thm_poly_block_18_9_19 : verifyPolychromaticBlock 18 9 19 2 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] = true := by native_decide
 
 end HJBounds.AlgebraicCertificates

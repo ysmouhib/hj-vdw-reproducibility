@@ -275,4 +275,231 @@ theorem offdiag_oneWeight_lift {k l n : Nat} (hk : 0 < k) (hl : 0 < l) (χ : Nat
       rw [Nat.mul_add, Nat.add_assoc]
     rwa [hexp] at hjj
 
+/-! ## Pure-Kernel Refutation of Generalized Bracket Collapse on `(4, 2; 4)` -/
+
+/-- Explicit linear mod-3 colouring of `[4]^n` (invariant under `S_n`):
+    `c(w) = 1` (Blue) iff `∑_a a · count_a(w) ≡ 0 (mod 3)`, else `0` (Red). -/
+def periodicMod3_42 (n : Nat) (w : Word 4 n) : Fin 2 :=
+  if weightLevel (fun x : Fin 4 => x.1) w % 3 == 0 then ⟨1, by decide⟩ else ⟨0, by decide⟩
+
+private theorem periodicMod3_42_eq_one_iff (n : Nat) (w : Word 4 n) :
+    periodicMod3_42 n w = ⟨1, by decide⟩ ↔ weightLevel (fun x : Fin 4 => x.1) w % 3 = 0 := by
+  unfold periodicMod3_42
+  by_cases h : weightLevel (fun x : Fin 4 => x.1) w % 3 = 0 <;> simp [h]
+
+private theorem periodicMod3_42_eq_zero_iff (n : Nat) (w : Word 4 n) :
+    periodicMod3_42 n w = ⟨0, by decide⟩ ↔ weightLevel (fun x : Fin 4 => x.1) w % 3 ≠ 0 := by
+  unfold periodicMod3_42
+  by_cases h : weightLevel (fun x : Fin 4 => x.1) w % 3 = 0 <;> simp [h]
+
+/-- **Constructive Periodic Bracket `K = 2` Witness for `(4, 2; 4)`:**
+    For every `n : Nat`, `periodicMod3_42 n` simultaneously avoids all Red full `4`-lines
+    and all Blue adjacent `2`-lines of scale `d ∈ {1, 2}`, proving `κ_all(4, 2; 4) ≥ κ_sym(4, 2; 4) ≥ 2`. -/
+theorem offdiag_42_periodic3_bracket2 (n : Nat) :
+    (∀ τ : Root 4 n, 1 ≤ τ.scale → τ.scale ≤ 2 → ¬ IsRedFullLine (periodicMod3_42 n) τ) ∧
+    (∀ (τ : Root 4 n) (a : Fin 4) (ha : a.1 + 1 < 4), 1 ≤ τ.scale → τ.scale ≤ 2 →
+      ¬ IsBlueAdj2Line (periodicMod3_42 n) τ a ha) := by
+  let ω : Fin 4 → Nat := fun x => x.1
+  constructor
+  · intro τ hd1 hd2 hred
+    have h0 := (periodicMod3_42_eq_zero_iff n (τ.eval ⟨0, by decide⟩)).mp (hred ⟨0, by decide⟩)
+    have h1 := (periodicMod3_42_eq_zero_iff n (τ.eval ⟨1, by decide⟩)).mp (hred ⟨1, by decide⟩)
+    have h2 := (periodicMod3_42_eq_zero_iff n (τ.eval ⟨2, by decide⟩)).mp (hred ⟨2, by decide⟩)
+    rw [weightLevel_eval ω τ ⟨0, by decide⟩] at h0
+    rw [weightLevel_eval ω τ ⟨1, by decide⟩] at h1
+    rw [weightLevel_eval ω τ ⟨2, by decide⟩] at h2
+    change (_ + τ.scale * 0) % 3 ≠ 0 at h0
+    change (_ + τ.scale * 1) % 3 ≠ 0 at h1
+    change (_ + τ.scale * 2) % 3 ≠ 0 at h2
+    have hsc : τ.scale = 1 ∨ τ.scale = 2 := by omega
+    rcases hsc with hs | hs
+    · rw [hs] at h0 h1 h2; omega
+    · rw [hs] at h0 h1 h2; omega
+  · intro τ a ha hd1 hd2 ⟨hb0, hb1⟩
+    have h0 := (periodicMod3_42_eq_one_iff n (τ.eval a)).mp hb0
+    have h1 := (periodicMod3_42_eq_one_iff n (τ.eval ⟨a.1 + 1, ha⟩)).mp hb1
+    rw [weightLevel_eval ω τ a] at h0
+    rw [weightLevel_eval ω τ ⟨a.1 + 1, ha⟩] at h1
+    change (_ + τ.scale * a.1) % 3 = 0 at h0
+    change (_ + τ.scale * (a.1 + 1)) % 3 = 0 at h1
+    have hadd : τ.scale * (a.1 + 1) = τ.scale * a.1 + τ.scale := Nat.mul_succ τ.scale a.1
+    omega
+
+private inductive B3T where
+  | N (c0 c1 c2 c3 : Nat) (t0 t1 : B3T)
+  | R (d b0 b1 b2 b3 : Nat)
+  | B (d b0 b1 b2 b3 a : Nat)
+
+private def tup4 (c0 c1 c2 c3 : Nat) : Fin 4 → Nat
+  | ⟨0, _⟩ => c0
+  | ⟨1, _⟩ => c1
+  | ⟨2, _⟩ => c2
+  | ⟨3, _⟩ => c3
+
+private def cornerPt4 (d b0 b1 b2 b3 x : Nat) : Nat × Nat × Nat × Nat :=
+  (b0 + (if x == 0 then d else 0),
+   b1 + (if x == 1 then d else 0),
+   b2 + (if x == 2 then d else 0),
+   b3 + (if x == 3 then d else 0))
+
+private theorem tup4_cornerPt4 (d b0 b1 b2 b3 : Nat) (x : Fin 4) :
+    let pt := cornerPt4 d b0 b1 b2 b3 x.1
+    tup4 pt.1 pt.2.1 pt.2.2.1 pt.2.2.2 =
+      fun a => tup4 b0 b1 b2 b3 a + (if x = a then d else 0) := by
+  funext ⟨a, ha⟩
+  rcases x with ⟨xv, hxv⟩
+  match xv, a with
+  | 0, 0 | 1, 1 | 2, 2 | 3, 3 => simp [tup4, cornerPt4]
+  | 0, 1 | 0, 2 | 0, 3 | 1, 0 | 1, 2 | 1, 3 | 2, 0 | 2, 1 | 2, 3 | 3, 0 | 3, 1 | 3, 2 =>
+    simp [tup4, cornerPt4]
+  | _ + 4, _ => omega
+  | _, _ + 4 => omega
+
+private def lookupCtx (ctx : List ((Nat × Nat × Nat × Nat) × Bool)) (pt : Nat × Nat × Nat × Nat) (v : Bool) : Bool :=
+  ctx.any (fun p => p.1 == pt && p.2 == v)
+
+private theorem lookupCtx_sound {ctx : List ((Nat × Nat × Nat × Nat) × Bool)}
+    {f : (Fin 4 → Nat) → Fin 2}
+    (hctx : ∀ p ∈ ctx, f (tup4 p.1.1 p.1.2.1 p.1.2.2.1 p.1.2.2.2) = if p.2 then ⟨1, by decide⟩ else ⟨0, by decide⟩)
+    {pt : Nat × Nat × Nat × Nat} {v : Bool} (h : lookupCtx ctx pt v = true) :
+    f (tup4 pt.1 pt.2.1 pt.2.2.1 pt.2.2.2) = if v then ⟨1, by decide⟩ else ⟨0, by decide⟩ := by
+  unfold lookupCtx at h
+  rw [List.any_eq_true] at h
+  rcases h with ⟨p, hp, hpe⟩
+  have h1 : p.1 = pt := by
+    have : (p.1 == pt) = true := (Bool.and_eq_true _ _).mp hpe |>.1
+    exact eq_of_beq this
+  have h2 : p.2 = v := by
+    have : (p.2 == v) = true := (Bool.and_eq_true _ _).mp hpe |>.2
+    exact eq_of_beq this
+  have hf := hctx p hp
+  rw [h1, h2] at hf
+  exact hf
+
+private def B3T.valid (ctx : List ((Nat × Nat × Nat × Nat) × Bool)) : B3T → Bool
+  | .N c0 c1 c2 c3 t0 t1 =>
+      t0.valid (((c0, c1, c2, c3), false) :: ctx) &&
+      t1.valid (((c0, c1, c2, c3), true) :: ctx)
+  | .R d b0 b1 b2 b3 =>
+      decide (1 ≤ d ∧ d ≤ 3 ∧ b0 + b1 + b2 + b3 + d = 4) &&
+      lookupCtx ctx (cornerPt4 d b0 b1 b2 b3 0) false &&
+      lookupCtx ctx (cornerPt4 d b0 b1 b2 b3 1) false &&
+      lookupCtx ctx (cornerPt4 d b0 b1 b2 b3 2) false &&
+      lookupCtx ctx (cornerPt4 d b0 b1 b2 b3 3) false
+  | .B d b0 b1 b2 b3 a =>
+      decide (1 ≤ d ∧ d ≤ 3 ∧ b0 + b1 + b2 + b3 + d = 4 ∧ a + 1 < 4) &&
+      lookupCtx ctx (cornerPt4 d b0 b1 b2 b3 a) true &&
+      lookupCtx ctx (cornerPt4 d b0 b1 b2 b3 (a + 1)) true
+
+private theorem sum_tup4 (b0 b1 b2 b3 : Nat) :
+    ((List.finRange 4).map (tup4 b0 b1 b2 b3)).sum = b0 + b1 + b2 + b3 := by
+  simp [List.finRange, tup4]
+  omega
+
+private theorem b3t_sound (f : (Fin 4 → Nat) → Fin 2)
+    (hRed : ∀ (d : Nat) (base : Fin 4 → Nat),
+      1 ≤ d → d ≤ 3 → ((List.finRange 4).map base).sum + d = 4 →
+      ¬ ∀ x : Fin 4, f (fun a => base a + (if x = a then d else 0)) = ⟨0, by decide⟩)
+    (hBlue : ∀ (d : Nat) (base : Fin 4 → Nat) (a : Fin 4) (ha : a.1 + 1 < 4),
+      1 ≤ d → d ≤ 3 → ((List.finRange 4).map base).sum + d = 4 →
+      ¬ (f (fun j => base j + (if a = j then d else 0)) = ⟨1, by decide⟩ ∧
+         f (fun j => base j + (if (⟨a.1 + 1, ha⟩ : Fin 4) = j then d else 0)) = ⟨1, by decide⟩))
+    (t : B3T) (ctx : List ((Nat × Nat × Nat × Nat) × Bool))
+    (hctx : ∀ p ∈ ctx, f (tup4 p.1.1 p.1.2.1 p.1.2.2.1 p.1.2.2.2) = if p.2 then ⟨1, by decide⟩ else ⟨0, by decide⟩)
+    (hv : t.valid ctx = true) : False := by
+  induction t generalizing ctx with
+  | N c0 c1 c2 c3 t0 t1 ih0 ih1 =>
+      simp only [B3T.valid, Bool.and_eq_true] at hv
+      match hval : f (tup4 c0 c1 c2 c3) with
+      | ⟨0, _⟩ =>
+          apply ih0 (((c0, c1, c2, c3), false) :: ctx) ?_ hv.1
+          intro p hp
+          rcases List.mem_cons.mp hp with rfl | hp'
+          · exact hval
+          · exact hctx p hp'
+      | ⟨1, _⟩ =>
+          apply ih1 (((c0, c1, c2, c3), true) :: ctx) ?_ hv.2
+          intro p hp
+          rcases List.mem_cons.mp hp with rfl | hp'
+          · exact hval
+          · exact hctx p hp'
+      | ⟨k + 2, hk⟩ => omega
+  | R d b0 b1 b2 b3 =>
+      simp only [B3T.valid, Bool.and_eq_true, decide_eq_true_eq] at hv
+      rcases hv with ⟨⟨⟨⟨⟨hd1, hd3, hsum⟩, h0⟩, h1⟩, h2⟩, h3⟩
+      apply hRed d (tup4 b0 b1 b2 b3) hd1 hd3 (by rw [sum_tup4]; exact hsum)
+      intro ⟨x, hx⟩
+      rw [← tup4_cornerPt4 d b0 b1 b2 b3 ⟨x, hx⟩]
+      match x with
+      | 0 => exact lookupCtx_sound hctx h0
+      | 1 => exact lookupCtx_sound hctx h1
+      | 2 => exact lookupCtx_sound hctx h2
+      | 3 => exact lookupCtx_sound hctx h3
+      | _ + 4 => omega
+  | B d b0 b1 b2 b3 a =>
+      simp only [B3T.valid, Bool.and_eq_true, decide_eq_true_eq] at hv
+      rcases hv with ⟨⟨⟨hd1, hd3, hsum, ha⟩, h0⟩, h1⟩
+      apply hBlue d (tup4 b0 b1 b2 b3) ⟨a, by omega⟩ ha hd1 hd3 (by rw [sum_tup4]; exact hsum)
+      refine ⟨?_, ?_⟩
+      · have hs := lookupCtx_sound hctx h0
+        rw [← tup4_cornerPt4 d b0 b1 b2 b3 ⟨a, by omega⟩]
+        exact hs
+      · have hs := lookupCtx_sound hctx h1
+        rw [← tup4_cornerPt4 d b0 b1 b2 b3 ⟨a + 1, ha⟩]
+        exact hs
+
+private def tree_42_sym_bracket3 : B3T :=
+  (.N 0 0 1 3 (.N 0 0 2 2 (.N 0 1 1 2 (.N 1 0 1 2 (.R 1 0 0 1 2) (.N 1 0 0 3 (.N 1 0 2 1 (.N 1 0 3 0 (.N 1 1 0
+  2 (.N 0 1 0 3 (.N 0 2 0 2 (.R 1 0 1 0 2) (.N 2 0 0 2 (.N 0 0 0 4 (.R 1 0 0 0 3) (.N 0 0 3 1 (.N 0 2 1 1 (.N
+  0 1 2 1 (.R 1 0 0 2 1) (.N 0 1 3 0 (.N 0 2 2 0 (.N 0 0 4 0 (.R 1 0 0 3 0) (.N 0 3 1 0 (.N 0 3 0 1 (.N 1 2 1
+  0 (.R 1 0 2 1 0) (.N 2 1 1 0 (.R 2 0 1 1 0) (.B 1 1 1 1 0 0))) (.B 2 0 1 0 1 1)) (.B 3 0 0 1 0 1))) (.B 2 0
+  2 0 0 2)) (.B 1 0 1 2 0 2))) (.B 1 0 2 0 1 2)) (.B 3 0 0 0 1 2))) (.B 2 0 0 0 2 0))) (.N 0 1 2 1 (.N 0 0 3 1
+  (.R 1 0 0 2 1) (.N 0 2 1 1 (.N 0 0 0 4 (.N 0 1 3 0 (.N 0 0 4 0 (.N 0 3 0 1 (.N 1 1 1 1 (.R 1 0 1 1 1) (.N 1
+  1 2 0 (.N 1 2 0 1 (.N 0 2 0 2 (.R 1 0 2 0 1) (.N 0 2 2 0 (.R 1 0 1 2 0) (.B 2 0 2 0 0 2))) (.B 1 1 1 0 1 1))
+  (.B 1 1 1 1 0 2))) (.B 3 0 0 0 1 1)) (.B 1 0 0 3 0 2)) (.B 3 0 1 0 0 2)) (.B 3 0 0 0 1 2)) (.B 2 0 0 1 1
+  1))) (.B 2 0 1 0 1 2))) (.B 1 1 0 0 2 1)) (.B 2 1 0 1 0 2)) (.B 1 1 0 1 1 2)) (.B 1 1 0 0 2 2))) (.N 1 0 1 2
+  (.N 0 1 0 3 (.N 0 1 2 1 (.N 0 1 3 0 (.N 0 2 0 2 (.N 0 0 0 4 (.N 1 0 0 3 (.R 1 0 0 0 3) (.N 1 0 2 1 (.N 0 0 3
+  1 (.R 1 0 0 2 1) (.N 0 3 0 1 (.N 0 2 1 1 (.N 1 0 3 0 (.N 0 0 4 0 (.N 1 2 0 1 (.R 1 0 2 0 1) (.N 2 1 0 1 (.R
+  2 0 1 0 1) (.B 1 1 1 0 1 0))) (.B 1 0 0 3 0 2)) (.B 3 1 0 0 0 2)) (.B 2 0 0 1 1 1)) (.B 3 0 0 0 1 1))) (.B 2
+  1 0 0 1 2))) (.N 0 0 3 1 (.N 1 0 2 1 (.R 1 0 0 2 1) (.N 1 0 0 3 (.N 1 0 3 0 (.N 1 1 1 1 (.N 1 2 0 1 (.N 0 0
+  4 0 (.R 1 0 0 3 0) (.N 0 2 2 0 (.N 0 3 1 0 (.N 1 1 2 0 (.R 1 0 1 2 0) (.N 1 1 0 2 (.N 1 2 1 0 (.N 0 2 1 1
+  (.R 1 0 2 1 0) (.N 0 3 0 1 (.N 2 1 0 1 (.R 1 1 1 0 1) (.N 2 0 1 1 (.N 1 3 0 0 (.N 2 1 1 0 (.N 2 0 2 0 (.N 3
+  0 1 0 (.R 1 2 0 1 0) (.N 3 0 0 1 (.N 2 0 0 2 (.R 1 1 0 0 2) (.N 3 1 0 0 (.N 0 4 0 0 (.R 1 0 3 0 0) (.N 2 2 0
+  0 (.R 1 1 2 0 0) (.B 2 0 2 0 0 0))) (.B 1 3 0 0 0 1))) (.B 1 2 0 0 1 0))) (.B 1 1 0 2 0 0)) (.B 1 2 1 0 0
+  2)) (.B 2 1 1 0 0 1)) (.B 1 2 0 0 1 1))) (.B 1 0 2 0 1 1))) (.B 1 1 1 1 0 1)) (.B 2 1 1 0 0 2))) (.B 3 0 0 1
+  0 1)) (.B 2 0 0 2 0 1))) (.B 2 1 0 0 1 1)) (.B 1 1 0 1 1 1)) (.B 1 1 0 2 0 2)) (.B 2 1 0 0 1 2))) (.B 3 0 0
+  0 1 2))) (.B 1 0 1 0 2 1)) (.B 2 0 1 1 0 2)) (.B 1 0 1 1 1 2)) (.B 1 0 1 0 2 2)) (.B 1 0 0 1 2 0))) (.N 0 0
+  3 1 (.N 0 1 1 2 (.N 0 2 0 2 (.N 0 0 0 4 (.N 0 0 4 0 (.N 0 1 0 3 (.N 1 0 0 3 (.R 1 0 0 0 3) (.N 1 0 1 2 (.N 1
+  0 3 0 (.N 0 1 3 0 (.R 1 0 0 3 0) (.N 0 3 1 0 (.N 3 0 1 0 (.R 3 0 0 1 0) (.N 1 2 1 0 (.N 0 2 2 0 (.N 0 2 1 1
+  (.R 1 0 2 1 0) (.N 0 1 2 1 (.N 0 3 0 1 (.N 3 0 0 1 (.R 3 0 0 0 1) (.B 1 3 0 0 0 2)) (.B 1 0 2 0 1 1)) (.B 1
+  0 1 1 1 1))) (.B 1 0 1 2 0 1)) (.B 2 1 0 1 0 0))) (.B 2 0 1 1 0 1))) (.B 3 1 0 0 0 2)) (.B 1 1 0 0 2 2)))
+  (.N 0 1 3 0 (.N 1 0 0 3 (.N 0 1 2 1 (.N 1 0 3 0 (.R 1 0 0 3 0) (.N 1 0 1 2 (.N 1 0 2 1 (.N 1 1 2 0 (.N 0 2 2
+  0 (.R 1 0 1 2 0) (.N 0 2 1 1 (.N 0 3 1 0 (.N 1 1 1 1 (.R 1 0 1 1 1) (.N 2 0 1 1 (.R 2 0 0 1 1) (.B 1 1 0 1 1
+  0))) (.B 1 0 2 1 0 1)) (.B 1 0 2 1 0 2))) (.B 1 1 0 2 0 1)) (.B 1 1 0 2 0 2)) (.B 2 1 0 1 0 2))) (.B 2 0 1 0
+  1 2)) (.B 1 0 0 0 3 0)) (.B 3 0 1 0 0 2))) (.B 2 0 0 2 0 2)) (.B 2 0 0 0 2 2)) (.B 2 0 0 0 2 1)) (.B 1 0 0 1
+  2 1)) (.B 1 0 0 2 1 2))) (.N 0 0 2 2 (.N 0 0 3 1 (.N 0 1 0 3 (.N 0 0 0 4 (.N 0 0 4 0 (.N 0 1 2 1 (.N 1 0 2 1
+  (.R 1 0 0 2 1) (.N 1 0 0 3 (.N 1 0 3 0 (.N 0 1 3 0 (.R 1 0 0 3 0) (.N 0 2 2 0 (.N 0 1 1 2 (.N 1 0 1 2 (.N 1
+  1 1 1 (.N 0 2 1 1 (.R 1 0 1 1 1) (.N 0 2 0 2 (.N 0 3 0 1 (.N 1 1 0 2 (.R 1 0 1 0 2) (.N 2 0 0 2 (.R 2 0 0 0
+  2) (.B 1 1 0 0 2 0))) (.B 1 0 2 0 1 1)) (.B 1 0 2 0 1 2))) (.B 1 1 0 1 1 1)) (.B 1 1 0 1 1 2)) (.B 2 0 1 1 0
+  2)) (.B 1 0 1 2 0 1))) (.B 1 1 0 2 0 2)) (.B 2 1 0 0 1 2))) (.N 0 1 3 0 (.N 0 3 0 1 (.N 1 0 2 1 (.N 0 1 1 2
+  (.N 0 2 1 1 (.N 1 0 3 0 (.R 1 0 0 3 0) (.N 1 0 0 3 (.N 1 0 1 2 (.N 3 0 0 1 (.R 3 0 0 0 1) (.N 1 2 0 1 (.N 0
+  2 0 2 (.R 1 0 2 0 1) (.N 1 1 0 2 (.N 2 0 0 2 (.R 1 1 0 0 2) (.B 2 0 0 0 2 0)) (.B 1 0 1 0 2 0))) (.B 2 1 0 0
+  1 0))) (.B 2 1 0 1 0 2)) (.B 3 1 0 0 0 2))) (.B 1 0 1 1 1 1)) (.B 1 0 1 1 1 2)) (.B 1 0 0 2 1 0)) (.B 2 0 1
+  0 1 1)) (.B 1 0 1 2 0 2))) (.B 3 0 0 1 0 2)) (.B 1 0 0 0 3 2)) (.B 1 0 0 0 3 1)) (.B 2 0 0 1 1 2)) (.B 1 0 0
+  1 2 2)))
+
+/-- **Pure-Kernel Bracket Collapse Refutation on `T_4^(4)` (`κ_sym(4, 2; 4) ≤ 2 < 3 = HJ(4, 2) - 1`):**
+    No symmetric `2`-colouring `f` of `T_4^(4)` avoids both Red `4`-corners and Blue adjacent `2`-arcs
+    of scales `d ∈ {1, 2, 3}`, checked purely via kernel `rfl` on a 137-leaf DPLL proof tree. -/
+theorem offdiag_42_sym_bracket3_unsat (f : (Fin 4 → Nat) → Fin 2)
+    (hRed : ∀ (d : Nat) (base : Fin 4 → Nat),
+      1 ≤ d → d ≤ 3 → ((List.finRange 4).map base).sum + d = 4 →
+      ¬ ∀ x : Fin 4, f (fun a => base a + (if x = a then d else 0)) = ⟨0, by decide⟩)
+    (hBlue : ∀ (d : Nat) (base : Fin 4 → Nat) (a : Fin 4) (ha : a.1 + 1 < 4),
+      1 ≤ d → d ≤ 3 → ((List.finRange 4).map base).sum + d = 4 →
+      ¬ (f (fun j => base j + (if a = j then d else 0)) = ⟨1, by decide⟩ ∧
+         f (fun j => base j + (if (⟨a.1 + 1, ha⟩ : Fin 4) = j then d else 0)) = ⟨1, by decide⟩)) :
+    False :=
+  b3t_sound f hRed hBlue tree_42_sym_bracket3 [] (fun _ h => by cases h) rfl
+
 end HJBounds

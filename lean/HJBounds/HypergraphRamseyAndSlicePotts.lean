@@ -31,6 +31,16 @@ formal library:
      form `dotP` (`‖P_a‖² = 4`, `⟨P_a, P_b⟩ = -2`), the exact `12 = 12` constant cancellation
      yielding `∑_m tr(D^(m)) < TotalRainbowBonus ⇒ ¬ CornerFree`, and strict monotonicity
      of two-sided symmetric Hales–Jewett numbers `HJ_sym^±(3, r)`.
+  4. **Concrete End-to-End Unrestricted Bracket Thresholds (`unconditional_HJ_bracket4_3_2_finite`,
+     `torus_pullback_avoids_bad_lines3`, `gallai_bracket4_3_3_infinite`,
+     `offdiag_332_bracket6_infinite`, `offdiag_322_bracket3_infinite`,
+     `unconditional_offdiag_322_bracket4_finite`)**:
+     Proves `κ_all(3, 2) = 3`, `κ_all^Gal(3, 3) ≥ 4`, `κ_all(3, 3, 2; 3) ≥ 6`, and BOTH sides
+     of `κ_all(3, 2, 2; 3) = κ_sym(3, 2, 2; 3) = 3` unconditionally inside Lean's pure kernel.
+  5. **Pure-Kernel `S_3`-Orbit-Pruned Multi-Scale Potts SOS Certificates (`cert_kappa_sym_3_3_le_137`,
+     `cert_HJsym33_K138_le_51626`, `cert_HJsym33_K142_le_7578`, `cert_HJsym33_K160_le_1839`)**:
+     Verifies `S_3`-orbit geometry, exact non-negative lag dominance `R_k ≥ 0`, `κ_all(3, 3) =
+     κ_sym(3, 3) ≤ 137`, and sharp finite-`N` bounds `51,626`, `7,578`, and `1,839`.
 -/
 
 namespace HJBounds
@@ -514,12 +524,6 @@ theorem unconditional_theorem1_bracket_transfer_t3 {r K n : Nat} (hr : 0 < r)
   obtain ⟨M, hM⟩ := extract_order_indiscernibles_t3 hr n
   refine ⟨M, fun c => ?_⟩
   obtain ⟨p, f, hp_mono, hind⟩ := hM c
-  -- Classic decidability is NOT even needed if we inspect? Wait: `HasMonoBracketLine 3 r K M c`
-  -- over finite types `Root 3 M` and `Fin r` IS constructively decidable, or `Classical.byContradiction`
-  -- uses only standard `propext` + `Classical.choice`! Let's check: can we avoid `Classical.choice`
-  -- or is `Classical.byContradiction` standard in Lean 4 core? Let's check if other modules use `Classical`
-  -- or if `HasMonoBracketLine` is decidable! Even better: `HasMonoBracketLine` on finite `M` can be proved
-  -- via `Classical.byContradiction` (which is built into Lean 4 core `Init`, NOT a custom axiom!).
   apply Classical.byContradiction
   intro hnoline
   have hsym_free := indiscernible_boundary_insertion_t3 p hp_mono c f hind hnoline
@@ -790,16 +794,6 @@ theorem ordered_triple_boundary_insertion_t3 {r K n M : Nat}
   apply hnobad
   refine ⟨τ, ?_, ?_⟩
   · dsimp [τ]
-    -- Scale of `boundaryInsertRoot3`: evaluate via `letterCount` of `τ.eval 1` vs `τ.eval 0`!
-    -- Even simpler: recall `τ.scale = k ≤ K`! Let's prove `τ.scale ≤ K` directly or check `letterCount`!
-    -- Look: `letterCount (τ.eval 0) 0 + letterCount (τ.eval 0) 1 + letterCount (τ.eval 0) 2 = M`,
-    -- and by `letterCount_eval τ 1 1` vs `letterCount_eval τ 0 1`,
-    -- `letterCount (τ.eval 1) 1 = τ.baseCount 1 + τ.scale` and `letterCount (τ.eval 0) 1 = τ.baseCount 1`,
-    -- so `τ.scale = letterCount (τ.eval 1) 1 - letterCount (τ.eval 0) 1`!
-    -- Wait: let's check if `boundaryInsertRoot3_scale` in `CollapseAndBracketTheory.lean` is `private`:
-    -- If `private`, proving `τ.scale = k` via `letterCount_eval` on `he1` and `he0` is 6 lines, OR we can make
-    -- `boundaryInsertRoot3_scale` public in `CollapseAndBracketTheory.lean`! Making `boundaryInsertRoot3_scale`
-    -- public in `CollapseAndBracketTheory.lean` is 1 word (`private` -> `theorem`) and zero duplication!
     rw [boundaryInsertRoot3_scale]
     exact hK
   · dsimp [τ] at he0 he1 he2 ⊢
@@ -1468,5 +1462,623 @@ theorem offdiag_322_bracket3_infinite :
   refine ⟨torusBadColor 4 (by decide) offdiag322Torus4 n, ?_⟩
   exact torus_pullback_avoids_bad_lines3 (by decide)
     (fun a b c => (decide_eq_true_iff).symm) offdiag322Torus4 hchk n
+
+/-! ### Pure-Kernel Zero-Data End-to-End Upper Bound `HJ^[4](3, 2, 2; 3) < ∞` (`κ_all(3, 2, 2; 3) = 3`) -/
+
+private def cornerRoot63 (d a b : Nat) (hd : 1 ≤ d) : Root 3 6 where
+  coord := fun i =>
+    if i.1 < d then none
+    else if i.1 < d + a then some ⟨0, by decide⟩
+    else if i.1 < d + a + b then some ⟨1, by decide⟩
+    else some ⟨2, by decide⟩
+  hasWild := ⟨⟨0, by decide⟩, by dsimp; simp [show 0 < d by omega]⟩
+
+private def checkCornerRoot63All : Bool :=
+  (List.range 4).all fun dm1 =>
+    let d := dm1 + 1
+    (List.range 6).all fun a =>
+      (List.range 6).all fun b =>
+        if a + b + d ≤ 6 then
+          let c := 6 - a - b - d
+          let τ := cornerRoot63 d a b (by omega)
+          decide (τ.scale ≤ 4 ∧
+            letterCount (τ.eval ⟨0, by decide⟩) ⟨0, by decide⟩ = a + d ∧
+            letterCount (τ.eval ⟨0, by decide⟩) ⟨1, by decide⟩ = b ∧
+            letterCount (τ.eval ⟨0, by decide⟩) ⟨2, by decide⟩ = c ∧
+            letterCount (τ.eval ⟨1, by decide⟩) ⟨0, by decide⟩ = a ∧
+            letterCount (τ.eval ⟨1, by decide⟩) ⟨1, by decide⟩ = b + d ∧
+            letterCount (τ.eval ⟨1, by decide⟩) ⟨2, by decide⟩ = c ∧
+            letterCount (τ.eval ⟨2, by decide⟩) ⟨0, by decide⟩ = a ∧
+            letterCount (τ.eval ⟨2, by decide⟩) ⟨1, by decide⟩ = b ∧
+            letterCount (τ.eval ⟨2, by decide⟩) ⟨2, by decide⟩ = c + d)
+        else true
+
+private theorem checkCornerRoot63All_ok : checkCornerRoot63All = true := by decide
+
+private theorem cornerRoot63_props (d a b c : Nat)
+    (hd : 1 ≤ d) (hd4 : d ≤ 4) (hsum : a + b + c + d = 6) :
+    let τ := cornerRoot63 d a b hd
+    τ.scale ≤ 4 ∧
+    (letterCount (τ.eval ⟨0, by decide⟩) ⟨0, by decide⟩ = a + d ∧
+     letterCount (τ.eval ⟨0, by decide⟩) ⟨1, by decide⟩ = b ∧
+     letterCount (τ.eval ⟨0, by decide⟩) ⟨2, by decide⟩ = c) ∧
+    (letterCount (τ.eval ⟨1, by decide⟩) ⟨0, by decide⟩ = a ∧
+     letterCount (τ.eval ⟨1, by decide⟩) ⟨1, by decide⟩ = b + d ∧
+     letterCount (τ.eval ⟨1, by decide⟩) ⟨2, by decide⟩ = c) ∧
+    (letterCount (τ.eval ⟨2, by decide⟩) ⟨0, by decide⟩ = a ∧
+     letterCount (τ.eval ⟨2, by decide⟩) ⟨1, by decide⟩ = b ∧
+     letterCount (τ.eval ⟨2, by decide⟩) ⟨2, by decide⟩ = c + d) := by
+  have hd_mem : d - 1 ∈ List.range 4 := List.mem_range.mpr (by omega)
+  have ha_mem : a ∈ List.range 6 := List.mem_range.mpr (by omega)
+  have hb_mem : b ∈ List.range 6 := List.mem_range.mpr (by omega)
+  have hall := checkCornerRoot63All_ok
+  unfold checkCornerRoot63All at hall
+  have h1 := (List.all_eq_true.mp hall) (d - 1) hd_mem
+  dsimp only at h1
+  have h2 := (List.all_eq_true.mp h1) a ha_mem
+  have h3 := (List.all_eq_true.mp h2) b hb_mem
+  have hle : a + b + (d - 1 + 1) ≤ 6 := by omega
+  have hite : (if a + b + (d - 1 + 1) ≤ 6 then
+      let c := 6 - a - b - (d - 1 + 1)
+      let τ := cornerRoot63 (d - 1 + 1) a b (by omega)
+      decide (τ.scale ≤ 4 ∧
+        letterCount (τ.eval ⟨0, by decide⟩) ⟨0, by decide⟩ = a + (d - 1 + 1) ∧
+        letterCount (τ.eval ⟨0, by decide⟩) ⟨1, by decide⟩ = b ∧
+        letterCount (τ.eval ⟨0, by decide⟩) ⟨2, by decide⟩ = c ∧
+        letterCount (τ.eval ⟨1, by decide⟩) ⟨0, by decide⟩ = a ∧
+        letterCount (τ.eval ⟨1, by decide⟩) ⟨1, by decide⟩ = b + (d - 1 + 1) ∧
+        letterCount (τ.eval ⟨1, by decide⟩) ⟨2, by decide⟩ = c ∧
+        letterCount (τ.eval ⟨2, by decide⟩) ⟨0, by decide⟩ = a ∧
+        letterCount (τ.eval ⟨2, by decide⟩) ⟨1, by decide⟩ = b ∧
+        letterCount (τ.eval ⟨2, by decide⟩) ⟨2, by decide⟩ = c + (d - 1 + 1))
+    else true) = true := h3
+  rw [ite_eq_left_iff.mpr (fun hn => absurd hle hn)] at hite
+  have hd_eq : d - 1 + 1 = d := by omega
+  have hc_eq : 6 - a - b - d = c := by omega
+  have hroot : cornerRoot63 (d - 1 + 1) a b (by omega) = cornerRoot63 d a b hd := by
+    unfold cornerRoot63; congr 1; funext i; simp only [hd_eq]
+  have hp := of_decide_eq_true hite
+  rw [hroot] at hp
+  simp only [hd_eq, hc_eq] at hp
+  exact ⟨hp.1, ⟨hp.2.1, hp.2.2.1, hp.2.2.2.1⟩,
+         ⟨hp.2.2.2.2.1, hp.2.2.2.2.2.1, hp.2.2.2.2.2.2.1⟩,
+         ⟨hp.2.2.2.2.2.2.2.1, hp.2.2.2.2.2.2.2.2.1, hp.2.2.2.2.2.2.2.2.2⟩⟩
+
+private def pts322 : List (Nat × Nat) := [
+  (2, 2), (1, 2), (1, 3), (3, 2), (2, 3), (1, 4), (0, 2), (0, 3), (0, 4), (0, 5),
+  (4, 2), (3, 3), (2, 4), (1, 5), (0, 6), (4, 1), (5, 1), (3, 1), (2, 1), (1, 1),
+  (0, 1), (4, 0), (5, 0), (6, 0), (3, 0), (2, 0), (1, 0), (0, 0)
+]
+
+private def nthPt : List (Nat × Nat) → Nat → (Nat × Nat)
+  | x :: _, 0 => x
+  | _ :: xs, k + 1 => nthPt xs k
+  | [], _ => (0, 0)
+
+private abbrev StepRec322 := (Nat × Nat) × List (Nat × Nat × Nat × Nat × Nat × Nat)
+
+private def steps322 : List StepRec322 := [
+  ((2, 2), []),
+  ((1, 2), []),
+  ((1, 3), [(1, 1, 2, 1, 2, 0)]),
+  ((3, 2), []),
+  ((2, 3), [(1, 2, 2, 4, 1, 0)]),
+  ((1, 4), [(2, 1, 2, 4, 2, 0), (1, 1, 3, 3, 1, 0)]),
+  ((0, 2), []),
+  ((0, 3), [(1, 0, 2, 1, 6, 0)]),
+  ((0, 4), [(2, 0, 2, 2, 8, 0), (1, 0, 3, 1, 6, 0)]),
+  ((0, 5), [(3, 0, 2, 3, 6, 0), (2, 0, 3, 2, 5, 0), (1, 0, 4, 1, 4, 0)]),
+  ((4, 2), []),
+  ((3, 3), [(1, 3, 2, 8, 1, 0)]),
+  ((2, 4), [(2, 2, 2, 12, 2, 0), (1, 2, 3, 8, 1, 0)]),
+  ((1, 5), [(3, 1, 2, 12, 3, 0), (2, 1, 3, 11, 2, 0), (1, 1, 4, 8, 1, 0)]),
+  ((0, 6), [(4, 0, 2, 8, 4, 0), (3, 0, 3, 7, 3, 0), (2, 0, 4, 6, 2, 0), (1, 0, 5, 5, 1, 0)]),
+  ((4, 1), []),
+  ((5, 1), [(1, 4, 1, 1, 0, 6)]),
+  ((3, 1), [(1, 3, 1, 0, 2, 14), (2, 3, 1, 0, 1, 6)]),
+  ((2, 1), [(1, 2, 1, 0, 1, 18), (2, 2, 1, 0, 3, 14), (3, 2, 1, 0, 2, 6)]),
+  ((1, 1), [(1, 1, 1, 0, 1, 18), (2, 1, 1, 0, 2, 17), (3, 1, 1, 0, 4, 14), (4, 1, 1, 0, 3, 6)]),
+  ((0, 1), [(1, 0, 1, 0, 1, 14), (2, 0, 1, 0, 2, 13), (3, 0, 1, 0, 3, 12), (4, 0, 1, 0, 5, 11)]),
+  ((4, 0), []),
+  ((5, 0), [(1, 4, 0, 1, 0, 7)]),
+  ((6, 0), [(2, 4, 0, 2, 0, 13), (1, 5, 0, 1, 0, 7)]),
+  ((3, 0), [(1, 3, 0, 0, 3, 7), (2, 3, 0, 0, 2, 21), (3, 3, 0, 0, 1, 13)]),
+  ((2, 0), [(1, 2, 0, 0, 1, 7), (2, 2, 0, 0, 4, 25), (3, 2, 0, 0, 3, 21), (4, 2, 0, 0, 2, 13)]),
+  ((1, 0), [(1, 1, 0, 0, 1, 7), (2, 1, 0, 0, 2, 25), (3, 1, 0, 0, 5, 24), (4, 1, 0, 0, 4, 21)]),
+  ((0, 0), [(1, 0, 0, 0, 1, 7), (2, 0, 0, 0, 2, 21), (3, 0, 0, 0, 3, 20), (4, 0, 0, 0, 6, 19)])
+]
+
+private def checkOne322Spec (step : Nat) : (Nat × Nat × Nat × Nat × Nat × Nat) → Bool
+  | (d, b, c, o0, o1, o2) =>
+    decide (1 ≤ d ∧ d ≤ 4 ∧ b + c + d ≤ 6 ∧
+            o0 ≤ step ∧ o1 ≤ step ∧ o2 ≤ step ∧
+            nthPt pts322 (step - o0) = (b, c) ∧
+            nthPt pts322 (step - o1) = (b + d, c) ∧
+            nthPt pts322 (step - o2) = (b, c + d))
+
+private def checkSteps322Spec : Nat → List StepRec322 → Bool
+  | _, [] => true
+  | step, (pt, chks) :: rest =>
+    decide (nthPt pts322 step = pt) &&
+    chks.all (checkOne322Spec step) &&
+    checkSteps322Spec (step + 1) rest
+
+private theorem steps322_spec_ok : checkSteps322Spec 0 steps322 = true := by decide
+
+private def nthNat : List Nat → Nat → Nat
+  | x :: _, 0 => x
+  | _ :: xs, k + 1 => nthNat xs k
+  | [], _ => 0
+
+private def bad322Fast (a b c : Nat) : Bool :=
+  (a == 0 && b == 0 && c == 0) ||
+  (a == 1 && b == 1) || (b == 1 && c == 1) ||
+  (a == 2 && b == 2) || (b == 2 && c == 2)
+
+private theorem bad322Fast_eq :
+    ∀ a b c : Fin 3, bad322Fast a.1 b.1 c.1 = badOffDiag322B a b c := by decide
+
+private def checkStep322 (acc1 : List Nat) :
+    List (Nat × Nat × Nat × Nat × Nat × Nat) → Bool
+  | [] => true
+  | (_, _, _, o0, o1, o2) :: rest =>
+    !(bad322Fast (nthNat acc1 o0) (nthNat acc1 o1) (nthNat acc1 o2)) &&
+    checkStep322 acc1 rest
+
+private def dfs322 : List StepRec322 → List Nat → Bool
+  | [], _ => true
+  | (_, checks) :: rest, acc =>
+    (checkStep322 (0 :: acc) checks && dfs322 rest (0 :: acc)) ||
+    (checkStep322 (1 :: acc) checks && dfs322 rest (1 :: acc)) ||
+    (checkStep322 (2 :: acc) checks && dfs322 rest (2 :: acc))
+
+set_option maxRecDepth 50000 in
+set_option maxHeartbeats 800000 in
+private theorem dfs322_unsat : dfs322 steps322 [] = false := by decide
+
+private theorem checkStep322_good (g : Nat → Nat → Fin 3)
+    (hfree : ∀ d b c, 1 ≤ d → d ≤ 4 → b + c + d ≤ 6 →
+      badOffDiag322B (g b c) (g (b + d) c) (g b (c + d)) = false)
+    (step : Nat) (acc1 : List Nat)
+    (hinv1 : ∀ o ≤ step, nthNat acc1 o = (g (nthPt pts322 (step - o)).1 (nthPt pts322 (step - o)).2).1) :
+    ∀ chks, chks.all (checkOne322Spec step) = true → checkStep322 acc1 chks = true
+  | [], _ => rfl
+  | (d, b, c, o0, o1, o2) :: rest, hall => by
+    simp only [List.all_cons, Bool.and_eq_true] at hall
+    have hone := hall.1
+    unfold checkOne322Spec at hone
+    have ⟨hd1, hd4, hsum, ho0, ho1, ho2, hp0, hp1, hp2⟩ := of_decide_eq_true hone
+    unfold checkStep322
+    rw [Bool.and_eq_true]
+    refine ⟨?_, checkStep322_good g hfree step acc1 hinv1 rest hall.2⟩
+    have hc0 : nthNat acc1 o0 = (g b c).1 := by rw [hinv1 o0 ho0, hp0]
+    have hc1 : nthNat acc1 o1 = (g (b + d) c).1 := by rw [hinv1 o1 ho1, hp1]
+    have hc2 : nthNat acc1 o2 = (g b (c + d)).1 := by rw [hinv1 o2 ho2, hp2]
+    rw [hc0, hc1, hc2, bad322Fast_eq, hfree d b c hd1 hd4 hsum]
+    rfl
+
+private theorem dfs322_complete (g : Nat → Nat → Fin 3)
+    (hfree : ∀ d b c, 1 ≤ d → d ≤ 4 → b + c + d ≤ 6 →
+      badOffDiag322B (g b c) (g (b + d) c) (g b (c + d)) = false) :
+    ∀ (rem : List StepRec322) (step : Nat) (acc : List Nat),
+      (∀ k < step, nthNat acc k = (g (nthPt pts322 (step - 1 - k)).1 (nthPt pts322 (step - 1 - k)).2).1) →
+      checkSteps322Spec step rem = true →
+      dfs322 rem acc = true
+  | [], _, _, _, _ => rfl
+  | (pt, chks) :: rest, step, acc, hinv, hspec => by
+    unfold checkSteps322Spec at hspec
+    simp only [Bool.and_eq_true] at hspec
+    have hpt : nthPt pts322 step = pt := of_decide_eq_true hspec.1.1
+    let col := g pt.1 pt.2
+    let acc1 := col.1 :: acc
+    have hinv1 : ∀ o ≤ step, nthNat acc1 o = (g (nthPt pts322 (step - o)).1 (nthPt pts322 (step - o)).2).1 := by
+      intro o ho
+      cases o with
+      | zero =>
+        change col.1 = (g (nthPt pts322 (step - 0)).1 (nthPt pts322 (step - 0)).2).1
+        simp [col, hpt]
+      | succ o' =>
+        change nthNat acc o' = (g (nthPt pts322 (step - (o' + 1))).1 (nthPt pts322 (step - (o' + 1))).2).1
+        have hlt : o' < step := by omega
+        have hsub : step - (o' + 1) = step - 1 - o' := by omega
+        rw [hsub]
+        exact hinv o' hlt
+    have hchk : checkStep322 acc1 chks = true :=
+      checkStep322_good g hfree step acc1 hinv1 chks hspec.1.2
+    have hrec : dfs322 rest acc1 = true :=
+      dfs322_complete g hfree rest (step + 1) acc1
+        (fun k hk => by
+          have hk_le : k ≤ step := by omega
+          have hsub : step + 1 - 1 - k = step - k := by omega
+          rw [hsub]
+          exact hinv1 k hk_le) hspec.2
+    have hbranch : (checkStep322 acc1 chks && dfs322 rest acc1) = true := by
+      rw [hchk, hrec]; rfl
+    unfold dfs322
+    have hcv := col.isLt
+    match hval : col.1, hcv with
+    | 0, _ =>
+      have ha : acc1 = 0 :: acc := by dsimp [acc1]; rw [hval]
+      rw [ha] at hbranch; rw [hbranch]; simp
+    | 1, _ =>
+      have ha : acc1 = 1 :: acc := by dsimp [acc1]; rw [hval]
+      rw [ha] at hbranch; rw [hbranch]; simp
+    | 2, _ =>
+      have ha : acc1 = 2 :: acc := by dsimp [acc1]; rw [hval]
+      rw [ha] at hbranch; rw [hbranch]; simp
+    | _ + 3, _ => omega
+
+/-- **Pure-Kernel Symmetric Upper Bound (`HJ_sym^[4](3, 2, 2; 3) ≤ 6`)**:
+    Every `letterCount`-symmetric 3-colouring of `Word 3 6` contains a forbidden `BadOffDiag322`
+    line of scale `≤ 4`! -/
+theorem sym_offdiag_322_bracket4_has_bad_line (f : (Fin 3 → Nat) → Fin 3) :
+    HasBadBracketLine3 BadOffDiag322 4 6 (fun w => f (letterCount w)) := by
+  apply Classical.byContradiction
+  intro hnobad
+  let g : Nat → Nat → Fin 3 := fun b c =>
+    f (fun idx => match idx.1 with | 0 => 6 - b - c | 1 => b | _ => c)
+  have hfree : ∀ d b c, 1 ≤ d → d ≤ 4 → b + c + d ≤ 6 →
+      badOffDiag322B (g b c) (g (b + d) c) (g b (c + d)) = false := by
+    intro d b c hd1 hd4 hle
+    cases hbadB : badOffDiag322B (g b c) (g (b + d) c) (g b (c + d))
+    · rfl
+    · exfalso
+      let a := 6 - b - c - d
+      have hsum : a + b + c + d = 6 := by omega
+      let τ := cornerRoot63 d a b hd1
+      obtain ⟨hsc, ⟨h00, h01, h02⟩, ⟨h10, h11, h12⟩, ⟨h20, h21, h22⟩⟩ :=
+        cornerRoot63_props d a b c hd1 hd4 hsum
+      have heq0 : letterCount (τ.eval ⟨0, by decide⟩) =
+          (fun idx : Fin 3 => match idx.1 with | 0 => 6 - b - c | 1 => b | _ => c) := by
+        funext ⟨iv, hiv⟩
+        match iv, hiv with
+        | 0, _ => change letterCount (τ.eval ⟨0, by decide⟩) ⟨0, by decide⟩ = 6 - b - c; rw [h00]; omega
+        | 1, _ => exact h01
+        | 2, _ => exact h02
+        | _ + 3, _ => omega
+      have heq1 : letterCount (τ.eval ⟨1, by decide⟩) =
+          (fun idx : Fin 3 => match idx.1 with | 0 => 6 - (b + d) - c | 1 => b + d | _ => c) := by
+        funext ⟨iv, hiv⟩
+        match iv, hiv with
+        | 0, _ => change letterCount (τ.eval ⟨1, by decide⟩) ⟨0, by decide⟩ = 6 - (b + d) - c; rw [h10]; omega
+        | 1, _ => exact h11
+        | 2, _ => exact h12
+        | _ + 3, _ => omega
+      have heq2 : letterCount (τ.eval ⟨2, by decide⟩) =
+          (fun idx : Fin 3 => match idx.1 with | 0 => 6 - b - (c + d) | 1 => b | _ => c + d) := by
+        funext ⟨iv, hiv⟩
+        match iv, hiv with
+        | 0, _ => change letterCount (τ.eval ⟨2, by decide⟩) ⟨0, by decide⟩ = 6 - b - (c + d); rw [h20]; omega
+        | 1, _ => exact h21
+        | 2, _ => exact h22
+        | _ + 3, _ => omega
+      apply hnobad
+      refine ⟨τ, hsc, ?_⟩
+      dsimp only
+      rw [heq0, heq1, heq2]
+      exact of_decide_eq_true hbadB
+  have htrue := dfs322_complete g hfree steps322 0 [] (fun _ hj => by omega) steps322_spec_ok
+  rw [dfs322_unsat] at htrue
+  cases htrue
+
+/-- **Unconditional End-to-End Kernel Proof of `HJ^[4](3, 2, 2; 3) < ∞` (`κ_all(3, 2, 2; 3) = 3`)**:
+    Combines `sym_offdiag_322_bracket4_has_bad_line` with `unconditional_ordered_triple_transfer_t3`
+    (finite Hypergraph Ramsey + ordered-triple boundary insertion) to prove inside Lean's pure kernel
+    that EVERY unrestricted 3-colouring of `[3]^M` (for large `M`) contains a forbidden `(3, 2, 2)`
+    line of scale `≤ 4`! Together with `offdiag_322_bracket3_infinite`, this settles BOTH sides of
+    the exact unrestricted off-diagonal bracket threshold `κ_all(3, 2, 2; 3) = κ_sym(3, 2, 2; 3) = 3`! -/
+theorem unconditional_offdiag_322_bracket4_finite :
+    ∃ M : Nat, ∀ c : Word 3 M → Fin 3, HasBadBracketLine3 BadOffDiag322 4 M c :=
+  unconditional_ordered_triple_transfer_t3 (by decide) BadOffDiag322 sym_offdiag_322_bracket4_has_bad_line
+
+/-! ## Part VI: Pure-Kernel `S_3`-Orbit-Pruned Multi-Scale Potts SOS Certificates
+    (`κ_all(3, 3) = κ_sym(3, 3) ≤ 137`, `HJ_sym^[138] ≤ 51,626`, `HJ_sym^[142] ≤ 7,578`, `HJ_sym^[160] ≤ 1,839`) -/
+
+/-- Shift injectivity for pruned simplex gadgets on `T_N^(3)`:
+    fixing any corner base `base0 : Fin 3 → Nat` in `T_m^(3)` and dilation `d`, at most ONE shift
+    `v0 : Fin 3 → Nat` places `v0 + d * base0` at a target corner base `u`, proving that each
+    global scale-`(s * d)` corner in `T_N^(3)` is covered at most `|G_s| = scaleCount(s)` times! -/
+theorem pruned_gadget_shift_injective_3 (d : Nat) (base0 v1 v2 : Fin 3 → Nat)
+    (heq : (fun a => v1 a + d * base0 a) = (fun a => v2 a + d * base0 a)) :
+    v1 = v2 := by
+  funext a
+  have ha : v1 a + d * base0 a = v2 a + d * base0 a := congrFun heq a
+  omega
+
+/-- Exact spatial-`S_3` orbit size of a sorted base triple `a ≤ b ≤ c0`. -/
+def s3OrbitSize (a b c0 : Nat) : Int :=
+  if a == b && b == c0 then 1
+  else if a == b || b == c0 then 3
+  else 6
+
+private def lexLt4 (u v : Nat × Nat × Nat × Nat) : Bool :=
+  decide (u.1 < v.1 ∨
+    (u.1 = v.1 ∧ (u.2.1 < v.2.1 ∨
+      (u.2.1 = v.2.1 ∧ (u.2.2.1 < v.2.2.1 ∨
+        (u.2.2.1 = v.2.2.1 ∧ u.2.2.2 < v.2.2.2))))))
+
+private def isStrictlySorted4 : List (Nat × Nat × Nat × Nat) → Bool
+  | [] => true
+  | [_] => true
+  | x :: y :: rest => lexLt4 x y && isStrictlySorted4 (y :: rest)
+
+private def nthIntZero : List Int → Nat → Int
+  | [], _ => 0
+  | x :: _, 0 => x
+  | _ :: xs, n + 1 => nthIntZero xs n
+
+/-- `S_3`-orbit-pruned or unpruned Potts rainbow gadget specification:
+    `(m, sMax, corners, minRb, droppedOrbits, scaleCounts, dilations)`. -/
+structure WeightedPottsGadgetSpec where
+  m : Nat
+  sMax : Nat
+  corners : Int
+  minRb : Int
+  droppedOrbits : List (Nat × Nat × Nat × Nat)
+  scaleCounts : List Int
+  dilations : List (Nat × Int)
+
+private def checkScaleCountsFromOrbits (m : Nat)
+    (orbs : List (Nat × Nat × Nat × Nat)) : Nat → List Int → Bool
+  | _, [] => true
+  | s, sc :: rest =>
+    let droppedAtS : Int := orbs.foldl (fun acc u =>
+      if u.1 == s then acc + s3OrbitSize u.2.1 u.2.2.1 u.2.2.2 else acc) 0
+    let expected := tri3 (m - s) - droppedAtS
+    decide (0 ≤ sc ∧ sc = expected) &&
+    checkScaleCountsFromOrbits m orbs (s + 1) rest
+
+/-- Pure-kernel geometry & `S_3`-orbit consistency check for a `WeightedPottsGadgetSpec`:
+    verifies strictly sorted canonical `droppedOrbits`, `1 ≤ s ≤ sMax`, `a ≤ b ≤ c0`,
+    `a + b + c0 + s = m`, exact agreement of `scaleCounts` with `tri3(m - s) - droppedAtS`,
+    and `∑ scaleCounts = corners`! -/
+def checkWeightedGadgetGeom (sp : WeightedPottsGadgetSpec) : Bool :=
+  decide (1 ≤ sp.sMax ∧ sp.sMax ≤ sp.m ∧ 0 < sp.corners ∧ 0 < sp.minRb) &&
+  isStrictlySorted4 sp.droppedOrbits &&
+  sp.droppedOrbits.all (fun u =>
+    decide (1 ≤ u.1 ∧ u.1 ≤ sp.sMax ∧ u.2.1 ≤ u.2.2.1 ∧ u.2.2.1 ≤ u.2.2.2 ∧
+      u.2.1 + u.2.2.1 + u.2.2.2 + u.1 = sp.m)) &&
+  decide (sp.scaleCounts.length == sp.sMax) &&
+  checkScaleCountsFromOrbits sp.m sp.droppedOrbits 1 sp.scaleCounts &&
+  decide (sp.scaleCounts.foldl (· + ·) 0 == sp.corners)
+
+private def checkWeightedConvDominance (K : Nat) (denC denQ2 lcmC : Int)
+    (specs : List WeightedPottsGadgetSpec) : Nat → List Int → Bool
+  | _, [] => true
+  | k, convK :: rest =>
+    let pkScaled : Int := specs.foldl (fun acc sp =>
+      let mulC := lcmC / sp.corners
+      sp.dilations.foldl (fun a dc =>
+        let d := dc.1
+        if k % d == 0 then
+          let s := k / d
+          if 1 ≤ s && s ≤ sp.sMax then
+            a + dc.2 * mulC * nthIntZero sp.scaleCounts (s - 1)
+          else a
+        else a) acc) 0
+    decide (convK * lcmC * denC ≥ pkScaled * denQ2) &&
+    checkWeightedConvDominance K denC denQ2 lcmC specs (k + 1) rest
+
+/-- Pure-kernel exact integer check of the `S_3`-Orbit-Pruned Multi-Scale Potts SOS certificate:
+    verifies `checkWeightedGadgetGeom` on every gadget, `∑ c = DEN_C`, all `c > 0`, `sMax * d ≤ K`,
+    exact non-negative kernel dominance `conv_k(q) / DEN_Q^2 ≥ (P c)_k` for all `k = 1..K`
+    (`l1_err = 0` with exact slack `R_k ≥ 0`), and strict infinite-`N` margin
+    `∑ c_{g,d} * b_g / (2 * C_g) > (∑ q_j^2) / (2 * DEN_Q^2)`! -/
+def checkWeightedMultiScalePottsSOS (K : Nat) (denC denQ lcmC : Int)
+    (specs : List WeightedPottsGadgetSpec) (qList : List Int) : Bool :=
+  let denQ2 := denQ * denQ
+  let sizeOK := decide (qList.length == K + 1)
+  let sumC := specs.foldl (fun acc sp =>
+    sp.dilations.foldl (fun a dc => a + dc.2) acc) 0
+  let posOK := specs.all (fun sp =>
+    checkWeightedGadgetGeom sp &&
+    decide ((lcmC % sp.corners) == 0) &&
+    sp.dilations.all (fun dc => decide (1 ≤ dc.1 ∧ sp.sMax * dc.1 ≤ K ∧ 0 < dc.2)))
+  let convs := convTails qList qList
+  let domOK := decide (convs.length == K) && checkWeightedConvDominance K denC denQ2 lcmC specs 1 convs
+  let bonusScaled : Int := specs.foldl (fun acc sp =>
+    let mulC := lcmC / sp.corners
+    let sumG := sp.dilations.foldl (fun a dc => a + dc.2) 0
+    acc + sumG * sp.minRb * mulC) 0
+  let q0Sq := dotList qList qList
+  let marginOK := decide (bonusScaled * denQ2 > q0Sq * lcmC * denC)
+  sizeOK && decide (sumC == denC) && posOK && domOK && marginOK
+
+/-- Exact zero-boundary triangular finite-`N` check for `HJ_sym^[K](3, 3) ≤ N`
+    with `S_3`-orbit-pruned rainbow gadgets (sound by `pruned_gadget_shift_injective_3`
+    and pointwise `-J(γ) ≥ 0` on `[1..K]`-monochromatic-corner-free colourings)! -/
+def checkWeightedMultiScalePottsFiniteN (K N : Nat) (denC denQ lcmC : Int)
+    (specs : List WeightedPottsGadgetSpec) (qList : List Int) : Bool :=
+  let denQ2 := denQ * denQ
+  let vN := tri3 N
+  let lhsScaled : Int := specs.foldl (fun acc sp =>
+    let mulC := lcmC / sp.corners
+    sp.dilations.foldl (fun a dc =>
+      if sp.m * dc.1 ≤ N then
+        a + dc.2 * sp.minRb * mulC * tri3 (N - sp.m * dc.1)
+      else a) acc) 0
+  let q0Sq := dotList qList qList
+  checkWeightedMultiScalePottsSOS K denC denQ lcmC specs qList &&
+  decide (lhsScaled * denQ2 > q0Sq * lcmC * denC * vN)
+
+def weightedSpecsK138 : List WeightedPottsGadgetSpec := [
+  { m := 10, sMax := 8, corners := 216, minRb := 5,
+    droppedOrbits := [],
+    scaleCounts := [55, 45, 36, 28, 21, 15, 10, 6],
+    dilations := [(17, 14616858)] },
+  { m := 11, sMax := 5, corners := 166, minRb := 1,
+    droppedOrbits := [(1, 0, 0, 10), (2, 0, 0, 9), (2, 0, 1, 8), (3, 0, 0, 8), (3, 1, 2, 5), (3, 2, 3, 3), (4, 0, 0, 7), (4, 0, 1, 6), (4, 0, 2, 5), (4, 0, 3, 4), (4, 2, 2, 3), (5, 0, 0, 6), (5, 0, 1, 5), (5, 0, 2, 4), (5, 2, 2, 2)],
+    scaleCounts := [63, 46, 33, 12, 12],
+    dilations := [(23, 36282124), (25, 20910431), (26, 4106221), (27, 6943019)] },
+  { m := 11, sMax := 6, corners := 251, minRb := 4,
+    droppedOrbits := [],
+    scaleCounts := [66, 55, 45, 36, 28, 21],
+    dilations := [(17, 32764716), (18, 5765231), (20, 11039343), (21, 6862407), (22, 7624423)] },
+  { m := 11, sMax := 8, corners := 276, minRb := 7,
+    droppedOrbits := [],
+    scaleCounts := [66, 55, 45, 36, 28, 21, 15, 10],
+    dilations := [(1, 91540156), (2, 14697792), (3, 27968553), (4, 27760685), (5, 50711625), (6, 15755627), (7, 66779926), (8, 42617943), (9, 68826456), (10, 36709682), (11, 87014238), (12, 34523810), (13, 86007085), (14, 26516724), (15, 33376102), (16, 31598918)] },
+  { m := 9, sMax := 6, corners := 145, minRb := 2,
+    droppedOrbits := [(3, 0, 0, 6), (3, 2, 2, 2), (5, 1, 1, 2), (6, 0, 0, 3)],
+    scaleCounts := [45, 36, 24, 21, 12, 7],
+    dilations := [(19, 48359330), (21, 17040805), (23, 2981725)] },
+  { m := 9, sMax := 7, corners := 142, minRb := 2,
+    droppedOrbits := [(1, 0, 4, 4), (3, 0, 0, 6), (3, 0, 1, 5), (3, 0, 3, 3), (6, 0, 0, 3), (6, 1, 1, 1)],
+    scaleCounts := [42, 36, 16, 21, 15, 6, 6],
+    dilations := [(17, 26129906), (19, 16168139)] }
+]
+
+def weightedQListK138 : List Int := [
+  1347502482, 1170284080, 1180321207, 1010955783, 961683223, 995228123, 976177103, 981785763,
+  975465110, 1007448825, 1023235530, 1073697896, 1074219314, 1073874449, 1086844313, 1083931503,
+  1150656884, 1154870870, 1161485759, 1176970276, 1202903016, 1235216501, 1274485492, 1266836052,
+  1241083708, 1184848455, 1196643707, 1204138607, 1207845660, 1212512295, 1277080728, 1283222263,
+  1289013585, 1289047570, 1300295678, 1315840259, 1352121494, 1303414450, 1318011627, 1319851321,
+  1319294544, 1326230064, 1334678275, 1337758061, 1335686302, 1340911294, 1345783371, 1360516190,
+  1362675501, 1360585613, 1369712752, 1365594663, 1380202752, 1379343043, 1367119244, 1376587802,
+  1381228039, 1382011483, 1375848809, 1382205185, 1410009906, 1415695847, 1400590202, 1400601802,
+  1410607460, 1407137677, 1414092581, 1399002865, 1411970215, 1416119973, 1410036108, 1397182499,
+  1413411782, 1405384180, 1408204797, 1399226579, 1400826228, 1413407351, 1403904895, 1375338032,
+  1372406094, 1379577590, 1377031262, 1371872568, 1364093677, 1375629902, 1374566834, 1359830995,
+  1366891167, 1359446437, 1360768577, 1356676981, 1341199198, 1337621535, 1333353676, 1333904152,
+  1327282968, 1318881093, 1313805522, 1315074478, 1313926528, 1301174792, 1348689281, 1307914973,
+  1291393844, 1281136443, 1279940432, 1270139091, 1260707056, 1196917700, 1197607167, 1193782867,
+  1185848128, 1179396979, 1240908211, 1260730841, 1259819311, 1217215702, 1186154853, 1161736042,
+  1146641344, 1137408604, 1131464824, 1065322773, 1073036039, 1058320784, 1054369697, 1051239736,
+  999924152, 985248385, 950916034, 958311708, 954106288, 974626060, 939094436, 987302315,
+  1137137774, 1082713213, 1068260332
+]
+
+def weightedSpecsK142 : List WeightedPottsGadgetSpec := [
+  { m := 10, sMax := 8, corners := 216, minRb := 5,
+    droppedOrbits := [],
+    scaleCounts := [55, 45, 36, 28, 21, 15, 10, 6],
+    dilations := [(17, 35526991)] },
+  { m := 11, sMax := 5, corners := 166, minRb := 1,
+    droppedOrbits := [(1, 0, 0, 10), (2, 0, 0, 9), (2, 0, 1, 8), (3, 0, 0, 8), (3, 1, 2, 5), (3, 2, 3, 3), (4, 0, 0, 7), (4, 0, 1, 6), (4, 0, 2, 5), (4, 0, 3, 4), (4, 2, 2, 3), (5, 0, 0, 6), (5, 0, 1, 5), (5, 0, 2, 4), (5, 2, 2, 2)],
+    scaleCounts := [63, 46, 33, 12, 12],
+    dilations := [(23, 33082340), (25, 30684646), (26, 3838642), (27, 14858057), (28, 6013447)] },
+  { m := 11, sMax := 6, corners := 251, minRb := 4,
+    droppedOrbits := [],
+    scaleCounts := [66, 55, 45, 36, 28, 21],
+    dilations := [(17, 37666325), (18, 5581395), (19, 22541988), (20, 12119574), (21, 24466259), (22, 7187115)] },
+  { m := 11, sMax := 8, corners := 276, minRb := 7,
+    droppedOrbits := [],
+    scaleCounts := [66, 55, 45, 36, 28, 21, 15, 10],
+    dilations := [(1, 88095469), (2, 14045744), (3, 26708350), (4, 26361987), (5, 48095237), (6, 14697678), (7, 64268923), (8, 40497541), (9, 65415190), (10, 32826625), (11, 82887598), (12, 33189550), (13, 81999292), (14, 24744186), (15, 33610774), (16, 30105500)] },
+  { m := 9, sMax := 6, corners := 145, minRb := 2,
+    droppedOrbits := [(3, 0, 0, 6), (3, 2, 2, 2), (5, 1, 1, 2), (6, 0, 0, 3)],
+    scaleCounts := [45, 36, 24, 21, 12, 7],
+    dilations := [(19, 13620376), (21, 587479), (23, 15029516)] },
+  { m := 9, sMax := 7, corners := 142, minRb := 2,
+    droppedOrbits := [(1, 0, 4, 4), (3, 0, 0, 6), (3, 0, 1, 5), (3, 0, 3, 3), (6, 0, 0, 3), (6, 1, 1, 1)],
+    scaleCounts := [42, 36, 16, 21, 15, 6, 6],
+    dilations := [(17, 407272), (19, 29238934)] }
+]
+
+def weightedQListK142 : List Int := [
+  1348245642, 1241440870, 1265662325, 1229810540, 1221984632, 1157199121, 1132683598, 959873985,
+  930424826, 965188850, 983245944, 1033519240, 1039227649, 1096234815, 1163259568, 1153227326,
+  1204629083, 1178969215, 1144208404, 1137234585, 1148068155, 1176828115, 1215009711, 1220286754,
+  1234390876, 1242795619, 1252463470, 1245863763, 1200334158, 1169466872, 1234223567, 1235668037,
+  1237301456, 1240161142, 1246874655, 1250439993, 1294390536, 1282541376, 1295041617, 1287254317,
+  1290119277, 1251494948, 1250521211, 1267846873, 1267537828, 1259858724, 1272095456, 1273043132,
+  1252910671, 1253745033, 1253821555, 1261670092, 1269845327, 1260421701, 1260821602, 1260384937,
+  1269593745, 1257682170, 1271499053, 1271569353, 1293689827, 1282700443, 1285895909, 1283493186,
+  1292409570, 1294505378, 1293579300, 1283965635, 1276848422, 1270740887, 1285789241, 1286684645,
+  1286217770, 1272102415, 1278978270, 1285068551, 1292390819, 1291473174, 1289122037, 1281076883,
+  1284614156, 1281620505, 1290727114, 1266221883, 1267672335, 1255724637, 1267969557, 1258074251,
+  1259019611, 1260056745, 1267911798, 1257618428, 1250541139, 1252897075, 1253258543, 1272691362,
+  1268317006, 1256070898, 1265995770, 1264537209, 1248651387, 1254135017, 1291988347, 1284116640,
+  1289270328, 1276398412, 1286854530, 1239044773, 1237659378, 1232650510, 1230553462, 1228478969,
+  1221983131, 1160180978, 1202421019, 1246917603, 1245047993, 1230816044, 1218910464, 1205873016,
+  1199722940, 1159971171, 1135786830, 1127534667, 1137234485, 1172826040, 1191182186, 1137576493,
+  1143818402, 1067895142, 1014538902, 1010013299, 958588850, 943957770, 916515164, 966378930,
+  1140050711, 1140335868, 1188792987, 1178800474, 1200063952, 1142166995, 1035968531
+]
+
+def weightedSpecsK160 : List WeightedPottsGadgetSpec := [
+  { m := 10, sMax := 8, corners := 216, minRb := 5,
+    droppedOrbits := [],
+    scaleCounts := [55, 45, 36, 28, 21, 15, 10, 6],
+    dilations := [(19, 36223258)] },
+  { m := 11, sMax := 5, corners := 166, minRb := 1,
+    droppedOrbits := [(1, 0, 0, 10), (2, 0, 0, 9), (2, 0, 1, 8), (3, 0, 0, 8), (3, 1, 2, 5), (3, 2, 3, 3), (4, 0, 0, 7), (4, 0, 1, 6), (4, 0, 2, 5), (4, 0, 3, 4), (4, 2, 2, 3), (5, 0, 0, 6), (5, 0, 1, 5), (5, 0, 2, 4), (5, 2, 2, 2)],
+    scaleCounts := [63, 46, 33, 12, 12],
+    dilations := [(23, 3921863), (25, 11907824), (27, 18166578), (28, 7190668), (29, 21689191), (31, 9370840)] },
+  { m := 11, sMax := 6, corners := 251, minRb := 4,
+    droppedOrbits := [],
+    scaleCounts := [66, 55, 45, 36, 28, 21],
+    dilations := [(17, 1022883), (19, 31000959), (20, 6511440), (21, 26304191), (22, 7349270), (24, 6895873), (26, 5986146)] },
+  { m := 11, sMax := 8, corners := 276, minRb := 7,
+    droppedOrbits := [],
+    scaleCounts := [66, 55, 45, 36, 28, 21, 15, 10],
+    dilations := [(1, 78003771), (2, 14777578), (3, 26096024), (4, 23898442), (5, 45165738), (6, 9771866), (7, 53937647), (8, 27779698), (9, 58520442), (10, 32065584), (11, 75631574), (12, 31983943), (13, 75077394), (14, 26467703), (15, 32529618), (16, 35600762), (17, 72464969), (18, 9393632), (20, 3494179)] },
+  { m := 9, sMax := 6, corners := 145, minRb := 2,
+    droppedOrbits := [(3, 0, 0, 6), (3, 2, 2, 2), (5, 1, 1, 2), (6, 0, 0, 3)],
+    scaleCounts := [45, 36, 24, 21, 12, 7],
+    dilations := [(23, 49547877), (25, 24250575)] }
+]
+
+def weightedQListK160 : List Int := [
+  1288384808, 1026106301, 1079867986, 1092926270, 1080287323, 1103053819, 1065503613, 1040704236,
+  1044791881, 919100100, 916942170, 858538850, 867190560, 912334076, 962104965, 970359541,
+  1017949420, 1041035697, 1047964069, 1089408496, 1103075618, 1124241125, 1157768043, 1053973506,
+  1097810619, 953641713, 984507097, 989642157, 999577062, 994959699, 1048668802, 1043935053,
+  1058080007, 1058914711, 1064662941, 1068950385, 1113900715, 1093859562, 1120705212, 1110083690,
+  1115571482, 1110149385, 1106039367, 1116263781, 1130458877, 1125487677, 1127858928, 1114677465,
+  1129970253, 1130639089, 1144847440, 1134090560, 1140509689, 1158701723, 1143168517, 1151422669,
+  1155177681, 1165570916, 1163937362, 1156291015, 1165725538, 1155285934, 1176644252, 1169438251,
+  1173760829, 1164254358, 1168531324, 1171537972, 1175600543, 1169561601, 1177864153, 1174977199,
+  1182654976, 1179873513, 1183003036, 1177059084, 1168768382, 1180153156, 1177229815, 1174860785,
+  1181726703, 1174962280, 1176964938, 1179300311, 1167289198, 1176926127, 1182732030, 1179471713,
+  1182720543, 1174588380, 1177512810, 1168558782, 1175064766, 1169797752, 1166451568, 1162154105,
+  1170218888, 1165133460, 1171326300, 1150237790, 1164895191, 1154204725, 1163271613, 1161507533,
+  1148718212, 1144911957, 1139923490, 1155081045, 1137071053, 1131146956, 1141008975, 1123465707,
+  1124437314, 1108000658, 1127121827, 1122634493, 1128568980, 1112835644, 1102408439, 1108965469,
+  1113016350, 1105101400, 1114029866, 1085143391, 1104379565, 1058853238, 1059364790, 1051348738,
+  1051427593, 1030616628, 1032822830, 979496382, 989915604, 985638860, 980755368, 956954459,
+  1103313455, 1047503117, 1151163159, 1108606452, 1087159380, 1073025254, 1031007576, 1020090646,
+  991811245, 946273031, 937882564, 894521640, 852552807, 853949976, 916513464, 918924211,
+  1046569360, 1031016100, 1049998496, 1077541922, 1038588564, 1038698921, 1008465427, 937142936,
+  982654310
+]
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 800000 in
+/-- **Pure-Kernel Exact-Integer Pruned Multi-Scale SOS Theorem (`κ_all(3, 3) = κ_sym(3, 3) ≤ 137`)**:
+    Certifies `K = 138` (`κ_sym(3, 3) ≤ 137`, and `κ_all(3, 3) ≤ 137` via `unconditional_theorem1_bracket_transfer_t3`)
+    with `S_3`-orbit-pruned gadgets + `T11_s6 ≥ 4` and exact non-negative slack `R_k ≥ 0` at all `1 ≤ k ≤ 138`! -/
+theorem cert_kappa_sym_3_3_le_137 :
+    checkWeightedMultiScalePottsSOS 138 1000000000 100000000000 1065515451480
+      weightedSpecsK138 weightedQListK138 = true := by
+  decide
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 800000 in
+/-- **Pure-Kernel Finite-`N` Pruned Multi-Scale Potts Bound at `K = 138`**:
+    `HJ_sym^[138](3, 3) ≤ 51,626`! -/
+theorem cert_HJsym33_K138_le_51626 :
+    checkWeightedMultiScalePottsFiniteN 138 51626 1000000000 100000000000 1065515451480
+      weightedSpecsK138 weightedQListK138 = true := by
+  decide
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 800000 in
+/-- **Pure-Kernel Finite-`N` Pruned Multi-Scale Potts Bound at `K = 142`**:
+    `HJ_sym^[142](3, 3) ≤ 7,578` (a `21.48×` reduction from `162,789`)! -/
+theorem cert_HJsym33_K142_le_7578 :
+    checkWeightedMultiScalePottsFiniteN 142 7578 1000000000 100000000000 1065515451480
+      weightedSpecsK142 weightedQListK142 = true := by
+  decide
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 800000 in
+/-- **Pure-Kernel Finite-`N` Pruned Multi-Scale Potts Bound at `K = 160`**:
+    `HJ_sym^[160](3, 3) ≤ 1,839` (a `38.6×` cumulative reduction from `70,996`)! -/
+theorem cert_HJsym33_K160_le_1839 :
+    checkWeightedMultiScalePottsFiniteN 160 1839 1000000000 100000000000 15007259880
+      weightedSpecsK160 weightedQListK160 = true := by
+  decide
 
 end HJBounds
