@@ -16,6 +16,7 @@ Performs:
 from __future__ import annotations
 
 import ctypes
+import gzip
 import hashlib
 import itertools
 import json
@@ -35,6 +36,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[2]
 CERT_PATH = ROOT / "certificates" / "off_diagonal" / "offdiag_hj_k2_certificates.json"
 EXT_PATH = ROOT / "certificates" / "off_diagonal" / "offdiag_hj_extensions.json"
+KONIG_PATH = ROOT / "certificates" / "off_diagonal" / "konig_and_coset_palettes.json"
 
 
 def simplex_tuples(k: int, n: int):
@@ -449,6 +451,519 @@ def verify_extensions(c99_lib) -> tuple[int, int]:
     return s_cnt, u_cnt
 
 
+def _atmost_seqcounter(lits: list[int], bound: int, top_id: int) -> tuple[list[list[int]], int]:
+    """Sinz sequential counter encoding of AtMost(lits, bound)."""
+    m = len(lits)
+    if bound >= m:
+        return [], top_id
+    if bound == 0:
+        return [[-x] for x in lits], top_id
+    clauses: list[list[int]] = []
+    r = [[top_id + 1 + i * bound + j for j in range(bound)] for i in range(m - 1)]
+    top_id += (m - 1) * bound
+    clauses.append([-lits[0], r[0][0]])
+    for j in range(1, bound):
+        clauses.append([-r[0][j]])
+    for i in range(1, m - 1):
+        clauses.append([-lits[i], r[i][0]])
+        clauses.append([-r[i - 1][0], r[i][0]])
+        for j in range(1, bound):
+            clauses.append([-lits[i], -r[i - 1][j - 1], r[i][j]])
+            clauses.append([-r[i - 1][j], r[i][j]])
+        clauses.append([-lits[i], -r[i - 1][bound - 1]])
+    clauses.append([-lits[m - 1], -r[m - 2][bound - 1]])
+    return clauses, top_id
+
+
+def _self_test_seqcounter() -> None:
+    """Exhaustive 2^5 truth-table self-test of _atmost_seqcounter(m=5, bound=2)."""
+    lits = [1, 2, 3, 4, 5]
+    cls, top = _atmost_seqcounter(lits, 2, 5)
+    assert top == 5 + 4 * 2
+    for mask in range(1 << 5):
+        base = {i + 1: bool((mask >> i) & 1) for i in range(5)}
+        # Propagate auxiliary Tseitin register variables r
+        sat = False
+        for aux in range(1 << (top - 5)):
+            env = dict(base)
+            for j in range(top - 5):
+                env[6 + j] = bool((aux >> j) & 1)
+            if all(any((lit > 0 and env[lit]) or (lit < 0 and not env[-lit]) for lit in cl) for cl in cls):
+                sat = True
+                break
+        assert sat == (bin(mask).count("1") <= 2), f"Seqcounter mismatch on mask={mask}"
+
+
+def _make_konig_cnf(rec: dict) -> list[list[int]]:
+    kind, s, nu = str(rec["kind"]), int(rec["s"]), int(rec["n"])
+    if kind == "window_konig":
+        Kt = int(rec["K"])
+        pts = [(a, c) for a in range(nu + 1) for c in range(nu + 1 - a)]
+        vid = {p: i + 1 for i, p in enumerate(pts)}
+        top = len(pts)
+        cls: list[list[int]] = []
+        for a in range(nu + 1):
+            for c in range(nu + 1 - a):
+                for step in range(1, min(Kt, nu - a - c) + 1):
+                    cls.append([vid[(a, c)], vid[(a + step, c)], vid[(a, c + step)]])
+        wlen = Kt + 1
+        for a in range(nu + 1):
+            mc = nu - a
+            for c0 in range(max(1, mc + 1 - Kt)):
+                win = [vid[(a, c)] for c in range(c0, min(mc + 1, c0 + wlen))]
+                if len(win) > s:
+                    ac, top = _atmost_seqcounter(win, s, top)
+                    cls.extend(ac)
+        for c in range(nu + 1):
+            ma = nu - c
+            for a0 in range(max(1, ma + 1 - Kt)):
+                win = [vid[(a, c)] for a in range(a0, min(ma + 1, a0 + wlen))]
+                if len(win) > s:
+                    ac, top = _atmost_seqcounter(win, s, top)
+                    cls.extend(ac)
+        return cls
+    if kind == "full_konig":
+        pts = [(a, c) for a in range(nu + 1) for c in range(nu + 1 - a)]
+        vid = {p: i + 1 for i, p in enumerate(pts)}
+        top = len(pts)
+        cls = []
+        for a in range(nu + 1):
+            for c in range(nu + 1 - a):
+                for step in range(1, nu - a - c + 1):
+                    cls.append([vid[(a, c)], vid[(a + step, c)], vid[(a, c + step)]])
+        for a in range(nu + 1):
+            ac, top = _atmost_seqcounter([vid[(a, c)] for c in range(nu + 1 - a)], s, top)
+            cls.extend(ac)
+        for c in range(nu + 1):
+            ac, top = _atmost_seqcounter([vid[(a, c)] for a in range(nu + 1 - c)], s, top)
+            cls.extend(ac)
+        return cls
+    if kind == "exact_bracket":
+        K_test = int(rec["K"])
+        r = s + 1
+        pts = [(a, c) for a in range(nu + 1) for c in range(nu + 1 - a)]
+        idx = {p: i for i, p in enumerate(pts)}
+        V = len(pts)
+        var = lambda vi, col: r * vi + col + 1
+        cls = []
+        for i in range(V):
+            cls.append([var(i, col) for col in range(r)])
+            for c1 in range(r):
+                for c2 in range(c1 + 1, r):
+                    cls.append([-var(i, c1), -var(i, c2)])
+        seen = set()
+        for d in range(1, min(K_test, nu) + 1):
+            for a in range(nu - d + 1):
+                for c in range(nu - d + 1 - a):
+                    v0, v1, v2 = idx[(a + d, c)], idx[(a, c)], idx[(a, c + d)]
+                    cls.append([-var(v0, 0), -var(v1, 0), -var(v2, 0)])
+                    for u, w in [(v0, v1), (v1, v2)]:
+                        k2 = (u, w) if u < w else (w, u)
+                        if k2 not in seen:
+                            seen.add(k2)
+                            for col in range(1, r):
+                                cls.append([-var(u, col), -var(w, col)])
+        cls.append([-var(idx[(1, 0)], 0), var(idx[(0, 1)], 0)])
+        top = r * V
+        used = {}
+        for col in range(1, s):
+            for i in range(V):
+                top += 1
+                used[(col, i)] = top
+                if i == 0:
+                    cls.append([-used[(col, 0)], var(0, col)])
+                else:
+                    cls.append([-used[(col, i)], used[(col, i - 1)], var(i, col)])
+        for col in range(2, r):
+            cls.append([-var(0, col)])
+            for i in range(1, V):
+                cls.append([-var(i, col), used[(col - 1, i - 1)]])
+        wlen = K_test + 1
+        for a in range(nu + 1):
+            mc = nu - a
+            for c0 in range(max(1, mc + 1 - K_test)):
+                win = [-var(idx[(a, c)], 0) for c in range(c0, min(mc + 1, c0 + wlen))]
+                if len(win) > s:
+                    ac, top = _atmost_seqcounter(win, s, top)
+                    cls.extend(ac)
+        for c in range(nu + 1):
+            ma = nu - c
+            for a0 in range(max(1, ma + 1 - K_test)):
+                win = [-var(idx[(a, c)], 0) for a in range(a0, min(ma + 1, a0 + wlen))]
+                if len(win) > s:
+                    ac, top = _atmost_seqcounter(win, s, top)
+                    cls.extend(ac)
+        return cls
+    raise ValueError(f"Unknown CNF kind: {kind}")
+
+
+def _load_c99_drup_verifier():
+    c_src = ROOT / "code" / "sat_equivariant" / "fast_drup_v2.c"
+    if not c_src.exists():
+        return None
+    cc = shutil.which("gcc") or shutil.which("clang")
+    if cc is None and os.name == "nt":
+        toolchains = Path.home() / ".elan" / "toolchains"
+        if toolchains.exists():
+            for td in sorted(toolchains.glob("*lean*"), reverse=True):
+                cand = td / "bin" / "clang.exe"
+                if cand.exists():
+                    cc = str(cand)
+                    break
+    if cc is None:
+        return None
+    ext = ".dll" if os.name == "nt" else ".so"
+    src_hash = hashlib.sha256(c_src.read_bytes()).hexdigest()[:12]
+    out_dll = Path(tempfile.gettempdir()) / f"hj_drup_2wl_{src_hash}{ext}"
+    if not out_dll.exists():
+        flags = ["-O3", "-fno-builtin", "-shared"]
+        if os.name == "nt":
+            if "clang" in Path(cc).name.lower():
+                flags.append("-nostdlib")
+        else:
+            flags.append("-fPIC")
+        res = subprocess.run([cc] + flags + [str(c_src), "-o", str(out_dll)], capture_output=True, text=True)
+        if res.returncode != 0:
+            return None
+    lib = ctypes.CDLL(str(out_dll))
+    lib.verify_drup_2wl.argtypes = [
+        ctypes.c_int32, ctypes.c_int32,
+        ctypes.POINTER(ctypes.c_int32), ctypes.POINTER(ctypes.c_int32),
+        ctypes.c_int32, ctypes.POINTER(ctypes.c_int8),
+        ctypes.POINTER(ctypes.c_int32), ctypes.POINTER(ctypes.c_int32),
+        ctypes.POINTER(ctypes.c_int32), ctypes.POINTER(ctypes.c_int32),
+        ctypes.POINTER(ctypes.c_int32), ctypes.POINTER(ctypes.c_int8),
+        ctypes.POINTER(ctypes.c_int32), ctypes.POINTER(ctypes.c_int32),
+        ctypes.POINTER(ctypes.c_int32), ctypes.c_int32,
+        ctypes.POINTER(ctypes.c_int32), ctypes.POINTER(ctypes.c_int8),
+        ctypes.POINTER(ctypes.c_int32), ctypes.POINTER(ctypes.c_uint64),
+        ctypes.POINTER(ctypes.c_int32), ctypes.POINTER(ctypes.c_int32),
+        ctypes.c_int32, ctypes.POINTER(ctypes.c_int32),
+    ]
+    lib.verify_drup_2wl.restype = ctypes.c_int32
+    return lib
+
+
+def verify_drup_c99(lib, orig_clauses: list[list[int]], drup_lines: list[str]) -> int:
+    """Verify DRUP proof using compiled C99 2WL verifier (fast_drup_v2.c)."""
+    orig_lits_list: list[int] = []
+    orig_offs_list: list[int] = [0]
+    max_var = 1
+    for cl in orig_clauses:
+        for l in cl:
+            orig_lits_list.append(l)
+            av = l if l > 0 else -l
+            if av > max_var:
+                max_var = av
+        orig_offs_list.append(len(orig_lits_list))
+
+    step_is_del_list: list[int] = []
+    step_lits_list: list[int] = []
+    step_offs_list: list[int] = [0]
+    max_raw_step_len = 0
+    n_add = 0
+    for raw_ln in drup_lines:
+        parts = raw_ln.strip().split()
+        if not parts:
+            continue
+        if parts[0] == "d":
+            is_del = 1
+            toks = [int(x) for x in parts[1:]]
+        else:
+            is_del = 0
+            n_add += 1
+            toks = [int(x) for x in parts]
+        assert toks and toks[-1] == 0, f"Malformed DRUP line: {raw_ln!r}"
+        toks.pop()
+        for l in toks:
+            av = l if l > 0 else -l
+            if av > max_var:
+                max_var = av
+        if len(toks) > max_raw_step_len:
+            max_raw_step_len = len(toks)
+        step_is_del_list.append(is_del)
+        step_lits_list.extend(toks)
+        step_offs_list.append(len(step_lits_list))
+
+    n_orig = len(orig_clauses)
+    n_steps = len(step_is_del_list)
+    max_clauses = n_orig + n_add + 32
+    pool_cap = len(orig_lits_list) + len(step_lits_list) + max_raw_step_len + 128
+    watch_pool_cap = 2 * max_clauses + 128
+    htab_cap = 1 << max(6, (4 * max_clauses).bit_length())
+
+    orig_lits = (ctypes.c_int32 * max(1, len(orig_lits_list)))(*orig_lits_list) if orig_lits_list else (ctypes.c_int32 * 1)(0)
+    orig_offs = (ctypes.c_int32 * len(orig_offs_list))(*orig_offs_list)
+    step_is_del = (ctypes.c_int8 * max(1, n_steps))(*step_is_del_list) if step_is_del_list else (ctypes.c_int8 * 1)(0)
+    step_lits = (ctypes.c_int32 * max(1, len(step_lits_list)))(*step_lits_list) if step_lits_list else (ctypes.c_int32 * 1)(0)
+    step_offs = (ctypes.c_int32 * len(step_offs_list))(*step_offs_list)
+
+    clause_pool = (ctypes.c_int32 * pool_cap)()
+    clause_off = (ctypes.c_int32 * max_clauses)()
+    clause_len = (ctypes.c_int32 * max_clauses)()
+    clause_active = (ctypes.c_int8 * max_clauses)()
+    watch_head = (ctypes.c_int32 * (2 * max_var + 4))()
+    ctypes.memset(watch_head, 0xFF, ctypes.sizeof(watch_head))
+    watch_list_cid = (ctypes.c_int32 * watch_pool_cap)()
+    watch_list_next = (ctypes.c_int32 * watch_pool_cap)()
+    unit_cids = (ctypes.c_int32 * max_clauses)()
+    assign = (ctypes.c_int8 * (max_var + 4))()
+    trail = (ctypes.c_int32 * (max_var + 4))()
+    htab_hash = (ctypes.c_uint64 * htab_cap)()
+    htab_head = (ctypes.c_int32 * htab_cap)()
+    ctypes.memset(htab_head, 0xFF, ctypes.sizeof(htab_head))
+    cid_hash_next = (ctypes.c_int32 * max_clauses)()
+    out_rup = ctypes.c_int32(0)
+
+    rc = lib.verify_drup_2wl(
+        ctypes.c_int32(max_var), ctypes.c_int32(n_orig),
+        orig_lits, orig_offs, ctypes.c_int32(n_steps),
+        step_is_del, step_lits, step_offs,
+        clause_pool, clause_off, clause_len, clause_active,
+        watch_head, watch_list_cid, watch_list_next, ctypes.c_int32(watch_pool_cap),
+        unit_cids, assign, trail,
+        htab_hash, htab_head, cid_hash_next, ctypes.c_int32(htab_cap),
+        ctypes.byref(out_rup),
+    )
+    assert rc == 1, f"C99 DRUP verification failed with rc={rc}, rup_done={out_rup.value}"
+    return int(out_rup.value)
+
+
+def verify_konig_and_coset_palettes() -> tuple[int, int]:
+    """Verify konig_and_coset_palettes.json witnesses and all 13 deterministic DRUP proofs."""
+    if not KONIG_PATH.exists():
+        return 0, 0
+    _self_test_seqcounter()
+    d = json.loads(KONIG_PATH.read_text(encoding="utf-8"))
+    drup_path = KONIG_PATH.parent / str(d["drup_archive"])
+    assert hashlib.sha256(drup_path.read_bytes()).hexdigest() == d["drup_archive_sha256"]
+
+    s_cnt = 0
+    u_cnt = 0
+    print("\n--- Off-Diagonal Konig Refutation, Coset Salem-Spencer & B_n Atlas ---", flush=True)
+
+    expected_exact = {1: 2, 2: 3, 3: 4, 4: 6, 5: 8, 6: 9}
+    for rec in d["exact_kappa_all_off_3_2s_s1_to_8"]:
+        s, P, g = int(rec["s"]), int(rec["lb_P"]), int(rec["lb_g"])
+        R = set(int(x) for x in rec["lb_R"])
+        assert P - len(R) <= s
+        K_lb = P - 1
+        if s in expected_exact:
+            assert int(rec["exact_kappa_all_off"]) == expected_exact[s] == K_lb
+        else:
+            assert int(rec["lb_kappa_all_off"]) == K_lb
+        for step in range(1, P):
+            assert step % P != 0 and (g * step) % P != 0
+            for x in range(P):
+                assert not {(x + step) % P, x % P, (x + g * step) % P}.issubset(R)
+        s_cnt += 1
+
+    for key, (exp_s, exp_K, exp_n) in [("s4_K7_n9", (4, 7, 9)), ("s6_K10_n13", (6, 10, 13))]:
+        w = d["exact_bracket_simplex_witnesses"][key]
+        assert (int(w["s"]), int(w["K"]), int(w["n"])) == (exp_s, exp_K, exp_n)
+        pts = [(a, c) for a in range(exp_n + 1) for c in range(exp_n + 1 - a)]
+        cols = [int(x) for x in w["colours"]]
+        assert len(cols) == len(pts)
+        assert hashlib.sha256(",".join(map(str, cols)).encode("ascii")).hexdigest() == w["sha256"]
+        cmap = dict(zip(pts, cols))
+        for step in range(1, min(exp_K, exp_n) + 1):
+            for a in range(exp_n - step + 1):
+                for c in range(exp_n - step + 1 - a):
+                    c0, c1, c2 = cmap[(a + step, c)], cmap[(a, c)], cmap[(a, c + step)]
+                    assert 0 <= c0 <= exp_s and 0 <= c1 <= exp_s and 0 <= c2 <= exp_s
+                    assert not (c0 == 0 and c1 == 0 and c2 == 0)
+                    if c1 != 0:
+                        assert c0 != c1 and c1 != c2
+        s_cnt += 1
+
+    for s_str, d_k in d["toroidal_konig_grids"].items():
+        s_val = int(s_str)
+        for k_str, rec in d_k.items():
+            M = int(rec["M"])
+            assert M == int(k_str) + 1
+            grid = rec["grid"]
+            assert len(grid) == M and all(len(row) == M for row in grid)
+            for a in range(M):
+                for c in range(M):
+                    assert 0 <= grid[a][c] <= s_val
+                    for step in range(1, M):
+                        c0, c1, c2 = grid[(a + step) % M][c], grid[a][c], grid[a][(c + step) % M]
+                        assert not (c0 == 0 and c1 == 0 and c2 == 0)
+                        if c1 != 0:
+                            assert c0 != c1 and c1 != c2
+            s_cnt += 1
+
+    for rec in d["hj_sym_3_2s_exact_s1_to_10"]:
+        s_val, nw = int(rec["s"]), int(rec["witness_n"])
+        pts = [(a, c) for a in range(nw + 1) for c in range(nw + 1 - a)]
+        cols = [int(x) for x in rec["witness_colours"]]
+        assert len(cols) == len(pts) == int(rec["simplex_vertices"])
+        assert hashlib.sha256(",".join(map(str, cols)).encode("ascii")).hexdigest() == rec["witness_sha256"]
+        cmap = dict(zip(pts, cols))
+        for step in range(1, nw + 1):
+            for a in range(nw - step + 1):
+                for c in range(nw - step + 1 - a):
+                    c0, c1, c2 = cmap[(a + step, c)], cmap[(a, c)], cmap[(a, c + step)]
+                    assert 0 <= c0 <= s_val and 0 <= c1 <= s_val and 0 <= c2 <= s_val
+                    assert not (c0 == 0 and c1 == 0 and c2 == 0)
+                    if c1 != 0:
+                        assert c0 != c1 and c1 != c2
+        s_cnt += 1
+
+    for s_key, exp_s, exp_nw in [("s11", 11, 19), ("s12", 12, 21)]:
+        rec = d["extended_konig_s11_s12"][s_key]
+        assert int(rec["witness_n"]) == exp_nw
+        pts = [(a, c) for a in range(exp_nw + 1) for c in range(exp_nw + 1 - a)]
+        cols = [int(x) for x in rec["witness_colours"]]
+        assert len(cols) == len(pts)
+        assert hashlib.sha256(",".join(map(str, cols)).encode("ascii")).hexdigest() == rec["sha256"]
+        cmap = dict(zip(pts, cols))
+        for step in range(1, exp_nw + 1):
+            for a in range(exp_nw - step + 1):
+                for c in range(exp_nw - step + 1 - a):
+                    c0, c1, c2 = cmap[(a + step, c)], cmap[(a, c)], cmap[(a, c + step)]
+                    assert 0 <= c0 <= exp_s and 0 <= c1 <= exp_s and 0 <= c2 <= exp_s
+                    assert not (c0 == 0 and c1 == 0 and c2 == 0)
+                    if c1 != 0:
+                        assert c0 != c1 and c1 != c2
+        s_cnt += 1
+
+    for rec in d["chiral_mod_p_palettes"]:
+        p = int(rec["p"])
+        w0, w1, w2 = [int(x) for x in rec["weights"]]
+        R = set(int(x) for x in rec["R_residues"])
+        assert p - len(R) == int(rec["min_s_unlocked"]) and int(rec["K_achieved"]) == p - 1
+        assert len({w0 % p, w1 % p, w2 % p}) == 3
+        for step in range(1, p):
+            assert (w1 - w0) * step % p != 0 and (w2 - w1) * step % p != 0
+            for z in range(p):
+                assert not {(z + w0 * step) % p, (z + w1 * step) % p, (z + w2 * step) % p}.issubset(R)
+        s_cnt += 1
+
+    for rec in d["complement_duality_prime_witnesses"]:
+        k, ell, p = int(rec["k"]), int(rec["ell"]), int(rec["p"])
+        B = set(int(x) for x in rec["B"])
+        R = set(range(p)) - B
+        assert p == k + ell and len(B) == ell and len(R) == k
+        for b in range(p):
+            for step in range(1, p):
+                assert not {(b + j * step) % p for j in range(k)}.issubset(R)
+                assert not {(b + j * step) % p for j in range(ell)}.issubset(B)
+        s_cnt += 1
+
+    for rec in d["coset_translated_salem_spencer_witnesses"]:
+        q, m, s_v, P, K = int(rec["q"]), int(rec["m"]), int(rec["s"]), int(rec["P"]), int(rec["K_lower"])
+        pal = [int(x) for x in rec["palette"]]
+        assert P == q * m and K == P - 1 and len(pal) == P
+        for step in range(1, K + 1):
+            for y in range(P):
+                cx, cy, cz = pal[(y + step) % P], pal[y], pal[(y - step) % P]
+                assert 0 <= cy < q + s_v
+                if cy < q:
+                    assert not (cx == cy == cz)
+                else:
+                    assert cx != cy and cy != cz
+        s_cnt += 1
+
+    for rec in d["multi_red_332s_chiral_records"]:
+        s_v, P, g = int(rec["s"]), int(rec["P"]), int(rec["g"])
+        K = int(rec.get("K_exact", rec.get("K_lower")))
+        pal = [int(x) for x in rec["palette"]]
+        assert len(pal) == P and K == P - 1
+        for step in range(1, K + 1):
+            for x in range(P):
+                c0, c1, c2 = pal[(x + step) % P], pal[x], pal[(x + g * step) % P]
+                assert 0 <= c1 < 2 + s_v
+                if c1 < 2:
+                    assert not (c0 == c1 == c2)
+                else:
+                    assert c0 != c1 and c1 != c2
+        s_cnt += 1
+
+    w3322 = d["hj_sym_3322_n11_witness"]
+    pts11 = [(a, c) for a in range(12) for c in range(12 - a)]
+    cols11 = [int(x) for x in w3322["colours"]]
+    assert len(cols11) == len(pts11)
+    assert hashlib.sha256(",".join(map(str, cols11)).encode("ascii")).hexdigest() == w3322["sha256"]
+    cmap11 = dict(zip(pts11, cols11))
+    for step in range(1, 12):
+        for a in range(12 - step):
+            for c in range(12 - step - a):
+                c0, c1, c2 = cmap11[(a + step, c)], cmap11[(a, c)], cmap11[(a, c + step)]
+                assert 0 <= c0 <= 3 and 0 <= c1 <= 3 and 0 <= c2 <= 3
+                for rc_val in (0, 1):
+                    assert not (c0 == rc_val and c1 == rc_val and c2 == rc_val)
+                if c1 in (2, 3):
+                    assert c0 != c1 and c1 != c2
+    s_cnt += 1
+
+    b8 = d["one_compressed_B_n_exact_332"]
+    verts8 = []
+    for m in range(9):
+        verts8.extend(itertools.product((1, 2), repeat=m))
+    vidx8 = {v: i for i, v in enumerate(verts8)}
+    cols_b8 = [int(x) for x in b8["B8_colours"]]
+    assert len(cols_b8) == 511
+    assert hashlib.sha256(",".join(map(str, cols_b8)).encode("ascii")).hexdigest() == b8["B8_sha256"]
+    for m in range(1, 9):
+        for tmpl in itertools.product((0, 1, 2), repeat=m):
+            if 0 not in tmpl:
+                continue
+            c0 = cols_b8[vidx8[tuple(ch for ch in tmpl if ch != 0)]]
+            c1 = cols_b8[vidx8[tuple(1 if ch == 0 else ch for ch in tmpl)]]
+            c2 = cols_b8[vidx8[tuple(2 if ch == 0 else ch for ch in tmpl)]]
+            assert 0 <= c0 <= 2 and 0 <= c1 <= 2 and 0 <= c2 <= 2
+            assert not (c0 == 0 and c1 == 0 and c2 == 0)
+            assert not (c0 == 1 and c1 == 1 and c2 == 1)
+            assert not (c0 == 2 and c1 == 2) and not (c1 == 2 and c2 == 2)
+    s_cnt += 1
+
+    drup_lib = _load_c99_drup_verifier()
+    cs_checker = None
+    if drup_lib is None:
+        import sys
+        se_dir = str(ROOT / "code" / "sat_equivariant")
+        if se_dir not in sys.path:
+            sys.path.insert(0, se_dir)
+        from prove_t14c4_drup import get_fast_rup_checker, verify_rup_proof_python_2wl
+        cs_checker = get_fast_rup_checker(Path(tempfile.gettempdir()) / "hj_rup_cache")
+    with gzip.open(drup_path, "rt", encoding="utf-8") as fh:
+        proofs = json.load(fh)["proofs"]
+    assert len(proofs) == 13
+    tot_rup_steps = 0
+    checker_mode = "C99 2WL" if drup_lib is not None else ("C# 2WL" if cs_checker is not None else "Python 2WL")
+    for pname, rec in proofs.items():
+        cls = _make_konig_cnf(rec)
+        assert len(cls) == int(rec["n_clauses"]), (pname, len(cls), rec["n_clauses"])
+        drup_lines = rec["drup"]
+        if drup_lib is not None:
+            n_rup = verify_drup_c99(drup_lib, cls, drup_lines)
+        elif cs_checker is not None:
+            max_v = max((abs(l) for cl in cls for l in cl), default=1)
+            with tempfile.TemporaryDirectory() as td:
+                td_p = Path(td)
+                cnf_p, dp_p = td_p / "tmp.cnf", td_p / "tmp.drup"
+                with open(cnf_p, "w", encoding="utf-8", newline="\n") as cfh:
+                    cfh.write(f"p cnf {max_v} {len(cls)}\n")
+                    for cl in cls:
+                        cfh.write(" ".join(map(str, cl)) + " 0\n")
+                dp_p.write_text("\n".join(drup_lines) + "\n", encoding="utf-8")
+                res = subprocess.run([str(cs_checker), str(cnf_p), str(dp_p)], capture_output=True, text=True)
+                assert res.returncode == 0, f"C# DRUP check failed on {pname}: {res.stdout} {res.stderr}"
+            n_rup = sum(1 for ln in drup_lines if ln.strip() and not ln.strip().startswith("d ") and not ln.strip().startswith("c"))
+        else:
+            ok, msg = verify_rup_proof_python_2wl(cls, drup_lines)
+            assert ok, f"Python DRUP check failed on {pname}: {msg}"
+            n_rup = sum(1 for ln in drup_lines if ln.strip() and not ln.strip().startswith("d ") and not ln.strip().startswith("c"))
+        tot_rup_steps += n_rup
+        u_cnt += 1
+    print(
+        f"  [OK KONIG+COSET] {s_cnt} SAT palettes/grids/simplices/B8(511) & {u_cnt} {checker_mode} DRUP proofs ({tot_rup_steps:,d} RUP steps) verified",
+        flush=True,
+    )
+    return s_cnt, u_cnt
+
+
 def main() -> None:
     data = json.loads(CERT_PATH.read_text(encoding="utf-8"))
     c99_lib = _load_c99_cube_verifier()
@@ -484,7 +999,8 @@ def main() -> None:
         else:
             print(f"  [OPEN]     T_{n}^({k}) status={st} (not claiming UNSAT)", flush=True)
     es, eu = verify_extensions(c99_lib)
-    print(f"ALL OFF-DIAGONAL CERTIFICATES VERIFIED ({sat_cnt + es} SAT, {unsat_cnt + eu} UNSAT)")
+    ks, ku = verify_konig_and_coset_palettes()
+    print(f"ALL OFF-DIAGONAL CERTIFICATES VERIFIED ({sat_cnt + es + ks} SAT, {unsat_cnt + eu + ku} UNSAT)")
 
 
 if __name__ == "__main__":

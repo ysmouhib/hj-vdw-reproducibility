@@ -187,6 +187,63 @@ def verify_z14sq_metadata_and_lab(doc: dict, replay_sat: bool = False) -> None:
             assert S.solve() is False
 
 
+def verify_z13_and_t22_witnesses(doc: dict) -> None:
+    """Verify exact modular torus witnesses on (Z/13Z)^3 (tau_max(4,2)>=13), (Z/13Z)^2 (tau_max(3,3)>=13), and T_22^(3)|_{1..17}."""
+    w42 = doc["WITNESS_tau_max_42_Z13cube_ge13"]
+    M42, K42 = int(w42["N"]), int(w42["K"])
+    wts42, pal42 = [int(x) for x in w42["weights"]], [int(x) for x in w42["palette_mod13"]]
+    assert (M42, K42) == (13, 12) and len(wts42) == 4 and len(pal42) == 13 and set(pal42) <= {0, 1}
+    cnt42 = 0
+    for x in range(M42):
+        for y in range(M42):
+            for z in range(M42):
+                b = (wts42[0] * 0 + wts42[1] * x + wts42[2] * y + wts42[3] * z) % M42
+                c0 = pal42[b]
+                for k in range(1, K42 + 1):
+                    cols = {
+                        c0,
+                        pal42[(b + k * (wts42[1] - wts42[0])) % M42],
+                        pal42[(b + k * (wts42[2] - wts42[0])) % M42],
+                        pal42[(b + k * (wts42[3] - wts42[0])) % M42],
+                    }
+                    assert len(cols) >= 2, f"(Z/13Z)^3 mono corner at {(x,y,z)}, k={k}"
+                    cnt42 += 1
+    assert cnt42 == w42["corners_checked"] == 26364
+
+    w33 = doc["WITNESS_tau_max_33_Z13sq_ge13"]
+    M33, K33 = int(w33["N"]), int(w33["K"])
+    wts33, pal33 = [int(x) for x in w33["weights"]], [int(x) for x in w33["palette_mod13"]]
+    assert (M33, K33) == (13, 12) and len(wts33) == 3 and len(pal33) == 13 and set(pal33) <= {0, 1, 2}
+    cnt33 = 0
+    for x in range(M33):
+        for y in range(M33):
+            b = (wts33[1] * x + wts33[2] * y) % M33
+            c0 = pal33[b]
+            for k in range(1, K33 + 1):
+                cols = {
+                    c0,
+                    pal33[(b + k * (wts33[1] - wts33[0])) % M33],
+                    pal33[(b + k * (wts33[2] - wts33[0])) % M33],
+                }
+                assert len(cols) >= 2, f"(Z/13Z)^2 mono corner at {(x,y)}, k={k}"
+                cnt33 += 1
+    assert cnt33 == w33["corners_checked"] == 2028
+
+    w22 = doc["WITNESS_T22_3_K17_w21"]
+    N22, K22 = int(w22["N"]), int(w22["K"])
+    rows22 = w22["rows"]
+    assert (N22, K22) == (22, 17) and len(rows22) == N22 + 1
+    for a in range(N22 + 1):
+        assert len(rows22[a]) == N22 + 1 - a and all(ch in "012" for ch in rows22[a])
+    cnt22 = 0
+    for k in range(1, K22 + 1):
+        for a in range(N22 - k + 1):
+            for b in range(N22 - k + 1 - a):
+                assert len({rows22[a + k][b], rows22[a][b + k], rows22[a][b]}) >= 2
+                cnt22 += 1
+    assert cnt22 == w22["corners_checked"] == 1989
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Standalone verifier for collapse_torus_and_6_invariants.json.")
     ap.add_argument("--replay-sat", action="store_true", help="Also run CaDiCaL UNSAT checks.")
@@ -199,8 +256,10 @@ def main() -> None:
     verify_twosided_c3rot(doc["SAT_33_TWOSIDED_C3ROT_T16"], 16)
     verify_twosided_c3rot(doc["SAT_33_TWOSIDED_C3ROT_T17"], 17)
     verify_z14sq_metadata_and_lab(doc, replay_sat=args.replay_sat)
+    verify_z13_and_t22_witnesses(doc)
     print(
         "  [OK] Collapse/Torus & 6-Invariant Certificates: affine-C_3 (Z/12Z)^2 (tau_max(3,3)>=12), "
+        "Z/13Z^2 (tau_max(3,3)>=13), (Z/13Z)^3 (tau_max(4,2)>=13), T_22^(3)|_{1..17} (HJ_sym^[17](3,3)>=23), "
         "B=4 bulk-shell T_21^(3), Gallai (Z/6Z)^2 (kappa_sym+1=5 > 4=tau_max), "
         "C_3-rot two-sided T_16/T_17 (HJ_sym^pm(3,3)>=18), 105/105 (Z/14Z)^2 UNSAT, & 6-invariant lab!"
     )

@@ -51,6 +51,14 @@
       "n3": 75,
       "upper_bound": 2331,
       "lean_theorem": "cert_HJ33_bracket_K550"
+    },
+    {
+      "K": 554,
+      "n1": 441,
+      "n2": 85,
+      "n3": 45,
+      "upper_bound": 571,
+      "lean_theorem": "cert_HJ33_bracket_K554_eq_571"
     }
   ]
 }

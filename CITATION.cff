@@ -9,8 +9,8 @@ authors:
     email: "ysmouhib@gmail.com"
 repository-code: "https://github.com/ysmouhib/hj-vdw-reproducibility"
 doi: "10.5281/zenodo.24297573"
-version: "2.10.1"
-date-released: "2026-12-02"
+version: "2.11.0"
+date-released: "2026-12-03"
 license: MIT
 keywords:
   - Hales-Jewett theorem
@@ -30,32 +30,34 @@ keywords:
   - Lean 4
 abstract: >-
   Companion to arXiv:2612.00469 and arXiv:2611.22205 (plus arXiv:2606.22155 and arXiv:2607.02226).
-  Pure-kernel Lean 4.35.0 formal core (HJBounds, 17 Tier-1 modules, 311 source theorems [232 public,
-  79 helper] and 740 kernel thmInfo declarations audited dynamically via Lean.collectAxioms with zero
-  sorry and zero native_decide, plus 61 Tier-2 declarations), 129 indexed certificate, DRUP, and CNF
+  Pure-kernel Lean 4.35.0 formal core (HJBounds, 17 Tier-1 modules, 312 source theorems [233 public,
+  79 helper] and 741 kernel thmInfo declarations audited dynamically via Lean.collectAxioms with zero
+  sorry and zero native_decide, plus 61 Tier-2 declarations), 131 indexed certificate, DRUP, and CNF
   files (including compacted NPZ data), standalone zero-float rational and integer Cholesky-Gershgorin auditors, and
   C/C++/Python search algorithms for upper and lower bounds on Hales-Jewett and van der Waerden numbers,
-  including unrestricted HJ(4, 2) <= HJ^[89](4, 2) <= 92 (Theorem III profile-free zero-TV 1D slice-mixing
-  Cholesky; archived milestones 94, 134, 136, 150, 276, 340, 6931, 10688), symmetric HJ_sym(4, 2) = HJ_ow(4, 2)
+  including unrestricted HJ(4, 2) <= HJ^[88](4, 2) <= 91 (Theorem III profile-free zero-TV 1D slice-mixing
+  Cholesky; archived milestones 92, 94, 134, 136, 150, 276, 340, 6931, 10688), symmetric HJ_sym(4, 2) = HJ_ow(4, 2)
   <= 37 (Theorem III-3D profile-free zero-TV 3D S_4-block 10-SYT Jucys-Murphy Cholesky, plus K=35->37,
-  K=30->40, K=25->50, K=22->66 and archived 38, 40, 42, 44, 48), Theorems IV/IVb/V HJ_sym^[20](4, 2)
-  <= 483, <= 448, and <= 215 (zero-TV Szego Fejer-Riesz, finite-slice Toeplitz, and S_4-orbit 1D Cholesky),
+  K=30->38, K=25->45, K=22->59 and archived 38, 40, 42, 44, 48), Theorems IV/IVb/V HJ_sym^[20](4, 2)
+  <= 483, <= 448, and <= 196 (zero-TV Szego Fejer-Riesz, finite-slice Toeplitz, and S_4-orbit 1D Cholesky),
   exact [4]^4 minimax sharpness Phi*([4]^4) = 1/15 (24 Lavrov parity stars + 4 XOR witnesses),
-  zero-float Machin-pi 3D torus ceiling tau_max(4, 2) <= 16, exhaustive 105/105 rank-2 (Z/14Z)^2 UNSAT
-  at K = 13, pure-kernel zero-float HJ(4, 2) <= 10,688 and HJ_sym(4, 2) <= 1,266, HJ(3, 3) <= 571,
-  Theorem 1 (unconditional kappa_all(3, r) = kappa_sym(3, r) via formalized finite hypergraph Ramsey),
-  Theorem 2 (Collapse => HJ_sym = HJ_sym^pm = tau_max = HJ), S_3-orbit-pruned multi-scale Potts SOS
-  kappa_all(3, 3) = kappa_sym(3, 3) <= 137 with sharp HJ_sym^[138](3, 3) <= 51,626,
+  zero-float Machin-pi 3D torus ceiling tau_max(4, 2) <= 16 and (Z/13Z)^3 witness tau_max(4, 2) >= 13,
+  exhaustive 105/105 rank-2 (Z/14Z)^2 UNSAT at K = 13, pure-kernel zero-float HJ(4, 2) <= 10,688 and
+  HJ_sym(4, 2) <= 1,266, HJ(3, 3) <= HJ^[554](3, 3) <= 571, Theorem 1 (unconditional kappa_all(3, r) = kappa_sym(3, r)
+  via formalized finite hypergraph Ramsey), Theorem 2 (Collapse => HJ_sym = HJ_sym^pm = tau_max = HJ),
+  S_3-orbit-pruned multi-scale Potts SOS kappa_all(3, 3) = kappa_sym(3, 3) <= 137 with sharp HJ_sym^[138](3, 3) <= 51,626,
   HJ_sym^[142](3, 3) <= 7,578, and HJ_sym^[160](3, 3) <= 1,839 (Lean kernel + exact rational SOS +
-  7,207,728-step C99/Python 2WL RUP proofs across pruned rainbow gadgets), tau_max(3, 3) >= 12,
-  HJ_sym^pm(3, 3) >= 18 (exact HJ_rot^pm(3, 3) = 18), kappa_all(3, 4..5), off-diagonal
+  7,207,728-step C99/Python 2WL RUP proofs across pruned rainbow gadgets), (Z/13Z)^2 tau_max(3, 3) >= 13,
+  HJ_sym^[17](3, 3) >= 23, HJ_sym^pm(3, 3) >= 18 (exact HJ_rot^pm(3, 3) = 18), kappa_all(3, 4..5), off-diagonal
   HJ(10, 2) >= 8 > 7 = G(10, 2) refuting CFR arXiv:2607.18111 Open Question D alongside HJ(9, 2) >= 8,
   HJ(11, 2) >= 9, HJ(12, 2) >= 9, HJ(3, 3, 2, 2; 4) >= 12, exact HJ_sym(4, 3) = 8, HJ(5, 3) >= 11,
-  HJ(6, 3) >= 13, and HJ(7, 3) >= 15 (plus ordered-triple collapse thresholds), pure-kernel Universal
-  Carry-Free r-Adic Torus Theorem (HJ^[r^(t-1)-1](t, r) = infinity for all t, r >= 2), exact
-  kappa_sym(3, 2) = kappa_all(3, 2) = 3, K_inf(4, 2) >= 10, and 56,846-palette K=13 1D census,
-  subgroup m-fold cyclic zippers, 44 polychromatic blocks (h = 3..9, incl. septimic h=7, octic h=8, and
-  nonic h=9 blocks), 50 decoupled simplex blow-ups (90 chain cells) up to
+  HJ(6, 3) >= 13, HJ(7, 3) >= 15, exact kappa_{all,off}(3, 2^s) = 2, 3, 4, 6, 8, 9 (s=1..6), Konig refutation
+  HJ_{sym,off}(3, 2^6) = 12 < 13, coset-translated Salem-Spencer kappa_{all,off}(3^q, 2^q) >= 5q - 1,
+  511-word 1-compressed B_8 witness HJ_{1-comp,off}(3, 3, 2) = 9, and 13 deterministic Konig DRUP proofs
+  (plus ordered-triple collapse thresholds), pure-kernel Universal Carry-Free r-Adic Torus Theorem
+  (HJ^[r^(t-1)-1](t, r) = infinity for all t, r >= 2), exact kappa_sym(3, 2) = kappa_all(3, 2) = 3,
+  K_inf(4, 2) >= 10, and 56,846-palette K=13 1D census, subgroup m-fold cyclic zippers, 44 polychromatic blocks
+  (h = 3..9, incl. septimic h=7, octic h=8, and nonic h=9 blocks), 50 decoupled simplex blow-ups (90 chain cells) up to
   HJ(18, 9) >= 1,119,937,991,563,780,784,925,802 (incorporating 10 larger-prime Rabung certificates
   contributed by Alexander LaVerdi), RUP-verified T_14^(4) C_4-flip and T_13^(4) V_4-flip equivariant
   proofs, D <= 13 one-weight census, and two-sided corner-free Number-On-Forehead certificates.

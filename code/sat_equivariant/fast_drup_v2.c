@@ -8,12 +8,17 @@ typedef int int32_t;
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 
+#ifdef _WIN32
 int __stdcall DllMainCRTStartup(void *h, unsigned int r, void *p) {
     (void)h; (void)r; (void)p;
     return 1;
 }
+#define HJ_EXPORT __declspec(dllexport)
+#else
+#define HJ_EXPORT __attribute__((visibility("default")))
+#endif
 
-__declspec(dllexport) int32_t verify_drup_2wl(
+HJ_EXPORT int32_t verify_drup_2wl(
     int32_t max_var,
     int32_t n_orig,
     const int32_t *orig_lits,

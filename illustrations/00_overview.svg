@@ -18,16 +18,16 @@
 
   <rect class="bg" width="960" height="330" rx="14"/>
 
-  <text x="32" y="38" class="title">Hales–Jewett &amp; Van der Waerden Bounds — Repository Architecture (v2.10.1)</text>
-  <text x="32" y="60" class="subtitle">arXiv:2612.00469 &amp; 2611.22205 · 129 indexed certificate/DRUP/CNF files · 17 Tier-1 Lean 4.35.0 modules (311 thms) · zero-float &amp; C/C++/Python tools</text>
+  <text x="32" y="38" class="title">Hales–Jewett &amp; Van der Waerden Bounds — Repository Architecture (v2.11.0)</text>
+  <text x="32" y="60" class="subtitle">arXiv:2612.00469 &amp; 2611.22205 · 131 indexed certificate/DRUP/CNF files · 17 Tier-1 Lean 4.35.0 modules (312 thms) · zero-float &amp; C/C++/Python tools</text>
 
   <rect x="28" y="80" width="290" height="230" class="card-gold"/>
   <text x="44" y="108" class="h2">1. Upper Bounds &amp; Bracket Ceilings</text>
-  <text x="44" y="132" class="mono">• HJ(4, 2) ≤ 92 (Zero-TV ℚ + SDP)</text>
+  <text x="44" y="132" class="mono">• HJ(4, 2) ≤ 91 (Zero-TV ℚ + SDP)</text>
   <text x="44" y="151" class="mono">• HJ_sym(4, 2) ≤ 37 (K=35→37 Zero-TV 3D)</text>
-  <text x="44" y="170" class="mono">• HJ_sym^[20](4,2) ≤ 215 (Thm IV/IVb/V)</text>
+  <text x="44" y="170" class="mono">• HJ_sym^[20](4,2) ≤ 196 (Thm IV/IVb/V)</text>
   <text x="44" y="189" class="mono">• κ_sym(4,2)≤19, κ_all(4,2)≤45 (Lean)</text>
-  <text x="44" y="208" class="mono">• HJ(3,3)≤571, κ_all=κ_sym≤137 (Lean)</text>
+  <text x="44" y="208" class="mono">• HJ^[554](3,3)≤571, κ_all=κ_sym≤137</text>
   <text x="44" y="227" class="mono">• κ_all(3,4)≤21,669,473 &amp; r=5 (Lean)</text>
   <text x="44" y="252" class="body" fill="#9bb0c9">Auditors: independent_audit_hj42_thm3_zerotv,</text>
   <text x="44" y="268" class="body" fill="#9bb0c9">_hjsym42_zerotv3d, _thm4b, _thm5, _kappa_sym33</text>

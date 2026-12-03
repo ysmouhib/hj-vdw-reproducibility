@@ -237,6 +237,11 @@ theorem cert_HJ33_bracket_K550 :
     harmonicCeilSum 2101 155 75 550 < (2101 + 1) * frameS2 155 75 := by
   decide
 
+set_option maxRecDepth 4000 in
+theorem cert_HJ33_bracket_K554_eq_571 :
+    harmonicCeilSum 441 85 45 554 < (441 + 1) * frameS2 85 45 := by
+  decide
+
 
 -- =============================================================================
 -- SECTION 4: O(1) 2ND-MOMENT HARMONIC-GAP FRAME THEOREM FOR r = 4 AND r = 5

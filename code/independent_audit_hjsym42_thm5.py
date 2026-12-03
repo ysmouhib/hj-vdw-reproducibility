@@ -31,7 +31,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 CERT_DIR = ROOT / "certificates" / "hj42_upper"
-DEFAULT_CERT = CERT_DIR / "CERT_HJsym42_THM5_1D_K20_n215.json"
+DEFAULT_CERT = CERT_DIR / "CERT_HJsym42_THM5_1D_K20_n196.json"
 
 Q_SHIFT = 88
 L_SHIFT = 44

@@ -1,0 +1,14 @@
+{
+  "theorem": "HJ_sym^[20](4, 2) <= 196 (Theorem V: Profile-Free Zero-TV 1D-Slice Simplex SDP)",
+  "method": "theorem5_profile_free_zerotv_1d_slice_simplex_sdp",
+  "label": "thm5_newton_k20_n196_st380",
+  "n": 196,
+  "K": 20,
+  "D": 10,
+  "exact_tr_D_float": 0.13332117986756908,
+  "target_tr": 0.13333333333333333,
+  "lhs_float": 0.46666970503310773,
+  "rhs": "7/15",
+  "margin_float": 3.0383664410549294e-06,
+  "data_file": "CERT_HJsym42_THM5_1D_K20_n196_data.npz"
+}

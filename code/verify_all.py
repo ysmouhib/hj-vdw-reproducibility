@@ -12,8 +12,8 @@ in the unified repository:
      and Exact Rational T_2^(4) Fejér-Riesz SOS (K=20 -> HJ_sym^[20](4,2) <= 16,499;
      K=60 -> HJ_sym(4,2) <= 1,266) certificates.
   3. Zero-float & zero-shared-code Cholesky-Gershgorin audits of unrestricted Theorem III
-     HJ(4,2) <= 92, Theorem III-3D HJ_sym(4,2) <= 37 (and K=35->37, K=30->40, K=25->50,
-     K=22->66, n=38..44), Theorems IV/IVb/V HJ_sym^[20](4,2) <= 483, 448 & 215, exact
+     HJ(4,2) <= 91, Theorem III-3D HJ_sym(4,2) <= 37 (and K=35->37, K=30->38, K=25->45,
+     K=22->59, n=38..44), Theorems IV/IVb/V HJ_sym^[20](4,2) <= 483, 448 & 196, exact
      [4]^4 minimax sharpness Phi*([4]^4) = 1/15, HJ_sym(4,2) <= 48, classic HJ(4,2) <= 134,
      136, 150, simplex HJ(4,2) <= 276, and analytic HJ(4,2) <= 6,931.
   4. Exact Frame Valid-Pair Disjointness Upper Bounds for HJ(3, r) (r = 2..6), Harmonic-Gap
@@ -240,20 +240,20 @@ def verify_hj42_upper(all_certs: bool) -> None:
         if checker.exists():
             subprocess.run([sys.executable, "-u", str(checker)], check=True)
     thm3_auditor = ROOT / "code" / "independent_audit_hj42_thm3_zerotv.py"
-    c92 = CERT_DIR / "hj42_upper" / "CERT_HJ42_THM3_ZEROTV_n92.json"
-    if thm3_auditor.exists() and c92.exists():
-        subprocess.run([sys.executable, "-u", str(thm3_auditor), "--self-test", str(c92)], check=True)
+    c91 = CERT_DIR / "hj42_upper" / "CERT_HJ42_THM3_ZEROTV_n91.json"
+    if thm3_auditor.exists() and c91.exists():
+        subprocess.run([sys.executable, "-u", str(thm3_auditor), "--self-test", str(c91)], check=True)
     zf3d_auditor = ROOT / "code" / "independent_audit_hjsym42_zerotv3d.py"
     zf3d_certs = [
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n37.json",
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K35_n37.json",
-        CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K30_n40.json",
+        CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K30_n38.json",
     ]
     if all_certs:
         zf3d_certs.extend(
             [
-                CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K25_n50.json",
-                CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K22_n66.json",
+                CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K25_n45.json",
+                CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_K22_n59.json",
                 CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n38.json",
                 CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n40.json",
                 CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n42.json",
@@ -272,9 +272,9 @@ def verify_hj42_upper(all_certs: bool) -> None:
     if thm4b_auditor.exists():
         subprocess.run([sys.executable, "-u", str(thm4b_auditor), "--self-test"], check=True)
     thm5_auditor = ROOT / "code" / "independent_audit_hjsym42_thm5.py"
-    c215 = CERT_DIR / "hj42_upper" / "CERT_HJsym42_THM5_1D_K20_n215.json"
-    if thm5_auditor.exists() and c215.exists():
-        subprocess.run([sys.executable, "-u", str(thm5_auditor), "--self-test", str(c215)], check=True)
+    c196 = CERT_DIR / "hj42_upper" / "CERT_HJsym42_THM5_1D_K20_n196.json"
+    if thm5_auditor.exists() and c196.exists():
+        subprocess.run([sys.executable, "-u", str(thm5_auditor), "--self-test", str(c196)], check=True)
     sym_auditor = ROOT / "code" / "independent_audit_hjsym42_T2.py"
     sym_certs = [
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_T2_FINSDP_n48.json",
@@ -918,7 +918,7 @@ def main() -> None:
     print("\n" + "=" * 80)
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
-        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=92 & HJ_sym(4,2)<=37 (K=35<=37) & HJ_sym^[20](4,2)<=215 (ZF3D + Thm IV/IVb <=483,448 + T2 48; K=30..22->40..66), '}"
+        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=91 & HJ_sym(4,2)<=37 (K=35<=37) & HJ_sym^[20](4,2)<=196 (ZF3D + Thm IV/IVb <=483,448 + T2 48; K=30..22->38..59), '}"
         f"exact Fejer/SOS + Phi*([4]^4)=1/15 (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
         f"HJ(3,r) r=2..6 + kappa_all(3,3)=kappa_sym(3,3)<=137 (HJ_sym^[138]<=51,626, HJ_sym^[142]<=7,578, HJ_sym^[160]<=1,839) + kappa_all(3,4)<=21,669,473, "
         f"{n_zip} zippers, {n_blk} blocks, {n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, "
