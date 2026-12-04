@@ -1,0 +1,158 @@
+{
+  "schema": "hjsym33-zero-boundary-potts-curve-v2",
+  "author": "Younes Mouhib",
+  "prior_records_at_N_inf_opt": {
+    "K=142": 162789,
+    "K=160": 4395
+  },
+  "prior_v28_pruned_records": {
+    "K=138": 51626,
+    "K=142": 7578,
+    "K=160": 1839
+  },
+  "pruned_9gadget_curve": [
+    {
+      "K": 138,
+      "kappa_upper": 137,
+      "HJ_sym_bracket_upper": 48978,
+      "finite_N_gap": 9.999695256937035e-11,
+      "finite_Nm1_gap": -8.988617780258402e-10,
+      "asymptotic_margin": 4.899319368376406e-05,
+      "d_min": 1,
+      "d_max": 27,
+      "gadget_shares": {
+        "T10_s8_p": 0.01455,
+        "T11_s5_p": 0.06815,
+        "T11_s6_p": 0.06392,
+        "T11_s8_p": 0.74252,
+        "T9_s6_p": 0.06853,
+        "T9_s7_p": 0.04233
+      },
+      "certificate_file": "CERT_kappa33_PRUNED_FINITE_K138_N48978.json",
+      "seconds": 294.82
+    },
+    {
+      "K": 142,
+      "kappa_upper": 141,
+      "HJ_sym_bracket_upper": 7509,
+      "finite_N_gap": 3.219874685575687e-08,
+      "finite_Nm1_gap": -1.0888969161328867e-08,
+      "asymptotic_margin": 0.0003268656142638626,
+      "d_min": 1,
+      "d_max": 28,
+      "gadget_shares": {
+        "T10_s8_p": 0.03526,
+        "T11_s5_p": 0.08799,
+        "T11_s6_p": 0.10819,
+        "T11_s8_p": 0.7082,
+        "T9_s6_p": 0.03018,
+        "T9_s7_p": 0.03017
+      },
+      "certificate_file": "CERT_kappa33_PRUNED_FINITE_K142_N7509.json",
+      "seconds": 215.82
+    },
+    {
+      "K": 160,
+      "kappa_upper": 159,
+      "HJ_sym_bracket_upper": 1836,
+      "finite_N_gap": 2.5807286917310485e-07,
+      "finite_Nm1_gap": -4.979098733889909e-07,
+      "asymptotic_margin": 0.0014566569722289546,
+      "d_min": 1,
+      "d_max": 31,
+      "gadget_shares": {
+        "T10_s8_p": 0.0363,
+        "T11_s5_p": 0.07231,
+        "T11_s6_p": 0.08508,
+        "T11_s8_p": 0.73252,
+        "T9_s6_p": 0.07379
+      },
+      "certificate_file": "CERT_kappa33_PRUNED_FINITE_K160_N1836.json",
+      "seconds": 199.92
+    },
+    {
+      "K": 175,
+      "kappa_upper": 174,
+      "HJ_sym_bracket_upper": 1238,
+      "finite_N_gap": 8.542163259906674e-07,
+      "finite_Nm1_gap": -7.788845602495331e-07,
+      "asymptotic_margin": 0.002186119040352682,
+      "d_min": 1,
+      "d_max": 35,
+      "gadget_shares": {
+        "T10_s8_p": 0.08518,
+        "T11_s5_p": 0.08117,
+        "T11_s6_p": 0.03922,
+        "T11_s8_p": 0.69767,
+        "T9_s6_p": 0.07307,
+        "T9_s7_p": 0.02368
+      },
+      "certificate_file": "CERT_kappa33_PRUNED_FINITE_K175_N1238.json",
+      "seconds": 264.31
+    },
+    {
+      "K": 200,
+      "kappa_upper": 199,
+      "HJ_sym_bracket_upper": 930,
+      "finite_N_gap": 1.0885413350514784e-06,
+      "finite_Nm1_gap": -1.8727355719300892e-06,
+      "asymptotic_margin": 0.0031182833638525097,
+      "d_min": 1,
+      "d_max": 39,
+      "gadget_shares": {
+        "T10_s6": 0.02701,
+        "T10_s8_p": 0.02718,
+        "T11_s5_p": 0.08264,
+        "T11_s6_p": 0.06611,
+        "T11_s8_p": 0.73301,
+        "T9_s6_p": 0.04882,
+        "T9_s7_p": 0.01523
+      },
+      "certificate_file": "CERT_kappa33_PRUNED_FINITE_K200_N930.json",
+      "seconds": 311.62
+    },
+    {
+      "K": 250,
+      "kappa_upper": 249,
+      "HJ_sym_bracket_upper": 724,
+      "finite_N_gap": 1.3220524290850833e-06,
+      "finite_Nm1_gap": -3.5960106203328504e-06,
+      "asymptotic_margin": 0.004394725126964655,
+      "d_min": 1,
+      "d_max": 49,
+      "gadget_shares": {
+        "T10_s6": 0.04636,
+        "T10_s8_p": 0.05281,
+        "T11_s5_p": 0.08219,
+        "T11_s8_p": 0.71445,
+        "T8_s6_p": 0.00212,
+        "T9_s6_p": 0.0524,
+        "T9_s7_p": 0.04649,
+        "T9_s8": 0.00318
+      },
+      "certificate_file": "CERT_kappa33_PRUNED_FINITE_K250_N724.json",
+      "seconds": 672.18
+    },
+    {
+      "K": 300,
+      "kappa_upper": 299,
+      "HJ_sym_bracket_upper": 652,
+      "finite_N_gap": 1.3731933161876404e-06,
+      "finite_Nm1_gap": -4.664689311598267e-06,
+      "asymptotic_margin": 0.005287933637790231,
+      "d_min": 1,
+      "d_max": 55,
+      "gadget_shares": {
+        "T10_s8_p": 0.12337,
+        "T11_s5_p": 0.07421,
+        "T11_s8_p": 0.64317,
+        "T8_s6_p": 0.00709,
+        "T9_s6_p": 0.09179,
+        "T9_s7_p": 0.03737,
+        "T9_s8": 0.02299
+      },
+      "certificate_file": "CERT_kappa33_PRUNED_FINITE_K300_N652.json",
+      "seconds": 631.37
+    }
+  ]
+}

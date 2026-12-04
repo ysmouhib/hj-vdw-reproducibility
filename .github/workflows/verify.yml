@@ -68,10 +68,18 @@ jobs:
           python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K40_n51.json
           python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K35_n52.json
           python code/independent_audit_hjsym42_T2.py certificates/hj42_upper/CERT_HJsym42_BRACKET_K30_n62.json
-          python code/independent_audit_hj42_zero_float.py --sym-only
+          python code/independent_audit_hj42_zero_float.py --cert certificates/hj42_upper/CERT_HJ42_CLASSIC_BRACKET_K85_n150.json
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_2D_DUAL_BARRIER_K137.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_PRUNED_SOS_K138.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_PRUNED_SOS_K142.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_PRUNED_SOS_K160.json
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_PRUNED_FINITE_K138_N48978.json
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_PRUNED_FINITE_K142_N7509.json
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_PRUNED_FINITE_K160_N1836.json
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_PRUNED_FINITE_K175_N1238.json
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_PRUNED_FINITE_K200_N930.json
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_PRUNED_FINITE_K250_N724.json
+          python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_PRUNED_FINITE_K300_N652.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_MULTISCALE_SOS.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_MULTISCALE_SOS_K160.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa33_PURE_DRUP_SOS.json
@@ -81,6 +89,7 @@ jobs:
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T10s18_ge5_le_175.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T10s19_ge5_le_190.json
           python code/independent_audit_kappa_sym33.py --skip-sat certificates/hj3r_upper/CERT_kappa_sym_3_3_T9ge3_le_260.json
+          python code/independent_audit_twosided_and_taumax33.py
           python code/independent_audit_classic_hj42_sdp.py certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n134.json
           python code/independent_audit_classic_hj42_sdp.py certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n136.json
           python code/independent_audit_classic_hj42_sdp.py certificates/hj42_upper/CERT_HJ42_CLASSIC_SDP_n150.json

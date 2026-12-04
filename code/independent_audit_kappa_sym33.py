@@ -1363,7 +1363,7 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
         from pysat.solvers import Cadical195
         ts = time.perf_counter()
         for gname, (gm, gs, _, gb, _, drop_tup) in sorted(gad_map.items()):
-            if gname in ("T11_s5", "T9_s6", "T9_s7"):
+            if gname in ("T11_s5", "T9_s6", "T9_s7", "T8_s6", "T9_s8"):
                 cnf_g = _build_new_gadget_cnf(gm, gs, gb - 1, interior_only=False)
                 with Cadical195(bootstrap_with=cnf_g) as S:
                     assert S.solve() is False, f"{gname} SAT!"
@@ -1381,6 +1381,8 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
                 verify_T10_s18_ge5()
             elif gname in ("T11_s8", "T11_s8_p"):
                 verify_T11_s18_ge7()
+            else:
+                raise AssertionError(f"Unhandled active gadget in SAT replay: {gname}")
         print(f"[CHECK 1 PASS] Independent CaDiCaL SAT replay verified all active gadgets UNSAT [{time.perf_counter()-ts:.1f}s]", flush=True)
 
     # 3. Exact zero-float Fraction verification of R_k >= 0 and positive SOS margin
@@ -1437,6 +1439,15 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
         if "sharp_finite_N" in cert:
             assert int(cert["sharp_finite_N"]) == exp_N_sh
         fin_msg = f", exact sharp HJ_sym^[{K}](3,3) <= {exp_N_sh:,d} (gap +{float(_finite_gap(exp_N_sh)):.3e})"
+    elif "sharp_finite_N" in cert:
+        exp_N_sh = int(cert["sharp_finite_N"])
+        assert _finite_gap(exp_N_sh - 1) <= 0 and _finite_gap(exp_N_sh) > 0
+        fin_msg = f", exact sharp HJ_sym^[{K}](3,3) <= {exp_N_sh:,d} (gap +{float(_finite_gap(exp_N_sh)):.3e})"
+    elif "N_upper" in cert:
+        exp_N_sh = int(cert["N_upper"])
+        fg = _finite_gap(exp_N_sh)
+        assert fg > 0, f"Finite-N gap not positive at N={exp_N_sh}: {fg}"
+        fin_msg = f", zero-float HJ_sym^[{K}](3,3) <= {exp_N_sh:,d} (gap +{float(fg):.3e})"
 
     print(
         f"[CHECK 2 PASS] Zero-Float Multi-Scale SOS: margin = +{float(margin):.6e}, min_Rk = +{float(min_rk):.3e}{fin_msg} [{time.perf_counter()-t0:.2f}s]",
@@ -1446,8 +1457,162 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
     print("=" * 78, flush=True)
 
 
+_BARRIER_1S_FP_SH = 96
+_BARRIER_1S_FP_ONE = 1 << _BARRIER_1S_FP_SH
+
+
+def _machin_pi_interval_96() -> tuple[int, int]:
+    def atan_inv(q: int, m_pairs: int) -> tuple[int, int]:
+        q2 = q * q
+        ex = 32
+        one_e = 1 << (_BARRIER_1S_FP_SH + ex)
+        s_lo = s_hi = 0
+        qp = q
+        lo_f = hi_f = 0
+        for j in range(2 * m_pairs + 1):
+            den = (2 * j + 1) * qp
+            tf = one_e // den
+            tc = (one_e + den - 1) // den
+            if j % 2 == 0:
+                s_lo += tf
+                s_hi += tc
+                if j == 2 * m_pairs:
+                    hi_f = s_hi
+            else:
+                s_lo -= tc
+                s_hi -= tf
+                if j == 2 * m_pairs - 1:
+                    lo_f = s_lo
+            qp *= q2
+        return (lo_f >> ex), ((hi_f + (1 << ex) - 1) >> ex)
+
+    a5l, a5h = atan_inv(5, 18)
+    a239l, a239h = atan_inv(239, 10)
+    pi_lo = 16 * a5l - 4 * a239h
+    pi_hi = 16 * a5h - 4 * a239l
+    assert 0 < pi_lo < pi_hi
+    return pi_lo, pi_hi
+
+
+def _cos_quad0_96(x_lo: int, x_hi: int) -> tuple[int, int]:
+    def e_cos(x: int) -> tuple[int, int]:
+        ex = 24
+        one_e = _BARRIER_1S_FP_ONE << ex
+        pl = ph = cl = ch = one_e
+        lr = hr = 0
+        x2l = (x * x) >> _BARRIER_1S_FP_SH
+        x2h = ((x * x) + _BARRIER_1S_FP_ONE - 1) >> _BARRIER_1S_FP_SH
+        for j in range(1, 15):
+            den = (2 * j - 1) * (2 * j)
+            pl = ((pl * x2l) >> _BARRIER_1S_FP_SH) // den
+            ph = ((((ph * x2h) + _BARRIER_1S_FP_ONE - 1) >> _BARRIER_1S_FP_SH) + den - 1) // den
+            if j % 2 == 1:
+                cl -= ph
+                ch -= pl
+                if j == 13:
+                    lr = cl
+            else:
+                cl += pl
+                ch += ph
+                if j == 14:
+                    hr = ch
+        return (lr >> ex), ((hr + (1 << ex) - 1) >> ex)
+
+    return max(-_BARRIER_1S_FP_ONE, e_cos(x_hi)[0]), min(_BARRIER_1S_FP_ONE, e_cos(x_lo)[1])
+
+
+def audit_1s_2d_dual_barrier(cert: dict, cert_path: Path) -> None:
+    """Zero-float 96-bit Machin-pi audit of 1-sided 2D Dual LP Impossibility Barrier."""
+    t0 = time.perf_counter()
+    K = int(cert["K"])
+    N_DUAL = int(cert["N_DUAL"])
+    W_DEN = int(cert["W_DEN"])
+    pts = cert["points"]
+    assert len(pts) == int(cert["support_size"]) and sum(int(p["w"]) for p in pts) == W_DEN
+
+    TRUSTED_1S = {
+        "T12_s5_p": (12, 5, 277, 2, ((1, (0, 0, 11)),)),
+        "T11_s8_p": (11, 8, 276, 7, ()),
+        "T11_s7_p": (11, 7, 266, 5, ()),
+        "T11_s6_p": (11, 6, 251, 4, ()),
+        "T10_s8_p": (10, 8, 216, 5, ()),
+        "T10_s6":   (10, 6, 200, 3, ()),
+        "T9_s8":    (9,  8, 164, 3, ()),
+        "T11_s5_p": (11, 5, 166, 1, (
+            (1, (0, 0, 10)), (2, (0, 0, 9)), (2, (0, 1, 8)), (3, (0, 0, 8)), (3, (1, 2, 5)), (3, (2, 3, 3)),
+            (4, (0, 0, 7)), (4, (0, 1, 6)), (4, (0, 2, 5)), (4, (0, 3, 4)), (4, (2, 2, 3)),
+            (5, (0, 0, 6)), (5, (0, 1, 5)), (5, (0, 2, 4)), (5, (2, 2, 2)),
+        )),
+        "T9_s6_p":  (9,  6, 145, 2, ((3, (0, 0, 6)), (3, (2, 2, 2)), (5, (1, 1, 2)), (6, (0, 0, 3)))),
+        "T9_s7_p":  (9,  7, 142, 2, ((1, (0, 4, 4)), (3, (0, 0, 6)), (3, (0, 1, 5)), (3, (0, 3, 3)), (6, (0, 0, 3)), (6, (1, 1, 1)))),
+        "T8_s6_p":  (8,  6, 106, 1, ((1, (0, 3, 4)), (2, (2, 2, 2)), (5, (0, 0, 3)))),
+    }
+    gmap: dict[str, tuple[int, int, int, int, dict[int, int]]] = {}
+    for g in cert["gadgets"]:
+        nm = str(g["name"])
+        gm, gs, gc, gb = int(g["m"]), int(g["s_max"]), int(g["corners"]), int(g["min_rainbows"])
+        drops = tuple(sorted((int(s), tuple(sorted(int(x) for x in abc))) for s, abc in g.get("dropped_orbits", [])))
+        assert TRUSTED_1S.get(nm) == (gm, gs, gc, gb, drops), f"Untrusted barrier gadget: {g}"
+        _, _, corners = build_Tm_independent(gm, gs)
+        dset = set(drops)
+        sc: dict[int, int] = {}
+        tot = 0
+        for s_k, abc, *_ in corners:
+            if (s_k, tuple(sorted(abc))) not in dset:
+                sc[s_k] = sc.get(s_k, 0) + 1
+                tot += 1
+        assert tot == gc
+        gmap[nm] = (gm, gs, gc, gb, sc)
+
+    pi_lo, pi_hi = _machin_pi_interval_96()
+    two_ND = 2 * N_DUAL
+    half_ND = N_DUAL // 2
+
+    def exact_cos_hi(k: int, u: int) -> int:
+        rem = (2 * k * u) % two_ND
+        if rem == 0:
+            return _BARRIER_1S_FP_ONE
+        if rem == N_DUAL:
+            return -_BARRIER_1S_FP_ONE
+        if rem == half_ND or rem == N_DUAL + half_ND:
+            return 0
+        if rem < half_ND:
+            return _cos_quad0_96((rem * pi_lo) // N_DUAL, (rem * pi_hi + N_DUAL - 1) // N_DUAL)[1]
+        if rem < N_DUAL:
+            q = N_DUAL - rem
+            return -_cos_quad0_96((q * pi_lo) // N_DUAL, (q * pi_hi + N_DUAL - 1) // N_DUAL)[0]
+        if rem < N_DUAL + half_ND:
+            q = rem - N_DUAL
+            return -_cos_quad0_96((q * pi_lo) // N_DUAL, (q * pi_hi + N_DUAL - 1) // N_DUAL)[0]
+        q = two_ND - rem
+        return _cos_quad0_96((q * pi_lo) // N_DUAL, (q * pi_hi + N_DUAL - 1) // N_DUAL)[1]
+
+    s3p = [0] * K
+    for p in pts:
+        u1, u2, wj = int(p["u1"]), int(p["u2"]), int(p["w"])
+        ud = (u1 - u2) % N_DUAL
+        for ki in range(K):
+            k = ki + 1
+            s3p[ki] += wj * (exact_cos_hi(k, u1) + exact_cos_hi(k, u2) + exact_cos_hi(k, ud))
+    assert all(x < 0 for x in s3p), "Dual Fourier cosine sum E_Psi(k) must be strictly negative on all k=1..K!"
+
+    worst_gap: Fraction | None = None
+    for nm, (gm, gs, gc, gb, sc) in gmap.items():
+        for d in range(1, K // gs + 1):
+            lhs = 2 * sum(cnt * s3p[s * d - 1] for s, cnt in sc.items()) + 3 * gb * W_DEN * _BARRIER_1S_FP_ONE
+            assert lhs < 0, f"Dual barrier failed on {(nm, d)}: lhs={lhs}"
+            gf = Fraction(-lhs, 6 * gc * W_DEN * _BARRIER_1S_FP_ONE)
+            if worst_gap is None or gf < worst_gap:
+                worst_gap = gf
+    assert worst_gap is not None and worst_gap > 0
+    print(f"  [ZERO-FLOAT PASS] {cert_path.name}: K={K} 2D Dual LP Barrier strictly negative across ALL (g, d) (min_gap=-{float(worst_gap):.6e}) [{time.perf_counter()-t0:.2f}s]", flush=True)
+
+
 def audit_kappa_sym33(cert_path: Path, skip_sat: bool = False):
     cert = json.loads(cert_path.read_text(encoding="utf-8"))
+    if cert.get("schema") == "kappa33-2d-dual-barrier-v1":
+        audit_1s_2d_dual_barrier(cert, cert_path)
+        return
     if "active_dilations" in cert and "gadgets" in cert:
         audit_multiscale_potts_sos(cert, cert_path, skip_sat=skip_sat)
         return

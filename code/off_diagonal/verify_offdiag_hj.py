@@ -641,62 +641,57 @@ def _load_c99_drup_verifier():
         ctypes.c_int32, ctypes.POINTER(ctypes.c_int32),
     ]
     lib.verify_drup_2wl.restype = ctypes.c_int32
+    lib.scan_bdrup_buf.argtypes = [
+        ctypes.POINTER(ctypes.c_uint8), ctypes.c_int32,
+        ctypes.POINTER(ctypes.c_int32), ctypes.POINTER(ctypes.c_int32),
+        ctypes.POINTER(ctypes.c_int32), ctypes.POINTER(ctypes.c_int32),
+        ctypes.POINTER(ctypes.c_int32),
+    ]
+    lib.scan_bdrup_buf.restype = ctypes.c_int32
+    lib.fill_bdrup_buf.argtypes = [
+        ctypes.POINTER(ctypes.c_uint8), ctypes.c_int32,
+        ctypes.POINTER(ctypes.c_int8), ctypes.POINTER(ctypes.c_int32),
+        ctypes.POINTER(ctypes.c_int32),
+    ]
+    lib.fill_bdrup_buf.restype = ctypes.c_int32
     return lib
 
 
-def verify_drup_c99(lib, orig_clauses: list[list[int]], drup_lines: list[str]) -> int:
-    """Verify DRUP proof using compiled C99 2WL verifier (fast_drup_v2.c)."""
+def _pack_orig_clauses(orig_clauses: list[list[int]]):
     orig_lits_list: list[int] = []
     orig_offs_list: list[int] = [0]
     max_var = 1
     for cl in orig_clauses:
-        for l in cl:
-            orig_lits_list.append(l)
-            av = l if l > 0 else -l
+        for lit in cl:
+            orig_lits_list.append(lit)
+            av = lit if lit > 0 else -lit
             if av > max_var:
                 max_var = av
         orig_offs_list.append(len(orig_lits_list))
-
-    step_is_del_list: list[int] = []
-    step_lits_list: list[int] = []
-    step_offs_list: list[int] = [0]
-    max_raw_step_len = 0
-    n_add = 0
-    for raw_ln in drup_lines:
-        parts = raw_ln.strip().split()
-        if not parts:
-            continue
-        if parts[0] == "d":
-            is_del = 1
-            toks = [int(x) for x in parts[1:]]
-        else:
-            is_del = 0
-            n_add += 1
-            toks = [int(x) for x in parts]
-        assert toks and toks[-1] == 0, f"Malformed DRUP line: {raw_ln!r}"
-        toks.pop()
-        for l in toks:
-            av = l if l > 0 else -l
-            if av > max_var:
-                max_var = av
-        if len(toks) > max_raw_step_len:
-            max_raw_step_len = len(toks)
-        step_is_del_list.append(is_del)
-        step_lits_list.extend(toks)
-        step_offs_list.append(len(step_lits_list))
-
-    n_orig = len(orig_clauses)
-    n_steps = len(step_is_del_list)
-    max_clauses = n_orig + n_add + 32
-    pool_cap = len(orig_lits_list) + len(step_lits_list) + max_raw_step_len + 128
-    watch_pool_cap = 2 * max_clauses + 128
-    htab_cap = 1 << max(6, (4 * max_clauses).bit_length())
-
     orig_lits = (ctypes.c_int32 * max(1, len(orig_lits_list)))(*orig_lits_list) if orig_lits_list else (ctypes.c_int32 * 1)(0)
     orig_offs = (ctypes.c_int32 * len(orig_offs_list))(*orig_offs_list)
-    step_is_del = (ctypes.c_int8 * max(1, n_steps))(*step_is_del_list) if step_is_del_list else (ctypes.c_int8 * 1)(0)
-    step_lits = (ctypes.c_int32 * max(1, len(step_lits_list)))(*step_lits_list) if step_lits_list else (ctypes.c_int32 * 1)(0)
-    step_offs = (ctypes.c_int32 * len(step_offs_list))(*step_offs_list)
+    return len(orig_clauses), len(orig_lits_list), orig_lits, orig_offs, max_var
+
+
+def _call_verify_drup_2wl(
+    lib,
+    max_var: int,
+    n_orig: int,
+    orig_lits,
+    orig_offs,
+    n_orig_lits: int,
+    n_steps: int,
+    n_add: int,
+    step_is_del,
+    step_lits,
+    step_offs,
+    n_step_lits: int,
+    max_raw_step_len: int,
+) -> int:
+    max_clauses = n_orig + n_add + 32
+    pool_cap = n_orig_lits + n_step_lits + max_raw_step_len + 128
+    watch_pool_cap = 2 * max_clauses + 128
+    htab_cap = 1 << max(6, (4 * max_clauses).bit_length())
 
     clause_pool = (ctypes.c_int32 * pool_cap)()
     clause_off = (ctypes.c_int32 * max_clauses)()
@@ -729,8 +724,231 @@ def verify_drup_c99(lib, orig_clauses: list[list[int]], drup_lines: list[str]) -
     return int(out_rup.value)
 
 
+def decode_bdrup_to_lines(raw_bytes: bytes) -> list[str]:
+    """Pure-Python decoder from standard Binary DRUP bytes to ASCII DRUP lines."""
+    lines: list[str] = []
+    pos = 0
+    n = len(raw_bytes)
+    while pos < n:
+        op = raw_bytes[pos]
+        pos += 1
+        if op not in (0x61, 0x64):
+            raise ValueError(f"Invalid BDRUP opcode 0x{op:02x} at byte {pos - 1}")
+        toks = ["d"] if op == 0x64 else []
+        while True:
+            u = 0
+            shift = 0
+            while True:
+                if pos >= n:
+                    raise ValueError("Truncated BDRUP varint")
+                b = raw_bytes[pos]
+                pos += 1
+                if shift >= 35:
+                    raise ValueError("Oversized BDRUP varint")
+                u |= (b & 0x7F) << shift
+                if (b & 0x80) == 0:
+                    break
+                shift += 7
+            if u == 0:
+                toks.append("0")
+                break
+            av = u >> 1
+            if av == 0 or av > 0x7FFFFFFF:
+                raise ValueError(f"Invalid BDRUP varint {u}")
+            lit = -av if (u & 1) else av
+            toks.append(str(lit))
+        lines.append(" ".join(toks))
+    return lines
+
+
+def verify_bdrup_c99(lib, orig_clauses: list[list[int]], raw_bdrup: bytes) -> int:
+    """Verify Binary DRUP buffer via freestanding C99 scanner, unpacker, and 2WL verifier."""
+    n_orig, n_orig_lits, orig_lits, orig_offs, max_var = _pack_orig_clauses(orig_clauses)
+    buf_len = len(raw_bdrup)
+    raw_buf = (ctypes.c_uint8 * max(1, buf_len)).from_buffer_copy(raw_bdrup if buf_len else b"\x00")
+    out_n_steps = ctypes.c_int32(0)
+    out_n_add = ctypes.c_int32(0)
+    out_n_lits = ctypes.c_int32(0)
+    out_max_var = ctypes.c_int32(0)
+    out_max_step_len = ctypes.c_int32(0)
+    rc_scan = lib.scan_bdrup_buf(
+        raw_buf, ctypes.c_int32(buf_len),
+        ctypes.byref(out_n_steps), ctypes.byref(out_n_add),
+        ctypes.byref(out_n_lits), ctypes.byref(out_max_var),
+        ctypes.byref(out_max_step_len),
+    )
+    assert rc_scan == 1, f"C99 BDRUP scan failed with rc={rc_scan}"
+    n_steps = int(out_n_steps.value)
+    n_add = int(out_n_add.value)
+    n_step_lits = int(out_n_lits.value)
+    max_raw_step_len = int(out_max_step_len.value)
+    if int(out_max_var.value) > max_var:
+        max_var = int(out_max_var.value)
+
+    step_is_del = (ctypes.c_int8 * max(1, n_steps))()
+    step_lits = (ctypes.c_int32 * max(1, n_step_lits))()
+    step_offs = (ctypes.c_int32 * (n_steps + 1))()
+    rc_fill = lib.fill_bdrup_buf(raw_buf, ctypes.c_int32(buf_len), step_is_del, step_lits, step_offs)
+    assert rc_fill == 1, f"C99 BDRUP fill failed with rc={rc_fill}"
+
+    return _call_verify_drup_2wl(
+        lib, max_var, n_orig, orig_lits, orig_offs, n_orig_lits,
+        n_steps, n_add, step_is_del, step_lits, step_offs, n_step_lits, max_raw_step_len,
+    )
+
+
+def verify_drup_c99(lib, orig_clauses: list[list[int]], drup_lines: list[str]) -> int:
+    """Verify DRUP proof using compiled C99 2WL verifier (fast_drup_v2.c)."""
+    n_orig, n_orig_lits, orig_lits, orig_offs, max_var = _pack_orig_clauses(orig_clauses)
+
+    step_is_del_list: list[int] = []
+    step_lits_list: list[int] = []
+    step_offs_list: list[int] = [0]
+    max_raw_step_len = 0
+    n_add = 0
+    for raw_ln in drup_lines:
+        parts = raw_ln.strip().split()
+        if not parts:
+            continue
+        if parts[0] == "d":
+            is_del = 1
+            toks = [int(x) for x in parts[1:]]
+        else:
+            is_del = 0
+            n_add += 1
+            toks = [int(x) for x in parts]
+        assert toks and toks[-1] == 0, f"Malformed DRUP line: {raw_ln!r}"
+        toks.pop()
+        for lit in toks:
+            av = lit if lit > 0 else -lit
+            if av > max_var:
+                max_var = av
+        if len(toks) > max_raw_step_len:
+            max_raw_step_len = len(toks)
+        step_is_del_list.append(is_del)
+        step_lits_list.extend(toks)
+        step_offs_list.append(len(step_lits_list))
+
+    n_steps = len(step_is_del_list)
+    step_is_del = (ctypes.c_int8 * max(1, n_steps))(*step_is_del_list) if step_is_del_list else (ctypes.c_int8 * 1)(0)
+    step_lits = (ctypes.c_int32 * max(1, len(step_lits_list)))(*step_lits_list) if step_lits_list else (ctypes.c_int32 * 1)(0)
+    step_offs = (ctypes.c_int32 * len(step_offs_list))(*step_offs_list)
+
+    return _call_verify_drup_2wl(
+        lib, max_var, n_orig, orig_lits, orig_offs, n_orig_lits,
+        n_steps, n_add, step_is_del, step_lits, step_offs, len(step_lits_list), max_raw_step_len,
+    )
+
+
+def _make_offdiag_extra_cnf(rec: dict) -> list[list[int]]:
+    kind = str(rec["kind"])
+    if kind == "unrestricted_cube_k2":
+        k, n = int(rec["k"]), int(rec["n"])
+        pts = list(itertools.product(range(k), repeat=n))
+        assert len(pts) == int(rec["words"])
+        idx = {p: i + 1 for i, p in enumerate(pts)}
+        cls: list[list[int]] = []
+        seen: set[tuple[int, int]] = set()
+        for tmpl in itertools.product(range(k + 1), repeat=n):
+            if k not in tmpl:
+                continue
+            cv = [idx[tuple(a if x == k else x for x in tmpl)] for a in range(k)]
+            cls.append(cv)
+            for a in range(k - 1):
+                u, v = (cv[a], cv[a + 1]) if cv[a] < cv[a + 1] else (cv[a + 1], cv[a])
+                if (u, v) not in seen:
+                    seen.add((u, v))
+                    cls.append([-u, -v])
+        return cls
+    if kind == "unrestricted_cube_422":
+        k, n = int(rec["k"]), int(rec["n"])
+        pts = list(itertools.product(range(k), repeat=n))
+        assert len(pts) == int(rec["words"])
+        idx = {p: i for i, p in enumerate(pts)}
+        var = lambda vi, col: 3 * vi + col + 1
+        cls = []
+        for i in range(len(pts)):
+            cls.append([var(i, 0), var(i, 1), var(i, 2)])
+            cls.append([-var(i, 0), -var(i, 1)])
+            cls.append([-var(i, 0), -var(i, 2)])
+            cls.append([-var(i, 1), -var(i, 2)])
+        seen1: set[tuple[int, int]] = set()
+        seen2: set[tuple[int, int]] = set()
+        for tmpl in itertools.product(range(k + 1), repeat=n):
+            if k not in tmpl:
+                continue
+            lv = [idx[tuple(a if x == k else x for x in tmpl)] for a in range(k)]
+            cls.append([-var(lv[0], 0), -var(lv[1], 0), -var(lv[2], 0), -var(lv[3], 0)])
+            for a in range(k - 1):
+                u, v = (lv[a], lv[a + 1]) if lv[a] < lv[a + 1] else (lv[a + 1], lv[a])
+                if (u, v) not in seen1:
+                    seen1.add((u, v))
+                    cls.append([-var(u, 1), -var(v, 1)])
+                if (u, v) not in seen2:
+                    seen2.add((u, v))
+                    cls.append([-var(u, 2), -var(v, 2)])
+        cls.append([-var(0, 2)])
+        return cls
+    if kind == "one_comp_B9_332":
+        m_max = int(rec["m_max"])
+        verts = []
+        for m in range(m_max + 1):
+            verts.extend(itertools.product((1, 2), repeat=m))
+        assert len(verts) == int(rec["words"])
+        vidx = {v: i for i, v in enumerate(verts)}
+        var = lambda vi, col: 3 * vi + col + 1
+        cls = []
+        for i in range(len(verts)):
+            cls.append([var(i, 0), var(i, 1), var(i, 2)])
+            cls.append([-var(i, 0), -var(i, 1)])
+            cls.append([-var(i, 0), -var(i, 2)])
+            cls.append([-var(i, 1), -var(i, 2)])
+        seen2_b: set[tuple[int, int]] = set()
+        triples = 0
+        for m in range(1, m_max + 1):
+            for tmpl in itertools.product((0, 1, 2), repeat=m):
+                if 0 not in tmpl:
+                    continue
+                triples += 1
+                i0 = vidx[tuple(ch for ch in tmpl if ch != 0)]
+                i1 = vidx[tuple(1 if ch == 0 else ch for ch in tmpl)]
+                i2 = vidx[tuple(2 if ch == 0 else ch for ch in tmpl)]
+                cls.append([-var(i0, 0), -var(i1, 0), -var(i2, 0)])
+                cls.append([-var(i0, 1), -var(i1, 1), -var(i2, 1)])
+                for a, b in ((i0, i1), (i1, i2)):
+                    p = (a, b) if a < b else (b, a)
+                    if p not in seen2_b:
+                        seen2_b.add(p)
+                        cls.append([-var(p[0], 2), -var(p[1], 2)])
+        assert triples == int(rec["triples"])
+        cls.append([-var(0, 1)])
+        return cls
+    raise ValueError(f"Unknown extra off-diagonal CNF kind: {kind}")
+
+
+def _replay_ascii_drup(pname: str, cls: list[list[int]], drup_lines: list[str], drup_lib, cs_checker, py_2wl) -> int:
+    if drup_lib is not None:
+        return verify_drup_c99(drup_lib, cls, drup_lines)
+    if cs_checker is not None:
+        max_v = max((abs(l) for cl in cls for l in cl), default=1)
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            cnf_p, dp_p = td_p / "tmp.cnf", td_p / "tmp.drup"
+            with open(cnf_p, "w", encoding="utf-8", newline="\n") as cfh:
+                cfh.write(f"p cnf {max_v} {len(cls)}\n")
+                for cl in cls:
+                    cfh.write(" ".join(map(str, cl)) + " 0\n")
+            dp_p.write_text("\n".join(drup_lines) + "\n", encoding="utf-8")
+            res = subprocess.run([str(cs_checker), str(cnf_p), str(dp_p)], capture_output=True, text=True)
+            assert res.returncode == 0, f"C# DRUP check failed on {pname}: {res.stdout} {res.stderr}"
+        return sum(1 for ln in drup_lines if ln.strip() and not ln.strip().startswith("d ") and not ln.strip().startswith("c"))
+    ok, msg = py_2wl(cls, drup_lines)
+    assert ok, f"Python DRUP check failed on {pname}: {msg}"
+    return sum(1 for ln in drup_lines if ln.strip() and not ln.strip().startswith("d ") and not ln.strip().startswith("c"))
+
+
 def verify_konig_and_coset_palettes() -> tuple[int, int]:
-    """Verify konig_and_coset_palettes.json witnesses and all 13 deterministic DRUP proofs."""
+    """Verify konig_and_coset_palettes.json witnesses and all 18 deterministic DRUP proofs."""
     if not KONIG_PATH.exists():
         return 0, 0
     _self_test_seqcounter()
@@ -920,6 +1138,7 @@ def verify_konig_and_coset_palettes() -> tuple[int, int]:
 
     drup_lib = _load_c99_drup_verifier()
     cs_checker = None
+    py_2wl = None
     if drup_lib is None:
         import sys
         se_dir = str(ROOT / "code" / "sat_equivariant")
@@ -927,6 +1146,7 @@ def verify_konig_and_coset_palettes() -> tuple[int, int]:
             sys.path.insert(0, se_dir)
         from prove_t14c4_drup import get_fast_rup_checker, verify_rup_proof_python_2wl
         cs_checker = get_fast_rup_checker(Path(tempfile.gettempdir()) / "hj_rup_cache")
+        py_2wl = verify_rup_proof_python_2wl
     with gzip.open(drup_path, "rt", encoding="utf-8") as fh:
         proofs = json.load(fh)["proofs"]
     assert len(proofs) == 13
@@ -936,27 +1156,27 @@ def verify_konig_and_coset_palettes() -> tuple[int, int]:
         cls = _make_konig_cnf(rec)
         assert len(cls) == int(rec["n_clauses"]), (pname, len(cls), rec["n_clauses"])
         drup_lines = rec["drup"]
-        if drup_lib is not None:
-            n_rup = verify_drup_c99(drup_lib, cls, drup_lines)
-        elif cs_checker is not None:
-            max_v = max((abs(l) for cl in cls for l in cl), default=1)
-            with tempfile.TemporaryDirectory() as td:
-                td_p = Path(td)
-                cnf_p, dp_p = td_p / "tmp.cnf", td_p / "tmp.drup"
-                with open(cnf_p, "w", encoding="utf-8", newline="\n") as cfh:
-                    cfh.write(f"p cnf {max_v} {len(cls)}\n")
-                    for cl in cls:
-                        cfh.write(" ".join(map(str, cl)) + " 0\n")
-                dp_p.write_text("\n".join(drup_lines) + "\n", encoding="utf-8")
-                res = subprocess.run([str(cs_checker), str(cnf_p), str(dp_p)], capture_output=True, text=True)
-                assert res.returncode == 0, f"C# DRUP check failed on {pname}: {res.stdout} {res.stderr}"
-            n_rup = sum(1 for ln in drup_lines if ln.strip() and not ln.strip().startswith("d ") and not ln.strip().startswith("c"))
-        else:
-            ok, msg = verify_rup_proof_python_2wl(cls, drup_lines)
-            assert ok, f"Python DRUP check failed on {pname}: {msg}"
-            n_rup = sum(1 for ln in drup_lines if ln.strip() and not ln.strip().startswith("d ") and not ln.strip().startswith("c"))
+        n_rup = _replay_ascii_drup(pname, cls, drup_lines, drup_lib, cs_checker, py_2wl)
         tot_rup_steps += n_rup
         u_cnt += 1
+
+    extra_drup_path = KONIG_PATH.parent / str(d["cubes_and_b9_drup_archive"])
+    assert extra_drup_path.exists(), f"Missing {extra_drup_path}"
+    assert hashlib.sha256(extra_drup_path.read_bytes()).hexdigest() == d["cubes_and_b9_drup_sha256"]
+    with gzip.open(extra_drup_path, "rt", encoding="utf-8") as fh:
+        extra_doc = json.load(fh)
+    assert extra_doc.get("schema") == "offdiag-cubes-b9-drup-v1"
+    extra_proofs = extra_doc["proofs"]
+    assert len(extra_proofs) == 5
+    for pname, rec in extra_proofs.items():
+        cls = _make_offdiag_extra_cnf(rec)
+        assert len(cls) == int(rec["n_clauses"]), (pname, len(cls), rec["n_clauses"])
+        drup_lines = rec["drup"]
+        n_rup = _replay_ascii_drup(pname, cls, drup_lines, drup_lib, cs_checker, py_2wl)
+        assert n_rup == int(rec["rup_steps"]), (pname, n_rup, rec["rup_steps"])
+        tot_rup_steps += n_rup
+        u_cnt += 1
+
     print(
         f"  [OK KONIG+COSET] {s_cnt} SAT palettes/grids/simplices/B8(511) & {u_cnt} {checker_mode} DRUP proofs ({tot_rup_steps:,d} RUP steps) verified",
         flush=True,

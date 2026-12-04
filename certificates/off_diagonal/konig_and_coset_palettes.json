@@ -4,6 +4,18 @@
   "lean_transfer_theorem": "HJBounds.HypergraphRamseyAndSlicePotts.unconditional_ordered_triple_transfer_t3",
   "drup_archive": "konig_unsat_drup.json.gz",
   "drup_archive_sha256": "ec1e8124e8954c87cf765b14093bd3291c6c169acc8a3020793720bff2c1adac",
+  "cubes_and_b9_drup_archive": "unrestricted_cubes_and_b9_drup.json.gz",
+  "cubes_and_b9_drup_sha256": "1d6147b02268095a182910d5cf729a0dff4e01430d6e7c1cd88869f1476d2a0b",
+  "unrestricted_cubes_and_b9_drup_summary": {
+    "total_rup_steps": 725555,
+    "proofs": {
+      "cube_4_2_n4": {"claim": "HJ_off(4, 2) = 4 (unrestricted [4]^4 UNSAT)", "n_clauses": 1476, "rup_steps": 59},
+      "cube_5_2_n5": {"claim": "HJ_off(5, 2) <= 5 (unrestricted [5]^5 UNSAT)", "n_clauses": 23255, "rup_steps": 544},
+      "cube_6_2_n6": {"claim": "HJ_off(6, 2) = 6 (unrestricted [6]^6 UNSAT)", "n_clauses": 425958, "rup_steps": 1910},
+      "B9_332": {"claim": "HJ_{1-comp,off}(3, 3, 2) = 9 (B_9 UNSAT)", "n_clauses": 99518, "rup_steps": 96948},
+      "cube_422_n7": {"claim": "HJ(4, 2, 2; 4) <= 7 (unrestricted [4]^7 UNSAT)", "n_clauses": 497724, "rup_steps": 626094}
+    }
+  },
   "exact_kappa_all_off_3_2s_s1_to_8": [
     {
       "s": 1,

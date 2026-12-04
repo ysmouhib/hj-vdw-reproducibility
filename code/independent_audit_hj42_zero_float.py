@@ -737,14 +737,151 @@ def verify_tau_max_42_zero_float(cert_path: Path | None = None) -> None:
     print(f"  [ZERO-FLOAT OK] tau_max(4,2) <= 16 (Machin-pi exact rational Fourier, {', '.join(margins)}) [{time.perf_counter()-t0:.2f}s]")
 
 
+def verify_cube5_phi_bounds(cert_path: Path | None = None, verify_drup: bool = True) -> None:
+    """100% zero-float Fraction + 2WL DRUP audit of Phi*_S5([4]^5)=1/5 and Phi*([4]^5)<=148/1575."""
+    t0 = time.perf_counter()
+    if cert_path is None:
+        cert_path = CERT_HJ42 / "CERT_CUBE5_PHI_BOUNDS.json"
+    doc = json.loads(cert_path.read_text(encoding="utf-8"))
+    pts = list(itertools.product(range(4), repeat=5))
+    pidx = {p: i for i, p in enumerate(pts)}
+    orb_map, orb_list, lines = {}, [], []
+    for pat in itertools.product((0, 1, 2, 3, -1), repeat=5):
+        k = pat.count(-1)
+        if k == 0:
+            continue
+        key = (k, tuple(sorted(pat.count(a) for a in range(4))))
+        if key not in orb_map:
+            orb_map[key] = len(orb_list)
+            orb_list.append((key, 0))
+        oid = orb_map[key]
+        orb_list[oid] = (key, orb_list[oid][1] + 1)
+        lines.append((oid, [pidx[tuple(a if x == -1 else x for x in pat)] for a in range(4)]))
+    sz = [s for _, s in orb_list]
+    assert len(pts) == 1024 and len(lines) == 2101 and len(orb_list) == 12
+    for i, rec_o in enumerate(doc["orbits"]):
+        (k_e, fm_e), sz_e = orb_list[i]
+        assert (int(rec_o["oid"]), int(rec_o["k"]), tuple(rec_o["fixed_multiset"]), int(rec_o["size"])) == (i, k_e, fm_e, sz_e)
+
+    # 1. Verify full [4]^5 upper bound Phi*([4]^5) <= 148/1575 over all 2,101 lines
+    den_f = int(doc["full_upper_prob_den"])
+    full_wits = doc["full_upper_witnesses"]
+    assert sum(int(w["prob_num"]) for w in full_wits) == den_f
+    for w in full_wits:
+        assert int(w["prob_num"]) >= 0
+        col = [int(ch) for ch in w["full_col_bits"]]
+        assert len(col) == 1024 and all(x in (0, 1) for x in col)
+        cnts = [0] * 12
+        for oid, lpts in lines:
+            sm = sum(col[p] for p in lpts)
+            assert sm in (1, 2, 3), f"Monochromatic line in {w['tag']}"
+            if sm == 2:
+                cnts[oid] += 1
+        assert cnts == w["counts"]
+    ub_full = max(Fraction(sum(int(w["prob_num"]) * int(w["counts"][j]) for w in full_wits), den_f * sz[j]) for j in range(12))
+    assert ub_full == Fraction(int(doc["phi_upper_num"]), int(doc["phi_upper_den"])) == Fraction(148, 1575)
+
+    # 2. Verify S_5 symmetric upper bound <= 1/5 from 56-vertex quotient witnesses lifted to all 2,101 lines
+    qmap: dict[tuple[int, ...], int] = {}
+    qids = []
+    for p in pts:
+        k = tuple(sorted(p))
+        if k not in qmap:
+            qmap[k] = len(qmap)
+        qids.append(qmap[k])
+    assert len(qmap) == 56
+    den_s5 = int(doc["s5_upper_prob_den"])
+    s5_wits = doc["s5_upper_witnesses"]
+    assert sum(int(w["prob_num"]) for w in s5_wits) == den_s5
+    for w in s5_wits:
+        assert int(w["prob_num"]) >= 0
+        qc = [int(x) for x in w["qcol"]]
+        assert len(qc) == 56 and all(x in (0, 1) for x in qc)
+        cnts = [0] * 12
+        for oid, lpts in lines:
+            sm = sum(qc[qids[p]] for p in lpts)
+            assert sm in (1, 2, 3), f"Monochromatic line in S5 {w['tag']}"
+            if sm == 2:
+                cnts[oid] += 1
+        assert cnts == w["counts"]
+    ub_s5 = max(Fraction(sum(int(w["prob_num"]) * int(w["counts"][j]) for w in s5_wits), den_s5 * sz[j]) for j in range(12))
+    assert ub_s5 == Fraction(int(doc["phi_s5_exact_num"]), int(doc["phi_s5_exact_den"])) == Fraction(1, 5)
+
+    # 3. Verify S_5 lower bound >= 1/5 via exact primal weights + 2WL DRUP refutation of <= 3 active quotient edges
+    lpw = doc["s5_lower_primal_weights"]
+    w_nums = [int(x) for x in lpw["nums"]]
+    w_den = int(lpw["den"])
+    assert sum(w_nums) == w_den and all(x >= 0 for x in w_nums)
+    edge_by_qs: dict[tuple[int, ...], dict[int, int]] = {}
+    for oid, lpts in lines:
+        qs = tuple(sorted(qids[p] + 1 for p in lpts))
+        edge_by_qs.setdefault(qs, {})
+        edge_by_qs[qs][oid] = edge_by_qs[qs].get(oid, 0) + 1
+    wt_vals = []
+    cls = [[-1]]
+    nv = 56
+    zv_lits = []
+    for qs, oid_cnts in sorted(edge_by_qs.items()):
+        uqs = list(dict.fromkeys(qs))
+        cls.append(uqs)
+        cls.append([-v for v in uqs])
+        wf = sum(Fraction(w_nums[oid], w_den * sz[oid]) * cnt for oid, cnt in oid_cnts.items())
+        if wf > 0:
+            wt_vals.append(wf)
+            mults = [qs.count(u) for u in uqs]
+            bad = [m for m in range(1 << len(uqs)) if sum(mults[i] for i in range(len(uqs)) if (m >> i) & 1) == 2]
+            assert bad
+            nv += 1
+            for m in bad:
+                cls.append([(-uqs[i] if (m >> i) & 1 else uqs[i]) for i in range(len(uqs))] + [nv])
+            zv_lits.append(nv)
+    assert len(zv_lits) == int(lpw["quotient_active_edge_count"]) == 20
+    unit_w = Fraction(int(lpw["quotient_unit_weight_num"]), int(lpw["quotient_unit_weight_den"]))
+    assert unit_w == Fraction(1, 20) and all(w == unit_w for w in wt_vals)
+    bound_k = int(lpw["atmost_bound"])
+    assert (bound_k + 1) * unit_w == Fraction(1, 5)
+    # Deterministic _atmost_seqcounter
+    m_z = len(zv_lits)
+    r_vars = [[nv + 1 + i * bound_k + j for j in range(bound_k)] for i in range(m_z - 1)]
+    cls.append([-zv_lits[0], r_vars[0][0]])
+    for j in range(1, bound_k):
+        cls.append([-r_vars[0][j]])
+    for i in range(1, m_z - 1):
+        cls.append([-zv_lits[i], r_vars[i][0]])
+        cls.append([-r_vars[i - 1][0], r_vars[i][0]])
+        for j in range(1, bound_k):
+            cls.append([-zv_lits[i], -r_vars[i - 1][j - 1], r_vars[i][j]])
+            cls.append([-r_vars[i - 1][j], r_vars[i][j]])
+        cls.append([-zv_lits[i], -r_vars[i - 1][bound_k - 1]])
+    cls.append([-zv_lits[m_z - 1], -r_vars[m_z - 2][bound_k - 1]])
+    assert len(cls) == int(lpw["n_clauses"])
+    if verify_drup:
+        import sys as _sys
+        _sys.path.insert(0, str(ROOT / "code" / "off_diagonal"))
+        from verify_offdiag_hj import _load_c99_drup_verifier, verify_drup_c99
+        c99 = _load_c99_drup_verifier()
+        if c99 is not None:
+            st = verify_drup_c99(c99, cls, lpw["drup"])
+        else:
+            _sys.path.insert(0, str(ROOT / "code" / "sat_equivariant"))
+            from prove_t14c4_drup import verify_rup_proof_python_2wl
+            ok, msg = verify_rup_proof_python_2wl(cls, lpw["drup"])
+            assert ok, msg
+            st = sum(1 for ln in lpw["drup"] if ln.strip() and not ln.strip().startswith("d ") and not ln.strip().startswith("c"))
+        assert st == int(lpw["rup_steps"])
+    print(f"  [ZERO-FLOAT OK] [4]^5 Cube Phi: Phi*_S5([4]^5) = 1/5 (exact DRUP {lpw['rup_steps']} steps) & Phi*([4]^5) <= 148/1575 (all 2,101 lines) [{time.perf_counter()-t0:.2f}s]")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="100% zero-float exact rational auditor for HJ(4,2) & HJ_sym(4,2).")
     ap.add_argument("--sym-only", action="store_true", help="Skip the ~2-minute classic sweep.")
     ap.add_argument("--include-n136", action="store_true", help="Also re-verify the n=136 classic certificate.")
-    ap.add_argument("--include-n150", action="store_true", help="Also re-verify the milestone n=150 classic certificate.")
+    ap.add_argument("--include-n150", action="store_true", help="Also re-verify the legacy n=150 classic certificate.")
+    ap.add_argument("--include-k85-n150", action="store_true", help="Also re-verify the K=85 classic bracket n=150 certificate.")
     ap.add_argument("--cert", type=Path, default=None, help="Audit a specific classic HJ(4,2) certificate JSON.")
     args = ap.parse_args()
     check_identities_bruteforce()
+    verify_cube5_phi_bounds()
     verify_sym_t2_cert_exact(CERT_HJ42 / "CERT_HJsym42_T2_FINSDP_n48.json", expected_K_cap=None)
     for k_cap, n_ub in ((40, 50), (35, 51), (30, 59), (40, 51), (35, 52), (30, 62)):
         p = CERT_HJ42 / f"CERT_HJsym42_BRACKET_K{k_cap}_n{n_ub}.json"
@@ -760,6 +897,8 @@ def main() -> None:
             verify_classic_hj42_exact(CERT_HJ42 / "CERT_HJ42_CLASSIC_SDP_n136.json", expected_n=136)
         if args.include_n150:
             verify_hj42_n150_exact()
+        if args.include_k85_n150:
+            verify_classic_hj42_exact(CERT_HJ42 / "CERT_HJ42_CLASSIC_BRACKET_K85_n150.json", expected_n=150)
     print("  [ALL HJ(4,2) ZERO-FLOAT EXACT RATIONAL AUDITS PASSED]")
 
 

@@ -5,22 +5,23 @@ verify_all.py -- Master One-Command Verification Suite for hj-vdw-reproducibilit
 Independently verifies EVERY mathematical certificate, theorem computation, and formal proof
 in the unified repository:
   0. Byte-for-byte sizes and SHA-256 digests of every file under `certificates/` (`manifest.json`).
-  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 17 Tier-1 modules
+  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 18 Tier-1 modules
      (zero `sorryAx`, zero `Lean.ofReduceBool` / `native_decide`) + Tier-2 `AlgebraicCertificates`
      (16 m-fold zippers, negative control, and 44 polychromatic blocks).
-  2. Exact Zero-Float Rational Fejér (K=46 -> HJ^[46](4,2) <= 128,335; K=90 -> HJ(4,2) <= 10,688)
-     and Exact Rational T_2^(4) Fejér-Riesz SOS (K=20 -> HJ_sym^[20](4,2) <= 16,499;
-     K=60 -> HJ_sym(4,2) <= 1,266) certificates.
+  2. Exact Zero-Float Rational Fejér (K=46 -> HJ^[46](4,2) <= 128,335; K=90 -> HJ(4,2) <= 10,688),
+     Exact Rational T_2^(4) Fejér-Riesz SOS (K=20 -> HJ_sym^[20](4,2) <= 16,499;
+     K=60 -> HJ_sym(4,2) <= 1,266), and [4]^4/[4]^5 Phi* sharpness (Phi*([4]^4)=1/15, Phi*_S5([4]^5)=1/5).
   3. Zero-float & zero-shared-code Cholesky-Gershgorin audits of unrestricted Theorem III
      HJ(4,2) <= 91, Theorem III-3D HJ_sym(4,2) <= 37 (and K=35->37, K=30->38, K=25->45,
      K=22->59, n=38..44), Theorems IV/IVb/V HJ_sym^[20](4,2) <= 483, 448 & 196, exact
-     [4]^4 minimax sharpness Phi*([4]^4) = 1/15, HJ_sym(4,2) <= 48, classic HJ(4,2) <= 134,
-     136, 150, simplex HJ(4,2) <= 276, and analytic HJ(4,2) <= 6,931.
+     [4]^4 & [4]^5 minimax sharpness, HJ_sym(4,2) <= 48, classic HJ(4,2) <= 134, 136, 150
+     (plus K=85 -> <= 150), simplex HJ(4,2) <= 276, and analytic HJ(4,2) <= 6,931.
   4. Exact Frame Valid-Pair Disjointness Upper Bounds for HJ(3, r) (r = 2..6), Harmonic-Gap
      bracket bounds kappa_all(3, 3) <= 464, kappa_all(3, 4) <= 21,669,473, and
-     kappa_all(3, 5) <= 3,240,088,745,232,689,175, plus pruned & unpruned multi-scale Potts
-     SOS audits of kappa_all(3, 3) = kappa_sym(3, 3) <= 137 (HJ_sym^[138] <= 51,626,
-     HJ_sym^[142] <= 7,578, HJ_sym^[160] <= 1,839) and <= 141 / 159 / 175 / 190 / 260.
+     kappa_all(3, 5) <= 3,240,088,745,232,689,175, pruned & unpruned multi-scale Potts
+     SOS audits of kappa_all(3, 3) = kappa_sym(3, 3) <= 137 (with K=137 2D dual barrier and
+     sharp finite-N curve HJ_sym^[138..300](3,3) <= 48,978..652), plus two-sided
+     kappa_sym^pm(3,3) <= 58 (K=58 2D dual barrier), HJ_sym^pm(3,3) <= 460, and tau_max(3,3) <= 40.
   5. All 16 Subgroup m-Fold Cyclic Zipper certificates (Condition (Z) + Condition (G), CRT lift,
      and direct palette checks up to mp <= 1600).
   6. All 44 Higher Power-Residue Polychromatic Blocks (h = 3..9), Simplex Quotient Projection
@@ -104,7 +105,7 @@ def power_character(p: int, r: int, g: int) -> list[int | None]:
 
 
 def verify_lean() -> None:
-    print("\n=== [1/12] Lean 4.35.0 Formal Build + Exhaustive CollectAxioms Audit (17 Tier-1 Modules) ===")
+    print("\n=== [1/12] Lean 4.35.0 Formal Build + Exhaustive CollectAxioms Audit (18 Tier-1 Modules) ===")
     auditor = ROOT / "code" / "audit_lean_axioms.py"
     if shutil.which("lake") is None:
         print("  [SKIP] `lake` not found on PATH; running static Tier-1 Lean lint only (`--static-only`).")
@@ -232,6 +233,11 @@ def verify_exact_rational_fejer_and_sos() -> None:
             assert cs <= Fraction(1, 15) and str(cs) == phi["orbit_dual_bounds"][o]
         print("  [OK] Exact Sharpness Theorem on [4]^4: Phi*([4]^4) = 1/15 (24 Lavrov parity stars + 4 XOR witnesses over all 369 lines)")
 
+    if str(ROOT / "code") not in sys.path:
+        sys.path.insert(0, str(ROOT / "code"))
+    from independent_audit_hj42_zero_float import verify_cube5_phi_bounds
+    verify_cube5_phi_bounds()
+
 
 def verify_hj42_upper(all_certs: bool) -> None:
     print("\n=== [3/12] Zero-Shared-Code Full-Dense Gershgorin Audits of HJ(4, 2) & HJ_sym(4, 2) ===")
@@ -292,6 +298,10 @@ def verify_hj42_upper(all_certs: bool) -> None:
     zf_auditor = ROOT / "code" / "independent_audit_hj42_zero_float.py"
     if zf_auditor.exists():
         subprocess.run([sys.executable, "-u", str(zf_auditor), "--sym-only"], check=True)
+        if all_certs:
+            c85 = CERT_DIR / "hj42_upper" / "CERT_HJ42_CLASSIC_BRACKET_K85_n150.json"
+            if c85.exists():
+                subprocess.run([sys.executable, "-u", str(zf_auditor), "--cert", str(c85)], check=True)
     classic_auditor = ROOT / "code" / "independent_audit_classic_hj42_sdp.py"
     c134 = CERT_DIR / "hj42_upper" / "CERT_HJ42_CLASSIC_SDP_n134.json"
     if c134.exists() and classic_auditor.exists():
@@ -424,14 +434,36 @@ def verify_hj3r_upper() -> None:
     )
     print(f"  [OK] T_11^(3) s1..8 finite bracket curve verified (K=160 -> <= 5,467,358 down to K=300 -> <= {curve[-1]['HJ_sym_bracket_ub']:,d})")
 
+    zb_path = CERT_DIR / "hj3r_upper" / "CERT_HJsym33_zero_boundary_bracket_curve.json"
+    if zb_path.exists():
+        zb = json.loads(zb_path.read_text(encoding="utf-8"))
+        zb_curve = zb["pruned_9gadget_curve"]
+        assert [(r["K"], r["HJ_sym_bracket_upper"]) for r in zb_curve] == [
+            (138, 48978), (142, 7509), (160, 1836), (175, 1238), (200, 930), (250, 724), (300, 652)
+        ]
+        for row in zb_curve:
+            cf = CERT_DIR / "hj3r_upper" / row["certificate_file"]
+            assert cf.exists(), f"Missing finite-N certificate {cf.name}"
+            cdoc = json.loads(cf.read_text(encoding="utf-8"))
+            assert int(cdoc["K"]) == int(row["K"]) and int(cdoc["sharp_finite_N"]) == int(row["HJ_sym_bracket_upper"])
+        print("  [OK] Zero-boundary 9-gadget curve verified (K=138..300 -> HJ_sym^[K](3,3) <= 48,978 down to 652)")
+
     kap_auditor = ROOT / "code" / "independent_audit_kappa_sym33.py"
     if kap_auditor.exists():
         try:
             import numpy  # noqa: F401
             for kname in (
+                "CERT_kappa33_2D_DUAL_BARRIER_K137.json",
                 "CERT_kappa33_PRUNED_SOS_K138.json",
                 "CERT_kappa33_PRUNED_SOS_K142.json",
                 "CERT_kappa33_PRUNED_SOS_K160.json",
+                "CERT_kappa33_PRUNED_FINITE_K138_N48978.json",
+                "CERT_kappa33_PRUNED_FINITE_K142_N7509.json",
+                "CERT_kappa33_PRUNED_FINITE_K160_N1836.json",
+                "CERT_kappa33_PRUNED_FINITE_K175_N1238.json",
+                "CERT_kappa33_PRUNED_FINITE_K200_N930.json",
+                "CERT_kappa33_PRUNED_FINITE_K250_N724.json",
+                "CERT_kappa33_PRUNED_FINITE_K300_N652.json",
                 "CERT_kappa33_MULTISCALE_SOS.json",
                 "CERT_kappa33_MULTISCALE_SOS_K160.json",
                 "CERT_kappa33_PURE_DRUP_SOS.json",
@@ -447,6 +479,10 @@ def verify_hj3r_upper() -> None:
                     subprocess.run([sys.executable, "-u", str(kap_auditor), "--skip-sat", str(kp)], check=True)
         except ImportError:
             print("  [SKIP] NumPy not installed; skipping FFT check on kappa_sym(3,3) certificates.")
+
+    ts_auditor = ROOT / "code" / "independent_audit_twosided_and_taumax33.py"
+    if ts_auditor.exists():
+        subprocess.run([sys.executable, "-u", str(ts_auditor), "--skip-sat"], check=True)
 
 
 def verify_mfold_zippers() -> int:
@@ -919,8 +955,8 @@ def main() -> None:
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
         f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=91 & HJ_sym(4,2)<=37 (K=35<=37) & HJ_sym^[20](4,2)<=196 (ZF3D + Thm IV/IVb <=483,448 + T2 48; K=30..22->38..59), '}"
-        f"exact Fejer/SOS + Phi*([4]^4)=1/15 (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
-        f"HJ(3,r) r=2..6 + kappa_all(3,3)=kappa_sym(3,3)<=137 (HJ_sym^[138]<=51,626, HJ_sym^[142]<=7,578, HJ_sym^[160]<=1,839) + kappa_all(3,4)<=21,669,473, "
+        f"exact Fejer/SOS + Phi*([4]^4)=1/15 + Phi*_S5([4]^5)=1/5 (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
+        f"HJ(3,r) r=2..6 + kappa_all(3,3)=kappa_sym(3,3)<=137 (K=137 dual barrier; HJ_sym^[138..300]<=48,978..652) + kappa_sym^pm(3,3)<=58 (K=58 dual barrier; HJ_sym^pm(3,3)<=460; tau_max(3,3)<=40) + kappa_all(3,4)<=21,669,473, "
         f"{n_zip} zippers, {n_blk} blocks, {n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, "
         f"{n_vdw} vdW, Weil/Fourier-L1, G([t]^n) coherence, T_14^(4) symmetry/wscan, PHJ, NOF, and Collapse/Torus."
     )

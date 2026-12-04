@@ -4,6 +4,7 @@
  * and watches two non-falsified literals per clause, achieving ~100x speedup on 600k-step DRUP proofs!
  */
 typedef signed char int8_t;
+typedef unsigned char uint8_t;
 typedef int int32_t;
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
@@ -351,4 +352,111 @@ HJ_EXPORT int32_t verify_drup_2wl(
 
     *out_rup_verified = n_rup;
     return derived_empty ? 1 : 0;
+}
+
+static inline int32_t _bdrup_read_varint(
+    const uint8_t *buf, int32_t buf_len, int32_t *io_pos, uint64_t *out_u
+) {
+    uint64_t u = 0;
+    int32_t shift = 0;
+    int32_t pos = *io_pos;
+    for (;;) {
+        if (pos >= buf_len) return -3;
+        uint8_t b = buf[pos++];
+        if (shift >= 35) return -4;
+        u |= ((uint64_t)(b & 0x7F)) << shift;
+        if ((b & 0x80) == 0) break;
+        shift += 7;
+    }
+    *io_pos = pos;
+    *out_u = u;
+    return 1;
+}
+
+HJ_EXPORT int32_t scan_bdrup_buf(
+    const uint8_t *buf,
+    int32_t buf_len,
+    int32_t *out_n_steps,
+    int32_t *out_n_add,
+    int32_t *out_n_lits,
+    int32_t *out_max_var,
+    int32_t *out_max_step_len
+) {
+    if (!buf || buf_len < 0 || !out_n_steps || !out_n_add || !out_n_lits || !out_max_var || !out_max_step_len) {
+        return -1;
+    }
+    int32_t pos = 0;
+    int32_t n_steps = 0;
+    int32_t n_add = 0;
+    int32_t n_lits = 0;
+    int32_t max_var = 0;
+    int32_t max_step_len = 0;
+    while (pos < buf_len) {
+        uint8_t op = buf[pos++];
+        if (op == 0x61) {
+            n_add++;
+        } else if (op != 0x64) {
+            return -2;
+        }
+        int32_t step_len = 0;
+        for (;;) {
+            uint64_t u = 0;
+            int32_t rc = _bdrup_read_varint(buf, buf_len, &pos, &u);
+            if (rc != 1) return rc;
+            if (u == 0ULL) break;
+            uint64_t av = u >> 1;
+            if (av == 0ULL || av > 0x7FFFFFFFULL) return -5;
+            if ((int32_t)av > max_var) max_var = (int32_t)av;
+            if (n_lits >= 0x7FFFFFF0) return -6;
+            step_len++;
+            n_lits++;
+        }
+        if (step_len > max_step_len) max_step_len = step_len;
+        if (n_steps >= 0x7FFFFFF0) return -7;
+        n_steps++;
+    }
+    *out_n_steps = n_steps;
+    *out_n_add = n_add;
+    *out_n_lits = n_lits;
+    *out_max_var = max_var;
+    *out_max_step_len = max_step_len;
+    return 1;
+}
+
+HJ_EXPORT int32_t fill_bdrup_buf(
+    const uint8_t *buf,
+    int32_t buf_len,
+    int8_t  *step_is_del,
+    int32_t *step_lits,
+    int32_t *step_offs
+) {
+    if (!buf || buf_len < 0 || !step_is_del || !step_lits || !step_offs) {
+        return -1;
+    }
+    int32_t pos = 0;
+    int32_t step_idx = 0;
+    int32_t lit_idx = 0;
+    step_offs[0] = 0;
+    while (pos < buf_len) {
+        uint8_t op = buf[pos++];
+        if (op == 0x64) {
+            step_is_del[step_idx] = 1;
+        } else if (op == 0x61) {
+            step_is_del[step_idx] = 0;
+        } else {
+            return -2;
+        }
+        for (;;) {
+            uint64_t u = 0;
+            int32_t rc = _bdrup_read_varint(buf, buf_len, &pos, &u);
+            if (rc != 1) return rc;
+            if (u == 0ULL) break;
+            uint64_t av = u >> 1;
+            if (av == 0ULL || av > 0x7FFFFFFFULL) return -5;
+            step_lits[lit_idx++] = (u & 1ULL) ? -(int32_t)av : (int32_t)av;
+        }
+        step_idx++;
+        step_offs[step_idx] = lit_idx;
+    }
+    return 1;
 }
