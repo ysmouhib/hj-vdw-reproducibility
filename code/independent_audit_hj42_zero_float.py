@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
 independent_audit_hj42_zero_float.py -- 100% ZERO-FLOAT EXACT INTEGER/RATIONAL AUDITOR
-for classic unrestricted HJ(4, 2) <= 134 (and milestones <= 136, <= 138, legacy <= 150),
+for classic unrestricted HJ(4, 2) <= 132 (and milestones <= 134, <= 136, legacy <= 150,
+plus unrestricted brackets HJ^[100](4, 2) <= 140 and HJ^[85](4, 2) <= 150),
 HJ_sym(4, 2) <= 48, and the symmetric bracket curve
-HJ_sym^[40](4, 2) <= 51, HJ_sym^[35](4, 2) <= 52, HJ_sym^[30](4, 2) <= 62.
+HJ_sym^[40](4, 2) <= 50 (51), HJ_sym^[35](4, 2) <= 51 (52), HJ_sym^[30](4, 2) <= 59 (62).
 
 Verifies from scratch with zero shared solver code:
   1. Exact Fraction brute-force verification on {0,1,2,3}^5 and T_7^(4) of:
@@ -11,10 +12,11 @@ Verifies from scratch with zero shared solver code:
      - Maximal-Chain Pair Identity
      - Product-Target Slice Decoupling Identity
   2. 100% exact integer/rational verification of HJ_sym(4, 2) <= 48 and the bracket curve
-     K = 40 -> 51, K = 35 -> 52 (in fact 2*D = 34), K = 30 -> 62 (~8s total).
-  3. 100% exact integer/rational verification of unrestricted HJ(4, 2) <= HJ^[118](4, 2) <= 134
-     (CERT_HJ42_CLASSIC_SDP_n134.json + _g.npz; ~2 min and < 1 GB RAM; pass --sym-only to skip,
-     --include-n136 for n=136, or --include-n150 for the legacy n=150 certificate).
+     K = 40 -> 50, K = 35 -> 51, K = 30 -> 59 (~8s total).
+  3. 100% exact integer/rational verification of unrestricted HJ(4, 2) <= HJ^[124](4, 2) <= 132
+     (CERT_HJ42_CLASSIC_SDP_n132.json + _g.npz; ~2 min and < 1 GB RAM; pass --sym-only to skip,
+     --include-n134 / --include-n136 / --include-n150 for earlier milestones, or
+     --include-classic-brackets for HJ^[100] <= 140 and HJ^[85] <= 150).
 
 Floating-point numbers in the raw certificate files and numpy.linalg.cholesky are used
 solely as untrusted hints to construct integer/rational objects (F_int, w_int, t_num,
@@ -403,7 +405,7 @@ def _dec_ceil(fr: Fraction, d: int = 10) -> str:
 def verify_classic_hj42_exact(cert_path: Path | None = None, expected_n: int | None = None) -> Fraction:
     t0 = time.perf_counter()
     if cert_path is None:
-        cert_path = CERT_HJ42 / "CERT_HJ42_CLASSIC_SDP_n134.json"
+        cert_path = CERT_HJ42 / "CERT_HJ42_CLASSIC_SDP_n132.json"
     cert = json.loads(cert_path.read_text(encoding="utf-8"))
     npz = np.load(cert_path.parent / cert["g_npz"])
     n = int(cert["n"])
@@ -740,8 +742,10 @@ def verify_tau_max_42_zero_float(cert_path: Path | None = None) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description="100% zero-float exact rational auditor for HJ(4,2) & HJ_sym(4,2).")
     ap.add_argument("--sym-only", action="store_true", help="Skip the ~2-minute classic sweep.")
+    ap.add_argument("--include-n134", action="store_true", help="Also re-verify the n=134 classic certificate.")
     ap.add_argument("--include-n136", action="store_true", help="Also re-verify the n=136 classic certificate.")
     ap.add_argument("--include-n150", action="store_true", help="Also re-verify the milestone n=150 classic certificate.")
+    ap.add_argument("--include-classic-brackets", action="store_true", help="Also verify HJ^[100](4,2)<=140 and HJ^[85](4,2)<=150.")
     ap.add_argument("--cert", type=Path, default=None, help="Audit a specific classic HJ(4,2) certificate JSON.")
     args = ap.parse_args()
     check_identities_bruteforce()
@@ -754,12 +758,17 @@ def main() -> None:
     if args.cert is not None:
         verify_classic_hj42_exact(args.cert)
     elif not args.sym_only:
-        c134 = CERT_HJ42 / "CERT_HJ42_CLASSIC_SDP_n134.json"
-        verify_classic_hj42_exact(c134, expected_n=134)
+        c132 = CERT_HJ42 / "CERT_HJ42_CLASSIC_SDP_n132.json"
+        verify_classic_hj42_exact(c132, expected_n=132)
+        if args.include_n134:
+            verify_classic_hj42_exact(CERT_HJ42 / "CERT_HJ42_CLASSIC_SDP_n134.json", expected_n=134)
         if args.include_n136:
             verify_classic_hj42_exact(CERT_HJ42 / "CERT_HJ42_CLASSIC_SDP_n136.json", expected_n=136)
         if args.include_n150:
             verify_hj42_n150_exact()
+        if args.include_classic_brackets:
+            verify_classic_hj42_exact(CERT_HJ42 / "CERT_HJ42_CLASSIC_BRACKET_K100_n140.json", expected_n=140)
+            verify_classic_hj42_exact(CERT_HJ42 / "CERT_HJ42_CLASSIC_BRACKET_K85_n150.json", expected_n=150)
     print("  [ALL HJ(4,2) ZERO-FLOAT EXACT RATIONAL AUDITS PASSED]")
 
 

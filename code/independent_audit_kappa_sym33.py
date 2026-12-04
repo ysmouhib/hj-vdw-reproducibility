@@ -1144,20 +1144,32 @@ def verify_T11_s6_ge4_fast() -> None:
     cl0 = list(base_cl) + [[v(0, 0)]] + [[-rv[j]] for j in int_js]
     with Cadical195(bootstrap_with=cl0) as s0:
         assert s0.solve() is False, "T11_s6 0-rainbow SAT!"
-    # Remaining cases: at least 1 interior rainbow pinned to canonical spatial S_3 orbit + <= 2 remaining
-    seen_orbs = set()
-    for j_star in int_js:
-        s_k, (a, b, c0), ps, qs, rs = corners[j_star]
+    # Remaining cases: minimum active interior rainbow S_3 orbit pinned + 0 rainbows in earlier S_3 orbits + <= 2 remaining
+    orb_groups = []
+    orb_map = {}
+    for j_c in int_js:
+        s_k, (a, b, c0), *_ = corners[j_c]
         okey = (s_k, tuple(sorted((a, b, c0))))
-        if okey in seen_orbs:
-            continue
-        seen_orbs.add(okey)
+        if okey not in orb_map:
+            orb_map[okey] = []
+            orb_groups.append((okey, orb_map[okey]))
+        orb_map[okey].append(j_c)
+    assert len(orb_groups) == 29
+    prev_orb_js = []
+    for okey, o_js in orb_groups:
+        j_star = o_js[0]
+        _, _, ps, qs, rs = corners[j_star]
         cl = list(base_cl) + [[v(ps, 0)], [v(qs, 1)], [v(rs, 2)]]
-        ce = CardEnc.atmost(lits=[rv[j] for j in int_js if j != j_star], bound=2, top_id=top, encoding=EncType.seqcounter)
-        cl.extend(ce.clauses)
+        for j_prev in prev_orb_js:
+            cl.append([-rv[j_prev]])
+        prev_set = set(prev_orb_js)
+        rem_lits = [rv[j] for j in int_js if j != j_star and j not in prev_set]
+        if len(rem_lits) > 2:
+            ce = CardEnc.atmost(lits=rem_lits, bound=2, top_id=top, encoding=EncType.seqcounter)
+            cl.extend(ce.clauses)
         with Cadical195(bootstrap_with=cl) as slv:
             assert slv.solve() is False, f"T11_s6 orbit {okey} SAT!"
-    assert len(seen_orbs) == 29
+        prev_orb_js.extend(o_js)
 
 
 def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = False) -> None:
@@ -1298,10 +1310,15 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
     sharp_v28 = cert_path.parent / "SHARPNESS_WITNESSES_PRUNED_V28.json"
     if sharp_v28.exists():
         sdoc28 = json.loads(sharp_v28.read_text(encoding="utf-8"))
-        for sname in ("T8_s6_p", "T9_s6_p", "T9_s7_p", "T11_s5_p"):
+        for sname in ("T8_s6_p", "T9_s6_p", "T9_s7_p", "T11_s5_p", "T11_s6_p"):
             sm, ss, sc_tot, srb, drop_tup = ALLOWED_GADGETS[sname]
             rec_s = sdoc28[sname]
-            assert (rec_s["m"], rec_s["s_max"], rec_s["corners"], rec_s["exact_rainbows"]) == (sm, ss, sc_tot, srb)
+            w_rb = int(rec_s["exact_rainbows"])
+            assert (rec_s["m"], rec_s["s_max"], rec_s["corners"]) == (sm, ss, sc_tot)
+            if sname == "T11_s6_p":
+                assert int(rec_s["certified_min_rainbows"]) == srb and srb <= w_rb <= 6
+            else:
+                assert w_rb == srb
             cells_w, _, corners_w = build_Tm_independent(sm, ss)
             col_s = rec_s["coloring"]
             assert len(col_s) == len(cells_w) and all(ch in "012" for ch in col_s)
@@ -1316,7 +1333,7 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
                     surv_cnt += 1
                     if len(tw) == 3:
                         rb_cnt += 1
-            assert surv_cnt == sc_tot and rb_cnt == srb
+            assert surv_cnt == sc_tot and rb_cnt == w_rb
 
     # Verify RUP metadata + standalone 2WL RUP checks on primary certificates
     sat_dir = cert_path.parent.parent / "sat_unsat"
@@ -1371,10 +1388,26 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
                 cnf_g = _build_new_gadget_cnf(10, 6, 2, interior_only=True)
                 with Cadical195(bootstrap_with=cnf_g) as S:
                     assert S.solve() is False, "T10_s6 interior SAT!"
-            elif gname in ("T8_s6_p", "T9_s6_p", "T9_s7_p", "T11_s5_p"):
+            elif gname in ("T8_s6_p", "T11_s5_p"):
                 cnf_g = _build_pruned_gadget_cnf(gm, gs, drop_tup, gb - 1)
                 with Cadical195(bootstrap_with=cnf_g) as S:
                     assert S.solve() is False, f"{gname} SAT!"
+            elif gname in ("T9_s6_p", "T9_s7_p"):
+                _, _, crn_g, base_g, rv_g, _, v_g = _make_base_sat(gm, gs)
+                dset_g = set(drop_tup)
+                surv_js = [j for j, (sk, (a, b, c0), *_) in enumerate(crn_g) if (sk, tuple(sorted((a, b, c0)))) not in dset_g]
+                with Cadical195(bootstrap_with=list(base_g) + [[v_g(0, 0)]] + [[-rv_g[j]] for j in surv_js]) as s0:
+                    assert s0.solve() is False, f"{gname} 0-rainbow SAT!"
+                seen_g = set()
+                for j_st in surv_js:
+                    sk, (a, b, c0), ps, qs, rs = crn_g[j_st]
+                    ok_g = (sk, tuple(sorted((a, b, c0))))
+                    if ok_g in seen_g:
+                        continue
+                    seen_g.add(ok_g)
+                    cl_sg = list(base_g) + [[v_g(ps, 0)], [v_g(qs, 1)], [v_g(rs, 2)]] + [[-rv_g[j]] for j in surv_js if j != j_st]
+                    with Cadical195(bootstrap_with=cl_sg) as sg:
+                        assert sg.solve() is False, f"{gname} orbit {ok_g} SAT!"
             elif gname == "T11_s6_p":
                 verify_T11_s6_ge4_fast()
             elif gname in ("T10_s8", "T10_s8_p"):
@@ -1437,6 +1470,15 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
         if "sharp_finite_N" in cert:
             assert int(cert["sharp_finite_N"]) == exp_N_sh
         fin_msg = f", exact sharp HJ_sym^[{K}](3,3) <= {exp_N_sh:,d} (gap +{float(_finite_gap(exp_N_sh)):.3e})"
+    elif "sharp_finite_N" in cert:
+        exp_N_sh = int(cert["sharp_finite_N"])
+        assert _finite_gap(exp_N_sh - 1) <= 0 and _finite_gap(exp_N_sh) > 0
+        fin_msg = f", exact sharp HJ_sym^[{K}](3,3) <= {exp_N_sh:,d} (gap +{float(_finite_gap(exp_N_sh)):.3e})"
+    elif "N_upper" in cert:
+        exp_N_sh = int(cert["N_upper"])
+        fg = _finite_gap(exp_N_sh)
+        assert fg > 0, f"Finite-N gap not positive at N={exp_N_sh}: {fg}"
+        fin_msg = f", zero-float HJ_sym^[{K}](3,3) <= {exp_N_sh:,d} (gap +{float(fg):.3e})"
 
     print(
         f"[CHECK 2 PASS] Zero-Float Multi-Scale SOS: margin = +{float(margin):.6e}, min_Rk = +{float(min_rk):.3e}{fin_msg} [{time.perf_counter()-t0:.2f}s]",
