@@ -9,7 +9,7 @@ authors:
     email: "ysmouhib@gmail.com"
 repository-code: "https://github.com/ysmouhib/hj-vdw-reproducibility"
 doi: "10.5281/zenodo.24297573"
-version: "2.12.0"
+version: "2.13.0"
 date-released: "2026-12-04"
 license: MIT
 keywords:
@@ -32,11 +32,12 @@ abstract: >-
   Companion to arXiv:2612.00469 and arXiv:2611.22205 (plus arXiv:2606.22155 and arXiv:2607.02226).
   Pure-kernel Lean 4.35.0 formal core (HJBounds, 18 Tier-1 modules, 332 source theorems [253 public,
   79 helper] and 781 kernel thmInfo declarations audited dynamically via Lean.collectAxioms with zero
-  sorry and zero native_decide, plus 61 Tier-2 declarations), 155 indexed certificate, DRUP, BDRUP, and CNF
+  sorry and zero native_decide, plus 61 Tier-2 declarations), 168 indexed certificate, DRUP, BDRUP, and CNF
   files (including compacted NPZ data), standalone zero-float rational and integer Cholesky-Gershgorin auditors, and
   C/C++/Python search algorithms for upper and lower bounds on Hales-Jewett and van der Waerden numbers,
   including unrestricted HJ(4, 2) <= HJ^[88](4, 2) <= 91 (Theorem III profile-free zero-TV 1D slice-mixing
-  Cholesky; archived milestones 92, 94, 134, 136, 150, K=85->150, 276, 340, 6931, 10688), symmetric HJ_sym(4, 2) = HJ_ow(4, 2)
+  Cholesky, plus active sub-88 bracket HJ^[85](4, 2) <= 150 and archived milestones 92, 94, 132, 134, 136, 150,
+  K=100->140, 276, 340, 6931, 10688), symmetric HJ_sym(4, 2) = HJ_ow(4, 2)
   <= 37 (Theorem III-3D profile-free zero-TV 3D S_4-block 10-SYT Jucys-Murphy Cholesky, plus K=35->37,
   K=30->38, K=25->45, K=22->59 and archived 38, 40, 42, 44, 48), Theorems IV/IVb/V HJ_sym^[20](4, 2)
   <= 483, <= 448, and <= 196 (zero-TV Szego Fejer-Riesz, finite-slice Toeplitz, and S_4-orbit 1D Cholesky),
@@ -46,10 +47,11 @@ abstract: >-
   HJ_sym(4, 2) <= 1,266, HJ(3, 3) <= HJ^[554](3, 3) <= 571, Theorem 1 (unconditional kappa_all(3, r) = kappa_sym(3, r)
   via formalized finite hypergraph Ramsey), Theorem 2 (Collapse => HJ_sym = HJ_sym^pm = tau_max = HJ),
   S_3-orbit-pruned multi-scale Potts SOS kappa_all(3, 3) = kappa_sym(3, 3) <= 137 (optimal over the 9-gadget
-  1S pool by a zero-float K=137 2D dual LP barrier) with sharp finite-N curve HJ_sym^[138..300](3, 3) <=
-  48,978, 7,509, 1,836, 1,238, 930, 724, 652, two-sided kappa_sym^pm(3, 3) <= 58 (optimal over the 7-gadget
-  2S pool by a K=58 2D dual LP barrier; C99/Python 2WL BDRUP 6,397,758 steps across 6 .bdrup.xz shards),
-  two-sided HJ_sym^pm(3, 3) <= 460, periodic ceiling tau_max(3, 3) in [13, 40], (Z/13Z)^2 tau_max(3, 3) >= 13,
+  1S pool by a zero-float K=137 2D dual LP barrier) with sharp zero-boundary curve HJ_sym^[138..300](3, 3) <=
+  48,978, 7,509, 1,836, 1,238, 930, 724, 652 (pure-kernel Lean theorems at K=138, 142, 160, 300 + exact rational SOS +
+  7,207,728-step C99/Python 2WL RUP proofs; unpruned curve 91,260..667), two-sided kappa_sym^pm(3, 3) <= 58
+  (optimal over the 7-gadget 2S pool by a K=58 2D dual LP barrier; C99/Python 2WL BDRUP 6,397,758 steps across
+  6 .bdrup.xz shards), two-sided HJ_sym^pm(3, 3) <= 460, periodic ceiling tau_max(3, 3) in [13, 40], (Z/13Z)^2 tau_max(3, 3) >= 13,
   HJ_sym^[17](3, 3) >= 23, HJ_sym^pm(3, 3) >= 18 (exact HJ_rot^pm(3, 3) = 18), kappa_all(3, 4..5), off-diagonal
   HJ(10, 2) >= 8 > 7 = G(10, 2) refuting CFR arXiv:2607.18111 Open Question D alongside HJ(9, 2) >= 8,
   HJ(11, 2) >= 9, HJ(12, 2) >= 9, exact HJ(4, 2; 4)_off = 4, HJ(5, 2; 5)_off <= 5, exact HJ(6, 2; 6)_off = 6,
@@ -62,8 +64,8 @@ abstract: >-
   K_inf(4, 2) >= 10, and 56,846-palette K=13 1D census, subgroup m-fold cyclic zippers, 44 polychromatic blocks
   (h = 3..9, incl. septimic h=7, octic h=8, and nonic h=9 blocks), 50 decoupled simplex blow-ups (90 chain cells) up to
   HJ(18, 9) >= 1,119,937,991,563,780,784,925,802 (incorporating 10 larger-prime Rabung certificates
-  contributed by Alexander LaVerdi), RUP-verified T_14^(4) C_4-flip and T_13^(4) V_4-flip equivariant
-  proofs, D <= 13 one-weight census, and two-sided corner-free Number-On-Forehead certificates.
+  contributed by Alexander LaVerdi), RUP-verified T_14^(4) C_4-flip, T_13^(4) V_4-flip, and C_2^diag normalizer
+  equivariant proofs, D <= 13 UNSAT + D = 14..16 one-weight census, and two-sided corner-free Number-On-Forehead certificates.
 references:
   - type: article
     title: "Upper bounds and bracket ceilings for Hales-Jewett numbers: HJ(4, 2) <= 134, HJ_sym(4, 2) <= 48, and HJ(3, r) < r^(2^r)"

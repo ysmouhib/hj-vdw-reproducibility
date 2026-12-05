@@ -26,7 +26,7 @@ import numpy as np
 from scipy.optimize import linprog
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE.parents[1]
 OUT_DIR = ROOT / "certificates" / "hj3r_upper"
 
 GADGETS = [

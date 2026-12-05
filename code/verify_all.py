@@ -14,13 +14,14 @@ in the unified repository:
   3. Zero-float & zero-shared-code Cholesky-Gershgorin audits of unrestricted Theorem III
      HJ(4,2) <= 91, Theorem III-3D HJ_sym(4,2) <= 37 (and K=35->37, K=30->38, K=25->45,
      K=22->59, n=38..44), Theorems IV/IVb/V HJ_sym^[20](4,2) <= 483, 448 & 196, exact
-     [4]^4 & [4]^5 minimax sharpness, HJ_sym(4,2) <= 48, classic HJ(4,2) <= 134, 136, 150
-     (plus K=85 -> <= 150), simplex HJ(4,2) <= 276, and analytic HJ(4,2) <= 6,931.
+     [4]^4 & [4]^5 minimax sharpness, HJ_sym(4,2) <= 48, classic HJ(4,2) <= 132, 134, 136, 150
+     (plus unrestricted brackets HJ^[85](4,2) <= 150 & HJ^[100](4,2) <= 140), simplex HJ(4,2) <= 276,
+     and analytic HJ(4,2) <= 6,931.
   4. Exact Frame Valid-Pair Disjointness Upper Bounds for HJ(3, r) (r = 2..6), Harmonic-Gap
      bracket bounds kappa_all(3, 3) <= 464, kappa_all(3, 4) <= 21,669,473, and
-     kappa_all(3, 5) <= 3,240,088,745,232,689,175, pruned & unpruned multi-scale Potts
-     SOS audits of kappa_all(3, 3) = kappa_sym(3, 3) <= 137 (with K=137 2D dual barrier and
-     sharp finite-N curve HJ_sym^[138..300](3,3) <= 48,978..652), plus two-sided
+     kappa_all(3, 5) <= 3,240,088,745,232,689,175, plus pruned & unpruned multi-scale Potts
+     SOS & finite-N audits of kappa_all(3, 3) = kappa_sym(3, 3) <= 137 (with K=137 2D dual barrier;
+     pruned HJ_sym^[138..300] <= 48,978..652, unpruned <= 91,260..667), plus two-sided
      kappa_sym^pm(3,3) <= 58 (K=58 2D dual barrier), HJ_sym^pm(3,3) <= 460, and tau_max(3,3) <= 40.
   5. All 16 Subgroup m-Fold Cyclic Zipper certificates (Condition (Z) + Condition (G), CRT lift,
      and direct palette checks up to mp <= 1600).
@@ -303,15 +304,17 @@ def verify_hj42_upper(all_certs: bool) -> None:
             if c85.exists():
                 subprocess.run([sys.executable, "-u", str(zf_auditor), "--cert", str(c85)], check=True)
     classic_auditor = ROOT / "code" / "independent_audit_classic_hj42_sdp.py"
-    c134 = CERT_DIR / "hj42_upper" / "CERT_HJ42_CLASSIC_SDP_n134.json"
-    if c134.exists() and classic_auditor.exists():
-        subprocess.run([sys.executable, "-u", str(classic_auditor), str(c134)], check=True)
-    c136 = CERT_DIR / "hj42_upper" / "CERT_HJ42_CLASSIC_SDP_n136.json"
-    if c136.exists() and classic_auditor.exists():
-        subprocess.run([sys.executable, "-u", str(classic_auditor), str(c136)], check=True)
-    c150 = CERT_DIR / "hj42_upper" / "CERT_HJ42_CLASSIC_SDP_n150.json"
-    if c150.exists() and classic_auditor.exists():
-        subprocess.run([sys.executable, "-u", str(classic_auditor), str(c150)], check=True)
+    for cname in (
+        "CERT_HJ42_CLASSIC_SDP_n132.json",
+        "CERT_HJ42_CLASSIC_BRACKET_K85_n150.json",
+        "CERT_HJ42_CLASSIC_BRACKET_K100_n140.json",
+        "CERT_HJ42_CLASSIC_SDP_n134.json",
+        "CERT_HJ42_CLASSIC_SDP_n136.json",
+        "CERT_HJ42_CLASSIC_SDP_n150.json",
+    ):
+        cp = CERT_DIR / "hj42_upper" / cname
+        if cp.exists() and classic_auditor.exists():
+            subprocess.run([sys.executable, "-u", str(classic_auditor), str(cp)], check=True)
     simp_auditor = ROOT / "code" / "independent_audit_simplex_hj42.py"
     simp_certs = [CERT_DIR / "hj42_upper" / "CERT_HJ42_NONPARAM_n276.json"]
     if all_certs:
@@ -441,29 +444,29 @@ def verify_hj3r_upper() -> None:
         assert [(r["K"], r["HJ_sym_bracket_upper"]) for r in zb_curve] == [
             (138, 48978), (142, 7509), (160, 1836), (175, 1238), (200, 930), (250, 724), (300, 652)
         ]
-        for row in zb_curve:
-            cf = CERT_DIR / "hj3r_upper" / row["certificate_file"]
-            assert cf.exists(), f"Missing finite-N certificate {cf.name}"
-            cdoc = json.loads(cf.read_text(encoding="utf-8"))
-            assert int(cdoc["K"]) == int(row["K"]) and int(cdoc["sharp_finite_N"]) == int(row["HJ_sym_bracket_upper"])
-        print("  [OK] Zero-boundary 9-gadget curve verified (K=138..300 -> HJ_sym^[K](3,3) <= 48,978 down to 652)")
+        for ckey in ("unpruned_5gadget_curve", "pruned_9gadget_curve", "curve"):
+            if ckey not in zb:
+                continue
+            rows_zb = zb[ckey]
+            assert len(rows_zb) >= 6
+            assert all(rows_zb[i]["K"] < rows_zb[i + 1]["K"] for i in range(len(rows_zb) - 1))
+            assert all(rows_zb[i]["HJ_sym_bracket_upper"] > rows_zb[i + 1]["HJ_sym_bracket_upper"] for i in range(len(rows_zb) - 1))
+            for r in rows_zb:
+                cf = CERT_DIR / "hj3r_upper" / r["certificate_file"]
+                assert r["finite_N_gap"] > 0 and cf.exists(), f"Missing finite-N certificate {cf.name}"
+                cdoc = json.loads(cf.read_text(encoding="utf-8"))
+                assert int(cdoc["K"]) == int(r["K"]) and int(cdoc.get("sharp_finite_N", cdoc.get("N_upper"))) == int(r["HJ_sym_bracket_upper"])
+            print(f"  [OK] {ckey} monotonic & backed by certificates ({rows_zb[0]['K']}->{rows_zb[0]['HJ_sym_bracket_upper']:,d} .. {rows_zb[-1]['K']}->{rows_zb[-1]['HJ_sym_bracket_upper']:,d})")
 
     kap_auditor = ROOT / "code" / "independent_audit_kappa_sym33.py"
     if kap_auditor.exists():
         try:
             import numpy  # noqa: F401
-            for kname in (
+            fixed_knames = [
                 "CERT_kappa33_2D_DUAL_BARRIER_K137.json",
                 "CERT_kappa33_PRUNED_SOS_K138.json",
                 "CERT_kappa33_PRUNED_SOS_K142.json",
                 "CERT_kappa33_PRUNED_SOS_K160.json",
-                "CERT_kappa33_PRUNED_FINITE_K138_N48978.json",
-                "CERT_kappa33_PRUNED_FINITE_K142_N7509.json",
-                "CERT_kappa33_PRUNED_FINITE_K160_N1836.json",
-                "CERT_kappa33_PRUNED_FINITE_K175_N1238.json",
-                "CERT_kappa33_PRUNED_FINITE_K200_N930.json",
-                "CERT_kappa33_PRUNED_FINITE_K250_N724.json",
-                "CERT_kappa33_PRUNED_FINITE_K300_N652.json",
                 "CERT_kappa33_MULTISCALE_SOS.json",
                 "CERT_kappa33_MULTISCALE_SOS_K160.json",
                 "CERT_kappa33_PURE_DRUP_SOS.json",
@@ -473,10 +476,13 @@ def verify_hj3r_upper() -> None:
                 "CERT_kappa_sym_3_3_T10s18_ge5_le_175.json",
                 "CERT_kappa_sym_3_3_T10s19_ge5_le_190.json",
                 "CERT_kappa_sym_3_3_T9ge3_le_260.json",
-            ):
-                kp = CERT_DIR / "hj3r_upper" / kname
-                if kp.exists():
-                    subprocess.run([sys.executable, "-u", str(kap_auditor), "--skip-sat", str(kp)], check=True)
+            ]
+            fin_kps = sorted((CERT_DIR / "hj3r_upper").glob("CERT_kappa33_MULTISCALE_SOS_FINITE_K*.json")) + sorted(
+                (CERT_DIR / "hj3r_upper").glob("CERT_kappa33_PRUNED_FINITE_K*.json")
+            )
+            kpaths = list(dict.fromkeys([CERT_DIR / "hj3r_upper" / kname for kname in fixed_knames if (CERT_DIR / "hj3r_upper" / kname).exists()] + fin_kps))
+            for kp in kpaths:
+                subprocess.run([sys.executable, "-u", str(kap_auditor), "--skip-sat", str(kp)], check=True)
         except ImportError:
             print("  [SKIP] NumPy not installed; skipping FFT check on kappa_sym(3,3) certificates.")
 
@@ -891,6 +897,82 @@ def verify_s4_phj_and_nof() -> None:
     if nof_checker.exists():
         subprocess.run([sys.executable, "-u", str(nof_checker)], check=True)
 
+    c2d_path = CERT_DIR / "sat_unsat" / "c2d_equivariant_resolution.json"
+    if c2d_path.exists():
+        c2d = json.loads(c2d_path.read_text(encoding="utf-8"))
+        assert len(c2d["soundness_checks_n6_7_8"]) == 6 and all(x["sat"] is True for x in c2d["soundness_checks_n6_7_8"])
+        for grp_k in ("t13_C2d_inv", "t13_C2d_flip"):
+            grp = c2d[grp_k]
+            assert grp["n"] == 13 and grp["n_orbits"] == 280 and grp["n_cubes"] == 16
+            assert sum(grp["cube_counts"].values()) == 16 and not grp["sat_found"]
+            for c_rec in grp["cubes"]:
+                if c_rec["status"] == "UNSAT":
+                    assert c_rec.get("rup_verified") is True and len(c_rec.get("proof_sha256", "")) == 64
+        t14c = c2d["T14_C2d_inv"]
+        assert t14c["n"] == 14 and t14c["n_orbits"] == 344 and t14c["n_cubes"] == 64
+        assert sum(t14c["cube_counts"].values()) == 64 and not t14c["sat_found"]
+        print(
+            f"  [OK] C_2^diag normalizer resolution verified (6 SB checks; T13 {c2d['t13_C2d_inv']['cube_counts']}; "
+            f"T14_C2d_inv {t14c['cube_counts']}, WalkSAT min_unsat={c2d['t14_walksat_probe']['min_unsat_clauses']})"
+        )
+
+    wscan16_path = CERT_DIR / "sat_unsat" / "one_weight_T14_D14_16.json"
+    if wscan16_path.exists():
+        w16 = json.loads(wscan16_path.read_text(encoding="utf-8"))
+        canon16 = []
+        for D in (14, 15, 16):
+            for w1 in range(1, D - 1):
+                for w2 in range(w1 + 1, D):
+                    if math.gcd(math.gcd(w1, w2), D) == 1 and w1 + w2 <= D:
+                        canon16.append([0, w1, w2, D])
+        assert len(canon16) == 121 and [r["w"] for r in w16["weights"]] == canon16
+        for D in (14, 15, 16):
+            sd = w16["summary_by_D"][str(D)]
+            assert sum(sd["counts"].values()) == sd["n_canonical_weights"]
+        assert all(r["status"] in {"SAT", "UNSAT", "UNSAT_TRIVIAL", "UNKNOWN"} for r in w16["weights"])
+        print("  [OK] One-weight T_14^(4) D=14..16 scan completeness (121 canonical coprime tuples) verified")
+
+    pareto_p = CERT_DIR / "hj42_upper" / "HJsym42_n47_D23_joint_LP_pareto_audit.json"
+    if pareto_p.exists():
+        par = json.loads(pareto_p.read_text(encoding="utf-8"))
+        assert par["best_certified_HJ_sym_4_2"] in (47, 48) and len(par["trials"]) >= 8
+        for tr in par["trials"]:
+            assert tr["n"] == 47 and tr["D"] == 23
+            assert abs((tr["lhs_lower"] - tr["rhs_upper"]) - tr["margin"]) < 1e-6
+        print(f"  [OK] HJ_sym(4,2) n=47 full-D=23 joint-LP audit verified ({len(par['trials'])} profiles)")
+
+
+def verify_collapse_symmetry_census() -> None:
+    census_p = CERT_DIR / "off_diagonal" / "collapse_and_symmetry_census.json"
+    if not census_p.exists():
+        return
+    print("\n=== [Extra] Verifying 6-Regime Collapse & Symmetry Census (Modular Law + RUP + 2-Block) ===", flush=True)
+    doc = json.loads(census_p.read_text(encoding="utf-8"))
+    fams = doc["families"]
+    for key in ("(3,2;3)", "(4,2;4)", "(5,2;5)", "(6,2;6)", "(3,3,2;3)", "(4,3;4)"):
+        assert key in fams, f"Missing family {key}"
+    for key, k_len, smpx_k, cube_k in [
+        ("(3,2;3)", 3, "upper_simplex_n3", "upper_cube_n3"),
+        ("(4,2;4)", 4, "upper_simplex_n4_K3", "upper_cube_n4_K3"),
+        ("(5,2;5)", 5, "upper_simplex_n5_full", "upper_cube_n5_full"),
+        ("(6,2;6)", 6, "upper_simplex_n6_K5", "upper_cube_n6_K5_16cubes"),
+    ]:
+        rec = fams[key]
+        assert rec["symmetry_gap"] == rec["HJ"] - rec["HJ_sym"] == 0
+        assert rec["collapse_gap_phi"] == (rec["HJ"] - 1) - rec["kappa_all"]
+        assert rec[smpx_k]["unsat"] is True and rec[smpx_k]["rup"]["rup_msg"].startswith("VERIFIED")
+        assert rec[cube_k]["unsat"] is True
+        pw = rec["periodic_witness"]
+        p, w, K_c = pw["modulus_p"], pw["weights"], pw["certified_K"]
+        blue, red = set(pw["blue_residues"]), set(pw["red_residues"])
+        assert blue | red == set(range(p)) and not (blue & red) and len(w) == k_len
+        for b in range(p):
+            for d in range(1, K_c + 1):
+                cols = [1 if (b + d * wi) % p in blue else 0 for wi in w]
+                assert any(c == 1 for c in cols)
+                assert all(not (cols[j] == 1 and cols[j + 1] == 1) for j in range(k_len - 1))
+    print("  [OK] 6-regime Collapse & Symmetry census verified (Prime Modular Law, Z/7Z witnesses, RUP logs & 2-block UNSAT)")
+
 
 def verify_manifest() -> int:
     """certificates/manifest.json must list every file under certificates/ with its exact bytes."""
@@ -949,16 +1031,17 @@ def main() -> None:
     if collapse_checker.exists() and (CERT_DIR / "sat_unsat" / "collapse_torus_and_6_invariants.json").exists():
         print("\n=== [Extra] Collapse/Torus Rigidity & 6-Invariant Certificates ===", flush=True)
         subprocess.run([sys.executable, "-u", str(collapse_checker)], check=True)
+    verify_collapse_symmetry_census()
 
     dt = time.perf_counter() - t0
     print("\n" + "=" * 80)
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
-        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=91 & HJ_sym(4,2)<=37 (K=35<=37) & HJ_sym^[20](4,2)<=196 (ZF3D + Thm IV/IVb <=483,448 + T2 48; K=30..22->38..59), '}"
+        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=91 (K=85->150, K=100->140; DSIR <=132) & HJ_sym(4,2)<=37 (K=35<=37) & HJ_sym^[20](4,2)<=196 (ZF3D + Thm IV/IVb <=483,448 + T2 48; K=30..22->38..59), '}"
         f"exact Fejer/SOS + Phi*([4]^4)=1/15 + Phi*_S5([4]^5)=1/5 (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
         f"HJ(3,r) r=2..6 + kappa_all(3,3)=kappa_sym(3,3)<=137 (K=137 dual barrier; HJ_sym^[138..300]<=48,978..652) + kappa_sym^pm(3,3)<=58 (K=58 dual barrier; HJ_sym^pm(3,3)<=460; tau_max(3,3)<=40) + kappa_all(3,4)<=21,669,473, "
         f"{n_zip} zippers, {n_blk} blocks, {n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, "
-        f"{n_vdw} vdW, Weil/Fourier-L1, G([t]^n) coherence, T_14^(4) symmetry/wscan, PHJ, NOF, and Collapse/Torus."
+        f"{n_vdw} vdW, Weil/Fourier-L1, G([t]^n) coherence, T_14^(4) symmetry/wscan/D14..16, PHJ, NOF, and Collapse/Torus."
     )
     print("=" * 80)
 

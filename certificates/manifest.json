@@ -1,7 +1,7 @@
 {
   "schema": "hj-vdw-manifest-v1",
-  "file_count": 155,
-  "total_bytes": 331234827,
+  "file_count": 168,
+  "total_bytes": 383819825,
   "files": [
     {
       "path": "algebraic.json",
@@ -45,8 +45,8 @@
     },
     {
       "path": "hj3r_upper/CERT_HJsym33_zero_boundary_bracket_curve.json",
-      "size_bytes": 4365,
-      "sha256": "e6e7dc5d706b675d5308ce5938f676aac7b86a615351eee162524b479273a530"
+      "size_bytes": 7448,
+      "sha256": "c4c9cd81d81006206a4fe7d85f4e1eb4683ec7968c93e947f899d4b7d117486c"
     },
     {
       "path": "hj3r_upper/CERT_kappa33_2D_DUAL_BARRIER_K137.json",
@@ -57,6 +57,36 @@
       "path": "hj3r_upper/CERT_kappa33_MULTISCALE_SOS.json",
       "size_bytes": 5665,
       "sha256": "8085648ceef6541ee897ce96458e598db7cb8e005f3ddfc81d7ae946e9f6626c"
+    },
+    {
+      "path": "hj3r_upper/CERT_kappa33_MULTISCALE_SOS_FINITE_K142_N91260.json",
+      "size_bytes": 5820,
+      "sha256": "c8e983409c960e15ecbb26b4f5b46678629bdc5afb864d37f2e72da1e528004f"
+    },
+    {
+      "path": "hj3r_upper/CERT_kappa33_MULTISCALE_SOS_FINITE_K160_N2155.json",
+      "size_bytes": 6415,
+      "sha256": "59e42070d74592ef635594bfc8f92f2f5b19b3c8dd4efb6ad66063609d166caa"
+    },
+    {
+      "path": "hj3r_upper/CERT_kappa33_MULTISCALE_SOS_FINITE_K175_N1357.json",
+      "size_bytes": 7097,
+      "sha256": "14349597112fdb873d2e005874dd337881b5f89412b73bd573b532afaf8f1cfc"
+    },
+    {
+      "path": "hj3r_upper/CERT_kappa33_MULTISCALE_SOS_FINITE_K200_N971.json",
+      "size_bytes": 7636,
+      "sha256": "02e14aea35cbffb5933dd7c30ab9f3926c6df0436e9b0cac5722c6ef45a267b5"
+    },
+    {
+      "path": "hj3r_upper/CERT_kappa33_MULTISCALE_SOS_FINITE_K250_N740.json",
+      "size_bytes": 9158,
+      "sha256": "7d8a7f5bd1a072c4b3f827b283e0245bab4f63384fb3174e443767d4d2fe54e2"
+    },
+    {
+      "path": "hj3r_upper/CERT_kappa33_MULTISCALE_SOS_FINITE_K300_N667.json",
+      "size_bytes": 10594,
+      "sha256": "e0e449ac34e7cb345f3d2ed4f6e21491971b56dc0d5545c915d24c54681c42f4"
     },
     {
       "path": "hj3r_upper/CERT_kappa33_MULTISCALE_SOS_K160.json",
@@ -170,8 +200,8 @@
     },
     {
       "path": "hj3r_upper/SHARPNESS_WITNESSES_PRUNED_V28.json",
-      "size_bytes": 4046,
-      "sha256": "9647e567807809235d37b33120d8b2bb92e419d927af07d50293580a5608be2a"
+      "size_bytes": 4506,
+      "sha256": "06b0ee6ec97fc478eb7320c8f786416d6b45d66a442b3c107ce2db05c322da06"
     },
     {
       "path": "hj3r_upper/frame_upper_bounds.json",
@@ -224,6 +254,16 @@
       "sha256": "0a8ce9378473b117d8b39f4b342e061c482140ac1f52daaaad7674e035493141"
     },
     {
+      "path": "hj42_upper/CERT_HJ42_CLASSIC_BRACKET_K100_n140.json",
+      "size_bytes": 67673,
+      "sha256": "5c3477f156b69ac8143879d960750b10f06f33f00d1750c3fdffc0ac0d286526"
+    },
+    {
+      "path": "hj42_upper/CERT_HJ42_CLASSIC_BRACKET_K100_n140_g.npz",
+      "size_bytes": 28545173,
+      "sha256": "cce9f133b025552f806a901dba3546a28c4c6af8230c0fedc0b17b32597bf8b5"
+    },
+    {
       "path": "hj42_upper/CERT_HJ42_CLASSIC_BRACKET_K85_n150.json",
       "size_bytes": 68163,
       "sha256": "f36a0a4ce6488601574925929ddcb8958a7b0b5d6662a8e50b7b64ad4440bb43"
@@ -232,6 +272,16 @@
       "path": "hj42_upper/CERT_HJ42_CLASSIC_BRACKET_K85_n150_g.npz",
       "size_bytes": 35931469,
       "sha256": "8a8b164229a5199a277e0bf0d369c66628259207d197d57f005cb6213f87b359"
+    },
+    {
+      "path": "hj42_upper/CERT_HJ42_CLASSIC_SDP_n132.json",
+      "size_bytes": 67170,
+      "sha256": "1f8e48d00af60d91fa52ee3fee504cd9aae9c19eaa21b60c73282f343a563a37"
+    },
+    {
+      "path": "hj42_upper/CERT_HJ42_CLASSIC_SDP_n132_g.npz",
+      "size_bytes": 23791397,
+      "sha256": "f069a0f5c849f11b48cd43bd1f00137d99996a01b74ceb5133119ebfb943be1c"
     },
     {
       "path": "hj42_upper/CERT_HJ42_CLASSIC_SDP_n134.json",
@@ -539,6 +589,11 @@
       "sha256": "40be4e63ac60042d0947c444ae93d9c784d2096f0af5f3c878cb97107b1dab40"
     },
     {
+      "path": "hj42_upper/HJsym42_n47_D23_joint_LP_pareto_audit.json",
+      "size_bytes": 10316,
+      "sha256": "a286a70a4bcc66450fafa55e8fbef0823fb8dce5cf6530f6a67c167865a5a399"
+    },
+    {
       "path": "nof/nof_two_sided_certificates.json",
       "size_bytes": 69516,
       "sha256": "75ccaab22578d451b282f5005b696a878cae2f0a5265da49a58c4c87177596d3"
@@ -619,6 +674,11 @@
       "sha256": "6da78fbc3bf09e360ae8b4e946e9b86837f1b84baf75b39ad1cf64f1f270ba32"
     },
     {
+      "path": "sat_unsat/c2d_equivariant_resolution.json",
+      "size_bytes": 23952,
+      "sha256": "fdf412a05f125923ab7ae201c2a83493061246411d601c4efcf99630b7cace63"
+    },
+    {
       "path": "sat_unsat/collapse_torus_and_6_invariants.json",
       "size_bytes": 7964,
       "sha256": "6e333d91f06b806f748fadd764308a81acf3fe5164c2c4dccdc54f0d6a087af1"
@@ -632,6 +692,11 @@
       "path": "sat_unsat/new_rainbow_gadgets_drup_verified.json",
       "size_bytes": 1699,
       "sha256": "e7c80773afe35d2b329c22d7cba71639894123b5da8d8f9e35808f04b75c6e6d"
+    },
+    {
+      "path": "sat_unsat/one_weight_T14_D14_16.json",
+      "size_bytes": 29054,
+      "sha256": "29f1f74e80c2dab2e430c74d344723def9ff948a46390bd9276475a577adbacc"
     },
     {
       "path": "sat_unsat/pruned_rainbow_gadgets_v28_drup.json",

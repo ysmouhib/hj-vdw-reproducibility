@@ -18,8 +18,8 @@
 
   <rect class="bg" width="960" height="330" rx="14"/>
 
-  <text x="32" y="38" class="title">Hales–Jewett &amp; Van der Waerden Bounds — Repository Architecture (v2.12.0)</text>
-  <text x="32" y="60" class="subtitle">arXiv:2612.00469 &amp; 2611.22205 · 155 indexed cert/DRUP/BDRUP files · 18 Tier-1 Lean 4.35.0 modules (332 thms) · zero-float &amp; C99/Python tools</text>
+  <text x="32" y="38" class="title">Hales–Jewett &amp; Van der Waerden Bounds — Repository Architecture (v2.13.0)</text>
+  <text x="32" y="60" class="subtitle">arXiv:2612.00469 &amp; 2611.22205 · 168 indexed cert/DRUP/BDRUP files · 18 Tier-1 Lean 4.35.0 modules (332 thms) · zero-float &amp; C99/Python tools</text>
 
   <rect x="28" y="80" width="290" height="230" class="card-gold"/>
   <text x="44" y="108" class="h2">1. Upper Bounds &amp; Bracket Ceilings</text>

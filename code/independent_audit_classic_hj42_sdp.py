@@ -374,7 +374,12 @@ if __name__ == "__main__":
     cert_dir = Path(__file__).resolve().parent.parent / "certificates" / "hj42_upper"
     if len(sys.argv) < 2:
         ran = False
-        for name in ("CERT_HJ42_CLASSIC_SDP_n136.json", "CERT_HJ42_CLASSIC_SDP_n150.json"):
+        for name in (
+            "CERT_HJ42_CLASSIC_SDP_n132.json",
+            "CERT_HJ42_CLASSIC_SDP_n134.json",
+            "CERT_HJ42_CLASSIC_SDP_n136.json",
+            "CERT_HJ42_CLASSIC_SDP_n150.json",
+        ):
             p = cert_dir / name
             if p.exists():
                 audit_certificate(p)
