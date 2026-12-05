@@ -1,0 +1,197 @@
+{
+  "schema": "prime-staircase-kappa-sum-off-v1",
+  "theorem": "kappa_{sum,off}(k, 2) = p(k) - 1 for all k >= 2 with gap k - p(k) <= 24 (all k <= 1,351) + gap-34 bridge k=1,352..1,360 + k=31,468",
+  "analytic_delta_max": 24,
+  "k_analytic_complete_up_to": 1351,
+  "k_complete_with_gap34_up_to": 1360,
+  "cegar_gap34_bridge": [
+    {
+      "k": 1352,
+      "p_k": 1327,
+      "gap": 25,
+      "status": "PROVED_UNSAT",
+      "rounds": 2,
+      "nodes": 194,
+      "refinements": [
+        31
+      ],
+      "seconds": 0.0265
+    },
+    {
+      "k": 1353,
+      "p_k": 1327,
+      "gap": 26,
+      "status": "PROVED_UNSAT",
+      "rounds": 2,
+      "nodes": 195,
+      "refinements": [
+        31
+      ],
+      "seconds": 0.0344
+    },
+    {
+      "k": 1354,
+      "p_k": 1327,
+      "gap": 27,
+      "status": "PROVED_UNSAT",
+      "rounds": 1,
+      "nodes": 150,
+      "refinements": [],
+      "seconds": 0.0455
+    },
+    {
+      "k": 1355,
+      "p_k": 1327,
+      "gap": 28,
+      "status": "PROVED_UNSAT",
+      "rounds": 1,
+      "nodes": 179,
+      "refinements": [],
+      "seconds": 0.042
+    },
+    {
+      "k": 1356,
+      "p_k": 1327,
+      "gap": 29,
+      "status": "PROVED_UNSAT",
+      "rounds": 1,
+      "nodes": 179,
+      "refinements": [],
+      "seconds": 0.0335
+    },
+    {
+      "k": 1357,
+      "p_k": 1327,
+      "gap": 30,
+      "status": "PROVED_UNSAT",
+      "rounds": 1,
+      "nodes": 226,
+      "refinements": [],
+      "seconds": 0.0411
+    },
+    {
+      "k": 1358,
+      "p_k": 1327,
+      "gap": 31,
+      "status": "PROVED_UNSAT",
+      "rounds": 1,
+      "nodes": 226,
+      "refinements": [],
+      "seconds": 0.0397
+    },
+    {
+      "k": 1359,
+      "p_k": 1327,
+      "gap": 32,
+      "status": "PROVED_UNSAT",
+      "rounds": 1,
+      "nodes": 227,
+      "refinements": [],
+      "seconds": 0.0552
+    },
+    {
+      "k": 1360,
+      "p_k": 1327,
+      "gap": 33,
+      "status": "PROVED_UNSAT",
+      "rounds": 1,
+      "nodes": 227,
+      "refinements": [],
+      "seconds": 0.0614
+    }
+  ],
+  "cegar_gap72_record": {
+    "k": 31468,
+    "p_k": 31397,
+    "gap": 71,
+    "status": "PROVED_UNSAT",
+    "rounds": 6,
+    "nodes": 8508,
+    "refinements": [
+      101,
+      89,
+      149,
+      83,
+      163
+    ],
+    "seconds": 9.4445
+  },
+  "witnesses_p_minus_1": {
+    "4": {
+      "p_k": 3,
+      "K": 2
+    },
+    "6": {
+      "p_k": 5,
+      "K": 4
+    },
+    "8": {
+      "p_k": 7,
+      "K": 6
+    },
+    "9": {
+      "p_k": 7,
+      "K": 6
+    },
+    "10": {
+      "p_k": 7,
+      "K": 6
+    },
+    "12": {
+      "p_k": 11,
+      "K": 10
+    },
+    "14": {
+      "p_k": 13,
+      "K": 12
+    },
+    "15": {
+      "p_k": 13,
+      "K": 12
+    },
+    "16": {
+      "p_k": 13,
+      "K": 12
+    },
+    "18": {
+      "p_k": 17,
+      "K": 16
+    },
+    "20": {
+      "p_k": 19,
+      "K": 18
+    },
+    "24": {
+      "p_k": 23,
+      "K": 22
+    },
+    "30": {
+      "p_k": 29,
+      "K": 28
+    },
+    "32": {
+      "p_k": 31,
+      "K": 30
+    },
+    "36": {
+      "p_k": 31,
+      "K": 30
+    },
+    "48": {
+      "p_k": 47,
+      "K": 46
+    },
+    "60": {
+      "p_k": 59,
+      "K": 58
+    },
+    "100": {
+      "p_k": 97,
+      "K": 96
+    },
+    "120": {
+      "p_k": 113,
+      "K": 112
+    }
+  }
+}

@@ -1172,6 +1172,239 @@ def verify_T11_s6_ge4_fast() -> None:
         prev_orb_js.extend(o_js)
 
 
+def verify_T10_s7_ge4() -> tuple[int, int]:
+    """Verify full S_3 7-region covering + adaptive hub BDRUP proofs of |R(T_10^(3)|_{1..7})| >= 4."""
+    import hashlib
+    import lzma
+    import sys
+    import tempfile
+
+    root = Path(__file__).resolve().parent.parent
+    sat_dir = root / "certificates" / "sat_unsat"
+    meta_path = sat_dir / "T10_s7_ge4_drup.json"
+    assert meta_path.exists(), f"Missing T10_s7 BDRUP metadata in {sat_dir}"
+
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    assert meta.get("schema") == "t10-s7-ge4-bdrup-v2"
+    shard_raws: dict[str, bytes] = {}
+    for sh in meta["shards"]:
+        sh_name = str(sh["filename"])
+        sh_path = sat_dir / sh_name
+        assert sh_path.exists(), f"Missing T10_s7 BDRUP shard {sh_path}"
+        comp = sh_path.read_bytes()
+        assert len(comp) == int(sh["size_bytes"])
+        assert hashlib.sha256(comp).hexdigest() == str(sh["sha256"])
+        raw_s = lzma.decompress(comp)
+        assert len(raw_s) == int(sh["raw_bytes"])
+        assert hashlib.sha256(raw_s).hexdigest() == str(sh["raw_sha256"])
+        shard_raws[sh_name] = raw_s
+
+    off_dir = str(root / "code" / "off_diagonal")
+    if off_dir not in sys.path:
+        sys.path.insert(0, off_dir)
+    from verify_offdiag_hj import _atmost_seqcounter, _load_c99_drup_verifier, decode_bdrup_to_lines, verify_bdrup_c99
+
+    c99 = _load_c99_drup_verifier()
+    cs_checker = None
+    py_2wl = None
+    if c99 is None:
+        se_dir = str(root / "code" / "sat_equivariant")
+        if se_dir not in sys.path:
+            sys.path.insert(0, se_dir)
+        from prove_t14c4_drup import get_fast_rup_checker, verify_rup_proof_python_2wl
+        cs_checker = get_fast_rup_checker(Path(tempfile.gettempdir()) / "hj_rup_cache")
+        py_2wl = verify_rup_proof_python_2wl
+
+    # 1. Verify T9_s7 >= 2 and T8_s6 >= 1 dependencies and reconstruct T_10^(3)|_{1..7} geometry
+    m, smax = 10, 7
+    cells = [(a, b, m - a - b) for a in range(m + 1) for b in range(m + 1 - a)]
+    idx = {pt: i for i, pt in enumerate(cells)}
+    corners = []
+    for k in range(1, smax + 1):
+        rem = m - k
+        for a in range(rem + 1):
+            for b in range(rem + 1 - a):
+                c0 = rem - a - b
+                corners.append((k, (a, b, c0), idx[(a + k, b, c0)], idx[(a, b + k, c0)], idx[(a, b, c0 + k)]))
+    assert len(corners) == 210
+    nv = len(cells)
+
+    def v(i: int, col: int) -> int:
+        return 3 * i + col + 1
+
+    base_cl = []
+    for i in range(nv):
+        base_cl.extend([[v(i, 0), v(i, 1), v(i, 2)], [-v(i, 0), -v(i, 1)], [-v(i, 0), -v(i, 2)], [-v(i, 1), -v(i, 2)]])
+    anch_lit = v(idx[(0, 0, m)], 0)
+    rv = [3 * nv + 1 + j for j in range(len(corners))]
+    for j, (_, _, ps, qs, rs) in enumerate(corners):
+        for col in range(3):
+            base_cl.append([-v(ps, col), -v(qs, col), -v(rs, col)])
+        for pm in itertools.permutations((0, 1, 2)):
+            base_cl.append([rv[j], -v(ps, pm[0]), -v(qs, pm[1]), -v(rs, pm[2])])
+    base_top = 3 * nv + len(corners)
+
+    regs = {k: [] for k in ("int", "ab", "ac", "bc", "a0", "b0", "c0")}
+    for j, (_, (a, b, c0), *_) in enumerate(corners):
+        A, B, C_ = (a >= 1), (b >= 1), (c0 >= 1)
+        if A and B and C_:
+            regs["int"].append(j)
+        elif A and B:
+            regs["ab"].append(j)
+        elif A and C_:
+            regs["ac"].append(j)
+        elif B and C_:
+            regs["bc"].append(j)
+        elif A:
+            regs["a0"].append(j)
+        elif B:
+            regs["b0"].append(j)
+        else:
+            regs["c0"].append(j)
+
+    hub_vids = [idx[tuple(pt)] for pt in meta["hub_cells"]]
+    rk_names = ("int", "ab", "ac", "bc", "a0", "b0", "c0")
+
+    # 2. Verify all 15 valid 7-region tuples (sum<=3, A,B,C>=2, AB,AC,BC>=1) are covered by S_3 canonical_patterns
+    valid_pts = []
+    for i in range(4):
+        for ab in range(4 - i):
+            for ac in range(4 - i - ab):
+                for bc in range(4 - i - ab - ac):
+                    for a0 in range(4 - i - ab - ac - bc):
+                        for b0 in range(4 - i - ab - ac - bc - a0):
+                            for c0 in range(4 - i - ab - ac - bc - a0 - b0):
+                                if i + ab + ac + bc + a0 + b0 + c0 <= 3 and i + ab + ac + a0 >= 2 and i + ab + bc + b0 >= 2 and i + ac + bc + c0 >= 2 and i + ab >= 1 and i + ac >= 1 and i + bc >= 1:
+                                    valid_pts.append((i, ab, ac, bc, a0, b0, c0))
+    assert len(valid_pts) == 15
+    canon = [tuple(int(x) for x in pat) for pat in meta["canonical_patterns"]]
+    for i, ab, ac, bc, a0, b0, c0 in valid_pts:
+        x_m = {(0, 1): ab, (1, 0): ab, (0, 2): ac, (2, 0): ac, (1, 2): bc, (2, 1): bc}
+        y_m = [a0, b0, c0]
+        assert any(
+            all(up[k] <= cv[k] for k in range(7))
+            for pa, pb, pc in itertools.permutations((0, 1, 2))
+            for up in [(i, x_m[(pa, pb)], x_m[(pa, pc)], x_m[(pb, pc)], y_m[pa], y_m[pb], y_m[pc])]
+            for cv in canon
+        )
+
+    # 3. Build expected 109 root CNFs in deterministic order & replay all leaf BDRUPs
+    expected_roots = []
+    for bds in canon:
+        if bds == (3, 0, 0, 0, 0, 0, 0):
+            cl0 = list(base_cl) + [[anch_lit]] + [[-rv[j]] for rk in rk_names for j in regs[rk]]
+            expected_roots.append(("int0", [0] * 7, None, None, cl0))
+            orb_groups = []
+            orb_map = {}
+            for j_c in regs["int"]:
+                s_k, (a, b, c0), *_ = corners[j_c]
+                okey = (s_k, tuple(sorted((a, b, c0))))
+                if okey not in orb_map:
+                    orb_map[okey] = []
+                    orb_groups.append((okey, orb_map[okey]))
+                orb_map[okey].append(j_c)
+            prev_orb_js = []
+            for oi, (okey, o_js) in enumerate(orb_groups):
+                j_star = o_js[0]
+                _, _, ps, qs, rs = corners[j_star]
+                cl = list(base_cl) + [[v(ps, 0)], [v(qs, 1)], [v(rs, 2)]]
+                for rk in rk_names[1:]:
+                    for j in regs[rk]:
+                        cl.append([-rv[j]])
+                for j_prev in prev_orb_js:
+                    cl.append([-rv[j_prev]])
+                prev_set = set(prev_orb_js)
+                rem_lits = [rv[j] for j in regs["int"] if j != j_star and j not in prev_set]
+                if len(rem_lits) > 2:
+                    ce_cls, _ = _atmost_seqcounter(rem_lits, 2, base_top)
+                    cl.extend(ce_cls)
+                expected_roots.append(("int_orb", list(bds), None, j_star, cl))
+                prev_orb_js.extend(o_js)
+        elif bds == (0, 1, 1, 1, 0, 0, 0):
+            cl = list(base_cl) + [[anch_lit]]
+            top = base_top
+            for rk, bd in zip(rk_names, bds):
+                js = regs[rk]
+                if bd == 0:
+                    for j in js:
+                        cl.append([-rv[j]])
+                else:
+                    ce_cls, top = _atmost_seqcounter([rv[j] for j in js], bd, top)
+                    cl.extend(ce_cls)
+            expected_roots.append(("direct", list(bds), None, None, cl))
+        else:
+            split_idx = next(ri for ri in (4, 5, 6, 1, 2, 3) if bds[ri] == 1)
+            split_rk = rk_names[split_idx]
+            for j_star in regs[split_rk]:
+                cl2 = list(base_cl)
+                top2 = base_top
+                for ri, (rk, bd) in enumerate(zip(rk_names, bds)):
+                    js = regs[rk]
+                    if ri == split_idx:
+                        for j in js:
+                            if j != j_star:
+                                cl2.append([-rv[j]])
+                    elif bd == 0:
+                        for j in js:
+                            cl2.append([-rv[j]])
+                    else:
+                        ce_cls, top2 = _atmost_seqcounter([rv[j] for j in js], bd, top2)
+                        cl2.extend(ce_cls)
+                _, _, ps, qs, rs = corners[j_star]
+                cl2.extend([[v(ps, 0)], [v(qs, 1)], [v(rs, 2)]])
+                expected_roots.append(("pin", list(bds), split_rk, j_star, cl2))
+
+    root_cases = meta["root_cases"]
+    assert len(root_cases) == len(expected_roots) == 109
+    tot_leaves = 0
+    tot_rup = 0
+    for rec, (em, ebds, esplit, ejstar, root_cl) in zip(root_cases, expected_roots):
+        assert rec["mode"] == em and rec["bds"] == ebds
+        assert rec.get("split_rk") == esplit and rec.get("j_star") == ejstar
+        leaves = rec["leaves"]
+        seen_cubes = set()
+        tree_mass = Fraction(0)
+        for lf in leaves:
+            cube = lf["cube"]
+            for d_idx, (hv, col) in enumerate(cube):
+                assert hv == hub_vids[d_idx] and col in (0, 1, 2)
+            ctup = tuple((hv, col) for hv, col in cube)
+            assert ctup not in seen_cubes
+            seen_cubes.add(ctup)
+            tree_mass += Fraction(1, 3 ** len(cube))
+            leaf_cl = list(root_cl) + [[v(hv, col)] for hv, col in cube]
+            assert len(leaf_cl) == int(lf["n_clauses"])
+            raw_lf = shard_raws[str(lf["shard"])][int(lf["offset"]) : int(lf["offset"]) + int(lf["length"])]
+            assert len(raw_lf) == int(lf["length"])
+            if c99 is not None:
+                n_r = verify_bdrup_c99(c99, leaf_cl, raw_lf)
+                assert n_r > 0
+            else:
+                lines = decode_bdrup_to_lines(raw_lf)
+                if cs_checker is not None:
+                    max_v = max((abs(l) for cl in leaf_cl for l in cl), default=1)
+                    with tempfile.TemporaryDirectory() as td:
+                        td_p = Path(td)
+                        cf, df = td_p / "c.cnf", td_p / "p.drup"
+                        with open(cf, "w", encoding="utf-8", newline="\n") as fh:
+                            fh.write(f"p cnf {max_v} {len(leaf_cl)}\n")
+                            for cl in leaf_cl:
+                                fh.write(" ".join(map(str, cl)) + " 0\n")
+                        df.write_text("\n".join(lines) + "\n", encoding="utf-8")
+                        res = __import__("subprocess").run([str(cs_checker), str(cf), str(df)], capture_output=True, text=True)
+                        assert res.returncode == 0
+                else:
+                    ok, msg = py_2wl(leaf_cl, lines)
+                    assert ok, msg
+            tot_leaves += 1
+            tot_rup += int(lf["rup_steps"])
+        assert tree_mass == 1, f"Incomplete 3-ary hub tree: mass={tree_mass}"
+
+    assert tot_leaves == int(meta["total_leaf_proofs"]) and tot_rup == int(meta["total_rup_steps"])
+    print(f"[CHECK 0 PASS] Standalone 2WL BDRUP verified T10_s7 >= 4 ({len(root_cases)} root cases, {tot_leaves} leaves, {tot_rup:,d} RUP steps)", flush=True)
+    return tot_leaves, tot_rup
+
+
 def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = False) -> None:
     """100% zero-float exact rational audit of Multi-Scale Potts Superposition SOS certificates (unpruned & S_3-orbit-pruned)."""
     import hashlib
@@ -1203,6 +1436,7 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
         "T10_s6": (10, 6, 200, 3, ()),
         "T8_s6": (8, 6, 116, 1, ()),
         "T9_s8": (9, 8, 164, 3, ()),
+        "T10_s7": (10, 7, 210, 4, ()),
         "T10_s8": (10, 8, 216, 5, ()),
         "T11_s8": (11, 8, 276, 7, ()),
         # v2.8.0 S_3-orbit-pruned & T11_s6 gadgets:

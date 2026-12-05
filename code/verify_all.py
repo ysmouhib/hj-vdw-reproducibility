@@ -5,23 +5,24 @@ verify_all.py -- Master One-Command Verification Suite for hj-vdw-reproducibilit
 Independently verifies EVERY mathematical certificate, theorem computation, and formal proof
 in the unified repository:
   0. Byte-for-byte sizes and SHA-256 digests of every file under `certificates/` (`manifest.json`).
-  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 18 Tier-1 modules
+  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 19 Tier-1 modules
      (zero `sorryAx`, zero `Lean.ofReduceBool` / `native_decide`) + Tier-2 `AlgebraicCertificates`
      (16 m-fold zippers, negative control, and 44 polychromatic blocks).
   2. Exact Zero-Float Rational Fejér (K=46 -> HJ^[46](4,2) <= 128,335; K=90 -> HJ(4,2) <= 10,688),
      Exact Rational T_2^(4) Fejér-Riesz SOS (K=20 -> HJ_sym^[20](4,2) <= 16,499;
      K=60 -> HJ_sym(4,2) <= 1,266), and [4]^4/[4]^5 Phi* sharpness (Phi*([4]^4)=1/15, Phi*_S5([4]^5)=1/5).
-  3. Zero-float & zero-shared-code Cholesky-Gershgorin audits of unrestricted Theorem III
-     HJ(4,2) <= 91, Theorem III-3D HJ_sym(4,2) <= 37 (and K=35->37, K=30->38, K=25->45,
-     K=22->59, n=38..44), Theorems IV/IVb/V HJ_sym^[20](4,2) <= 483, 448 & 196, exact
-     [4]^4 & [4]^5 minimax sharpness, HJ_sym(4,2) <= 48, classic HJ(4,2) <= 132, 134, 136, 150
-     (plus unrestricted brackets HJ^[85](4,2) <= 150 & HJ^[100](4,2) <= 140), simplex HJ(4,2) <= 276,
-     and analytic HJ(4,2) <= 6,931.
+  3. Zero-float & zero-shared-code Cholesky-Gershgorin audits of unrestricted Theorem III-Parity
+     HJ(4,2) <= 90 (plus Thm III zero-TV <= 91), Theorem II-Parity 3D HJ_sym(4,2) <= 36 (and
+     archived ZERO-TV <= 37, K=35->37, K=30->38, K=25->45, K=22->59, n=38..44), Theorems IV/IVb/V
+     HJ_sym^[20](4,2) <= 483, 448 & 196, exact [4]^4 & [4]^5 minimax sharpness, HJ_sym(4,2) <= 48,
+     classic HJ(4,2) <= 132, 134, 136, 150 (plus unrestricted brackets HJ^[85](4,2) <= 150 &
+     HJ^[100](4,2) <= 140), simplex HJ(4,2) <= 276, and analytic HJ(4,2) <= 6,931.
   4. Exact Frame Valid-Pair Disjointness Upper Bounds for HJ(3, r) (r = 2..6), Harmonic-Gap
      bracket bounds kappa_all(3, 3) <= 464, kappa_all(3, 4) <= 21,669,473, and
-     kappa_all(3, 5) <= 3,240,088,745,232,689,175, plus pruned & unpruned multi-scale Potts
-     SOS & finite-N audits of kappa_all(3, 3) = kappa_sym(3, 3) <= 137 (with K=137 2D dual barrier;
-     pruned HJ_sym^[138..300] <= 48,978..652, unpruned <= 91,260..667), plus two-sided
+     kappa_all(3, 5) <= 3,240,088,745,232,689,175, standard one-sided HJ_sym^pm(3,3) <= HJ_sym(3,3)
+     <= HJ_sym^[233](3,3) <= 376 (8-gadget zero-TV Cholesky + T10_s7 >= 4 BDRUP), pruned & unpruned
+     multi-scale Potts SOS & finite-N audits of kappa_all(3, 3) = kappa_sym(3, 3) <= 137 (with K=137
+     2D dual barrier; pruned HJ_sym^[138..300] <= 48,978..652, unpruned <= 91,260..667), plus two-sided
      kappa_sym^pm(3,3) <= 58 (K=58 2D dual barrier), HJ_sym^pm(3,3) <= 460, and tau_max(3,3) <= 40.
   5. All 16 Subgroup m-Fold Cyclic Zipper certificates (Condition (Z) + Condition (G), CRT lift,
      and direct palette checks up to mp <= 1600).
@@ -106,7 +107,7 @@ def power_character(p: int, r: int, g: int) -> list[int | None]:
 
 
 def verify_lean() -> None:
-    print("\n=== [1/12] Lean 4.35.0 Formal Build + Exhaustive CollectAxioms Audit (18 Tier-1 Modules) ===")
+    print("\n=== [1/12] Lean 4.35.0 Formal Build + Exhaustive CollectAxioms Audit (19 Tier-1 Modules) ===")
     auditor = ROOT / "code" / "audit_lean_axioms.py"
     if shutil.which("lake") is None:
         print("  [SKIP] `lake` not found on PATH; running static Tier-1 Lean lint only (`--static-only`).")
@@ -246,10 +247,18 @@ def verify_hj42_upper(all_certs: bool) -> None:
         checker = ROOT / "code" / checker_name
         if checker.exists():
             subprocess.run([sys.executable, "-u", str(checker)], check=True)
+    odd42_auditor = ROOT / "code" / "independent_audit_hj42_oddparity.py"
+    c90 = CERT_DIR / "hj42_upper" / "CERT_HJ42_THM3_ODDPARITY_n90.json"
+    if odd42_auditor.exists() and c90.exists():
+        subprocess.run([sys.executable, "-u", str(odd42_auditor), str(c90)], check=True)
     thm3_auditor = ROOT / "code" / "independent_audit_hj42_thm3_zerotv.py"
     c91 = CERT_DIR / "hj42_upper" / "CERT_HJ42_THM3_ZEROTV_n91.json"
     if thm3_auditor.exists() and c91.exists():
         subprocess.run([sys.executable, "-u", str(thm3_auditor), "--self-test", str(c91)], check=True)
+    odd3d_auditor = ROOT / "code" / "independent_audit_hjsym42_oddparity3d.py"
+    c36 = CERT_DIR / "hj42_upper" / "CERT_HJsym42_3D_ODDPARITY_n36.json"
+    if odd3d_auditor.exists() and c36.exists():
+        subprocess.run([sys.executable, "-u", str(odd3d_auditor), str(c36)], check=True)
     zf3d_auditor = ROOT / "code" / "independent_audit_hjsym42_zerotv3d.py"
     zf3d_certs = [
         CERT_DIR / "hj42_upper" / "CERT_HJsym42_ZEROTV3D_n37.json",
@@ -489,6 +498,10 @@ def verify_hj3r_upper() -> None:
     ts_auditor = ROOT / "code" / "independent_audit_twosided_and_taumax33.py"
     if ts_auditor.exists():
         subprocess.run([sys.executable, "-u", str(ts_auditor), "--skip-sat"], check=True)
+    os33_auditor = ROOT / "code" / "independent_audit_hjsym33_onesided.py"
+    c376 = CERT_DIR / "hj3r_upper" / "CERT_HJsym33_ONESIDED_ZEROTV_n376.json"
+    if os33_auditor.exists() and c376.exists():
+        subprocess.run([sys.executable, "-u", str(os33_auditor), "--skip-sat", str(c376)], check=True)
 
 
 def verify_mfold_zippers() -> int:
@@ -696,6 +709,13 @@ def verify_simplex_and_oneweight() -> int:
             extra = " + exact C4-flip" if is_c4 else ""
             print(f"  [OK] Simplex {path.name}: T_{n}^({t}) ({len(cells)} cells, {corners} corners{extra})")
             count += 1
+        elif rec.get("schema") == "eight-invariants-and-t22-b5-v1":
+            off_dir = str(ROOT / "code" / "off_diagonal")
+            if off_dir not in sys.path:
+                sys.path.insert(0, off_dir)
+            from verify_farkas82_and_staircase import verify_eight_invariants_and_b5
+            verify_eight_invariants_and_b5()
+            count += 1
         else:
             raise AssertionError(f"Unrecognized simplex certificate schema in {path.name}")
     return count
@@ -767,6 +787,9 @@ def verify_weil_and_fourier() -> None:
                 denom += math.comb(M, k) * (k - 1) * layer_l1
             assert p0 / denom == Fraction(1, target_denom_ratio)
     print("  [OK] Corrected Fourier-L1 Optimality verified: SNR(1_Omega) = 1 / ((M-2)2^(M-1)+1) for M=2..5, r=2..5")
+    rec_checker = ROOT / "code" / "review" / "verify_recursion.py"
+    if rec_checker.exists():
+        subprocess.run([sys.executable, "-u", str(rec_checker)], check=True)
 
 
 def verify_graph_coherence() -> None:
@@ -1037,11 +1060,11 @@ def main() -> None:
     print("\n" + "=" * 80)
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
-        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=91 (K=85->150, K=100->140; DSIR <=132) & HJ_sym(4,2)<=37 (K=35<=37) & HJ_sym^[20](4,2)<=196 (ZF3D + Thm IV/IVb <=483,448 + T2 48; K=30..22->38..59), '}"
+        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=90 (<=91 zero-TV; K=85->150, K=100->140; DSIR<=132) & HJ_sym(4,2)<=36 (<=37 zero-TV; K=35..22->37..59) & HJ_sym^[20]<=196, '}"
         f"exact Fejer/SOS + Phi*([4]^4)=1/15 + Phi*_S5([4]^5)=1/5 (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
-        f"HJ(3,r) r=2..6 + kappa_all(3,3)=kappa_sym(3,3)<=137 (K=137 dual barrier; HJ_sym^[138..300]<=48,978..652) + kappa_sym^pm(3,3)<=58 (K=58 dual barrier; HJ_sym^pm(3,3)<=460; tau_max(3,3)<=40) + kappa_all(3,4)<=21,669,473, "
+        f"HJ_sym^pm(3,3)<=HJ_sym(3,3)<=376 (T10_s7>=4 BDRUP) + HJ(3,r) r=2..6 + kappa_all(3,3)=kappa_sym(3,3)<=137 (K=137 dual barrier; HJ_sym^[138..300]<=48,978..652) + kappa_sym^pm(3,3)<=58 (K=58 dual barrier; HJ_sym^pm<=460; tau_max(3,3)<=40) + kappa_all(3,4)<=21,669,473, "
         f"{n_zip} zippers, {n_blk} blocks, {n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, "
-        f"{n_vdw} vdW, Weil/Fourier-L1, G([t]^n) coherence, T_14^(4) symmetry/wscan/D14..16, PHJ, NOF, and Collapse/Torus."
+        f"{n_vdw} vdW, Weil/Kummer/Artin-zeta/Fourier-L1, G([t]^n) coherence, T_14^(4) symmetry/wscan/D14..16, Farkas(8,2)/B9/Staircase, PHJ, NOF, and Collapse/Torus."
     )
     print("=" * 80)
 

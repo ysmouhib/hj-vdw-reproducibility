@@ -18,38 +18,38 @@
 
   <rect class="bg" width="960" height="330" rx="14"/>
 
-  <text x="32" y="38" class="title">Hales–Jewett &amp; Van der Waerden Bounds — Repository Architecture (v2.13.0)</text>
-  <text x="32" y="60" class="subtitle">arXiv:2612.00469 &amp; 2611.22205 · 168 indexed cert/DRUP/BDRUP files · 18 Tier-1 Lean 4.35.0 modules (332 thms) · zero-float &amp; C99/Python tools</text>
+  <text x="32" y="38" class="title">Hales–Jewett &amp; Van der Waerden Bounds — Repository Architecture (v2.14.0)</text>
+  <text x="32" y="60" class="subtitle">arXiv:2612.00469 &amp; 2611.22205 · 188 indexed cert/DRUP/BDRUP files · 19 Tier-1 Lean 4.35.0 modules (343 thms) · zero-float &amp; C99/Python tools</text>
 
   <rect x="28" y="80" width="290" height="230" class="card-gold"/>
   <text x="44" y="108" class="h2">1. Upper Bounds &amp; Bracket Ceilings</text>
-  <text x="44" y="132" class="mono">• HJ(4, 2) ≤ 91 (Zero-TV ℚ + SDP)</text>
-  <text x="44" y="151" class="mono">• HJ_sym(4, 2) ≤ 37 · Φ*([4]⁴)=1/15, Φ*₅=1/5</text>
+  <text x="44" y="132" class="mono">• HJ(4, 2) ≤ 90 (Odd-Parity Zero-TV)</text>
+  <text x="44" y="151" class="mono">• HJ_sym(4, 2) ≤ 36 · Φ*([4]⁴)=1/15, Φ*₅=1/5</text>
   <text x="44" y="170" class="mono">• HJ_sym^[20](4,2) ≤ 196 · κ_all≤45, κ_sym≤19</text>
-  <text x="44" y="189" class="mono">• HJ^[554](3,3) ≤ 571 · κ(3,3) ≤ 137 (K=137 dual)</text>
-  <text x="44" y="208" class="mono">• HJ_sym^[138..300](3,3) ≤ 48,978..652</text>
-  <text x="44" y="227" class="mono">• κ_sym^±(3,3)≤58, HJ_sym^±≤460, τ_max≤40</text>
-  <text x="44" y="252" class="body" fill="#9bb0c9">Auditors: zerotv/zerotv3d/thm5/zero_float,</text>
-  <text x="44" y="268" class="body" fill="#9bb0c9">_kappa_sym33 &amp; _twosided_and_taumax33</text>
+  <text x="44" y="189" class="mono">• HJ_sym^± ≤ HJ_sym(3,3) ≤ 376 (T₁₀ s₇≥4)</text>
+  <text x="44" y="208" class="mono">• HJ^[554]≤571, κ(3,3)≤137, κ^±≤58, τ_max≤40</text>
+  <text x="44" y="227" class="mono">• HJ_sym^[138..300](3,3) ≤ 48,978..652</text>
+  <text x="44" y="252" class="body" fill="#9bb0c9">Auditors: oddparity/oddparity3d/onesided,</text>
+  <text x="44" y="268" class="body" fill="#9bb0c9">zerotv/thm5/zero_float &amp; kappa_sym33</text>
   <text x="44" y="290" class="h2-green">certificates/hj42_upper/, hj3r_upper/</text>
 
   <rect x="335" y="80" width="290" height="230" class="card-cyan"/>
   <text x="351" y="108" class="h2-cyan">2. Lower Bounds, SAT &amp; NOF</text>
   <text x="351" y="132" class="mono">• 16 m-Fold Zippers (m | r) up to 39,015</text>
   <text x="351" y="151" class="mono">• 44 Blocks &amp; 50 Blow-ups: ≥1.12×10²⁴</text>
-  <text x="351" y="170" class="mono">• Off-diag: HJ(10,2)≥8, B_9=UNSAT, 18 DRUPs</text>
+  <text x="351" y="170" class="mono">• Off-diag: Farkas(8,2)≤8, HJ(10,2)≥8, Staircase</text>
   <text x="351" y="189" class="mono">• C₄-flip: T₁₃ SAT (Lean), T₁₄ UNSAT</text>
-  <text x="351" y="208" class="mono">• 6.40M-step 2S BDRUP (.bdrup.xz) + NOF</text>
+  <text x="351" y="208" class="mono">• 15.91M+6.40M C99 BDRUP + NOF + τ₃,₅≥41</text>
   <text x="351" y="227" class="mono">• 46 Rabung, 5 vdW, PHJ, C₃-Rot SAT</text>
   <text x="351" y="254" class="body" fill="#9bb0c9">Code: algebraic_search/, sat_equivariant/, nof/</text>
   <text x="351" y="290" class="h2-green">certificates/algebraic/, off_diagonal/, nof/</text>
 
   <rect x="642" y="80" width="290" height="230" class="card-green"/>
-  <text x="658" y="108" class="h2-green">3. Lean 4.35.0 Kernel (18 Modules)</text>
+  <text x="658" y="108" class="h2-green">3. Lean 4.35.0 Kernel (19 Modules)</text>
   <text x="658" y="132" class="mono">• Basic, LavrovParity, SimplexReweight</text>
   <text x="658" y="151" class="mono">• SymmetricT2Parity, ExactFejerKappaAll</text>
   <text x="658" y="170" class="mono">• HarmonicGapFrame (r=3, 4, 5 κ_all)</text>
-  <text x="658" y="189" class="mono">• HypergraphRamsey &amp; SlicePotts</text>
+  <text x="658" y="189" class="mono">• HypergraphRamsey &amp; KummerAndParity</text>
   <text x="658" y="208" class="mono">• BoundaryAndDichotomyTheorems</text>
   <text x="658" y="227" class="mono">• Witnesses, NOF, Potts, Radix, OffDiag</text>
   <text x="658" y="256" class="body" fill="#9bb0c9">Zero Mathlib · Zero sorry · Zero native_decide</text>

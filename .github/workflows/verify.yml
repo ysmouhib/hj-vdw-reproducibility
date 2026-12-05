@@ -54,8 +54,11 @@ jobs:
           python code/review/verify_rabung.py
           cc -O2 -o kim_w46_check code/review/kim_w46_check.c && ./kim_w46_check 1
 
-      - name: Independent Audits of HJ(4,2) <= 91, HJ_sym(4,2) <= 37, HJ_sym^[20] <= 196, Phi*_S5([4]^5)=1/5, kappa(3,3) <= 137 (K=138..300), kappa_sym^pm <= 58 (HJ_sym^pm <= 460, tau_max <= 40) & Classic 132..150
+      - name: Independent Audits of HJ(4,2) <= 90/91, HJ_sym(4,2) <= 36/37, HJ_sym^[20] <= 196, Phi*_S5([4]^5)=1/5, kappa(3,3) <= 137 (K=138..300), HJ_sym(3,3) <= 376 (+ T10_s7 BDRUP), kappa_sym^pm <= 58 (HJ_sym^pm <= 460, tau_max <= 40) & Classic 132..150
         run: |
+          python code/independent_audit_hj42_oddparity.py certificates/hj42_upper/CERT_HJ42_THM3_ODDPARITY_n90.json
+          python code/independent_audit_hjsym42_oddparity3d.py certificates/hj42_upper/CERT_HJsym42_3D_ODDPARITY_n36.json
+          python code/independent_audit_hjsym33_onesided.py certificates/hj3r_upper/CERT_HJsym33_ONESIDED_ZEROTV_n376.json
           python code/independent_audit_hj42_thm3_zerotv.py --self-test certificates/hj42_upper/CERT_HJ42_THM3_ZEROTV_n91.json
           python code/independent_audit_hjsym42_zerotv3d.py --self-test certificates/hj42_upper/CERT_HJsym42_ZEROTV3D_n37.json certificates/hj42_upper/CERT_HJsym42_ZEROTV3D_K35_n37.json certificates/hj42_upper/CERT_HJsym42_ZEROTV3D_K30_n38.json
           python code/independent_audit_hjsym42_thm4b.py --self-test

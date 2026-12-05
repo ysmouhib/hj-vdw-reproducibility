@@ -163,7 +163,10 @@ def _load_c99_cube_verifier():
         res = subprocess.run(cmd, capture_output=True, text=True)
         if res.returncode != 0:
             return None
-    lib = ctypes.CDLL(str(out_dll))
+    try:
+        lib = ctypes.CDLL(str(out_dll))
+    except OSError:
+        return None
     lib.verify_full_cube_offdiag_k2.argtypes = [
         ctypes.c_int32,
         ctypes.c_int32,
@@ -625,7 +628,10 @@ def _load_c99_drup_verifier():
         res = subprocess.run([cc] + flags + [str(c_src), "-o", str(out_dll)], capture_output=True, text=True)
         if res.returncode != 0:
             return None
-    lib = ctypes.CDLL(str(out_dll))
+    try:
+        lib = ctypes.CDLL(str(out_dll))
+    except OSError:
+        return None
     lib.verify_drup_2wl.argtypes = [
         ctypes.c_int32, ctypes.c_int32,
         ctypes.POINTER(ctypes.c_int32), ctypes.POINTER(ctypes.c_int32),
@@ -1220,7 +1226,9 @@ def main() -> None:
             print(f"  [OPEN]     T_{n}^({k}) status={st} (not claiming UNSAT)", flush=True)
     es, eu = verify_extensions(c99_lib)
     ks, ku = verify_konig_and_coset_palettes()
-    print(f"ALL OFF-DIAGONAL CERTIFICATES VERIFIED ({sat_cnt + es + ks} SAT, {unsat_cnt + eu + ku} UNSAT)")
+    from verify_farkas82_and_staircase import main as verify_farkas82_staircase_main
+    verify_farkas82_staircase_main()
+    print(f"ALL OFF-DIAGONAL CERTIFICATES VERIFIED ({sat_cnt + es + ks} SAT, {unsat_cnt + eu + ku} UNSAT + Farkas(8,2)/B9/Staircase)")
 
 
 if __name__ == "__main__":

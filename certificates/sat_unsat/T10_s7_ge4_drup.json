@@ -1,0 +1,8962 @@
+{
+  "schema": "t10-s7-ge4-bdrup-v2",
+  "gadget": "T10_s7",
+  "m": 10,
+  "s_max": 7,
+  "corners": 210,
+  "min_rainbows": 4,
+  "hub_cells": [
+    [
+      3,
+      3,
+      4
+    ],
+    [
+      3,
+      4,
+      3
+    ],
+    [
+      4,
+      3,
+      3
+    ],
+    [
+      2,
+      4,
+      4
+    ],
+    [
+      4,
+      2,
+      4
+    ],
+    [
+      4,
+      4,
+      2
+    ]
+  ],
+  "shards": [
+    {
+      "filename": "T10_s7_ge4_p1.bdrup.xz",
+      "size_bytes": 11605780,
+      "sha256": "e172a51df3172e1d79b76288db739e3cba8ff11d271750ba6f6000e6ebab8156",
+      "raw_bytes": 33682597,
+      "raw_sha256": "6cbfee56a375d4cf4df9bf28ed6cb55e33f4c4120c0714fe308a99f42dba723e"
+    },
+    {
+      "filename": "T10_s7_ge4_p2.bdrup.xz",
+      "size_bytes": 11790072,
+      "sha256": "25595e8d2b40a6abbce9efa14bf2f73619149c2d7d774c4136ff4973a16d7da5",
+      "raw_bytes": 33993213,
+      "raw_sha256": "fbf13bec447db5019422d294ecf5e3a0a96588b0c8412dd74ed72d72201cf398"
+    },
+    {
+      "filename": "T10_s7_ge4_p3.bdrup.xz",
+      "size_bytes": 12531252,
+      "sha256": "552fd2b18e661d7bdadfe9ba1b6ab530b4790428db34bdbce1e0ca8377d9c993",
+      "raw_bytes": 33295986,
+      "raw_sha256": "d61eed940c608aa9cc0497e587c8ef41f8278b6da9400435224dd0952d2c492b"
+    },
+    {
+      "filename": "T10_s7_ge4_p4.bdrup.xz",
+      "size_bytes": 13431384,
+      "sha256": "59b87bf22ebcf4ea7b99e230c115346306baa5d1d5ea827ba9338cb1b1cade1e",
+      "raw_bytes": 33537756,
+      "raw_sha256": "a0d0c5d89ef168bdb96c4f4c830ec2bbdc3a444f76900a3cb188851c5d5db645"
+    },
+    {
+      "filename": "T10_s7_ge4_p5.bdrup.xz",
+      "size_bytes": 13259656,
+      "sha256": "1f870c6e6851ccf864b073c4c26538e6f37a36968ee86cc4ec14edf322b15ca8",
+      "raw_bytes": 34054117,
+      "raw_sha256": "9c37f211839ffbf958140013bcdfb29cf5795a4daecf39ba9318ef379792ad2f"
+    },
+    {
+      "filename": "T10_s7_ge4_p6.bdrup.xz",
+      "size_bytes": 12928384,
+      "sha256": "1f1fdc9d8d326e70dd0461213b7ffaf47f0e9e19918f96615d0fe9532dc51c0c",
+      "raw_bytes": 33372361,
+      "raw_sha256": "087ef95e421d6dc01f705582a113c862ed64b0ed24828821bb664458990bf559"
+    },
+    {
+      "filename": "T10_s7_ge4_p7.bdrup.xz",
+      "size_bytes": 13259340,
+      "sha256": "924676fd871dc4d7a7ed126008395db712db04fb883abbae03876dc63fc70e89",
+      "raw_bytes": 33764657,
+      "raw_sha256": "9522b6a9f768e8764bf95204e1ed92ff4ac2410381c19a988fdbcc4ce7fee6fe"
+    },
+    {
+      "filename": "T10_s7_ge4_p8.bdrup.xz",
+      "size_bytes": 12651484,
+      "sha256": "cb8d4a12a36edef04046879f2a311c85f06419e1935832b37267138fcdc877c7",
+      "raw_bytes": 33280535,
+      "raw_sha256": "b3e2f568290cc749a9f650446feb1efe379f90e8bd661025b9a6ba78aa19c10f"
+    },
+    {
+      "filename": "T10_s7_ge4_p9.bdrup.xz",
+      "size_bytes": 12891768,
+      "sha256": "374e9f92ec5151e17b2cdee80867f2738bca233d5e9befeea2f8f9f61300560c",
+      "raw_bytes": 33600298,
+      "raw_sha256": "73a997eeedf87151326c334240a918aacf26710f6f6e7087e8280c78c43e08f3"
+    }
+  ],
+  "total_size_bytes": 114349120,
+  "raw_bytes": 302581520,
+  "total_root_cases": 109,
+  "total_leaf_proofs": 441,
+  "total_rup_steps": 15910298,
+  "canonical_patterns": [
+    [
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "root_cases": [
+    {
+      "mode": "direct",
+      "bds": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2565,
+          "rup_steps": 32281,
+          "offset": 0,
+          "length": 616335,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2565,
+          "rup_steps": 32702,
+          "offset": 616335,
+          "length": 612724,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2565,
+          "rup_steps": 48069,
+          "offset": 1229059,
+          "length": 929776,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2565,
+          "rup_steps": 31009,
+          "offset": 2158835,
+          "length": 643794,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2565,
+          "rup_steps": 28053,
+          "offset": 2802629,
+          "length": 485355,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2565,
+          "rup_steps": 31191,
+          "offset": 3287984,
+          "length": 649738,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2565,
+          "rup_steps": 27433,
+          "offset": 3937722,
+          "length": 480047,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2565,
+          "rup_steps": 29841,
+          "offset": 4417769,
+          "length": 527462,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2565,
+          "rup_steps": 39281,
+          "offset": 4945231,
+          "length": 751198,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "split_rk": "a0",
+      "j_star": 54,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 41921,
+          "offset": 5696429,
+          "length": 945294,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "split_rk": "a0",
+      "j_star": 99,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 52950,
+          "offset": 6641723,
+          "length": 1215835,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "split_rk": "a0",
+      "j_star": 135,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 32681,
+          "offset": 7857558,
+          "length": 689941,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "split_rk": "a0",
+      "j_star": 163,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 49300,
+          "offset": 8547499,
+          "length": 1092339,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "split_rk": "a0",
+      "j_star": 184,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 52521,
+          "offset": 9639838,
+          "length": 1197600,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "split_rk": "a0",
+      "j_star": 199,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 42052,
+          "offset": 10837438,
+          "length": 939390,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "split_rk": "a0",
+      "j_star": 209,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 61941,
+          "offset": 11776828,
+          "length": 1407267,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 10,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 33932,
+          "offset": 13184095,
+          "length": 693297,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 42151,
+          "offset": 13877392,
+          "length": 820127,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 41389,
+          "offset": 14697519,
+          "length": 835959,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 19,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 34669,
+          "offset": 15533478,
+          "length": 711228,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 42994,
+          "offset": 16244706,
+          "length": 902154,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 40451,
+          "offset": 17146860,
+          "length": 891963,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 27,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 40974,
+          "offset": 18038823,
+          "length": 787050,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 29092,
+          "offset": 18825873,
+          "length": 544582,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 34625,
+          "offset": 19370455,
+          "length": 711078,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 34,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 27755,
+          "offset": 20081533,
+          "length": 520701,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 33503,
+          "offset": 20602234,
+          "length": 648194,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 23776,
+          "offset": 21250428,
+          "length": 461918,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 40,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 48998,
+          "offset": 21712346,
+          "length": 1051633,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 45,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 32149,
+          "offset": 22763979,
+          "length": 653251,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 25125,
+          "offset": 23417230,
+          "length": 456434,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 30136,
+          "offset": 23873664,
+          "length": 579968,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 49,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 51796,
+          "offset": 24453632,
+          "length": 1187623,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 52,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 55803,
+          "offset": 25641255,
+          "length": 1270225,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 64,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 35685,
+          "offset": 26911480,
+          "length": 683406,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 46578,
+          "offset": 27594886,
+          "length": 979143,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 40703,
+          "offset": 28574029,
+          "length": 783902,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 72,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 32758,
+          "offset": 29357931,
+          "length": 619547,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 40734,
+          "offset": 29977478,
+          "length": 867163,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 31741,
+          "offset": 30844641,
+          "length": 655217,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 79,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 55508,
+          "offset": 31499858,
+          "length": 1193462,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 85,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 47933,
+          "offset": 32693320,
+          "length": 989277,
+          "shard": "T10_s7_ge4_p1.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 90,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 50101,
+          "offset": 0,
+          "length": 1063313,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 94,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 28427,
+          "offset": 1063313,
+          "length": 560207,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 34093,
+          "offset": 1623520,
+          "length": 671708,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 26995,
+          "offset": 2295228,
+          "length": 514413,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 97,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 27854,
+          "offset": 2809641,
+          "length": 551509,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 30848,
+          "offset": 3361150,
+          "length": 611593,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 27158,
+          "offset": 3972743,
+          "length": 507345,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 108,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 32656,
+          "offset": 4480088,
+          "length": 614144,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 45193,
+          "offset": 5094232,
+          "length": 878807,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 32146,
+          "offset": 5973039,
+          "length": 634987,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 115,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 38219,
+          "offset": 6608026,
+          "length": 781986,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 33249,
+          "offset": 7390012,
+          "length": 683610,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 33615,
+          "offset": 8073622,
+          "length": 691258,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 121,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 61798,
+          "offset": 8764880,
+          "length": 1311725,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 126,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 47284,
+          "offset": 10076605,
+          "length": 1066959,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 130,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 40492,
+          "offset": 11143564,
+          "length": 864376,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 133,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 50726,
+          "offset": 12007940,
+          "length": 1092434,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 143,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 54005,
+          "offset": 13100374,
+          "length": 1078832,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 50796,
+          "offset": 14179206,
+          "length": 1062505,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 31676,
+          "offset": 15241711,
+          "length": 610279,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 149,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 41059,
+          "offset": 15851990,
+          "length": 834578,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 33951,
+          "offset": 16686568,
+          "length": 681817,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 41534,
+          "offset": 17368385,
+          "length": 855818,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 154,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 56814,
+          "offset": 18224203,
+          "length": 1267401,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 158,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 33354,
+          "offset": 19491604,
+          "length": 661020,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 30504,
+          "offset": 20152624,
+          "length": 634237,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 25954,
+          "offset": 20786861,
+          "length": 490234,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 161,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 52807,
+          "offset": 21277095,
+          "length": 1180679,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 170,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 49099,
+          "offset": 22457774,
+          "length": 909206,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 43247,
+          "offset": 23366980,
+          "length": 839655,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 47331,
+          "offset": 24206635,
+          "length": 933030,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 175,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 40533,
+          "offset": 25139665,
+          "length": 851346,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 51088,
+          "offset": 25991011,
+          "length": 1085707,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 64046,
+          "offset": 27076718,
+          "length": 1376158,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 179,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2596,
+          "rup_steps": 55993,
+          "offset": 28452876,
+          "length": 1295630,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 182,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 27630,
+          "offset": 29748506,
+          "length": 516060,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 31454,
+          "offset": 30264566,
+          "length": 614197,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 27402,
+          "offset": 30878763,
+          "length": 537331,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 190,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 47480,
+          "offset": 31416094,
+          "length": 899775,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 42239,
+          "offset": 32315869,
+          "length": 824959,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 41029,
+          "offset": 33140828,
+          "length": 852385,
+          "shard": "T10_s7_ge4_p2.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 194,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 41163,
+          "offset": 0,
+          "length": 884321,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 39972,
+          "offset": 884321,
+          "length": 869321,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 41611,
+          "offset": 1753642,
+          "length": 855039,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 197,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 27998,
+          "offset": 2608681,
+          "length": 531960,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 26849,
+          "offset": 3140641,
+          "length": 515948,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 28528,
+          "offset": 3656589,
+          "length": 548461,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 204,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 56997,
+          "offset": 4205050,
+          "length": 1171950,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2598,
+          "rup_steps": 25966,
+          "offset": 5377000,
+          "length": 460791,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2598,
+          "rup_steps": 24176,
+          "offset": 5837791,
+          "length": 418995,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2598,
+          "rup_steps": 26806,
+          "offset": 6256786,
+          "length": 480358,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 49508,
+          "offset": 6737144,
+          "length": 1004399,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "ac",
+      "j_star": 207,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2598,
+          "rup_steps": 29489,
+          "offset": 7741543,
+          "length": 563418,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2598,
+          "rup_steps": 30079,
+          "offset": 8304961,
+          "length": 630510,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2598,
+          "rup_steps": 26830,
+          "offset": 8935471,
+          "length": 515055,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 69259,
+          "offset": 9450526,
+          "length": 1505132,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2597,
+          "rup_steps": 58577,
+          "offset": 10955658,
+          "length": 1291051,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "split_rk": "c0",
+      "j_star": 0,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 33778,
+          "offset": 12246709,
+          "length": 620981,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 27638,
+          "offset": 12867690,
+          "length": 495841,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 39028,
+          "offset": 13363531,
+          "length": 753831,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "split_rk": "c0",
+      "j_star": 55,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 28275,
+          "offset": 14117362,
+          "length": 493295,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 33388,
+          "offset": 14610657,
+          "length": 586447,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 31802,
+          "offset": 15197104,
+          "length": 601042,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "split_rk": "c0",
+      "j_star": 100,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 49057,
+          "offset": 15798146,
+          "length": 999498,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 35265,
+          "offset": 16797644,
+          "length": 635686,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 26515,
+          "offset": 17433330,
+          "length": 432754,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "split_rk": "c0",
+      "j_star": 136,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 35771,
+          "offset": 17866084,
+          "length": 666591,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 36561,
+          "offset": 18532675,
+          "length": 681434,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 43149,
+          "offset": 19214109,
+          "length": 826768,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "split_rk": "c0",
+      "j_star": 164,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 36825,
+          "offset": 20040877,
+          "length": 684429,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 28159,
+          "offset": 20725306,
+          "length": 507042,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 33904,
+          "offset": 21232348,
+          "length": 659793,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 20867,
+          "offset": 21892141,
+          "length": 309226,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 49831,
+          "offset": 22201367,
+          "length": 1005239,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "split_rk": "c0",
+      "j_star": 185,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 53733,
+          "offset": 23206606,
+          "length": 985304,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 52626,
+          "offset": 24191910,
+          "length": 1095932,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 30259,
+          "offset": 25287842,
+          "length": 524188,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "split_rk": "c0",
+      "j_star": 200,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 49103,
+          "offset": 25812030,
+          "length": 966968,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 43027,
+          "offset": 26778998,
+          "length": 870339,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 59824,
+          "offset": 27649337,
+          "length": 1213254,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 1,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 55648,
+          "offset": 28862591,
+          "length": 1091563,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 48618,
+          "offset": 29954154,
+          "length": 942205,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 49464,
+          "offset": 30896359,
+          "length": 1009508,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 2,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 42195,
+          "offset": 31905867,
+          "length": 796187,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 32537,
+          "offset": 32702054,
+          "length": 593932,
+          "shard": "T10_s7_ge4_p3.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 25038,
+          "offset": 0,
+          "length": 400146,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 23012,
+          "offset": 400146,
+          "length": 338431,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 20976,
+          "offset": 738577,
+          "length": 295623,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 3,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 36586,
+          "offset": 1034200,
+          "length": 672712,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 22767,
+          "offset": 1706912,
+          "length": 330274,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 24288,
+          "offset": 2037186,
+          "length": 380178,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 35118,
+          "offset": 2417364,
+          "length": 627840,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 62234,
+          "offset": 3045204,
+          "length": 1218302,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 4,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 50740,
+          "offset": 4263506,
+          "length": 930580,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 42750,
+          "offset": 5194086,
+          "length": 805447,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 32964,
+          "offset": 5999533,
+          "length": 635415,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 5,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 23802,
+          "offset": 6634948,
+          "length": 368978,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 52276,
+          "offset": 7003926,
+          "length": 1029210,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 21734,
+          "offset": 8033136,
+          "length": 326229,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 42270,
+          "offset": 8359365,
+          "length": 775840,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 42502,
+          "offset": 9135205,
+          "length": 825589,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 6,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 51896,
+          "offset": 9960794,
+          "length": 967749,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 43423,
+          "offset": 10928543,
+          "length": 810947,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 43355,
+          "offset": 11739490,
+          "length": 814140,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 7,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 53652,
+          "offset": 12553630,
+          "length": 964306,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 58975,
+          "offset": 13517936,
+          "length": 1042016,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 43606,
+          "offset": 14559952,
+          "length": 761522,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 49250,
+          "offset": 15321474,
+          "length": 880715,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 41428,
+          "offset": 16202189,
+          "length": 721442,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 50748,
+          "offset": 16923631,
+          "length": 852388,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 47271,
+          "offset": 17776019,
+          "length": 890948,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 8,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 55325,
+          "offset": 18666967,
+          "length": 1042658,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 25949,
+          "offset": 19709625,
+          "length": 478159,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 28545,
+          "offset": 20187784,
+          "length": 506411,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 18816,
+          "offset": 20694195,
+          "length": 302153,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 19638,
+          "offset": 20996348,
+          "length": 298175,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 7336,
+          "offset": 21294523,
+          "length": 114546,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 28023,
+          "offset": 21409069,
+          "length": 495521,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 27618,
+          "offset": 21904590,
+          "length": 472646,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 31441,
+          "offset": 22377236,
+          "length": 562062,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 56,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 24509,
+          "offset": 22939298,
+          "length": 394448,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 22506,
+          "offset": 23333746,
+          "length": 358012,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 23726,
+          "offset": 23691758,
+          "length": 381441,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 31736,
+          "offset": 24073199,
+          "length": 610539,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 42163,
+          "offset": 24683738,
+          "length": 804199,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 57,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 39066,
+          "offset": 25487937,
+          "length": 759221,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 44050,
+          "offset": 26247158,
+          "length": 835895,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 25411,
+          "offset": 27083053,
+          "length": 406346,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 57923,
+          "offset": 27489399,
+          "length": 1218233,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 24711,
+          "offset": 28707632,
+          "length": 401652,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 58,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 43273,
+          "offset": 29109284,
+          "length": 865036,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 25677,
+          "offset": 29974320,
+          "length": 413436,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 25253,
+          "offset": 30387756,
+          "length": 418392,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 6422,
+          "offset": 30806148,
+          "length": 89469,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 8680,
+          "offset": 30895617,
+          "length": 137452,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 18348,
+          "offset": 31033069,
+          "length": 282737,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 43086,
+          "offset": 31315806,
+          "length": 816361,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 59,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 34872,
+          "offset": 32132167,
+          "length": 647925,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 42684,
+          "offset": 32780092,
+          "length": 757664,
+          "shard": "T10_s7_ge4_p4.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 41171,
+          "offset": 0,
+          "length": 788586,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 60,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 47094,
+          "offset": 788586,
+          "length": 922075,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 41934,
+          "offset": 1710661,
+          "length": 793363,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 43532,
+          "offset": 2504024,
+          "length": 844540,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 23667,
+          "offset": 3348564,
+          "length": 387252,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 21877,
+          "offset": 3735816,
+          "length": 330970,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 61,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 42127,
+          "offset": 4066786,
+          "length": 769065,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 27948,
+          "offset": 4835851,
+          "length": 485852,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 54428,
+          "offset": 5321703,
+          "length": 1003363,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 29580,
+          "offset": 6325066,
+          "length": 514689,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 22829,
+          "offset": 6839755,
+          "length": 363689,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 24376,
+          "offset": 7203444,
+          "length": 378367,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 43521,
+          "offset": 7581811,
+          "length": 801295,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 19466,
+          "offset": 8383106,
+          "length": 280145,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 27956,
+          "offset": 8663251,
+          "length": 471990,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 24060,
+          "offset": 9135241,
+          "length": 396722,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 54703,
+          "offset": 9531963,
+          "length": 1122024,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 48685,
+          "offset": 10653987,
+          "length": 881836,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 51309,
+          "offset": 11535823,
+          "length": 1021449,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 62,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 17,
+          "offset": 12557272,
+          "length": 65,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 41694,
+          "offset": 12557337,
+          "length": 769286,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 42432,
+          "offset": 13326623,
+          "length": 834155,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 62067,
+          "offset": 14160778,
+          "length": 1196771,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 55160,
+          "offset": 15357549,
+          "length": 1083961,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 26825,
+          "offset": 16441510,
+          "length": 459345,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 55544,
+          "offset": 16900855,
+          "length": 1091841,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 28752,
+          "offset": 17992696,
+          "length": 500046,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 46890,
+          "offset": 18492742,
+          "length": 944784,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 101,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 34128,
+          "offset": 19437526,
+          "length": 639890,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 21255,
+          "offset": 20077416,
+          "length": 319768,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 24038,
+          "offset": 20397184,
+          "length": 407463,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 31619,
+          "offset": 20804647,
+          "length": 649366,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 51801,
+          "offset": 21454013,
+          "length": 1085782,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 6828,
+          "offset": 22539795,
+          "length": 89196,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 18850,
+          "offset": 22628991,
+          "length": 305691,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 24440,
+          "offset": 22934682,
+          "length": 411098,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 22703,
+          "offset": 23345780,
+          "length": 360553,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 102,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 29336,
+          "offset": 23706333,
+          "length": 541880,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 22247,
+          "offset": 24248213,
+          "length": 348105,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 22389,
+          "offset": 24596318,
+          "length": 331166,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 24696,
+          "offset": 24927484,
+          "length": 383583,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 41331,
+          "offset": 25311067,
+          "length": 760756,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 26203,
+          "offset": 26071823,
+          "length": 454000,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 24320,
+          "offset": 26525823,
+          "length": 388457,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 103,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 40438,
+          "offset": 26914280,
+          "length": 774315,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 53757,
+          "offset": 27688595,
+          "length": 1050298,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 55613,
+          "offset": 28738893,
+          "length": 1107896,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 11,
+          "offset": 29846789,
+          "length": 42,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 11,
+          "offset": 29846831,
+          "length": 42,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 104,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 36409,
+          "offset": 29846873,
+          "length": 657008,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 28753,
+          "offset": 30503881,
+          "length": 523078,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 27325,
+          "offset": 31026959,
+          "length": 485797,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 33144,
+          "offset": 31512756,
+          "length": 636302,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 13,
+          "offset": 32149058,
+          "length": 50,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 13,
+          "offset": 32149108,
+          "length": 50,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 32881,
+          "offset": 32149158,
+          "length": 593796,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 24061,
+          "offset": 32742954,
+          "length": 366321,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 25347,
+          "offset": 33109275,
+          "length": 432564,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 13,
+          "offset": 33541839,
+          "length": 50,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 13,
+          "offset": 33541889,
+          "length": 50,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 105,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 28959,
+          "offset": 33541939,
+          "length": 512178,
+          "shard": "T10_s7_ge4_p5.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 43525,
+          "offset": 0,
+          "length": 815400,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 44715,
+          "offset": 815400,
+          "length": 830813,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 48167,
+          "offset": 1646213,
+          "length": 865879,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 44783,
+          "offset": 2512092,
+          "length": 827316,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 52420,
+          "offset": 3339408,
+          "length": 993015,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 57538,
+          "offset": 4332423,
+          "length": 1098868,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 55471,
+          "offset": 5431291,
+          "length": 1022931,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 45444,
+          "offset": 6454222,
+          "length": 879515,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 106,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 42493,
+          "offset": 7333737,
+          "length": 784958,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 48622,
+          "offset": 8118695,
+          "length": 860786,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 43863,
+          "offset": 8979481,
+          "length": 946929,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 48466,
+          "offset": 9926410,
+          "length": 1045398,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 37619,
+          "offset": 10971808,
+          "length": 746422,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 13844,
+          "offset": 11718230,
+          "length": 212258,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 25199,
+          "offset": 11930488,
+          "length": 464274,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 12814,
+          "offset": 12394762,
+          "length": 201212,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 40622,
+          "offset": 12595974,
+          "length": 769282,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 27539,
+          "offset": 13365256,
+          "length": 496979,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 61568,
+          "offset": 13862235,
+          "length": 1188541,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 137,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 42269,
+          "offset": 15050776,
+          "length": 847571,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 53284,
+          "offset": 15898347,
+          "length": 1108511,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 40392,
+          "offset": 17006858,
+          "length": 775672,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 138,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 42246,
+          "offset": 17782530,
+          "length": 826156,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 48946,
+          "offset": 18608686,
+          "length": 900680,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 23872,
+          "offset": 19509366,
+          "length": 397598,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 24572,
+          "offset": 19906964,
+          "length": 407127,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 40026,
+          "offset": 20314091,
+          "length": 759820,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 139,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 43536,
+          "offset": 21073911,
+          "length": 866250,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 51939,
+          "offset": 21940161,
+          "length": 991888,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 51001,
+          "offset": 22932049,
+          "length": 950246,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 140,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 41923,
+          "offset": 23882295,
+          "length": 807642,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 39790,
+          "offset": 24689937,
+          "length": 734545,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 28722,
+          "offset": 25424482,
+          "length": 521832,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 48248,
+          "offset": 25946314,
+          "length": 914335,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 43359,
+          "offset": 26860649,
+          "length": 794847,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 57389,
+          "offset": 27655496,
+          "length": 1078447,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 40374,
+          "offset": 28733943,
+          "length": 768545,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 141,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 23995,
+          "offset": 29502488,
+          "length": 417493,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 29374,
+          "offset": 29919981,
+          "length": 556304,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 24615,
+          "offset": 30476285,
+          "length": 444297,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 23774,
+          "offset": 30920582,
+          "length": 388633,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 23899,
+          "offset": 31309215,
+          "length": 388231,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 29467,
+          "offset": 31697446,
+          "length": 562758,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 51415,
+          "offset": 32260204,
+          "length": 1112157,
+          "shard": "T10_s7_ge4_p6.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 53826,
+          "offset": 0,
+          "length": 1045098,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 48975,
+          "offset": 1045098,
+          "length": 875093,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 165,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 25201,
+          "offset": 1920191,
+          "length": 422206,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 29867,
+          "offset": 2342397,
+          "length": 524754,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 8044,
+          "offset": 2867151,
+          "length": 124719,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 7487,
+          "offset": 2991870,
+          "length": 120839,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 28968,
+          "offset": 3112709,
+          "length": 496727,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 33999,
+          "offset": 3609436,
+          "length": 604399,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 21573,
+          "offset": 4213835,
+          "length": 328152,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 24220,
+          "offset": 4541987,
+          "length": 383551,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 23786,
+          "offset": 4925538,
+          "length": 375126,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 166,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 48952,
+          "offset": 5300664,
+          "length": 943334,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 48351,
+          "offset": 6243998,
+          "length": 925858,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 47529,
+          "offset": 7169856,
+          "length": 952323,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 167,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 44762,
+          "offset": 8122179,
+          "length": 825205,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 56072,
+          "offset": 8947384,
+          "length": 1046301,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 25917,
+          "offset": 9993685,
+          "length": 448900,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 28564,
+          "offset": 10442585,
+          "length": 502460,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 51667,
+          "offset": 10945045,
+          "length": 1026184,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 168,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 25211,
+          "offset": 11971229,
+          "length": 445766,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 59391,
+          "offset": 12416995,
+          "length": 1171603,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 26912,
+          "offset": 13588598,
+          "length": 475194,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 29042,
+          "offset": 14063792,
+          "length": 551824,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 39816,
+          "offset": 14615616,
+          "length": 706795,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 21582,
+          "offset": 15322411,
+          "length": 322259,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 22825,
+          "offset": 15644670,
+          "length": 365325,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 17,
+          "offset": 16009995,
+          "length": 65,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 21951,
+          "offset": 16010060,
+          "length": 329227,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 22116,
+          "offset": 16339287,
+          "length": 333626,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 32615,
+          "offset": 16672913,
+          "length": 664364,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 23158,
+          "offset": 17337277,
+          "length": 381872,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 56902,
+          "offset": 17719149,
+          "length": 1079072,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 56465,
+          "offset": 18798221,
+          "length": 1101297,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 42837,
+          "offset": 19899518,
+          "length": 760200,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 186,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 25205,
+          "offset": 20659718,
+          "length": 421347,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 29811,
+          "offset": 21081065,
+          "length": 540012,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 14860,
+          "offset": 21621077,
+          "length": 250330,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 6745,
+          "offset": 21871407,
+          "length": 100866,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 66192,
+          "offset": 21972273,
+          "length": 1372177,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 24043,
+          "offset": 23344450,
+          "length": 404953,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 66304,
+          "offset": 23749403,
+          "length": 1307580,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 20478,
+          "offset": 25056983,
+          "length": 320605,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 23935,
+          "offset": 25377588,
+          "length": 434332,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 10930,
+          "offset": 25811920,
+          "length": 183605,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 52243,
+          "offset": 25995525,
+          "length": 1008992,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 187,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 39241,
+          "offset": 27004517,
+          "length": 757124,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 49490,
+          "offset": 27761641,
+          "length": 921352,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 54152,
+          "offset": 28682993,
+          "length": 992173,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 57227,
+          "offset": 29675166,
+          "length": 1175229,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 44714,
+          "offset": 30850395,
+          "length": 838671,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 51385,
+          "offset": 31689066,
+          "length": 964551,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 56085,
+          "offset": 32653617,
+          "length": 1111040,
+          "shard": "T10_s7_ge4_p7.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 54155,
+          "offset": 0,
+          "length": 1006926,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 43105,
+          "offset": 1006926,
+          "length": 823252,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 188,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2696,
+          "rup_steps": 45709,
+          "offset": 1830178,
+          "length": 929344,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 26307,
+          "offset": 2759522,
+          "length": 474860,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 40965,
+          "offset": 3234382,
+          "length": 787784,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 59431,
+          "offset": 4022166,
+          "length": 1133135,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 29498,
+          "offset": 5155301,
+          "length": 498812,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 22125,
+          "offset": 5654113,
+          "length": 348573,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 28636,
+          "offset": 6002686,
+          "length": 548734,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 25363,
+          "offset": 6551420,
+          "length": 417560,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 43861,
+          "offset": 6968980,
+          "length": 850669,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 44212,
+          "offset": 7819649,
+          "length": 862734,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 29741,
+          "offset": 8682383,
+          "length": 530898,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 201,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 43908,
+          "offset": 9213281,
+          "length": 859063,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 48734,
+          "offset": 10072344,
+          "length": 997298,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 62061,
+          "offset": 11069642,
+          "length": 1217167,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 61912,
+          "offset": 12286809,
+          "length": 1315533,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 43186,
+          "offset": 13602342,
+          "length": 830221,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 21842,
+          "offset": 14432563,
+          "length": 348005,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 27755,
+          "offset": 14780568,
+          "length": 487855,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 28240,
+          "offset": 15268423,
+          "length": 489321,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 49126,
+          "offset": 15757744,
+          "length": 938468,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 55602,
+          "offset": 16696212,
+          "length": 1107495,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 28204,
+          "offset": 17803707,
+          "length": 502361,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 26852,
+          "offset": 18306068,
+          "length": 472712,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 16,
+          "offset": 18778780,
+          "length": 62,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "pin",
+      "bds": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "split_rk": "bc",
+      "j_star": 202,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 48453,
+          "offset": 18778842,
+          "length": 870748,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 26280,
+          "offset": 19649590,
+          "length": 479055,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 27314,
+          "offset": 20128645,
+          "length": 458397,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 20985,
+          "offset": 20587042,
+          "length": 322486,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 51042,
+          "offset": 20909528,
+          "length": 980069,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 53320,
+          "offset": 21889597,
+          "length": 1044646,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 34281,
+          "offset": 22934243,
+          "length": 677581,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 16,
+          "offset": 23611824,
+          "length": 62,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 27545,
+          "offset": 23611886,
+          "length": 517297,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 24768,
+          "offset": 24129183,
+          "length": 427679,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 33305,
+          "offset": 24556862,
+          "length": 651109,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 33581,
+          "offset": 25207971,
+          "length": 694107,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 33097,
+          "offset": 25902078,
+          "length": 606512,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 22974,
+          "offset": 26508590,
+          "length": 370427,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2698,
+          "rup_steps": 33014,
+          "offset": 26879017,
+          "length": 634398,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 62626,
+          "offset": 27513415,
+          "length": 1207616,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2697,
+          "rup_steps": 52802,
+          "offset": 28721031,
+          "length": 994938,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int0",
+      "bds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2366,
+          "rup_steps": 46340,
+          "offset": 29715969,
+          "length": 864498,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2366,
+          "rup_steps": 64690,
+          "offset": 30580467,
+          "length": 1297052,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2366,
+          "rup_steps": 71420,
+          "offset": 31877519,
+          "length": 1403016,
+          "shard": "T10_s7_ge4_p8.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 0,
+      "orb_key": [
+        1,
+        [
+          1,
+          1,
+          7
+        ]
+      ],
+      "j_star": 11,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2692,
+          "rup_steps": 53114,
+          "offset": 0,
+          "length": 1112952,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2692,
+          "rup_steps": 56583,
+          "offset": 1112952,
+          "length": 1254142,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2693,
+          "rup_steps": 32956,
+          "offset": 2367094,
+          "length": 637010,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2693,
+          "rup_steps": 50481,
+          "offset": 3004104,
+          "length": 1001840,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2693,
+          "rup_steps": 70510,
+          "offset": 4005944,
+          "length": 1378981,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 1,
+      "orb_key": [
+        1,
+        [
+          1,
+          2,
+          6
+        ]
+      ],
+      "j_star": 12,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2681,
+          "rup_steps": 43315,
+          "offset": 5384925,
+          "length": 735363,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2681,
+          "rup_steps": 61402,
+          "offset": 6120288,
+          "length": 1191840,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2681,
+          "rup_steps": 29828,
+          "offset": 7312128,
+          "length": 610534,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2681,
+          "rup_steps": 25019,
+          "offset": 7922662,
+          "length": 427732,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "n_clauses": 2682,
+          "rup_steps": 22255,
+          "offset": 8350394,
+          "length": 345219,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "n_clauses": 2682,
+          "rup_steps": 17,
+          "offset": 8695613,
+          "length": 65,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              41,
+              2
+            ]
+          ],
+          "n_clauses": 2682,
+          "rup_steps": 7706,
+          "offset": 8695678,
+          "length": 122215,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2681,
+          "rup_steps": 22106,
+          "offset": 8817893,
+          "length": 352160,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2680,
+          "rup_steps": 69548,
+          "offset": 9170053,
+          "length": 1417533,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 2,
+      "orb_key": [
+        1,
+        [
+          1,
+          3,
+          5
+        ]
+      ],
+      "j_star": 13,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2656,
+          "rup_steps": 53393,
+          "offset": 10587586,
+          "length": 1139845,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2657,
+          "rup_steps": 24314,
+          "offset": 11727431,
+          "length": 408913,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2657,
+          "rup_steps": 40564,
+          "offset": 12136344,
+          "length": 807143,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2657,
+          "rup_steps": 24053,
+          "offset": 12943487,
+          "length": 385976,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2657,
+          "rup_steps": 23048,
+          "offset": 13329463,
+          "length": 369844,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2657,
+          "rup_steps": 20820,
+          "offset": 13699307,
+          "length": 315342,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2657,
+          "rup_steps": 28428,
+          "offset": 14014649,
+          "length": 506690,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 3,
+      "orb_key": [
+        1,
+        [
+          1,
+          4,
+          4
+        ]
+      ],
+      "j_star": 14,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2632,
+          "rup_steps": 55559,
+          "offset": 14521339,
+          "length": 1141507,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2632,
+          "rup_steps": 47045,
+          "offset": 15662846,
+          "length": 871518,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2632,
+          "rup_steps": 46297,
+          "offset": 16534364,
+          "length": 784637,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 4,
+      "orb_key": [
+        1,
+        [
+          2,
+          2,
+          5
+        ]
+      ],
+      "j_star": 21,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2621,
+          "rup_steps": 9181,
+          "offset": 17319001,
+          "length": 150061,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2621,
+          "rup_steps": 28585,
+          "offset": 17469062,
+          "length": 552851,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2621,
+          "rup_steps": 35419,
+          "offset": 18021913,
+          "length": 691231,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2620,
+          "rup_steps": 34000,
+          "offset": 18713144,
+          "length": 624796,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2621,
+          "rup_steps": 25094,
+          "offset": 19337940,
+          "length": 429079,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2621,
+          "rup_steps": 42938,
+          "offset": 19767019,
+          "length": 904265,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2621,
+          "rup_steps": 32511,
+          "offset": 20671284,
+          "length": 656883,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 5,
+      "orb_key": [
+        1,
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "j_star": 22,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2607,
+          "rup_steps": 62376,
+          "offset": 21328167,
+          "length": 1313263,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 6,
+      "orb_key": [
+        1,
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "j_star": 30,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2583,
+          "rup_steps": 56666,
+          "offset": 22641430,
+          "length": 1130996,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 7,
+      "orb_key": [
+        2,
+        [
+          1,
+          1,
+          6
+        ]
+      ],
+      "j_star": 65,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2579,
+          "rup_steps": 53679,
+          "offset": 23772426,
+          "length": 1112366,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 8,
+      "orb_key": [
+        2,
+        [
+          1,
+          2,
+          5
+        ]
+      ],
+      "j_star": 66,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2568,
+          "rup_steps": 23640,
+          "offset": 24884792,
+          "length": 405154,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2568,
+          "rup_steps": 23954,
+          "offset": 25289946,
+          "length": 388144,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2568,
+          "rup_steps": 23148,
+          "offset": 25678090,
+          "length": 384940,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 9,
+      "orb_key": [
+        2,
+        [
+          1,
+          3,
+          4
+        ]
+      ],
+      "j_star": 67,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "n_clauses": 2545,
+          "rup_steps": 27386,
+          "offset": 26063030,
+          "length": 452971,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "n_clauses": 2545,
+          "rup_steps": 50331,
+          "offset": 26516001,
+          "length": 985980,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              2
+            ]
+          ],
+          "n_clauses": 2545,
+          "rup_steps": 24629,
+          "offset": 27501981,
+          "length": 383938,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2544,
+          "rup_steps": 11,
+          "offset": 27885919,
+          "length": 42,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2544,
+          "rup_steps": 11,
+          "offset": 27885961,
+          "length": 42,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 10,
+      "orb_key": [
+        2,
+        [
+          2,
+          2,
+          4
+        ]
+      ],
+      "j_star": 74,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2519,
+          "rup_steps": 63216,
+          "offset": 27886003,
+          "length": 1292963,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 11,
+      "orb_key": [
+        2,
+        [
+          2,
+          3,
+          3
+        ]
+      ],
+      "j_star": 75,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2507,
+          "rup_steps": 28970,
+          "offset": 29178966,
+          "length": 489170,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 12,
+      "orb_key": [
+        3,
+        [
+          1,
+          1,
+          5
+        ]
+      ],
+      "j_star": 109,
+      "leaves": [
+        {
+          "cube": [
+            [
+              33,
+              0
+            ]
+          ],
+          "n_clauses": 2496,
+          "rup_steps": 6453,
+          "offset": 29668136,
+          "length": 82406,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              1
+            ]
+          ],
+          "n_clauses": 2496,
+          "rup_steps": 6386,
+          "offset": 29750542,
+          "length": 81568,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        },
+        {
+          "cube": [
+            [
+              33,
+              2
+            ]
+          ],
+          "n_clauses": 2496,
+          "rup_steps": 21503,
+          "offset": 29832110,
+          "length": 311503,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 13,
+      "orb_key": [
+        3,
+        [
+          1,
+          2,
+          4
+        ]
+      ],
+      "j_star": 110,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2483,
+          "rup_steps": 10865,
+          "offset": 30143613,
+          "length": 163564,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 14,
+      "orb_key": [
+        3,
+        [
+          1,
+          3,
+          3
+        ]
+      ],
+      "j_star": 111,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2459,
+          "rup_steps": 29045,
+          "offset": 30307177,
+          "length": 424792,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 15,
+      "orb_key": [
+        3,
+        [
+          2,
+          2,
+          3
+        ]
+      ],
+      "j_star": 117,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2447,
+          "rup_steps": 23509,
+          "offset": 30731969,
+          "length": 344072,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 16,
+      "orb_key": [
+        4,
+        [
+          1,
+          1,
+          4
+        ]
+      ],
+      "j_star": 144,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2435,
+          "rup_steps": 12682,
+          "offset": 31076041,
+          "length": 185014,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 17,
+      "orb_key": [
+        4,
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "j_star": 145,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2423,
+          "rup_steps": 23524,
+          "offset": 31261055,
+          "length": 325547,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 18,
+      "orb_key": [
+        4,
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "j_star": 151,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2399,
+          "rup_steps": 21444,
+          "offset": 31586602,
+          "length": 317876,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 19,
+      "orb_key": [
+        5,
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "j_star": 171,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2395,
+          "rup_steps": 32849,
+          "offset": 31904478,
+          "length": 541285,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 20,
+      "orb_key": [
+        5,
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "j_star": 172,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2383,
+          "rup_steps": 27992,
+          "offset": 32445763,
+          "length": 430204,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 21,
+      "orb_key": [
+        6,
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "j_star": 191,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2371,
+          "rup_steps": 23701,
+          "offset": 32875967,
+          "length": 345530,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    },
+    {
+      "mode": "int_orb",
+      "bds": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "orb_idx": 22,
+      "orb_key": [
+        7,
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "j_star": 205,
+      "leaves": [
+        {
+          "cube": [],
+          "n_clauses": 2366,
+          "rup_steps": 24306,
+          "offset": 33221497,
+          "length": 378801,
+          "shard": "T10_s7_ge4_p9.bdrup.xz"
+        }
+      ]
+    }
+  ]
+}
