@@ -20,7 +20,7 @@ Every entry in [`README.md`](../README.md) and [`docs/RESULTS_AND_TABLES.md`](RE
 
 ## 2. Manifest Integrity (`209` Indexed Files)
 
-[`certificates/manifest.json`](../certificates/manifest.json) tracks `209` certificate, DRUP, BDRUP, array, and CNF files (total `604,346,539` bytes) with per-file `size_bytes` and `sha256` digests matching `certificates/` one-to-one (excluding `manifest.json` itself). The digests are those of the stored bytes (LF line endings), and [`.gitattributes`](../.gitattributes) turns off line-ending conversion under `certificates/` so that a Windows checkout with `core.autocrlf` gets identical bytes. Both [`code/verify_all.py`](../code/verify_all.py) (part `[0/12]`) and [`src/verify_all.py`](../src/verify_all.py) check every size and digest.
+[`certificates/manifest.json`](../certificates/manifest.json) tracks `209` certificate, DRUP, BDRUP, array, and CNF files (total `604,346,531` bytes) with per-file `size_bytes` and `sha256` digests matching `certificates/` one-to-one (excluding `manifest.json` itself). The digests are those of the stored bytes (LF line endings), and [`.gitattributes`](../.gitattributes) turns off line-ending conversion under `certificates/` so that a Windows checkout with `core.autocrlf` gets identical bytes. Both [`code/verify_all.py`](../code/verify_all.py) (part `[0/12]`) and [`src/verify_all.py`](../src/verify_all.py) check every size and digest.
 
 | Directory | File Count | Contents |
 | :--- | :--- | :--- |

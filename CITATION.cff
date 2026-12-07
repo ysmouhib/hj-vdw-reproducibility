@@ -33,7 +33,7 @@ abstract: >-
   Pure-kernel Lean 4.35.0 formal core (HJBounds, 20 Tier-1 modules, 365 source theorems [282 public,
   83 helper] audited dynamically across all kernel thmInfo declarations via Lean.collectAxioms with zero
   sorry and zero native_decide, plus 79 Tier-2 declarations), 209 indexed certificate, DRUP, BDRUP, and CNF
-  files (604,346,539 bytes, including compacted NPZ data), standalone zero-float rational and integer Cholesky-Gershgorin
+  files (604,346,531 bytes, including compacted NPZ data), standalone zero-float rational and integer Cholesky-Gershgorin
   auditors, and C/C++/Python search algorithms for upper and lower bounds on Hales-Jewett and van der Waerden numbers,
   including unrestricted HJ(4, 2) <= 77 ([4]^6 4-star multi-line RUP cap beta*(6) >= 1/13 + SDP-free odd-parity uniform
   completion with +2.787e-5 margin; prior odd-parity zero-TV HJ(4, 2) <= HJ^[88](4, 2) <= 90, active sub-88 bracket
