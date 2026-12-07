@@ -130,6 +130,7 @@ theorem dotP_pottsComb_eq (z0 z1 z2 : Int) :
     omega
   have e1 : 2 * z0 - z1 - z2 = (z0 - z1) - (z2 - z0) := by omega
   have e2 : z1 - z2 = -((z0 - z1) + (z2 - z0)) := by omega
+  rw [Int.mul_assoc 3]
   rw [e1, expand_sub (z0 - z1) (z2 - z0)]
   rw [e2, expand_neg_add (z0 - z1) (z2 - z0)]
   omega
@@ -191,16 +192,18 @@ theorem hexEmbed_onSimplex (r x y : Int)
 theorem hex_up_corner_eq_simplex_up (r x y k : Int) :
     let u : Pt3 := ⟨r + x, r + y, r - x - y - k⟩
     (hexEmbed r (x + k) y, hexEmbed r x (y + k), hexEmbed r x y) = upCorner3 u k := by
-  unfold hexEmbed upCorner3
+  dsimp only [hexEmbed, upCorner3]
   simp only [Prod.mk.injEq, Pt3.mk.injEq]
-  omega
+  repeat' constructor
+  all_goals omega
 
 theorem hex_dn_corner_eq_simplex_dn (r x y k : Int) :
     let yBase : Pt3 := ⟨r + x - k, r + y - k, r - x - y⟩
     (hexEmbed r (x - k) y, hexEmbed r x (y - k), hexEmbed r x y) = dnCorner3 yBase k := by
-  unfold hexEmbed dnCorner3
+  dsimp only [hexEmbed, dnCorner3]
   simp only [Prod.mk.injEq, Pt3.mk.injEq]
-  omega
+  repeat' constructor
+  all_goals omega
 
 def rhomEmbed (L0 x y : Int) : Pt3 := ⟨x, y, 2 * L0 - x - y⟩
 
@@ -218,37 +221,88 @@ theorem downward_corner_slice_edge_eq_upward (a b s k : Int) :
     let up := upCorner3 ⟨a, b, s⟩ k
     let dn := dnCorner3 ⟨a, b, s - k⟩ k
     dn.1 = up.2.1 ∧ dn.2.1 = up.1 := by
-  unfold upCorner3 dnCorner3
+  dsimp only [upCorner3, dnCorner3]
   simp only [Pt3.mk.injEq]
-  omega
+  repeat' constructor
+  all_goals omega
 
 -- =============================================================================
 -- PART IV: KERNEL-CHECKED LEMMA-4.3 POWER-RESIDUE BLOCK VERIFICATION
 -- =============================================================================
 
-/-- Build bit-packed 4-bit-per-residue `ind_g(x) % h` lookup table in a single GMP `Nat` (`h < 15`),
-    storing `1 + (idx % h)` at bit offset `4 * x` and leaving `0` reserved for `x = 0`. -/
-def buildPackedModH (q g h : Nat) : Nat :=
-  let rec go (fuel idx x mask : Nat) : Nat :=
-    match fuel with
-    | 0 => mask
+/-- Small binary modular exponentiation (`base^exp % mod`, depth `O(log₂ exp)`). -/
+def powModFast (base exp mod : Nat) : Nat :=
+  let rec go (fuel b e acc : Nat) : Nat :=
+    if e == 0 then acc
+    else match fuel with
+    | 0 => acc
     | fuel' + 1 =>
-      let cls1 := 1 + (idx % h)
-      go fuel' (idx + 1) ((x * g) % q) (mask ||| (cls1 <<< (4 * x)))
-  go (q - 1) 0 1 0
+      let acc' := if e % 2 == 1 then (acc * b) % mod else acc
+      go fuel' ((b * b) % mod) (e / 2) acc'
+  if mod ≤ 1 then 0 else go 10 (base % mod) exp 1
 
-/-- Pure-kernel decidable Lemma-4.3 check: for every `y ∈ Z_q`, the nonzero elements of
-    `y + S (mod q)` cover all `h` cosets of `ind_g (mod h)` (`2 ≤ h < 15`), certifying
-    every choice of shift `c ∈ Z_h` and zero-value `z₀ = m(0) ∈ Z_h`. -/
+def allInterval (lo len : Nat) (p : Nat → Bool) : Bool :=
+  let rec go (fuel lo len : Nat) : Bool :=
+    if len == 0 then true
+    else if len == 1 then p lo
+    else match fuel with
+    | 0 => false
+    | fuel' + 1 =>
+      let mid := len / 2
+      go fuel' lo mid && go fuel' (lo + mid) (len - mid)
+  go 10 lo len
+
+def isPrimeSmall (q : Nat) : Bool :=
+  if q < 2 || q > 255 then false
+  else allInterval 2 15 fun d => d * d > q || q % d != 0
+
+inductive ValTree where
+  | leaf (val : Nat) : ValTree
+  | node (mid : Nat) (l r : ValTree) : ValTree
+  deriving DecidableEq
+
+def ValTree.get : ValTree → Nat → Nat
+  | .leaf val, _ => val
+  | .node mid l r, x => if x < mid then l.get x else r.get x
+
+def findBitMask (roots : List Nat) (z : Nat) : Nat :=
+  let rec go : List Nat → Nat → Nat
+    | [], _ => 0
+    | r :: rs, bit => if r == z then bit else go rs (bit * 2)
+  if z == 0 then 0 else go roots 1
+
+def mkCosetTree (q e : Nat) (roots : List Nat) : ValTree :=
+  let rec build (fuel lo len : Nat) : ValTree :=
+    if len ≤ 1 then
+      let val := if lo == 0 then 0 else findBitMask roots (powModFast lo e q)
+      .leaf val
+    else match fuel with
+    | 0 => .leaf 0
+    | fuel' + 1 =>
+      let half := len / 2
+      let mid := lo + half
+      .node mid (build fuel' lo half) (build fuel' mid (len - half))
+  build 12 0 q
+
+/-- Pure-kernel decidable Lemma-4.3 check via exact coset characters `(x^((q-1)/h) mod q)`:
+    verifies `q` prime, `h ∣ q - 1`, `ζ = g^((q-1)/h) mod q` generates all `h` roots of unity,
+    builds a balanced depth-`⌈log₂ q⌉` coset-bitmask tree `O(q)` once, and verifies in `O(q |S| log q)`
+    steps that every translate `y + S (mod q)` hits all `h` cosets of `⟨ζ⟩`. -/
 def checkPowerResidueAllZ0 (q h g : Nat) (S : List Nat) : Bool :=
-  if h < 2 || h ≥ 15 || q < 3 then false
+  if h < 2 || h ≥ 15 || q < 3 || (q - 1) % h != 0 || !isPrimeSmall q then false
   else
-    let packed := buildPackedModH q g h
-    (List.range q).all fun y =>
-      (List.range h).all fun target =>
-        S.any fun s =>
-          let v := (y + s) % q
-          v != 0 && ((packed >>> (4 * v)) &&& 15) == target + 1
+    let e := (q - 1) / h
+    let zeta := powModFast g e q
+    let roots := (List.range h).map (fun t => powModFast zeta t q)
+    let distinctRoots :=
+      roots.all (fun z => z != 0 && roots.count z == 1)
+    if !distinctRoots then false
+    else
+      let tree := mkCosetTree q e roots
+      let targetMask := (1 <<< h) - 1
+      allInterval 0 q fun y =>
+        let seen := S.foldl (fun acc s => acc ||| tree.get ((y + s) % q)) 0
+        seen == targetMask
 
 /-- Kernel-verified new block `PR_t11_h4_q113` (`t=11, h=4, q=113`, lifting `HJ(11,4..6)`). -/
 theorem block_PR_t11_h4_q113_valid :
@@ -308,10 +362,33 @@ def sort2 (a b : Nat) : Nat × Nat :=
   if a ≤ b then (a, b) else (b, a)
 
 def sort3 (a b c : Nat) : Nat × Nat × Nat :=
-  let (x, y) := sort2 a b
-  let (y', z) := sort2 y c
-  let (x', y'') := sort2 x y'
-  (x', y'', z)
+  if a ≤ b then
+    if b ≤ c then (a, b, c)
+    else if a ≤ c then (a, c, b)
+    else (c, a, b)
+  else
+    if a ≤ c then (b, a, c)
+    else if b ≤ c then (b, c, a)
+    else (c, b, a)
+
+theorem sorted3_sum3 (x y z : Nat) (h1 : x ≤ y) (h2 : y ≤ z) (h3 : x + y + z = 3) :
+    (x, y, z) = (0, 0, 3) ∨ (x, y, z) = (0, 1, 2) ∨ (x, y, z) = (1, 1, 1) := by
+  have hx : x ≤ 1 := by omega
+  rcases Nat.eq_or_lt_of_le hx with hx1 | hx0
+  · have hy1 : y = 1 := by omega
+    have hz1 : z = 1 := by omega
+    subst hx1; subst hy1; subst hz1
+    exact Or.inr (Or.inr rfl)
+  · have hx0' : x = 0 := by omega
+    have hy : y ≤ 1 := by omega
+    rcases Nat.eq_or_lt_of_le hy with hy1 | hy0
+    · have hz2 : z = 2 := by omega
+      subst hx0'; subst hy1; subst hz2
+      exact Or.inr (Or.inl rfl)
+    · have hy0' : y = 0 := by omega
+      have hz3 : z = 3 := by omega
+      subst hx0'; subst hy0'; subst hz3
+      exact Or.inl rfl
 
 /-- **`S₃` Orbit Reduction & Unique Interior Case (`T10_s6_p ≥ 3`)**:
     Canonical sorting of 3-color multiplicity signatures under `S₃` preserves order and total count
@@ -320,8 +397,24 @@ theorem venn_s3_unique_interior_case (a b c : Nat) :
     let s := sort3 a b c
     s.1 ≤ s.2.1 ∧ s.2.1 ≤ s.2.2 ∧ s.1 + s.2.1 + s.2.2 = a + b + c ∧
     (a + b + c = 3 → s = (0, 0, 3) ∨ s = (0, 1, 2) ∨ s = (1, 1, 1)) := by
-  unfold sort3 sort2
-  split <;> split <;> split <;> omega
+  dsimp only [sort3]
+  split
+  · split
+    · simp only
+      exact ⟨by omega, by omega, True.intro, fun hsum => sorted3_sum3 _ _ _ (by omega) (by omega) hsum⟩
+    · split
+      · simp only
+        exact ⟨by omega, by omega, by omega, fun hsum => sorted3_sum3 _ _ _ (by omega) (by omega) (by omega)⟩
+      · simp only
+        exact ⟨by omega, by omega, by omega, fun hsum => sorted3_sum3 _ _ _ (by omega) (by omega) (by omega)⟩
+  · split
+    · simp only
+      exact ⟨by omega, by omega, by omega, fun hsum => sorted3_sum3 _ _ _ (by omega) (by omega) (by omega)⟩
+    · split
+      · simp only
+        exact ⟨by omega, by omega, by omega, fun hsum => sorted3_sum3 _ _ _ (by omega) (by omega) (by omega)⟩
+      · simp only
+        exact ⟨by omega, by omega, by omega, fun hsum => sorted3_sum3 _ _ _ (by omega) (by omega) (by omega)⟩
 
 def linePoint (n : Nat) (wild : Fin n → Bool) (passive : Fin n → Nat) (a : Nat) (i : Fin n) : Nat :=
   if wild i then a else passive i

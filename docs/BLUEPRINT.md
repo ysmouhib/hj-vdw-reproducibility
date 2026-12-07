@@ -6,7 +6,7 @@ Following the Lean/Blueprint methodology (Dependency Graph + Claim-to-Formalizat
 
 ## 1. Lean 4 Architecture & Module Dependency Graph
 
-Tier 1 (`lean/HJBounds.lean`) comprises **20 pure-kernel modules** (`365` source theorems/lemmas: `282` public, `83` helper; dynamically audited across every compiled `.thmInfo` kernel declaration via `Lean.collectAxioms` in [`code/audit_lean_axioms.py`](../code/audit_lean_axioms.py) — zero Mathlib dependencies, zero `sorry`, and zero `native_decide`; `793` `.thmInfo` decls in `v2.14.0`, expanded in `v2.15.0` by `BreakthroughsFormal.lean`). Tier 2 ([`HJBounds/AlgebraicCertificates.lean`](../lean/HJBounds/AlgebraicCertificates.lean), `79` declarations) is isolated in a separate build target using `native_decide` strictly for large-prime finite evaluations cross-checked in Python and C (`23` cyclic zippers + negative control + `55` polychromatic blocks).
+Tier 1 (`lean/HJBounds.lean`) comprises **20 pure-kernel modules** (`366` source theorems/lemmas: `283` public, `83` helper; dynamically audited across all `833` compiled `.thmInfo` kernel declarations [`182` constructive `[]`, `651` within `[propext, Classical.choice, Quot.sound]`] via `Lean.collectAxioms` in [`code/audit_lean_axioms.py`](../code/audit_lean_axioms.py) — zero Mathlib dependencies, zero `sorry`, and zero `native_decide`). Tier 2 ([`HJBounds/AlgebraicCertificates.lean`](../lean/HJBounds/AlgebraicCertificates.lean), `79` declarations) is isolated in a separate build target using `native_decide` strictly for large-prime finite evaluations cross-checked in Python and C (`23` cyclic zippers + negative control + `55` polychromatic blocks).
 
 ```mermaid
 flowchart TD

@@ -30,8 +30,8 @@ keywords:
   - Lean 4
 abstract: >-
   Companion to arXiv:2612.00469 and arXiv:2611.22205 (plus arXiv:2606.22155 and arXiv:2607.02226).
-  Pure-kernel Lean 4.35.0 formal core (HJBounds, 20 Tier-1 modules, 365 source theorems [282 public,
-  83 helper] audited dynamically across all kernel thmInfo declarations via Lean.collectAxioms with zero
+  Pure-kernel Lean 4.35.0 formal core (HJBounds, 20 Tier-1 modules, 366 source theorems [283 public,
+  83 helper] audited dynamically across all 833 kernel thmInfo declarations via Lean.collectAxioms with zero
   sorry and zero native_decide, plus 79 Tier-2 declarations), 209 indexed certificate, DRUP, BDRUP, and CNF
   files (604,346,531 bytes, including compacted NPZ data), standalone zero-float rational and integer Cholesky-Gershgorin
   auditors, and C/C++/Python search algorithms for upper and lower bounds on Hales-Jewett and van der Waerden numbers,
