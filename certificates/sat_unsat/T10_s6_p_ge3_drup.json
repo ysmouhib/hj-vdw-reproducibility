@@ -1,0 +1,498 @@
+{
+  "schema": "t10-s6-p-ge3-bdrup-v1",
+  "m": 10,
+  "s_max": 6,
+  "corners": 194,
+  "min_rainbows": 3,
+  "dropped_orbits": [
+    [
+      3,
+      [
+        0,
+        0,
+        7
+      ]
+    ],
+    [
+      6,
+      [
+        0,
+        0,
+        4
+      ]
+    ]
+  ],
+  "sharp_witness": {
+    "coloring": "022220211220101202020001201222102011110211220212102111100021201001",
+    "coloring_sha256": "0955532ed5b7b367cf859c3661697311b7463d8c9c421408ad71f49b0349b5b6",
+    "exact_rainbows": 3
+  },
+  "shards": [
+    {
+      "filename": "T10_s6_p_ge3_shard0.bdrup.xz",
+      "size_bytes": 13144668,
+      "sha256": "b61b24e20d4026142f00af5514b173df137238cf2ac28cecc6afb67ae6e4effc",
+      "raw_bytes": 34885775,
+      "raw_sha256": "a51e5d1e0c37d3b864dca7c6576890f8534ea2358ce55fbb6414b0f7b1f2cc56"
+    }
+  ],
+  "proofs": [
+    {
+      "kind": "T9_s6_p_zero",
+      "tag": "zero",
+      "n_clauses": 1761,
+      "offset": 0,
+      "length": 1859711,
+      "rup_steps": 52901
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "1:0,0,8",
+      "n_clauses": 1762,
+      "offset": 1859711,
+      "length": 285061,
+      "rup_steps": 10342
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "1:0,1,7",
+      "n_clauses": 1762,
+      "offset": 2144772,
+      "length": 182461,
+      "rup_steps": 7139
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "1:0,2,6",
+      "n_clauses": 1762,
+      "offset": 2327233,
+      "length": 177359,
+      "rup_steps": 7142
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "1:0,3,5",
+      "n_clauses": 1762,
+      "offset": 2504592,
+      "length": 123667,
+      "rup_steps": 5577
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "1:0,4,4",
+      "n_clauses": 1762,
+      "offset": 2628259,
+      "length": 170614,
+      "rup_steps": 7320
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "1:1,1,6",
+      "n_clauses": 1762,
+      "offset": 2798873,
+      "length": 273053,
+      "rup_steps": 10059
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "1:1,2,5",
+      "n_clauses": 1762,
+      "offset": 3071926,
+      "length": 351683,
+      "rup_steps": 11675
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "1:1,3,4",
+      "n_clauses": 1762,
+      "offset": 3423609,
+      "length": 217294,
+      "rup_steps": 7680
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "1:2,2,4",
+      "n_clauses": 1762,
+      "offset": 3640903,
+      "length": 191206,
+      "rup_steps": 7783
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "1:2,3,3",
+      "n_clauses": 1762,
+      "offset": 3832109,
+      "length": 361912,
+      "rup_steps": 11738
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "2:0,0,7",
+      "n_clauses": 1762,
+      "offset": 4194021,
+      "length": 328472,
+      "rup_steps": 11044
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "2:0,1,6",
+      "n_clauses": 1762,
+      "offset": 4522493,
+      "length": 201204,
+      "rup_steps": 7836
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "2:0,2,5",
+      "n_clauses": 1762,
+      "offset": 4723697,
+      "length": 315951,
+      "rup_steps": 11255
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "2:0,3,4",
+      "n_clauses": 1762,
+      "offset": 5039648,
+      "length": 177191,
+      "rup_steps": 6888
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "2:1,1,5",
+      "n_clauses": 1762,
+      "offset": 5216839,
+      "length": 313256,
+      "rup_steps": 11039
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "2:1,2,4",
+      "n_clauses": 1762,
+      "offset": 5530095,
+      "length": 167709,
+      "rup_steps": 7503
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "2:1,3,3",
+      "n_clauses": 1762,
+      "offset": 5697804,
+      "length": 288153,
+      "rup_steps": 10532
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "2:2,2,3",
+      "n_clauses": 1762,
+      "offset": 5985957,
+      "length": 169427,
+      "rup_steps": 7192
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "3:0,1,5",
+      "n_clauses": 1762,
+      "offset": 6155384,
+      "length": 168484,
+      "rup_steps": 6934
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "3:0,2,4",
+      "n_clauses": 1762,
+      "offset": 6323868,
+      "length": 179392,
+      "rup_steps": 7515
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "3:0,3,3",
+      "n_clauses": 1762,
+      "offset": 6503260,
+      "length": 170988,
+      "rup_steps": 7462
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "3:1,1,4",
+      "n_clauses": 1762,
+      "offset": 6674248,
+      "length": 170436,
+      "rup_steps": 6972
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "3:1,2,3",
+      "n_clauses": 1762,
+      "offset": 6844684,
+      "length": 174876,
+      "rup_steps": 7145
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "4:0,0,5",
+      "n_clauses": 1762,
+      "offset": 7019560,
+      "length": 296855,
+      "rup_steps": 10570
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "4:0,1,4",
+      "n_clauses": 1762,
+      "offset": 7316415,
+      "length": 139595,
+      "rup_steps": 5769
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "4:0,2,3",
+      "n_clauses": 1762,
+      "offset": 7456010,
+      "length": 159373,
+      "rup_steps": 5619
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "4:1,1,3",
+      "n_clauses": 1762,
+      "offset": 7615383,
+      "length": 271580,
+      "rup_steps": 9693
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "4:1,2,2",
+      "n_clauses": 1762,
+      "offset": 7886963,
+      "length": 298059,
+      "rup_steps": 11034
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "5:0,0,4",
+      "n_clauses": 1762,
+      "offset": 8185022,
+      "length": 467103,
+      "rup_steps": 13588
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "5:0,1,3",
+      "n_clauses": 1762,
+      "offset": 8652125,
+      "length": 202056,
+      "rup_steps": 7852
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "5:0,2,2",
+      "n_clauses": 1762,
+      "offset": 8854181,
+      "length": 312180,
+      "rup_steps": 11457
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "6:0,1,2",
+      "n_clauses": 1762,
+      "offset": 9166361,
+      "length": 325371,
+      "rup_steps": 10753
+    },
+    {
+      "kind": "T9_s6_p_orbit",
+      "tag": "6:1,1,1",
+      "n_clauses": 1762,
+      "offset": 9491732,
+      "length": 432451,
+      "rup_steps": 13950
+    },
+    {
+      "kind": "T10_s6_p_int0",
+      "tag": "int0",
+      "n_clauses": 2259,
+      "offset": 9924183,
+      "length": 2015501,
+      "rup_steps": 52790
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "1:1,1,7",
+      "n_clauses": 2420,
+      "offset": 11939684,
+      "length": 2964093,
+      "rup_steps": 62053
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "1:1,2,6",
+      "n_clauses": 2414,
+      "offset": 14903777,
+      "length": 2115898,
+      "rup_steps": 49174
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "1:1,3,5",
+      "n_clauses": 2402,
+      "offset": 17019675,
+      "length": 2155003,
+      "rup_steps": 52882
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "1:1,4,4",
+      "n_clauses": 2390,
+      "offset": 19174678,
+      "length": 2076374,
+      "rup_steps": 46742
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "1:2,2,5",
+      "n_clauses": 2384,
+      "offset": 21251052,
+      "length": 1773228,
+      "rup_steps": 42037
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "1:2,3,4",
+      "n_clauses": 2378,
+      "offset": 23024280,
+      "length": 1350601,
+      "rup_steps": 37380
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "1:3,3,3",
+      "n_clauses": 2366,
+      "offset": 24374881,
+      "length": 1517263,
+      "rup_steps": 35036
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "2:1,1,6",
+      "n_clauses": 2364,
+      "offset": 25892144,
+      "length": 1059405,
+      "rup_steps": 27610
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "2:1,2,5",
+      "n_clauses": 2358,
+      "offset": 26951549,
+      "length": 1088470,
+      "rup_steps": 28341
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "2:1,3,4",
+      "n_clauses": 2346,
+      "offset": 28040019,
+      "length": 1235773,
+      "rup_steps": 32284
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "2:2,2,4",
+      "n_clauses": 2334,
+      "offset": 29275792,
+      "length": 1229602,
+      "rup_steps": 33254
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "2:2,3,3",
+      "n_clauses": 2328,
+      "offset": 30505394,
+      "length": 726026,
+      "rup_steps": 19425
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "3:1,1,5",
+      "n_clauses": 2322,
+      "offset": 31231420,
+      "length": 418512,
+      "rup_steps": 13240
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "3:1,2,4",
+      "n_clauses": 2316,
+      "offset": 31649932,
+      "length": 554595,
+      "rup_steps": 16276
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "3:1,3,3",
+      "n_clauses": 2304,
+      "offset": 32204527,
+      "length": 503594,
+      "rup_steps": 15445
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "3:2,2,3",
+      "n_clauses": 2298,
+      "offset": 32708121,
+      "length": 323728,
+      "rup_steps": 11086
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "4:1,1,4",
+      "n_clauses": 2292,
+      "offset": 33031849,
+      "length": 303114,
+      "rup_steps": 10978
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "4:1,2,3",
+      "n_clauses": 2286,
+      "offset": 33334963,
+      "length": 326005,
+      "rup_steps": 11775
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "4:2,2,2",
+      "n_clauses": 2274,
+      "offset": 33660968,
+      "length": 212105,
+      "rup_steps": 7766
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "5:1,1,3",
+      "n_clauses": 2272,
+      "offset": 33873073,
+      "length": 294313,
+      "rup_steps": 10866
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "5:1,2,2",
+      "n_clauses": 2266,
+      "offset": 34167386,
+      "length": 373022,
+      "rup_steps": 12963
+    },
+    {
+      "kind": "T10_s6_p_int_orb",
+      "tag": "6:1,1,2",
+      "n_clauses": 2260,
+      "offset": 34540408,
+      "length": 345367,
+      "rup_steps": 11806
+    }
+  ],
+  "total_rup_steps": 990167
+}

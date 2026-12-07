@@ -1,0 +1,729 @@
+{
+  "schema": "hj42-alphabet-torus-extinction-bdrup-v1",
+  "excluded_cms5_or_incomplete": [
+    "Z14^3/C2d_keep",
+    "Z15^3/C2d_keep",
+    "Z16^3/C2d_keep",
+    "S12xS2_S2_keep",
+    "Aff_Z16^3_s011",
+    "Mult_Z15^3_u2_keep",
+    "Mult_Z16^3_u3_flip",
+    "T_14^(4)/C_2^diag_CnC",
+    "GPU_7D_SAT_without_stored_witness"
+  ],
+  "shard": {
+    "filename": "hj42_alphabet_and_torus_extinction.bdrup.xz",
+    "size_bytes": 16578348,
+    "sha256": "20ff9d5695f1c6c420b4b03e55459e85ed08fefb173c29848307835848f9106b",
+    "raw_bytes": 44662814,
+    "raw_sha256": "b36d7ffd0d3c9bffc5c2dc41a1c74db8ccdbdc70696b9f1e9aa977e6c2df0fc5"
+  },
+  "records": [
+    {
+      "kind": "SAT_WITNESS",
+      "category": "coord_free_alphabet",
+      "name": "HJ_V4nn_keep_4_2_cube_5",
+      "params": {
+        "n": 5
+      },
+      "n_vars": 272,
+      "witness_bits": "00101010010111100010100100100101101101011000011100101001001000011010010110010010010110010010000110100111010010111001010110110101110111100111000101001011100000010111100101001011011001101011010010101010010001110110101001111101000110101001101110000110101010101010011010011100"
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "coord_free_alphabet",
+      "name": "HJ_V4nn_keep_4_2_cube_6",
+      "params": {
+        "n": 6
+      },
+      "n_clauses": 6431,
+      "offset": 0,
+      "length": 11409492,
+      "rup_steps": 98674
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "nonsym_4_14",
+      "name": "S13xS1_C3_keep",
+      "params": {
+        "n1": 13,
+        "n2": 1,
+        "group": "C3_keep"
+      },
+      "n_clauses": 6541,
+      "offset": 11409492,
+      "length": 272729,
+      "rup_steps": 5785
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "nonsym_4_14",
+      "name": "S13xS1_V4nn_keep",
+      "params": {
+        "n1": 13,
+        "n2": 1,
+        "group": "V4nn_keep"
+      },
+      "n_clauses": 5657,
+      "offset": 11682221,
+      "length": 1533,
+      "rup_steps": 126
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "nonsym_4_14",
+      "name": "S13xS1_S2_keep",
+      "params": {
+        "n1": 13,
+        "n2": 1,
+        "group": "S2_keep"
+      },
+      "n_clauses": 10473,
+      "offset": 11683754,
+      "length": 520052,
+      "rup_steps": 12997
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "nonsym_4_14",
+      "name": "S12xS2_C3_keep",
+      "params": {
+        "n1": 12,
+        "n2": 2,
+        "group": "C3_keep"
+      },
+      "n_clauses": 15301,
+      "offset": 12203806,
+      "length": 4770449,
+      "rup_steps": 87899
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "nonsym_4_14",
+      "name": "S12xS2_V4nn_keep",
+      "params": {
+        "n1": 12,
+        "n2": 2,
+        "group": "V4nn_keep"
+      },
+      "n_clauses": 12979,
+      "offset": 16974255,
+      "length": 1920,
+      "rup_steps": 164
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "nonsym_4_14",
+      "name": "S2_wr_S7_C3_keep",
+      "params": {
+        "wreath": "S2_wr_S7",
+        "group": "C3_keep"
+      },
+      "n_clauses": 31723,
+      "offset": 16976175,
+      "length": 608656,
+      "rup_steps": 17075
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "nonsym_4_14",
+      "name": "S2_wr_S7_V4nn_keep",
+      "params": {
+        "wreath": "S2_wr_S7",
+        "group": "V4nn_keep"
+      },
+      "n_clauses": 26111,
+      "offset": 17584831,
+      "length": 1313,
+      "rup_steps": 100
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "nonsym_4_14",
+      "name": "S7_wr_S2_C3_keep",
+      "params": {
+        "wreath": "S7_wr_S2",
+        "group": "C3_keep"
+      },
+      "n_clauses": 70049,
+      "offset": 17586144,
+      "length": 10605000,
+      "rup_steps": 103763
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "nonsym_4_14",
+      "name": "S7_wr_S2_V4nn_keep",
+      "params": {
+        "wreath": "S7_wr_S2",
+        "group": "V4nn_keep"
+      },
+      "n_clauses": 56731,
+      "offset": 28191144,
+      "length": 1174,
+      "rup_steps": 79
+    },
+    {
+      "kind": "SAT_WITNESS",
+      "category": "torus_linear_bary",
+      "name": "Z13_H0_C2d_keep",
+      "params": {
+        "N": 13,
+        "group": "C2d_keep",
+        "coset": 0
+      },
+      "n_vars": 1105,
+      "witness_bits": "0101100001101011011101100011000011011100101011000011000110111011010110000110111101110110000100001011101101010000110001110101100011000110101101101100001000110111011110101011000100001101011101011000010001101110100011000010101101110100001000011010110101000110101111011000110011010100101100001101101110110011000011010000011011110101100000101101010000110000111100111010001100010101101010011010111011000010110101010110000110110111011001100001101110111011001011000011110111000010000101011110100110001101100010110101101100001110101011110000110110111011001000011011010101100000110110101010001000011011110101101010110001110101011000011101110110100001101010101100000011011111011000011011001100001000101101011101111100001010101100001100101011000001101101011000001101011011000110110110001001010110110101100001011101100001101010110000110101011000011011101100110100100001101110001100000011101011000110010110001101101100011010011001011100011011010100001110010110011010110011010110011010110001110010101000001110100010110011011011100101010011000010100011101001101110101100010000100110001101010111010010010010010111110010011"
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_linear_bary",
+      "name": "Z14_H0_S2_keep",
+      "params": {
+        "N": 14,
+        "group": "S2_keep",
+        "coset": 0
+      },
+      "n_clauses": 38221,
+      "offset": 28192318,
+      "length": 54722,
+      "rup_steps": 2159
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_linear_bary",
+      "name": "Z14_H0_C3_keep",
+      "params": {
+        "N": 14,
+        "group": "C3_keep",
+        "coset": 0
+      },
+      "n_clauses": 24025,
+      "offset": 28247040,
+      "length": 111314,
+      "rup_steps": 192
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_linear_bary",
+      "name": "Z14_H0_V4nn_keep",
+      "params": {
+        "N": 14,
+        "group": "V4nn_keep",
+        "coset": 0
+      },
+      "n_clauses": 20469,
+      "offset": 28358354,
+      "length": 920,
+      "rup_steps": 148
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_linear_bary",
+      "name": "Z15_H0_S2_keep",
+      "params": {
+        "N": 15,
+        "group": "S2_keep",
+        "coset": 0
+      },
+      "n_clauses": 50401,
+      "offset": 28359274,
+      "length": 195261,
+      "rup_steps": 5356
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_linear_bary",
+      "name": "Z15_H0_C3_keep",
+      "params": {
+        "N": 15,
+        "group": "C3_keep",
+        "coset": 0
+      },
+      "n_clauses": 31781,
+      "offset": 28554535,
+      "length": 148795,
+      "rup_steps": 221
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_linear_bary",
+      "name": "Z15_H0_V4nn_keep",
+      "params": {
+        "N": 15,
+        "group": "V4nn_keep",
+        "coset": 0
+      },
+      "n_clauses": 26881,
+      "offset": 28703330,
+      "length": 920,
+      "rup_steps": 145
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_linear_bary",
+      "name": "Z16_H0_S2_keep",
+      "params": {
+        "N": 16,
+        "group": "S2_keep",
+        "coset": 0
+      },
+      "n_clauses": 65281,
+      "offset": 28704250,
+      "length": 80990,
+      "rup_steps": 2954
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_linear_bary",
+      "name": "Z16_H0_C3_keep",
+      "params": {
+        "N": 16,
+        "group": "C3_keep",
+        "coset": 0
+      },
+      "n_clauses": 41281,
+      "offset": 28785240,
+      "length": 194585,
+      "rup_steps": 228
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_linear_bary",
+      "name": "Z16_H0_V4nn_keep",
+      "params": {
+        "N": 16,
+        "group": "V4nn_keep",
+        "coset": 0
+      },
+      "n_clauses": 34673,
+      "offset": 28979825,
+      "length": 1141,
+      "rup_steps": 189
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_coset_H2",
+      "name": "Z16_H2_C4_flip",
+      "params": {
+        "N": 16,
+        "s": 2,
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "flip": 1
+      },
+      "n_clauses": 30713,
+      "offset": 28980966,
+      "length": 46767,
+      "rup_steps": 1581
+    },
+    {
+      "kind": "SAT_WITNESS",
+      "category": "torus_affine_flip",
+      "name": "Z8_Aff_1032_s110",
+      "params": {
+        "N": 8,
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "shift": [
+          1,
+          1,
+          0
+        ]
+      },
+      "n_vars": 32,
+      "witness_bits": "01101100110011010100000011111111"
+    },
+    {
+      "kind": "SAT_WITNESS",
+      "category": "torus_affine_flip",
+      "name": "Z8_Aff_1032_s011",
+      "params": {
+        "N": 8,
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "shift": [
+          0,
+          1,
+          1
+        ]
+      },
+      "n_vars": 64,
+      "witness_bits": "0011001100000101010100100010110011001111000010101111101001011111"
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_affine_flip",
+      "name": "Z10_Aff_1230_s100",
+      "params": {
+        "N": 10,
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "shift": [
+          1,
+          0,
+          0
+        ]
+      },
+      "n_clauses": 4519,
+      "offset": 29027733,
+      "length": 25128,
+      "rup_steps": 1160
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_affine_flip",
+      "name": "Z10_Aff_1032_s110",
+      "params": {
+        "N": 10,
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "shift": [
+          1,
+          1,
+          0
+        ]
+      },
+      "n_clauses": 409,
+      "offset": 29052861,
+      "length": 38884,
+      "rup_steps": 2922
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_affine_flip",
+      "name": "Z10_Aff_1032_s011",
+      "params": {
+        "N": 10,
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "shift": [
+          0,
+          1,
+          1
+        ]
+      },
+      "n_clauses": 1381,
+      "offset": 29091745,
+      "length": 289756,
+      "rup_steps": 12650
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_affine_flip",
+      "name": "Z12_Aff_1230_s100",
+      "params": {
+        "N": 12,
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "shift": [
+          1,
+          0,
+          0
+        ]
+      },
+      "n_clauses": 9541,
+      "offset": 29381501,
+      "length": 23092,
+      "rup_steps": 1009
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_affine_flip",
+      "name": "Z12_Aff_1032_s110",
+      "params": {
+        "N": 12,
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "shift": [
+          1,
+          1,
+          0
+        ]
+      },
+      "n_clauses": 733,
+      "offset": 29404593,
+      "length": 101433,
+      "rup_steps": 5609
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_affine_flip",
+      "name": "Z12_Aff_1032_s011",
+      "params": {
+        "N": 12,
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "shift": [
+          0,
+          1,
+          1
+        ]
+      },
+      "n_clauses": 2377,
+      "offset": 29506026,
+      "length": 2806092,
+      "rup_steps": 85836
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_affine_flip",
+      "name": "Z14_Aff_1230_s100",
+      "params": {
+        "N": 14,
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "shift": [
+          1,
+          0,
+          0
+        ]
+      },
+      "n_clauses": 17889,
+      "offset": 32312118,
+      "length": 132117,
+      "rup_steps": 4029
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_affine_flip",
+      "name": "Z14_Aff_1032_s110",
+      "params": {
+        "N": 14,
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "shift": [
+          1,
+          1,
+          0
+        ]
+      },
+      "n_clauses": 1201,
+      "offset": 32444235,
+      "length": 535809,
+      "rup_steps": 17879
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_affine_flip",
+      "name": "Z14_Aff_1032_s011",
+      "params": {
+        "N": 14,
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "shift": [
+          0,
+          1,
+          1
+        ]
+      },
+      "n_clauses": 3893,
+      "offset": 32980044,
+      "length": 4296759,
+      "rup_steps": 108901
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_affine_flip",
+      "name": "Z16_Aff_1230_s100",
+      "params": {
+        "N": 16,
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "shift": [
+          1,
+          0,
+          0
+        ]
+      },
+      "n_clauses": 30801,
+      "offset": 37276803,
+      "length": 156890,
+      "rup_steps": 4971
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_affine_flip",
+      "name": "Z16_Aff_1032_s110",
+      "params": {
+        "N": 16,
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "shift": [
+          1,
+          1,
+          0
+        ]
+      },
+      "n_clauses": 1825,
+      "offset": 37433693,
+      "length": 382023,
+      "rup_steps": 15953
+    },
+    {
+      "kind": "SAT_WITNESS",
+      "category": "torus_mult_char",
+      "name": "Z13_mult_u2_flip",
+      "params": {
+        "N": 13,
+        "u": 2,
+        "flip": 1
+      },
+      "n_vars": 184,
+      "witness_bits": "0000111100101011010100111100010011110010001111001000101100101010011010001001111000100111100100011110010101111001010100100101010011110101001111001100111100100011110010001001001010100111"
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_mult_char",
+      "name": "Z14_mult_u3_flip",
+      "params": {
+        "N": 14,
+        "u": 3,
+        "flip": 1
+      },
+      "n_clauses": 11745,
+      "offset": 37815716,
+      "length": 243427,
+      "rup_steps": 6707
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_mult_char",
+      "name": "Z14_mult_u3_keep",
+      "params": {
+        "N": 14,
+        "u": 3,
+        "flip": 0
+      },
+      "n_clauses": 11905,
+      "offset": 38059143,
+      "length": 10316,
+      "rup_steps": 531
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_mult_char",
+      "name": "Z15_mult_u4_flip",
+      "params": {
+        "N": 15,
+        "u": 4,
+        "flip": 1
+      },
+      "n_clauses": 47953,
+      "offset": 38069459,
+      "length": 2114458,
+      "rup_steps": 43436
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_mult_char",
+      "name": "Z16_mult_u3_keep",
+      "params": {
+        "N": 16,
+        "u": 3,
+        "flip": 0
+      },
+      "n_clauses": 32323,
+      "offset": 40183917,
+      "length": 1762586,
+      "rup_steps": 33688
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "torus_mult_char",
+      "name": "Z16_mult_u5_flip",
+      "params": {
+        "N": 16,
+        "u": 5,
+        "flip": 1
+      },
+      "n_clauses": 33409,
+      "offset": 41946503,
+      "length": 845199,
+      "rup_steps": 20565
+    },
+    {
+      "kind": "UNSAT_BDRUP",
+      "category": "z3_subtorus_min14",
+      "name": "Z3_3_bal_le_13_UNSAT",
+      "params": {
+        "M": 3,
+        "ub": 13,
+        "total_corners": 54
+      },
+      "n_clauses": 1851,
+      "offset": 42791702,
+      "length": 1871112,
+      "rup_steps": 63331
+    },
+    {
+      "kind": "Z3_BAL14_WITNESS",
+      "category": "z3_subtorus_min14",
+      "name": "Z3_3_bal14_sharp_witness",
+      "params": {
+        "M": 3,
+        "exact_balanced": 14,
+        "total_corners": 54
+      },
+      "witness_bits": "000101011011010011100110000",
+      "witness_sha256": "cb579202fcb7327c04ab121e0d35fd76fd20ed9ef2959f0fe7f177a432250992"
+    }
+  ],
+  "total_rup_steps": 769012
+}

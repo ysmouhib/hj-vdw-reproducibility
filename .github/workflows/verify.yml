@@ -124,3 +124,8 @@ jobs:
       - name: Full-Dense Gershgorin Audit of HJ(4,2) <= 276
         run: |
           python code/independent_audit_simplex_hj42.py certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json
+
+      - name: Zero-Float Round-7 D6 / 3D Signed Audits (HJ(4,2)<=77 & HJ_sym^[35]<=36)
+        run: |
+          python -u code/independent_audit_hj42_d6_n77.py
+          python -u code/independent_audit_hjsym42_3d_signed.py

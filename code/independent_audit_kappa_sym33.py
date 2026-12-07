@@ -1405,6 +1405,186 @@ def verify_T10_s7_ge4() -> tuple[int, int]:
     return tot_leaves, tot_rup
 
 
+def verify_T10_s6_p_ge3(sat_dir: Path | None = None) -> tuple[int, int]:
+    """Verify sharpness witness, T9_s6_p >= 2 shift covering, 7-region Venn uniqueness, and BDRUP proofs for T10_s6_p >= 3."""
+    import hashlib
+    import lzma
+    import sys
+    import tempfile
+
+    root = Path(__file__).resolve().parent.parent
+    if sat_dir is None:
+        sat_dir = root / "certificates" / "sat_unsat"
+    meta_path = sat_dir / "T10_s6_p_ge3_drup.json"
+    assert meta_path.exists(), f"Missing T10_s6_p BDRUP metadata: {meta_path}"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    assert meta.get("schema") == "t10-s6-p-ge3-bdrup-v1"
+    assert (meta["m"], meta["s_max"], meta["corners"], meta["min_rainbows"]) == (10, 6, 194, 3)
+
+    sh = meta["shards"][0]
+    sh_path = sat_dir / str(sh["filename"])
+    assert sh_path.exists(), f"Missing T10_s6_p shard: {sh_path}"
+    comp = sh_path.read_bytes()
+    assert len(comp) == int(sh["size_bytes"])
+    assert hashlib.sha256(comp).hexdigest() == str(sh["sha256"])
+    raw_shard = lzma.decompress(comp)
+    assert len(raw_shard) == int(sh["raw_bytes"])
+    assert hashlib.sha256(raw_shard).hexdigest() == str(sh["raw_sha256"])
+
+    off_dir = str(root / "code" / "off_diagonal")
+    if off_dir not in sys.path:
+        sys.path.insert(0, off_dir)
+    from verify_offdiag_hj import _atmost_seqcounter, _load_c99_drup_verifier, decode_bdrup_to_lines, verify_bdrup_c99
+
+    c99 = _load_c99_drup_verifier()
+    cs_checker = None
+    py_2wl = None
+    if c99 is None:
+        se_dir = str(root / "code" / "sat_equivariant")
+        if se_dir not in sys.path:
+            sys.path.insert(0, se_dir)
+        from prove_t14c4_drup import get_fast_rup_checker, verify_rup_proof_python_2wl
+        cs_checker = get_fast_rup_checker(Path(tempfile.gettempdir()) / "hj_rup_cache")
+        py_2wl = verify_rup_proof_python_2wl
+
+    def check_bdrup(tag: str, cls: list[list[int]], raw_b: bytes, exp_steps: int) -> None:
+        if c99 is not None:
+            st = verify_bdrup_c99(c99, cls, raw_b)
+            assert st == exp_steps, f"{tag}: C99 RUP steps {st} != {exp_steps}"
+        else:
+            lines = decode_bdrup_to_lines(raw_b)
+            if cs_checker is not None:
+                max_v = max((abs(l) for cl in cls for l in cl), default=1)
+                with tempfile.TemporaryDirectory() as td:
+                    td_p = Path(td)
+                    cf, df = td_p / "c.cnf", td_p / "p.drup"
+                    with open(cf, "w", encoding="utf-8", newline="\n") as fh:
+                        fh.write(f"p cnf {max_v} {len(cls)}\n")
+                        for cl in cls:
+                            fh.write(" ".join(map(str, cl)) + " 0\n")
+                    df.write_text("\n".join(lines) + "\n", encoding="utf-8")
+                    res = __import__("subprocess").run([str(cs_checker), str(cf), str(df)], capture_output=True, text=True)
+                    assert res.returncode == 0, f"{tag} C# DRUP failed: {res.stdout} {res.stderr}"
+            else:
+                ok, msg = py_2wl(cls, lines)
+                assert ok, f"{tag} Python 2WL failed: {msg}"
+
+    def make_tm_cnf(m: int, smax: int):
+        cells, idx, corners = build_Tm_independent(m, smax)
+        nv = len(cells)
+        M = len(corners)
+        v = lambda i, col: 3 * i + col + 1
+        base_cl = []
+        for i in range(nv):
+            base_cl.extend([[v(i, 0), v(i, 1), v(i, 2)], [-v(i, 0), -v(i, 1)], [-v(i, 0), -v(i, 2)], [-v(i, 1), -v(i, 2)]])
+        rv = [3 * nv + 1 + j for j in range(M)]
+        for j, (_, _, p, q, r) in enumerate(corners):
+            for col in range(3):
+                base_cl.append([-v(p, col), -v(q, col), -v(r, col)])
+            for pm in itertools.permutations((0, 1, 2)):
+                base_cl.append([rv[j], -v(p, pm[0]), -v(q, pm[1]), -v(r, pm[2])])
+        return cells, idx, corners, base_cl, rv, 3 * nv + M + 5, v
+
+    # 1. Verify T10_s6_p 66-cell sharpness witness (0 mono on ALL 200 corners, exact 3 rainbows on 194 surviving)
+    cells10, idx10, corners10, base10, rv10, top10, v10 = make_tm_cnf(10, 6)
+    dr10 = {(3, (0, 0, 7)), (6, (0, 0, 4))}
+    sw = meta["sharp_witness"]
+    col_str = str(sw["coloring"])
+    assert len(col_str) == len(cells10) == 66 and all(ch in "012" for ch in col_str)
+    assert hashlib.sha256(col_str.encode("ascii")).hexdigest() == str(sw["coloring_sha256"])
+    assert int(sw["exact_rainbows"]) == 3
+    rb_sw = 0
+    for k, (a, b, c0), p, q, r in corners10:
+        cols3 = {col_str[p], col_str[q], col_str[r]}
+        assert len(cols3) >= 2, f"Monochromatic corner in T10_s6_p witness at {(k, a, b, c0)}"
+        if (k, tuple(sorted((a, b, c0)))) not in dr10 and len(cols3) == 3:
+            rb_sw += 1
+    assert rb_sw == 3
+
+    # 2. Verify shift_{A,B,C}(kept(T9_s6_p)) <= kept(T10_s6_p) and kept(T10_s6_p) <= union of shifts
+    dr9 = {(3, (0, 0, 6)), (3, (2, 2, 2)), (5, (1, 1, 2)), (6, (0, 0, 3))}
+    cells9, idx9, corners9, base9, rv9, top9, v9 = make_tm_cnf(9, 6)
+    kept9 = {(k, a, b, c0) for k, (a, b, c0), *_ in corners9 if (k, tuple(sorted((a, b, c0)))) not in dr9}
+    kept10 = {(k, a, b, c0) for k, (a, b, c0), *_ in corners10 if (k, tuple(sorted((a, b, c0)))) not in dr10}
+    assert len(kept9) == 145 and len(kept10) == 194
+    sA = {(k, a + 1, b, c0) for (k, a, b, c0) in kept9}
+    sB = {(k, a, b + 1, c0) for (k, a, b, c0) in kept9}
+    sC = {(k, a, b, c0 + 1) for (k, a, b, c0) in kept9}
+    assert sA <= kept10 and sB <= kept10 and sC <= kept10
+    assert kept10 == (sA | sB | sC)
+    assert not any(a == 0 and b == 0 and c0 == 0 for (_, a, b, c0) in kept10)
+
+    # 3. Exhaustive 7-region S_3 Venn uniqueness for <= 2 rainbows with A,B,C >= 2
+    valid_venn = []
+    for iv in range(3):
+        for ab in range(3 - iv):
+            for ac in range(3 - iv - ab):
+                for bc in range(3 - iv - ab - ac):
+                    for a0 in range(3 - iv - ab - ac - bc):
+                        for b0 in range(3 - iv - ab - ac - bc - a0):
+                            for c0 in range(3 - iv - ab - ac - bc - a0 - b0):
+                                if iv + ab + ac + a0 >= 2 and iv + ab + bc + b0 >= 2 and iv + ac + bc + c0 >= 2:
+                                    valid_venn.append((iv, ab, ac, bc, a0, b0, c0))
+    assert valid_venn == [(2, 0, 0, 0, 0, 0, 0)]
+
+    # 4. Replay T9_s6_p >= 2 (1 + 33 proofs) and T10_s6_p >= 3 (1 + 22 S_3-orbit interior proofs)
+    surv9 = [j for j, (k, (a, b, c0), *_) in enumerate(corners9) if (k, tuple(sorted((a, b, c0)))) not in dr9]
+    assert len(surv9) == 145
+    expected_proofs = [
+        ("T9_s6_p_zero", "zero", list(base9) + [[v9(0, 0)]] + [[-rv9[j]] for j in surv9]),
+    ]
+    seen9 = set()
+    for j_st in surv9:
+        k, (a, b, c0), ps, qs, rs = corners9[j_st]
+        okey = (k, tuple(sorted((a, b, c0))))
+        if okey in seen9:
+            continue
+        seen9.add(okey)
+        cl_orb = list(base9) + [[v9(ps, 0)], [v9(qs, 1)], [v9(rs, 2)]] + [[-rv9[j]] for j in surv9 if j != j_st]
+        expected_proofs.append(("T9_s6_p_orbit", f"{k}:{okey[1][0]},{okey[1][1]},{okey[1][2]}", cl_orb))
+    assert len(seen9) == 33
+
+    int_js = [j for j, (k, (a, b, c0), *_) in enumerate(corners10) if (k, tuple(sorted((a, b, c0)))) not in dr10 and a >= 1 and b >= 1 and c0 >= 1]
+    bdry_surv_js = [j for j, (k, (a, b, c0), *_) in enumerate(corners10) if (k, tuple(sorted((a, b, c0)))) not in dr10 and not (a >= 1 and b >= 1 and c0 >= 1)]
+    assert len(int_js) == 83 and len(bdry_surv_js) == 111
+    base_bd10 = list(base10) + [[-rv10[j]] for j in bdry_surv_js]
+    expected_proofs.append(("T10_s6_p_int0", "int0", base_bd10 + [[v10(0, 0)]] + [[-rv10[j]] for j in int_js]))
+    orb_groups10 = []
+    orb_map10 = {}
+    for j in int_js:
+        k, (a, b, c0), *_ = corners10[j]
+        okey = (k, tuple(sorted((a, b, c0))))
+        if okey not in orb_map10:
+            orb_map10[okey] = []
+            orb_groups10.append((okey, orb_map10[okey]))
+        orb_map10[okey].append(j)
+    assert len(orb_groups10) == 22
+    prev10 = []
+    for okey, o_js in orb_groups10:
+        js = o_js[0]
+        _, _, ps, qs, rs = corners10[js]
+        cl_o10 = base_bd10 + [[v10(ps, 0)], [v10(qs, 1)], [v10(rs, 2)]] + [[-rv10[jp]] for jp in prev10]
+        pset10 = set(prev10)
+        rem10 = [rv10[j] for j in int_js if j != js and j not in pset10]
+        ac10, _ = _atmost_seqcounter(rem10, 1, top10)
+        expected_proofs.append(("T10_s6_p_int_orb", f"{okey[0]}:{okey[1][0]},{okey[1][1]},{okey[1][2]}", cl_o10 + ac10))
+        prev10.extend(o_js)
+
+    proofs = meta["proofs"]
+    assert len(proofs) == len(expected_proofs) == 57
+    tot_rup = 0
+    for rec, (ekind, etag, ecls) in zip(proofs, expected_proofs):
+        assert rec["kind"] == ekind and rec["tag"] == etag
+        assert len(ecls) == int(rec["n_clauses"])
+        raw_b = raw_shard[int(rec["offset"]) : int(rec["offset"]) + int(rec["length"])]
+        assert len(raw_b) == int(rec["length"])
+        check_bdrup(f"{ekind}:{etag}", ecls, raw_b, int(rec["rup_steps"]))
+        tot_rup += int(rec["rup_steps"])
+    assert tot_rup == int(meta["total_rup_steps"])
+    print(f"[CHECK 0 PASS] Standalone 2WL BDRUP verified T10_s6_p >= 3 (57 proofs, {tot_rup:,d} RUP steps) + 66-cell 3-rainbow witness", flush=True)
+    return len(proofs), tot_rup
+
+
 def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = False) -> None:
     """100% zero-float exact rational audit of Multi-Scale Potts Superposition SOS certificates (unpruned & S_3-orbit-pruned)."""
     import hashlib
@@ -1466,6 +1646,7 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
                 (5, (2, 2, 2)),
             ),
         ),
+        "T10_s6_p": (10, 6, 194, 3, ((3, (0, 0, 7)), (6, (0, 0, 4)))),
         "T11_s6_p": (11, 6, 251, 4, ()),
         "T10_s8_p": (10, 8, 216, 5, ()),
         "T11_s8_p": (11, 8, 276, 7, ()),
@@ -1605,6 +1786,9 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
                 assert ok_r and n_st == int(by_g28[g_arch]["n_rup_steps"])
                 print(f"[CHECK 0 PASS] Standalone 2WL RUP verified {n_st:,d} steps of {fn_gz}", flush=True)
 
+    if "T10_s6_p" in gad_map and ((not skip_sat) or cert_path.name == "CERT_kappa33_PRUNED10_SOS_K136.json"):
+        verify_T10_s6_p_ge3(sat_dir)
+
     if skip_sat:
         print(
             f"[CHECK 1 SKIP-SAT] Verified {len(gad_map)} gadget geometries, S_3 closures, T9->T10->T11 bijections & sharpness witnesses",
@@ -1644,6 +1828,10 @@ def audit_multiscale_potts_sos(cert: dict, cert_path: Path, skip_sat: bool = Fal
                         assert sg.solve() is False, f"{gname} orbit {ok_g} SAT!"
             elif gname == "T11_s6_p":
                 verify_T11_s6_ge4_fast()
+            elif gname == "T10_s6_p":
+                verify_T10_s6_p_ge3(sat_dir)
+            elif gname == "T10_s7":
+                verify_T10_s7_ge4()
             elif gname in ("T10_s8", "T10_s8_p"):
                 verify_T10_s18_ge5()
             elif gname in ("T11_s8", "T11_s8_p"):
@@ -1804,6 +1992,7 @@ def audit_1s_2d_dual_barrier(cert: dict, cert_path: Path) -> None:
         "T11_s6_p": (11, 6, 251, 4, ()),
         "T10_s8_p": (10, 8, 216, 5, ()),
         "T10_s6":   (10, 6, 200, 3, ()),
+        "T10_s6_p": (10, 6, 194, 3, ((3, (0, 0, 7)), (6, (0, 0, 4)))),
         "T9_s8":    (9,  8, 164, 3, ()),
         "T11_s5_p": (11, 5, 166, 1, (
             (1, (0, 0, 10)), (2, (0, 0, 9)), (2, (0, 1, 8)), (3, (0, 0, 8)), (3, (1, 2, 5)), (3, (2, 3, 3)),

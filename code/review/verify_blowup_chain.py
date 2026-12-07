@@ -90,6 +90,45 @@ def arc_ok(q, k, g, a, z, r=5, s=3):
             if inter: return False
     return True
 
+def kneser_arc_ok(q, r, s_arc, t, g, S):
+    assert is_prime(q) and (q - 1) % r == 0 and primitive(g, q)
+    assert len(S) == t == len(set(S)) and all(0 <= x < q for x in S)
+    ind = index_table(q, g) % r
+    L = r - s_arc
+    kill = [sum(1 << ((c + s_arc + j) % r) for j in range(L)) for c in range(r)]
+    full = (1 << r) - 1
+    for u in range(q):
+        mask = 0
+        for s in S:
+            v = (u + s) % q
+            if v != 0:
+                mask |= kill[int(ind[v])]
+                if mask == full:
+                    break
+        if mask != full:
+            return False
+    return True
+
+def rrpal_ok(q, r, s, t, S, palettes):
+    assert len(palettes) == q and len(S) == t == len(set(S))
+    masks = []
+    for p in palettes:
+        assert len(p) == s == len(set(p)) and all(0 <= c < r for c in p)
+        m = 0
+        for c in p:
+            m |= 1 << c
+        masks.append(m)
+    for k in range(1, q):
+        for u in range(q):
+            inter = (1 << r) - 1
+            for a in S:
+                inter &= masks[(u + k * a) % q]
+                if not inter:
+                    break
+            if inter:
+                return False
+    return True
+
 def check_block(bid, b, t_use, h_use):
     kind = b['kind']
     if kind == 'power_residue':
@@ -117,6 +156,12 @@ def check_block(bid, b, t_use, h_use):
     if kind == 'kim_arc':
         assert arc_ok(b['q'], b['t'], b['g'], b['a'], b['z']), bid
         return 'arc palettes, empty intersection on every homothet'
+    if kind == 'kneser_arc':
+        assert kneser_arc_ok(b['q'], b['r'], b['s'], b['t'], b['g'], b['S']), bid
+        return 'Kneser co-arc(%d,%d) block, all F_q* homothets' % (b['r'], b['s'])
+    if kind == 'round_robin_palette':
+        assert rrpal_ok(b['q'], b['r'], b['s'], b['t'], b['S'], b['palettes']), bid
+        return 'round-robin palette(%d,%d) block, all homothets' % (b['r'], b['s'])
     raise ValueError(kind)
 
 # ---------------------------------------------------------------- B. chain
@@ -124,27 +169,33 @@ def main_chain():
     D = json.loads((CERT / 'algebraic' / 'blowup_chain.json').read_text())
     blocks, cells = D['blocks'], D['cells']
     alg = json.loads((CERT / 'algebraic.json').read_text())['records']
+    cyc_path = CERT / 'algebraic' / 'cyclotomic_and_2orbit_rabung.json'
+    if cyc_path.exists():
+        alg = alg + json.loads(cyc_path.read_text())['records']
     zip_ = json.loads((CERT / 'algebraic' / 'mfold_zipper_certificates.json').read_text())['records']
     val = {(c['t'], c['r']): c for c in cells}
     used = {}
     for c in cells:
         st = c['step']
-        if st['type'] in ('block', 'arc'):
+        if st['type'] in ('block', 'arc', 'kneser_arc', 'round_robin_palette'):
             b = blocks[st['block']]
             if b['kind'] == 'pigeonhole':
-                used[(st['block'], c['t'], st['h'])] = b
+                used[(st['block'], c['t'], st['h'] if 'h' in st else st.get('r'))] = b
             else:
                 used[(st['block'], None, None)] = b
     print('A. %d distinct blocks used' % len(used))
     for (bid, t_use, h_use), b in sorted(used.items(), key=lambda kv: (kv[0][0], kv[0][1] or 0, kv[0][2] or 0)):
         msg = check_block(bid, b, t_use, h_use)
-        print('   OK %-14s q=%-7d %s' % (bid, b['q'], msg))
+        print('   OK %-18s q=%-7d %s' % (bid, b['q'], msg))
     def base_ok(c):
         src, t, r, v = c['step']['source'], c['t'], c['r'], c['HJ']
         if src == 'trivial': return r == 1 and v == 1
+        if src.startswith('mono t='):
+            tp = int(src[7:])
+            return tp < t and val[(tp, r)]['HJ'] == v and c['kappa_ow'] == val[(tp, r)]['kappa_ow']
         if src.startswith('R p='):
             p = int(src[4:])
-            rec = [x for x in alg if x['t'] == t and x['r'] == r and x['p'] == p and x['R_bad'] == 0]
+            rec = [x for x in alg if x['t'] == t and x['r'] == r and x['p'] == p and x.get('R_bad', 0) == 0]
             return bool(rec) and v == p + 1 and c['kappa_ow'] == p - 1
         if src.startswith('Z m='):
             m_, p = src[4:].split(' p=')
@@ -162,6 +213,7 @@ def main_chain():
         c = val[(t, r)]; st = c['step']
         if st['type'] == 'base':
             src = st['source']
+            if src.startswith('mono t='): return tower(int(src[7:]), r)
             if src.startswith('R p='): return [(int(src[4:]), 'R%d_%s' % (t, src[4:]))] if r == 2 else [(int(src[4:]), 'R(%d,%d)' % (t, r))]
             if src.startswith('Z m='): m_, p = src[4:].split(' p='); return [(int(p), 'Z(%d,%d)' % (t, r)), (int(m_), 'Zm(%d,%d)' % (t, r))]
             return []
@@ -176,6 +228,10 @@ def main_chain():
         b = blocks[st['block']]
         if st['type'] == 'arc':
             assert r == 5 and st['s'] == 3 and b['t'] <= t
+        elif st['type'] == 'kneser_arc':
+            assert b['kind'] == 'kneser_arc' and b['r'] == r and st['s'] == b['s'] and b['t'] <= t and c['kappa_ow'] is None, c
+        elif st['type'] == 'round_robin_palette':
+            assert b['kind'] == 'round_robin_palette' and b['r'] == r and st['s'] == b['s'] and b['t'] <= t and c['kappa_ow'] is None, c
         else:
             hb = b['q'] if b['kind'] == 'pigeonhole' else b['h']
             if b['kind'] != 'pigeonhole': assert b['t'] <= t, c

@@ -1,0 +1,9 @@
+{
+  "theorem": "Unrestricted HJ(4, 2) <= 77 (6-Block [4]^6 4-Star Multi-Line RUP Cap beta*(6) >= 1/13 + SDP-Free Odd-Parity Uniform Completion)",
+  "n": 77,
+  "float_lam": 1.0057386695234527,
+  "lam_need": 1.0062861869313482,
+  "n_active_6block": 568395,
+  "weights_file": "CERT_HJ42_D6_1OVER13_ODDPARITY_n77_data.npz",
+  "drat_cert_file": "cert_d6_4star_1_over_13_rup.json"
+}

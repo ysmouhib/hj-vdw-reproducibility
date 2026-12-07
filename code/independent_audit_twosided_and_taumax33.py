@@ -432,6 +432,11 @@ def audit_twosided_gadget_drup_archive(skip_sat: bool = False) -> dict[str, tupl
                 assert max_ext == 0
             else:
                 raise AssertionError(f"Unexpected sub_gadget {sub_nm}")
+            # Verify shift_A(sub_ko) U shift_B(sub_ko) U shift_C(sub_ko) <= set(ko)
+            for s_typ, s_k, s_tup in sub_ko:
+                for d_idx in range(3):
+                    sh_tup = tuple(sorted(s_tup[c] + (1 if c == d_idx else 0) for c in range(3)))
+                    assert (s_typ, s_k, sh_tup) in ko, f"{nm}: shifted {sub_nm} orbit {(s_typ, s_k, sh_tup)} missing from ko!"
 
             exp_cases = _enumerate_s3_8tuple_cases(rb - 1, lb_sub, max_ext)
             cases = rec["cases"]
@@ -709,6 +714,303 @@ def audit_hjsym33_twosided_sub571(path: Path, verified: dict[str, tuple]) -> Non
     print(f"  [ZERO-FLOAT PASS] {path.name}: HJ_sym^pm(3, 3) <= {n} (K={K}, all {K+1} slices + C-S verified, MGN=+{float(mgn):.6e}) [{time.perf_counter()-t0:.2f}s]", flush=True)
 
 
+def _self_test_2s_slice_identity(n: int = 7, trials: int = 3, seed: int = 2026) -> None:
+    import random
+
+    def potts_ip(c1: int, c2: int) -> Fraction:
+        return Fraction(1) if c1 == c2 else Fraction(-1, 2)
+
+    rng = random.Random(seed)
+    for _ in range(trials):
+        col = {(a, b, n - a - b): rng.randrange(3) for a in range(n + 1) for b in range(n + 1 - a)}
+        Wu, Wd = {}, {}
+        for k in range(1, n + 1):
+            for a in range(n - k + 1):
+                for b in range(n - k + 1 - a):
+                    Wu.setdefault((k,) + tuple(sorted((a, b, n - k - a - b))), Fraction(rng.randrange(1, 9), 7))
+        for k in range(1, n // 2 + 1):
+            M = n - 2 * k
+            for y0 in range(M + 1):
+                for y1 in range(M + 1 - y0):
+                    Wd.setdefault((k,) + tuple(sorted((y0, y1, M - y0 - y1))), Fraction(rng.randrange(1, 9), 5))
+        lhs = Fraction(0)
+        for k in range(1, n + 1):
+            for a in range(n - k + 1):
+                for b in range(n - k + 1 - a):
+                    c = n - k - a - b
+                    w = Wu[(k,) + tuple(sorted((a, b, c)))]
+                    v = [col[(a + k, b, c)], col[(a, b + k, c)], col[(a, b, c + k)]]
+                    lhs -= w * (potts_ip(v[0], v[1]) + potts_ip(v[1], v[2]) + potts_ip(v[0], v[2]))
+        for k in range(1, n // 2 + 1):
+            M = n - 2 * k
+            for y0 in range(M + 1):
+                for y1 in range(M + 1 - y0):
+                    y2 = M - y0 - y1
+                    w = Wd[(k,) + tuple(sorted((y0, y1, y2)))]
+                    v = [col[(y0, y1 + k, y2 + k)], col[(y0 + k, y1, y2 + k)], col[(y0 + k, y1 + k, y2)]]
+                    lhs -= w * (potts_ip(v[0], v[1]) + potts_ip(v[1], v[2]) + potts_ip(v[0], v[2]))
+        rhs = Fraction(0)
+        for rot in range(3):
+            def cr(p, rot=rot):
+                p = tuple(p)
+                for _ in range(rot):
+                    p = (p[1], p[2], p[0])
+                return col[p]
+            for s in range(n):
+                for k in range(1, n - s + 1):
+                    for a in range(n - s - k + 1):
+                        b = n - k - s - a
+                        q = Wu[(k,) + tuple(sorted((a, b, s)))]
+                        if s >= k:
+                            q += Wd[(k,) + tuple(sorted((a, b, s - k)))]
+                        rhs -= 2 * q * potts_ip(cr((a, n - s - a, s)), cr((a + k, n - s - a - k, s)))
+        assert lhs == Fraction(1, 2) * rhs
+
+
+def _reconstruct_2s_up_dn_from_verified(nm: str, rec: tuple) -> dict:
+    sh, par, L, sm, C_exp, rb, ko, sc, _up_sc, _dn_sc = rec
+    pts, _idx, corners, _anch, L_chk = _build_shape(sh, par, sm)
+    assert L_chk == L
+    up, dn = [], []
+    if sh == "tri":
+        for orb, k, is_up, _fl, _sb, p, q, r in corners:
+            if orb in ko:
+                if is_up:
+                    up.append((k, pts[q][0], pts[p][1], pts[p][2]))
+                else:
+                    dn.append((k, pts[p][0], pts[q][1], pts[r][2]))
+        sym_mult = 1
+    elif sh == "hex":
+        for orb, k, is_up, _fl, _sb, p, _q, _r in corners:
+            if orb in ko:
+                x, y = pts[p]
+                if is_up:
+                    up.append((k, par + x, par + y, par - x - y - k))
+                else:
+                    dn.append((k, par + x - k, par + y - k, par - x - y))
+        sym_mult = 1
+    elif sh == "rhom":
+        up0, dn0 = [], []
+        for orb, k, is_up, _fl, _sb, p, _q, _r in corners:
+            if orb in ko:
+                x, y = pts[p]
+                if is_up:
+                    up0.append((k, x, y, L - x - y - k))
+                else:
+                    dn0.append((k, x - k, y - k, L - x - y))
+        assert len(up0) + len(dn0) == C_exp
+        for k, a, b, c in up0:
+            for perm in itertools.permutations((a, b, c)):
+                up.append((k,) + perm)
+        for k, a, b, c in dn0:
+            for perm in itertools.permutations((a, b, c)):
+                dn.append((k,) + perm)
+        sym_mult = 6
+    else:
+        raise AssertionError(sh)
+    C_eff, rb_eff = C_exp * sym_mult, rb * sym_mult
+    assert len(up) + len(dn) == C_eff
+    for lst in (up, dn):
+        ms = {}
+        for e in lst:
+            ms[e] = ms.get(e, 0) + 1
+        for (k, a, b, c), mult in ms.items():
+            for perm in itertools.permutations((a, b, c)):
+                assert ms.get((k,) + perm, 0) == mult
+    return {"name": nm, "m": L, "s_max": sm, "C": C_eff, "rb": rb_eff, "up": up, "dn": dn}
+
+
+def _sym_pairs_3(a: int, b: int, c: int) -> set[tuple[int, int]]:
+    return {(a, b), (b, a), (a, c), (c, a), (b, c), (c, b)}
+
+
+def audit_hjsym33_twosided_zerotv(path: Path, verified: dict[str, tuple]) -> Fraction:
+    import numpy as np
+
+    t0 = time.perf_counter()
+    cert = json.loads(path.read_text(encoding="utf-8"))
+    assert cert.get("schema") == "hjsym33-twosided-zerotv-slice-sdp-v1"
+    n = int(cert["n"])
+    SB = int(cert["scale_bits"])
+    GB = int(cert["g_bits"])
+    npz = np.load(path.parent / Path(cert["data_file"]).name)
+    pinned = str(cert["gadget_metadata_sha256"])
+    assert hashlib.sha256(DRUP_2S_META.read_bytes()).hexdigest() == pinned
+
+    _self_test_2s_slice_identity()
+    gad = {nm: _reconstruct_2s_up_dn_from_verified(nm, verified[nm]) for nm in verified}
+
+    active = cert["active"]
+    S_A = 0
+    bon_num = Fraction(0)
+    grids = []
+    for i, e in enumerate(active):
+        nm = str(e["name"])
+        assert nm in gad, f"Unverified 2S gadget {nm}"
+        g = gad[nm]
+        d = int(e["d"])
+        Mb = n - g["m"] * d
+        assert d >= 1 and Mb >= 0
+        G = np.asarray(npz[f"g_{i}"], dtype=np.float64)
+        assert G.shape == (Mb + 1, Mb + 1)
+        wt = float(e["weight"])
+        A = np.zeros((Mb + 1, Mb + 1), dtype=np.int64)
+        sub = 0
+        for a in range(Mb // 3 + 1):
+            for b in range(a, (Mb - a) // 2 + 1):
+                c = Mb - a - b
+                v = int(round(wt * float(G[a, b]) * (1 << GB)))
+                if v <= 0:
+                    continue
+                pr = _sym_pairs_3(a, b, c)
+                for pa, pb in pr:
+                    A[pa, pb] = v
+                sub += v * len(pr)
+        assert sub > 0
+        S_A += sub
+        bon_num += Fraction(sub * g["rb"], 2 * g["C"])
+        grids.append((g, d, Mb, A))
+    B_half = bon_num / S_A
+    assert 0 < S_A < (1 << 50)
+
+    Cs = sorted({g["C"] for g, _, _, _ in grids})
+    Lc = 1
+    for c in Cs:
+        Lc = math.lcm(Lc, c)
+    acc_u: dict[int, dict[int, np.ndarray]] = {}
+    acc_d: dict[int, dict[int, np.ndarray]] = {}
+    for g, d, Mb, A in grids:
+        C = g["C"]
+        for (k0, a0, b0, _c0) in g["up"]:
+            k = k0 * d
+            Mk = n - k
+            arr = acc_u.setdefault(k, {}).setdefault(C, None)
+            if arr is None:
+                arr = np.zeros((Mk + 1, Mk + 1), dtype=np.int64)
+                acc_u[k][C] = arr
+            da, db = d * a0, d * b0
+            arr[da : da + Mb + 1, db : db + Mb + 1] += A
+        for (k0, y0, y1, _y2) in g["dn"]:
+            k = k0 * d
+            Mk = n - 2 * k
+            arr = acc_d.setdefault(k, {}).setdefault(C, None)
+            if arr is None:
+                arr = np.zeros((Mk + 1, Mk + 1), dtype=np.int64)
+                acc_d[k][C] = arr
+            da, db = d * y0, d * y1
+            arr[da : da + Mb + 1, db : db + Mb + 1] += A
+
+    DEN2 = 2 * S_A * Lc
+    SCALE = 1 << SB
+
+    def qmin_grid(byc: dict, Mk: int) -> np.ndarray:
+        num = np.zeros((Mk + 1, Mk + 1), dtype=object)
+        num[:, :] = 0
+        for C, arr in byc.items():
+            assert int(arr.min()) >= 0 and int(arr.max()) < (1 << 62)
+            num = num + arr.astype(object) * (Lc // C)
+        return -((-(num * SCALE)) // DEN2)
+
+    def slack_grid(key: str, Mk: int) -> np.ndarray:
+        if key not in npz.files:
+            out = np.zeros((Mk + 1, Mk + 1), dtype=object)
+            out[:, :] = 0
+            return out
+        R = np.asarray(npz[key], dtype=np.float64)
+        assert R.shape == (Mk + 1, Mk + 1)
+        out = np.zeros((Mk + 1, Mk + 1), dtype=object)
+        out[:, :] = 0
+        for a in range(Mk // 3 + 1):
+            for b in range(a, (Mk - a) // 2 + 1):
+                c = Mk - a - b
+                v = int(round(float(R[a, b]) * SCALE))
+                if v > 0:
+                    for pa, pb in _sym_pairs_3(a, b, c):
+                        out[pa, pb] = v
+        return out
+
+    ks_up = sorted(set(int(k) for k in cert["ks_up"]) | set(acc_u.keys()))
+    ks_dn = sorted(set(int(k) for k in cert["ks_dn"]) | set(acc_d.keys()))
+    Wu = {k: qmin_grid(acc_u.get(k, {}), n - k) + slack_grid(f"Ru_{k}", n - k) for k in ks_up}
+    Wd = {k: qmin_grid(acc_d.get(k, {}), n - 2 * k) + slack_grid(f"Rd_{k}", n - 2 * k) for k in ks_dn}
+    for dct, off in ((Wu, 1), (Wd, 2)):
+        for k, Wg in dct.items():
+            Mk = n - off * k
+            for a in range(Mk + 1):
+                for b in range(Mk + 1 - a):
+                    c = Mk - a - b
+                    v = Wg[a, b]
+                    assert v >= 0 and Wg[b, a] == v and Wg[a, c] == v and Wg[c, b] == v
+
+    LB = SB // 2
+    assert 2 * LB == SB
+    M15 = (1 << 15) - 1
+    tot = 0
+    for s in range(n):
+        Ns = n - s + 1
+        Q = np.zeros((Ns, Ns), dtype=object)
+        Q[:, :] = 0
+        for k in ks_up:
+            if k <= n - s:
+                for a in range(Ns - k):
+                    v = Wu[k][a, n - k - s - a]
+                    if v:
+                        Q[a, a + k] += v
+                        Q[a + k, a] += v
+        for k in ks_dn:
+            if k <= s and k <= n - s:
+                for a in range(Ns - k):
+                    v = Wd[k][a, n - k - s - a]
+                    if v:
+                        Q[a, a + k] += v
+                        Q[a + k, a] += v
+        d_hint = np.asarray(npz[f"d_{s}"], dtype=np.float64)
+        assert d_hint.shape == (Ns,)
+        Qf = Q.astype(np.float64) / float(SCALE)
+        pad = max(1e-14, float(d_hint.sum()) * 2e-10 / Ns)
+        while True:
+            Mf = Qf.copy()
+            Mf[np.arange(Ns), np.arange(Ns)] = d_hint + pad
+            try:
+                Lf = np.linalg.cholesky(Mf)
+                break
+            except np.linalg.LinAlgError:
+                pad *= 4.0
+        d_int = [max(0, math.ceil(float(d_hint[i] + pad) * SCALE)) for i in range(Ns)]
+        Li = np.tril(np.rint(Lf * float(1 << LB)).astype(np.int64))
+        assert int(np.abs(Li).max()) < (1 << 45)
+        L0 = Li & M15
+        L1 = (Li >> 15) & M15
+        L2 = Li >> 30
+        assert np.array_equal(L0 + (L1 << 15) + (L2 << 30), Li)
+        P00 = (L0 @ L0.T).astype(object)
+        P11 = (L1 @ L1.T).astype(object)
+        P22 = (L2 @ L2.T).astype(object)
+        P01 = (L0 @ L1.T).astype(object)
+        P02 = (L0 @ L2.T).astype(object)
+        P12 = (L1 @ L2.T).astype(object)
+        assert Ns * (1 << 32) < (1 << 62)
+        Gram = P00 + ((P01 + P01.T) << 15) + ((P11 + P02 + P02.T) << 30) + ((P12 + P12.T) << 45) + (P22 << 60)
+        Mx = Q.copy()
+        for i in range(Ns):
+            Mx[i, i] = d_int[i]
+        Rr = Mx - Gram
+        gsum = 0
+        for i in range(Ns):
+            row = Rr[i]
+            off = sum(abs(row[j]) for j in range(Ns) if j != i)
+            gp = off - row[i]
+            if gp > 0:
+                gsum += gp
+        tot += sum(d_int) + gsum
+
+    tr_cert = Fraction(tot, SCALE)
+    margin = B_half - tr_cert
+    assert margin > 0
+    print(f"  [ZERO-FLOAT PASS] {path.name}: HJ_sym^pm(3, 3) <= {n} (tr={float(tr_cert):.12f} < B/2={float(B_half):.12f}, MGN=+{float(margin):.6e}) [{time.perf_counter()-t0:.2f}s]", flush=True)
+    return margin
+
+
 def audit_taumax33(path: Path, verified: dict[str, tuple], kappa_1s_upper: int = 137) -> None:
     t0 = time.perf_counter()
     doc = json.loads(path.read_text(encoding="utf-8"))
@@ -815,6 +1117,7 @@ def main() -> None:
     audit_kappa_sym_pm_1d_sos(CERT_3R / "CERT_kappa_sym_pm_33_PUSH6_1D_SOS_K59.json", verified)
     audit_kappa_sym_pm_2d_dual_barrier(CERT_3R / "CERT_kappa_sym_pm_33_PUSH6_2D_DUAL_BARRIER_K58.json", verified)
     audit_hjsym33_twosided_sub571(CERT_3R / "CERT_HJsym33_TWOSIDED_SUB571_n460_ZERO_FLOAT.json", verified)
+    audit_hjsym33_twosided_zerotv(CERT_3R / "CERT_HJsym33_TWOSIDED_ZEROTV_n150.json", verified)
     audit_taumax33(CERT_3R / "CERT_tau_max_33_PUSH6_le_40_ZERO_FLOAT.json", verified, kappa_1s_upper=137)
     print(f"[ALL TWO-SIDED & TAU_MAX(3,3) ZERO-FLOAT AUDITS PASSED in {time.perf_counter()-t0:.2f}s]", flush=True)
 

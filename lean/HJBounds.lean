@@ -17,16 +17,17 @@ import HJBounds.CollapseAndBracketTheory
 import HJBounds.HypergraphRamseyAndSlicePotts
 import HJBounds.BoundaryAndDichotomyTheorems
 import HJBounds.KummerAndParityTheorems
+import HJBounds.BreakthroughsFormal
 
 /-!
 # HJBounds (Pure Kernel Core Library)
 
-Root module importing all 19 pure-kernel Lean 4.35.0 modules:
+Root module importing all 20 pure-kernel Lean 4.35.0 modules:
   * ZERO `sorry`
   * ZERO `native_decide` (`Lean.ofReduceBool` absent from all `#print axioms` traces)
   * ZERO custom axioms (pure Lean 4 standard library, zero Mathlib dependency)
 
-For optional `native_decide` verification of the 16 large-prime `m`-fold cyclic zippers
-(Conditions (Z) and (G), plus negative control) and all 44 higher power-residue polychromatic
-blocks (`t = 6..18`, `h = 3..9`), see `HJBounds.AlgebraicCertificates`.
+For optional `native_decide` verification of the 23 large-prime `m`-fold cyclic zippers
+(Conditions (Z) and (G), plus negative control) and 55 higher power-residue polychromatic
+blocks (`t = 6..22`, `h = 3..9`), see `HJBounds.AlgebraicCertificates`.
 -/

@@ -4,13 +4,13 @@ import HJBounds.RadixAndBlowUp
 # HJBounds.AlgebraicCertificates
 
 Executable Lean 4.35.0 certificate verifiers for:
-  1. All 16 Subgroup `m`-Fold Cyclic Zipper certificates (`verifyMfoldZipper`), checking both
+  1. All 23 Subgroup `m`-Fold Cyclic Zipper certificates (`verifyMfoldZipper`), checking both
      Condition `(Z)` and Condition `(G)` (`s₁ = ε₁ = 0`, and `qε₂, …, qεₜ mod m` not all equal
-     for `1 ≤ q < m`), including the direct algebraic records `HJ(4, 5) ≥ 1,556` and
-     `HJ(4, 6) ≥ 3,838` (plus `HJ_ow(5, 5) ≥ 15,512` and `HJ_ow(5, 6) ≥ 39,015`, superseded by
-     decoupled simplex blow-ups).
-  2. All 44 Higher Power-Residue Polychromatic Blocks (`t = 6..18`, `h = 3..9`, including
-     first-ever septimic `h = 7`, octic `h = 8`, and nonic `h = 9` safe-prime blocks) underlying
+     for `1 ≤ q < m`), including the direct algebraic records `HJ(4, 5) ≥ 1,556`,
+     `HJ(4, 6) ≥ 3,838`, `HJ(4, 7) ≥ 4,908`, `HJ(4, 8) ≥ 14,373`, `HJ(4, 9) ≥ 22,468`,
+     `HJ(5, 7) ≥ 16,374`, and `HJ(5, 8) ≥ 14,217`.
+  2. 55 Higher Power-Residue Polychromatic Blocks (`t = 6..22`, `h = 3..9`, including
+     septimic `h = 7`, octic `h = 8`, and nonic `h = 9` safe-prime blocks) underlying
      the Decoupled Simplex Blow-Up records (`verifyPolychromaticBlock`).
 
 Note on axiom hygiene: This optional module uses `native_decide` for fast evaluation over primes up
@@ -154,6 +154,13 @@ theorem thm_HJ_5_5_m5_ge_11906 : verifyMfoldZipper 5 5 5 2381 3 [0, 1, 611, 1771
 theorem thm_HJ_5_6_m3_ge_35194 : verifyMfoldZipper 5 6 3 11731 3 [0, 1, 3740, 7992, 5866] [0, 0, 1, 2, 0] = true := by native_decide
 theorem thm_HJ_5_6_m6_ge_36439 : verifyMfoldZipper 5 6 6 6073 10 [0, 1, 817, 5257, 3037] [0, 2, 3, 5, 1] = true := by native_decide
 theorem thm_HJ_5_6_m2_ge_39015 : verifyMfoldZipper 5 6 2 19507 2 [0, 1, 8253, 11255, 9754] [0, 0, 1, 1, 0] = true := by native_decide
+theorem thm_HJ_3_4_m2_ge_27 : verifyMfoldZipper 3 4 2 13 2 [0, 1, 2] [0, 1, 0] = true := by native_decide
+theorem thm_HJ_4_4_m4_ge_389 : verifyMfoldZipper 4 4 4 97 5 [0, 1, 2, 28] [0, 1, 2, 0] = true := by native_decide
+theorem thm_HJ_4_7_m7_ge_4908 : verifyMfoldZipper 4 7 7 701 2 [0, 1, 426, 427] [0, 1, 2, 3] = true := by native_decide
+theorem thm_HJ_4_8_m4_ge_14373 : verifyMfoldZipper 4 8 4 3593 3 [0, 1, 1299, 1300] [0, 1, 1, 2] = true := by native_decide
+theorem thm_HJ_4_9_m3_ge_22468 : verifyMfoldZipper 4 9 3 7489 7 [0, 1, 5639, 5640] [0, 1, 1, 2] = true := by native_decide
+theorem thm_HJ_5_7_m7_ge_16374 : verifyMfoldZipper 5 7 7 2339 2 [0, 1796, 2099, 699, 530] [0, 0, 0, 1, 2] = true := by native_decide
+theorem thm_HJ_5_8_m8_ge_14217 : verifyMfoldZipper 5 8 8 1777 5 [0, 1562, 984, 5, 994] [0, 0, 0, 1, 2] = true := by native_decide
 
 /-- Negative control: `S = [0, 1, 2, 3] ⊆ F_13` with `ε = [0, 1, 3, 1] ∈ Z_4^4` satisfies Condition `(Z)`
     and `gcd(ε₂, ε₃, ε₄, 4) = 1`, yet violates Condition `(G)` at `q = 2` (`2 · [1, 3, 1] ≡ [2, 2, 2] mod 4`). -/
@@ -212,5 +219,16 @@ theorem thm_poly_block_16_8_17 : verifyPolychromaticBlock 16 8 17 3 [0, 1, 2, 3,
 theorem thm_poly_block_17_8_17 : verifyPolychromaticBlock 17 8 17 3 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] = true := by native_decide
 
 theorem thm_poly_block_18_9_19 : verifyPolychromaticBlock 18 9 19 2 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] = true := by native_decide
+theorem thm_poly_block_11_4_113 : verifyPolychromaticBlock 11 4 113 3 [0, 1, 7, 18, 42, 43, 47, 48, 59, 78, 84] = true := by native_decide
+theorem thm_poly_block_12_4_181 : verifyPolychromaticBlock 12 4 181 2 [0, 55, 65, 96, 117, 132, 134, 145, 150, 151, 167, 171] = true := by native_decide
+theorem thm_poly_block_12_4_229 : verifyPolychromaticBlock 12 4 229 6 [0, 1, 3, 7, 9, 105, 107, 114, 122, 151, 205, 212] = true := by native_decide
+theorem thm_poly_block_16_5_281 : verifyPolychromaticBlock 16 5 281 3 [0, 1, 48, 62, 84, 119, 122, 129, 140, 153, 160, 189, 198, 214, 220, 234] = true := by native_decide
+theorem thm_poly_block_16_6_103 : verifyPolychromaticBlock 16 6 103 5 [0, 1, 6, 20, 23, 32, 37, 43, 49, 50, 60, 67, 73, 78, 87, 90] = true := by native_decide
+theorem thm_poly_block_18_6_211 : verifyPolychromaticBlock 18 6 211 2 [0, 1, 10, 21, 32, 36, 38, 49, 53, 64, 86, 124, 131, 135, 141, 155, 166, 172] = true := by native_decide
+theorem thm_poly_block_19_7_71 : verifyPolychromaticBlock 19 7 71 7 [0, 7, 10, 18, 23, 25, 26, 27, 29, 30, 37, 50, 52, 57, 58, 61, 66, 69, 70] = true := by native_decide
+theorem thm_poly_block_21_7_127 : verifyPolychromaticBlock 21 7 127 3 [0, 1, 6, 31, 32, 37, 38, 40, 49, 63, 64, 69, 70, 72, 93, 95, 96, 101, 102, 109, 125] = true := by native_decide
+theorem thm_poly_block_21_8_73 : verifyPolychromaticBlock 21 8 73 5 [0, 1, 4, 9, 10, 16, 20, 28, 32, 38, 39, 44, 47, 48, 49, 57, 58, 62, 63, 64, 72] = true := by native_decide
+theorem thm_poly_block_22_7_211 : verifyPolychromaticBlock 22 7 211 2 [0, 1, 5, 7, 42, 52, 56, 59, 72, 92, 94, 108, 117, 126, 135, 141, 169, 182, 187, 195, 204, 206] = true := by native_decide
+theorem thm_poly_block_22_8_89 : verifyPolychromaticBlock 22 8 89 3 [0, 1, 4, 10, 11, 13, 19, 27, 32, 33, 43, 45, 50, 56, 57, 60, 64, 68, 74, 79, 81, 87] = true := by native_decide
 
 end HJBounds.AlgebraicCertificates

@@ -5,9 +5,9 @@ verify_all.py -- Master One-Command Verification Suite for hj-vdw-reproducibilit
 Independently verifies EVERY mathematical certificate, theorem computation, and formal proof
 in the unified repository:
   0. Byte-for-byte sizes and SHA-256 digests of every file under `certificates/` (`manifest.json`).
-  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 19 Tier-1 modules
+  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 20 Tier-1 modules
      (zero `sorryAx`, zero `Lean.ofReduceBool` / `native_decide`) + Tier-2 `AlgebraicCertificates`
-     (16 m-fold zippers, negative control, and 44 polychromatic blocks).
+     (23 m-fold zippers, negative control, and 55 polychromatic blocks).
   2. Exact Zero-Float Rational Fejér (K=46 -> HJ^[46](4,2) <= 128,335; K=90 -> HJ(4,2) <= 10,688),
      Exact Rational T_2^(4) Fejér-Riesz SOS (K=20 -> HJ_sym^[20](4,2) <= 16,499;
      K=60 -> HJ_sym(4,2) <= 1,266), and [4]^4/[4]^5 Phi* sharpness (Phi*([4]^4)=1/15, Phi*_S5([4]^5)=1/5).
@@ -107,7 +107,7 @@ def power_character(p: int, r: int, g: int) -> list[int | None]:
 
 
 def verify_lean() -> None:
-    print("\n=== [1/12] Lean 4.35.0 Formal Build + Exhaustive CollectAxioms Audit (19 Tier-1 Modules) ===")
+    print("\n=== [1/12] Lean 4.35.0 Formal Build + Exhaustive CollectAxioms Audit (20 Tier-1 Modules) ===")
     auditor = ROOT / "code" / "audit_lean_axioms.py"
     if shutil.which("lake") is None:
         print("  [SKIP] `lake` not found on PATH; running static Tier-1 Lean lint only (`--static-only`).")
@@ -243,6 +243,12 @@ def verify_exact_rational_fejer_and_sos() -> None:
 
 def verify_hj42_upper(all_certs: bool) -> None:
     print("\n=== [3/12] Zero-Shared-Code Full-Dense Gershgorin Audits of HJ(4, 2) & HJ_sym(4, 2) ===")
+    d6_auditor = ROOT / "code" / "independent_audit_hj42_d6_n77.py"
+    if d6_auditor.exists():
+        subprocess.run([sys.executable, "-u", str(d6_auditor)], check=True)
+    s3d_auditor = ROOT / "code" / "independent_audit_hjsym42_3d_signed.py"
+    if s3d_auditor.exists():
+        subprocess.run([sys.executable, "-u", str(s3d_auditor)], check=True)
     for checker_name in ("verify_simplex_identities_4_6.py", "verify_sym_T2_and_product_sdp.py"):
         checker = ROOT / "code" / checker_name
         if checker.exists():
@@ -472,6 +478,8 @@ def verify_hj3r_upper() -> None:
         try:
             import numpy  # noqa: F401
             fixed_knames = [
+                "CERT_kappa33_PRUNED10_SOS_K136.json",
+                "CERT_kappa33_PRUNED10_SOS_K137.json",
                 "CERT_kappa33_2D_DUAL_BARRIER_K137.json",
                 "CERT_kappa33_PRUNED_SOS_K138.json",
                 "CERT_kappa33_PRUNED_SOS_K142.json",
@@ -498,16 +506,22 @@ def verify_hj3r_upper() -> None:
     ts_auditor = ROOT / "code" / "independent_audit_twosided_and_taumax33.py"
     if ts_auditor.exists():
         subprocess.run([sys.executable, "-u", str(ts_auditor), "--skip-sat"], check=True)
+    dsdp_auditor = ROOT / "code" / "independent_audit_hjsym33_directsdp.py"
+    if dsdp_auditor.exists():
+        subprocess.run([sys.executable, "-u", str(dsdp_auditor), "--skip-sat"], check=True)
     os33_auditor = ROOT / "code" / "independent_audit_hjsym33_onesided.py"
     c376 = CERT_DIR / "hj3r_upper" / "CERT_HJsym33_ONESIDED_ZEROTV_n376.json"
     if os33_auditor.exists() and c376.exists():
         subprocess.run([sys.executable, "-u", str(os33_auditor), "--skip-sat", str(c376)], check=True)
+    conv_checker = ROOT / "code" / "upper_hj3r" / "verify_hj3r_exact_conv_and_moments.py"
+    if conv_checker.exists():
+        subprocess.run([sys.executable, "-u", str(conv_checker)], check=True)
 
 
 def verify_mfold_zippers() -> int:
-    print("\n=== [5/12] Verifying All 16 Subgroup m-Fold Cyclic Zipper Certificates ===")
     data = json.loads((CERT_DIR / "algebraic" / "mfold_zipper_certificates.json").read_text(encoding="utf-8"))
     records = data["records"]
+    print(f"\n=== [5/12] Verifying All {len(records)} Subgroup m-Fold Cyclic Zipper Certificates ===")
     for rec in records:
         t, r, m, p, g = rec["t"], rec["r"], rec["m"], rec["p"], rec["g"]
         S, eps = rec["S"], rec["epsilon"]
@@ -621,6 +635,9 @@ def verify_polychromatic_and_blowups() -> tuple[int, int]:
     blow_checker = ROOT / "code" / "review" / "verify_blowup_chain.py"
     if blow_checker.exists():
         subprocess.run([sys.executable, "-u", str(blow_checker)], check=True)
+    cyc_checker = ROOT / "code" / "verify_cyclotomic_and_kneser_cascade.py"
+    if cyc_checker.exists():
+        subprocess.run([sys.executable, "-u", str(cyc_checker)], check=True)
     return len(data["polychromatic_blocks"]), len(data["blowup_records"])
 
 
@@ -919,6 +936,12 @@ def verify_s4_phj_and_nof() -> None:
     nof_checker = ROOT / "code" / "nof" / "verify_nof_two_sided.py"
     if nof_checker.exists():
         subprocess.run([sys.executable, "-u", str(nof_checker)], check=True)
+    w4_nof_checker = ROOT / "code" / "nof" / "verify_wave4_nof_torus_and_shelah.py"
+    if w4_nof_checker.exists():
+        subprocess.run([sys.executable, "-u", str(w4_nof_checker)], check=True)
+    alpha_checker = ROOT / "code" / "sat_equivariant" / "verify_alphabet_and_torus_extinction.py"
+    if alpha_checker.exists():
+        subprocess.run([sys.executable, "-u", str(alpha_checker)], check=True)
 
     c2d_path = CERT_DIR / "sat_unsat" / "c2d_equivariant_resolution.json"
     if c2d_path.exists():
@@ -1060,11 +1083,11 @@ def main() -> None:
     print("\n" + "=" * 80)
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
-        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=90 (<=91 zero-TV; K=85->150, K=100->140; DSIR<=132) & HJ_sym(4,2)<=36 (<=37 zero-TV; K=35..22->37..59) & HJ_sym^[20]<=196, '}"
+        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=77 (D6 1/13 + Thm III-Parity<=90/91; K=85->150, K=100->140; DSIR<=132) & HJ_sym(4,2)<=36 (HJ_sym^[35]<=36, ^[30]<=37, K=25..22->45..59) & HJ_sym^[20]<=196, '}"
         f"exact Fejer/SOS + Phi*([4]^4)=1/15 + Phi*_S5([4]^5)=1/5 (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
-        f"HJ_sym^pm(3,3)<=HJ_sym(3,3)<=376 (T10_s7>=4 BDRUP) + HJ(3,r) r=2..6 + kappa_all(3,3)=kappa_sym(3,3)<=137 (K=137 dual barrier; HJ_sym^[138..300]<=48,978..652) + kappa_sym^pm(3,3)<=58 (K=58 dual barrier; HJ_sym^pm<=460; tau_max(3,3)<=40) + kappa_all(3,4)<=21,669,473, "
-        f"{n_zip} zippers, {n_blk} blocks, {n_blow} blow-ups, {n_alg} Rabung, {n_simp} simplex/one-weight, "
-        f"{n_vdw} vdW, Weil/Kummer/Artin-zeta/Fourier-L1, G([t]^n) coherence, T_14^(4) symmetry/wscan/D14..16, Farkas(8,2)/B9/Staircase, PHJ, NOF, and Collapse/Torus."
+        f"HJ_sym^pm(3,3)<=150 & HJ_sym(3,3)<=332 (<=376 one-sided) + HJ(3,r) r=2..6 (r=5<=3,240,153,710,238,132,174) + kappa_all(3,3)=kappa_sym(3,3)<=135 (T10_s6_p>=3 BDRUP + K136/137 SOS; HJ_sym^[138..300]<=48,978..652) + kappa_sym^pm(3,3)<=58 (HJ_sym^pm<=150; tau_max(3,3)<=40) + kappa_all(3,4)<=21,667,260 + kappa_all(3,5)<=3,240,088,744,615,021,819, "
+        f"{n_zip} zippers, {n_blk} PR blocks + 110 Kneser arcs + 33 cyclotomic/2-orbit Rabung + {n_blow} blow-ups (160-cell cascade t=3..22, r=2..9 up to HJ(22,9)>=1.425e28), {n_alg} baseline Rabung, {n_simp} simplex/one-weight, "
+        f"{n_vdw} vdW, Weil/Kummer/Artin-zeta/Kneser towers, G([t]^n) coherence, T_14^(4) & alphabet/torus extinction BDRUPs, Farkas(8,2)/B9/Staircase, PHJ, Wave4 NOF/Shelah, and Collapse/Torus."
     )
     print("=" * 80)
 

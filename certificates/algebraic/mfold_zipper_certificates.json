@@ -491,6 +491,212 @@
       "HJ_lower_bound": 39015,
       "kappa_ow_lower_bound": 39013,
       "status": "valid_superseded (beats 34034 of arXiv:2611.22205, but the blow-up gives HJ(5,6) >= 107236)"
+    },
+    {
+      "t": 3,
+      "r": 4,
+      "m": 2,
+      "p": 13,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        2
+      ],
+      "epsilon": [
+        0,
+        1,
+        0
+      ],
+      "crt_weights": [
+        0,
+        1,
+        2
+      ],
+      "modulus_mp": 26,
+      "HJ_lower_bound": 27,
+      "kappa_ow_lower_bound": 25,
+      "status": "valid (unconditional m=2 zipper census maximum for (3,4); superseded by rot T53)"
+    },
+    {
+      "t": 4,
+      "r": 4,
+      "m": 4,
+      "p": 97,
+      "g": 5,
+      "S": [
+        0,
+        1,
+        2,
+        28
+      ],
+      "epsilon": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "crt_weights": [
+        0,
+        1,
+        2,
+        28
+      ],
+      "modulus_mp": 388,
+      "HJ_lower_bound": 389,
+      "kappa_ow_lower_bound": 387,
+      "status": "valid (unconditional m=4 census witness for (4,4); superseded by m=4 p=101 and p=761)"
+    },
+    {
+      "t": 4,
+      "r": 7,
+      "m": 7,
+      "p": 701,
+      "g": 2,
+      "S": [
+        0,
+        1,
+        426,
+        427
+      ],
+      "epsilon": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "crt_weights": [
+        0,
+        1,
+        2529,
+        2530
+      ],
+      "modulus_mp": 4907,
+      "HJ_lower_bound": 4908,
+      "kappa_ow_lower_bound": 4906,
+      "status": "valid_zipper_record (best m-fold zipper for (4,7); superseded by p=6679 Rabung and blow-up)"
+    },
+    {
+      "t": 4,
+      "r": 8,
+      "m": 4,
+      "p": 3593,
+      "g": 3,
+      "S": [
+        0,
+        1,
+        1299,
+        1300
+      ],
+      "epsilon": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "crt_weights": [
+        0,
+        1,
+        8485,
+        8486
+      ],
+      "modulus_mp": 14372,
+      "HJ_lower_bound": 14373,
+      "kappa_ow_lower_bound": 14371,
+      "status": "valid_zipper_record (current algebraic record HJ(4,8) >= 14373, kappa_ow >= 14371)"
+    },
+    {
+      "t": 4,
+      "r": 9,
+      "m": 3,
+      "p": 7489,
+      "g": 7,
+      "S": [
+        0,
+        1,
+        5639,
+        5640
+      ],
+      "epsilon": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "crt_weights": [
+        0,
+        1,
+        20617,
+        20618
+      ],
+      "modulus_mp": 22467,
+      "HJ_lower_bound": 22468,
+      "kappa_ow_lower_bound": 22466,
+      "status": "valid_zipper_record (current algebraic record HJ(4,9) >= 22468, kappa_ow >= 22466)"
+    },
+    {
+      "t": 5,
+      "r": 7,
+      "m": 7,
+      "p": 2339,
+      "g": 2,
+      "S": [
+        0,
+        1796,
+        2099,
+        699,
+        530
+      ],
+      "epsilon": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "crt_weights": [
+        0,
+        8813,
+        4438,
+        5377,
+        9886
+      ],
+      "modulus_mp": 16373,
+      "HJ_lower_bound": 16374,
+      "kappa_ow_lower_bound": 16372,
+      "status": "valid_zipper_record (best m-fold zipper for (5,7); superseded by p=45263 and blow-up)"
+    },
+    {
+      "t": 5,
+      "r": 8,
+      "m": 8,
+      "p": 1777,
+      "g": 5,
+      "S": [
+        0,
+        1562,
+        984,
+        5,
+        994
+      ],
+      "epsilon": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "crt_weights": [
+        0,
+        12224,
+        984,
+        7113,
+        994
+      ],
+      "modulus_mp": 14216,
+      "HJ_lower_bound": 14217,
+      "kappa_ow_lower_bound": 14215,
+      "status": "valid_zipper_record (best m-fold zipper for (5,8); superseded by p=76697 and blow-up)"
     }
   ],
   "construction_note": "Theorem (p-adic palette): colour w in [t]^{mp} by f(<W,type(w)>), where f(0) = 0 and f(x) = chi(u mod p) + (r/m)(u mod m) for x = p^nu u with p not dividing u. Hypotheses: (Z) and gcd(eps_2-eps_1, ..., eps_t-eps_1, m) = 1; then f is a (W, mp-1)-level colouring and the colouring of [t]^{mp} is line-free. Variant: the period-mp palette Psi (Psi(x) = (r/m)((x/p) mod m) for p | x) with only the constant word 1^{mp} recoloured also works under the stronger condition (G): for 1 <= q < m the residues q*eps_2, ..., q*eps_t are not all equal. Recolouring every level divisible by mp instead is NOT line-free in general."
