@@ -18,11 +18,13 @@ import HJBounds.HypergraphRamseyAndSlicePotts
 import HJBounds.BoundaryAndDichotomyTheorems
 import HJBounds.KummerAndParityTheorems
 import HJBounds.BreakthroughsFormal
+import HJBounds.ChainParityTheorem
+import HJBounds.ZetaAndPrimePowerShells
 
 /-!
 # HJBounds (Pure Kernel Core Library)
 
-Root module importing all 20 pure-kernel Lean 4.35.0 modules:
+Root module importing all 22 pure-kernel Lean 4.35.0 modules:
   * ZERO `sorry`
   * ZERO `native_decide` (`Lean.ofReduceBool` absent from all `#print axioms` traces)
   * ZERO custom axioms (pure Lean 4 standard library, zero Mathlib dependency)

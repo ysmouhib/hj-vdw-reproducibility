@@ -242,6 +242,76 @@ theorem cert_HJ33_bracket_K554_eq_571 :
     harmonicCeilSum 441 85 45 554 < (441 + 1) * frameS2 85 45 := by
   decide
 
+set_option maxRecDepth 4000 in
+theorem cert_count_identity_138_69 :
+    sumCountLengthL 138 69 = frameE2 138 69 := by
+  decide
+
+set_option maxRecDepth 4000 in
+theorem cert_count_identity_138_67 :
+    sumCountLengthL 138 67 = frameE2 138 67 := by
+  decide
+
+set_option maxRecDepth 4000 in
+theorem cert_count_identity_138_75 :
+    sumCountLengthL 138 75 = frameE2 138 75 := by
+  decide
+
+set_option maxRecDepth 4000 in
+theorem cert_count_identity_138_70 :
+    sumCountLengthL 138 70 = frameE2 138 70 := by
+  decide
+
+set_option maxRecDepth 4000 in
+theorem cert_count_identity_120_58 :
+    sumCountLengthL 120 58 = frameE2 120 58 := by
+  decide
+
+set_option maxRecDepth 4000 in
+theorem cert_count_identity_85_40 :
+    sumCountLengthL 85 40 = frameE2 85 40 := by
+  decide
+
+set_option maxRecDepth 4000 in
+theorem cert_HJ33_bracket_K465_le_92988 :
+    harmonicCeilSum 92781 138 69 465 < (92781 + 1) * frameS2 138 69 := by
+  decide
+
+set_option maxRecDepth 4000 in
+theorem cert_HJ33_bracket_K466_le_42267 :
+    harmonicCeilSum 42062 138 67 466 < (42062 + 1) * frameS2 138 67 := by
+  decide
+
+set_option maxRecDepth 4000 in
+theorem cert_HJ33_bracket_K470_le_13251 :
+    harmonicCeilSum 13046 138 67 470 < (13046 + 1) * frameS2 138 67 := by
+  decide
+
+set_option maxRecDepth 4000 in
+theorem cert_HJ33_bracket_K480_le_5083 :
+    harmonicCeilSum 4870 138 75 480 < (4870 + 1) * frameS2 138 75 := by
+  decide
+
+set_option maxRecDepth 4000 in
+theorem cert_HJ33_bracket_K500_le_2327 :
+    harmonicCeilSum 2119 138 70 500 < (2119 + 1) * frameS2 138 70 := by
+  decide
+
+set_option maxRecDepth 4000 in
+theorem cert_HJ33_bracket_K520_le_1815 :
+    harmonicCeilSum 1607 138 70 520 < (1607 + 1) * frameS2 138 70 := by
+  decide
+
+set_option maxRecDepth 4000 in
+theorem cert_HJ33_bracket_K540_le_991 :
+    harmonicCeilSum 813 120 58 540 < (813 + 1) * frameS2 120 58 := by
+  decide
+
+set_option maxRecDepth 4000 in
+theorem cert_HJ33_bracket_K553_le_572 :
+    harmonicCeilSum 447 85 40 553 < (447 + 1) * frameS2 85 40 := by
+  decide
+
 
 -- =============================================================================
 -- SECTION 4: O(1) 2ND-MOMENT HARMONIC-GAP FRAME THEOREM FOR r = 4 AND r = 5

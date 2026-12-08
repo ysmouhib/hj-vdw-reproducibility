@@ -6,51 +6,75 @@
   "records": [
     {
       "K": 465,
-      "n1": 1169802,
+      "n1": 92781,
       "n2": 138,
-      "n3": 58,
-      "upper_bound": 1169998,
-      "lean_theorem": "cert_kappa_all_3_3_le_464"
+      "n3": 69,
+      "upper_bound": 92988,
+      "s2": "355166",
+      "lean_theorem": "cert_HJ33_bracket_K465_le_92988"
+    },
+    {
+      "K": 466,
+      "n1": 42062,
+      "n2": 138,
+      "n3": 67,
+      "upper_bound": 42267,
+      "s2": "334397",
+      "lean_theorem": "cert_HJ33_bracket_K466_le_42267"
     },
     {
       "K": 470,
-      "n1": 26861,
-      "n2": 140,
-      "n3": 70,
-      "upper_bound": 27071,
-      "lean_theorem": "cert_HJ33_bracket_K470"
+      "n1": 13046,
+      "n2": 138,
+      "n3": 67,
+      "upper_bound": 13251,
+      "s2": "334397",
+      "lean_theorem": "cert_HJ33_bracket_K470_le_13251"
     },
     {
       "K": 480,
-      "n1": 9987,
-      "n2": 140,
-      "n3": 70,
-      "upper_bound": 10197,
-      "lean_theorem": "cert_HJ33_bracket_K480"
+      "n1": 4870,
+      "n2": 138,
+      "n3": 75,
+      "upper_bound": 5083,
+      "s2": "421225",
+      "lean_theorem": "cert_HJ33_bracket_K480_le_5083"
     },
     {
       "K": 500,
-      "n1": 4565,
-      "n2": 155,
-      "n3": 75,
-      "upper_bound": 4795,
-      "lean_theorem": "cert_HJ33_bracket_K500"
+      "n1": 2119,
+      "n2": 138,
+      "n3": 70,
+      "upper_bound": 2327,
+      "s2": "365785",
+      "lean_theorem": "cert_HJ33_bracket_K500_le_2327"
     },
     {
       "K": 520,
-      "n1": 3039,
-      "n2": 155,
-      "n3": 75,
-      "upper_bound": 3269,
-      "lean_theorem": "cert_HJ33_bracket_K520"
+      "n1": 1607,
+      "n2": 138,
+      "n3": 70,
+      "upper_bound": 1815,
+      "s2": "365785",
+      "lean_theorem": "cert_HJ33_bracket_K520_le_1815"
     },
     {
-      "K": 550,
-      "n1": 2101,
-      "n2": 155,
-      "n3": 75,
-      "upper_bound": 2331,
-      "lean_theorem": "cert_HJ33_bracket_K550"
+      "K": 540,
+      "n1": 813,
+      "n2": 120,
+      "n3": 58,
+      "upper_bound": 991,
+      "s2": "184440",
+      "lean_theorem": "cert_HJ33_bracket_K540_le_991"
+    },
+    {
+      "K": 553,
+      "n1": 447,
+      "n2": 85,
+      "n3": 40,
+      "upper_bound": 572,
+      "s2": "40240",
+      "lean_theorem": "cert_HJ33_bracket_K553_le_572"
     },
     {
       "K": 554,
@@ -58,6 +82,7 @@
       "n2": 85,
       "n3": 45,
       "upper_bound": 571,
+      "s2": "51420",
       "lean_theorem": "cert_HJ33_bracket_K554_eq_571"
     }
   ]

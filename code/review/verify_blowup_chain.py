@@ -162,6 +162,28 @@ def check_block(bid, b, t_use, h_use):
     if kind == 'round_robin_palette':
         assert rrpal_ok(b['q'], b['r'], b['s'], b['t'], b['S'], b['palettes']), bid
         return 'round-robin palette(%d,%d) block, all homothets' % (b['r'], b['s'])
+    if kind == 'shell_wedge_poly':
+        comps = b['components']
+        mods = [c['M'] ** c['k'] for c in comps]
+        assert len(comps) >= 1 and all(c['k'] >= 1 for c in comps), bid
+        assert math.prod(mods) == b['q'], bid
+        for i, j in itertools.combinations(range(len(mods)), 2):
+            assert math.gcd(mods[i], mods[j]) == 1, bid
+        letters = 1 + sum(c['k'] * (c['t0'] - 1) for c in comps)
+        assert letters == b['t'], (bid, letters, b['t'])
+        for comp in comps:
+            ck, M, S0, h = comp['kind'], comp['M'], comp['S0'], comp['h']
+            assert h >= b['h'] and 0 in S0 and len(S0) == len(set(x % M for x in S0)) == comp['t0'], (bid, comp)
+            if ck == 'power_residue':
+                assert power_residue_ok(M, h, S0, comp['g'], comp.get('z', 0)), (bid, comp)
+            elif ck == 'pigeonhole':
+                assert is_prime(M) and M >= h and len(S0) >= M - M // h + 1, (bid, comp)
+                assert direct_ok(M, h, S0, [j % h for j in range(M)]), (bid, comp)
+            elif ck == 'explicit':
+                assert direct_ok(M, h, S0, comp['m']), (bid, comp)
+            else:
+                raise ValueError(ck)
+        return 'prime-power shell / CRT wedge (%d arm(s), h>=%d)' % (len(comps), b['h'])
     raise ValueError(kind)
 
 # ---------------------------------------------------------------- B. chain
@@ -207,6 +229,56 @@ def main_chain():
         if src == 'T21 (v1)':
             return t == 3 and r == 3 and v == 22 and (CERT / 'simplex' / 'HJ33_T21_calibration.json').exists()
         return False
+    def shell_wedge_base_ok(c):
+        st, t, r = c['step'], c['t'], c['r']
+        comps = st['components']
+        mods = [cp['M'] ** cp['k'] for cp in comps]
+        assert len(comps) >= 1 and all(cp['k'] >= 1 for cp in comps), c
+        assert math.prod(mods) == st['q'], c
+        for i, j in itertools.combinations(range(len(mods)), 2):
+            assert math.gcd(mods[i], mods[j]) == 1, c
+        letters = 1 + sum(cp['k'] * (cp['t0'] - 1) for cp in comps)
+        assert letters <= t, (c, letters)
+        for cp in comps:
+            assert cp['colours'] <= r and 0 in cp['S0'] and len(cp['S0']) == len(set(x % cp['M'] for x in cp['S0'])) == cp['t0'], (c, cp)
+            if cp['kind'] == 'rabung':
+                assert is_prime(cp['M']) and (cp['M'] - 1) % cp['r'] == 0 and primitive(cp['g'], cp['M'])
+                ind = index_table(cp['M'], cp['g']) % cp['r']
+                m_arr = [cp.get('z', 0) if x == 0 else int(ind[x]) for x in range(cp['M'])]
+                for y in range(cp['M']):
+                    cols = {m_arr[(y + s) % cp['M']] for s in cp['S0'] if (y + s) % cp['M'] != 0}
+                    assert len(cols) >= 2, (c, cp, y)
+                if st['punctured']:
+                    nzS = [s for s in cp['S0'] if s != 0]
+                    assert len({m_arr[s] for s in nzS}) >= 2, (c, cp)
+            elif cp['kind'] == 'zipper_periodic':
+                M, p, mm, rr, gg = cp['M'], cp['p'], cp['m'], cp['r'], cp['g']
+                assert M == mm * p and is_prime(p) and (p - 1) % rr == 0 and rr % mm == 0 and primitive(gg, p)
+                ind_p = index_table(p, gg) % rr; rm = rr // mm
+                m_arr = [(ind_p[x % p] + rm * (x % mm)) % rr if x % p else (rm * ((x // p) % mm)) % rr for x in range(M)]
+                S_arr = np.array(cp['S0'], dtype=np.int64); y_arr = np.arange(M, dtype=np.int64)
+                m_np = np.array(m_arr, dtype=np.int64); nzS = S_arr[S_arr != 0]
+                for u in range(1, M):
+                    cols = m_np[(y_arr[:, None] + u * S_arr[None, :]) % M]
+                    assert np.all(cols.max(axis=1) != cols.min(axis=1)), (c, cp, u)
+                    if st['punctured']:
+                        assert m_np[(u * nzS) % M].max() != m_np[(u * nzS) % M].min(), (c, cp, u)
+            else:
+                raise ValueError(cp['kind'])
+        W = st['omega']
+        assert len(W) == t == len(set(W)) and 0 in W and all(0 <= w < st['q'] for w in W), c
+        natural = 0
+        for w in W:
+            if w == 0: continue
+            arms = [i for i, qi in enumerate(mods) if w % qi != 0]
+            if len(arms) != 1: continue
+            i = arms[0]; cp = comps[i]
+            shell_w = {cp['M'] ** j * s for j in range(cp['k']) for s in cp['S0']}
+            if w % mods[i] in shell_w: natural += 1
+        assert natural >= letters - 1 and c['HJ'] == st['q'] + (1 if st['punctured'] else 0), c
+        expected_k = st['q'] - 1 if st['punctured'] else None
+        assert c['kappa_ow'] == expected_k, (c, expected_k)
+        return True
     moduli = {}
     def tower(t, r):
         """list of (modulus, identity of the weight vector) along the fixed-weight tower of (t, r)"""
@@ -217,14 +289,22 @@ def main_chain():
             if src.startswith('R p='): return [(int(src[4:]), 'R%d_%s' % (t, src[4:]))] if r == 2 else [(int(src[4:]), 'R(%d,%d)' % (t, r))]
             if src.startswith('Z m='): m_, p = src[4:].split(' p='); return [(int(p), 'Z(%d,%d)' % (t, r)), (int(m_), 'Zm(%d,%d)' % (t, r))]
             return []
+        if st['type'] == 'shell_wedge_base':
+            return [(cp['M'] ** cp['k'], 'SWB:%s:k%d' % (cp['block'], cp['k'])) for cp in st['components']]
         b = blocks[st['block']]
-        ident = st['block'] if b['kind'] != 'two_colour_certificate' else 'R%d_%d' % (b['t'], b['q'])
-        return [(st['q'], ident)] + (tower(t, st['s']) if st['s'] >= 2 else [])
+        if b['kind'] == 'shell_wedge_poly':
+            cur = [(cp['M'] ** cp['k'], 'SWP:%s:k%d' % (cp['block'], cp['k'])) for cp in b['components']]
+        else:
+            ident = st['block'] if b['kind'] != 'two_colour_certificate' else 'R%d_%d' % (b['t'], b['q'])
+            cur = [(st['q'], ident)]
+        return cur + (tower(t, st['s']) if st['s'] >= 2 else [])
     nb = 0
     for c in cells:
         t, r, st = c['t'], c['r'], c['step']
         if st['type'] == 'base':
             assert base_ok(c), c; nb += 1; continue
+        if st['type'] == 'shell_wedge_base':
+            assert shell_wedge_base_ok(c), c; nb += 1; continue
         b = blocks[st['block']]
         if st['type'] == 'arc':
             assert r == 5 and st['s'] == 3 and b['t'] <= t
@@ -235,16 +315,24 @@ def main_chain():
         else:
             hb = b['q'] if b['kind'] == 'pigeonhole' else b['h']
             if b['kind'] != 'pigeonhole': assert b['t'] <= t, c
-            assert st['h'] == min(hb, r) >= 2
+            if b['kind'] == 'shell_wedge_poly':
+                assert st['h'] <= hb and st['h'] >= 2 and st['h'] <= r, c
+            else:
+                assert st['h'] == min(hb, r) >= 2
             assert st['s'] == r - math.ceil(r / st['h'])
         inner = val[(t, st['s'])] if st['s'] >= 2 else {'HJ': 1, 'kappa_ow': None}   # HJ(t,1) = 1
         assert inner is not None and c['HJ'] == st['q'] * inner['HJ'], c
         if c['kappa_ow'] is not None:
             assert inner['kappa_ow'] is not None and c['kappa_ow'] + 1 == st['q'] * (inner['kappa_ow'] + 1), c
-            tw = tower(t, r); seen = {}
+            tw = tower(t, r); seen = {}; seen_p = {}
             for q, ident in tw:
                 if q in seen: assert seen[q] == ident or (ident.startswith('R') and seen[q].startswith('R')), (c, tw)
                 seen[q] = ident
+                for p in prime_factors(q):
+                    if p in seen_p:
+                        pq, pid = seen_p[p]
+                        assert pq == q and (pid == ident or (ident.startswith('R') and pid.startswith('R'))), (c, tw)
+                    seen_p[p] = (q, ident)
     print('B. chain: %d cells (%d bases), every step and bracket value recomputed' % (len(cells), nb))
     # improvements over the comparison values recorded in the file
     imp = [(c['t'], c['r']) for c in cells if c.get('previous') and c['HJ'] > c['previous']]

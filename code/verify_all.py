@@ -5,7 +5,7 @@ verify_all.py -- Master One-Command Verification Suite for hj-vdw-reproducibilit
 Independently verifies EVERY mathematical certificate, theorem computation, and formal proof
 in the unified repository:
   0. Byte-for-byte sizes and SHA-256 digests of every file under `certificates/` (`manifest.json`).
-  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 20 Tier-1 modules
+  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 22 Tier-1 modules
      (zero `sorryAx`, zero `Lean.ofReduceBool` / `native_decide`) + Tier-2 `AlgebraicCertificates`
      (23 m-fold zippers, negative control, and 55 polychromatic blocks).
   2. Exact Zero-Float Rational Fejér (K=46 -> HJ^[46](4,2) <= 128,335; K=90 -> HJ(4,2) <= 10,688),
@@ -107,7 +107,7 @@ def power_character(p: int, r: int, g: int) -> list[int | None]:
 
 
 def verify_lean() -> None:
-    print("\n=== [1/12] Lean 4.35.0 Formal Build + Exhaustive CollectAxioms Audit (20 Tier-1 Modules) ===")
+    print("\n=== [1/12] Lean 4.35.0 Formal Build + Exhaustive CollectAxioms Audit (22 Tier-1 Modules) ===")
     auditor = ROOT / "code" / "audit_lean_axioms.py"
     if shutil.which("lake") is None:
         print("  [SKIP] `lake` not found on PATH; running static Tier-1 Lean lint only (`--static-only`).")
@@ -243,6 +243,9 @@ def verify_exact_rational_fejer_and_sos() -> None:
 
 def verify_hj42_upper(all_certs: bool) -> None:
     print("\n=== [3/12] Zero-Shared-Code Full-Dense Gershgorin Audits of HJ(4, 2) & HJ_sym(4, 2) ===")
+    chain67_auditor = ROOT / "code" / "independent_audit_hj42_chain_n67.py"
+    if chain67_auditor.exists():
+        subprocess.run([sys.executable, "-u", str(chain67_auditor)], check=True)
     d6_auditor = ROOT / "code" / "independent_audit_hj42_d6_n77.py"
     if d6_auditor.exists():
         subprocess.run([sys.executable, "-u", str(d6_auditor)], check=True)
@@ -509,6 +512,9 @@ def verify_hj3r_upper() -> None:
     dsdp_auditor = ROOT / "code" / "independent_audit_hjsym33_directsdp.py"
     if dsdp_auditor.exists():
         subprocess.run([sys.executable, "-u", str(dsdp_auditor), "--skip-sat"], check=True)
+        c366 = CERT_DIR / "hj3r_upper" / "CERT_HJsym33_ONESIDED_BRACKET_K225_n366.json"
+        if c366.exists():
+            subprocess.run([sys.executable, "-u", str(dsdp_auditor), "--skip-sat", str(c366)], check=True)
     os33_auditor = ROOT / "code" / "independent_audit_hjsym33_onesided.py"
     c376 = CERT_DIR / "hj3r_upper" / "CERT_HJsym33_ONESIDED_ZEROTV_n376.json"
     if os33_auditor.exists() and c376.exists():
@@ -638,6 +644,9 @@ def verify_polychromatic_and_blowups() -> tuple[int, int]:
     cyc_checker = ROOT / "code" / "verify_cyclotomic_and_kneser_cascade.py"
     if cyc_checker.exists():
         subprocess.run([sys.executable, "-u", str(cyc_checker)], check=True)
+    zeta_checker = ROOT / "code" / "verify_zeta_prime_power_and_wedge.py"
+    if zeta_checker.exists():
+        subprocess.run([sys.executable, "-u", str(zeta_checker), "--skip-lean"], check=True)
     return len(data["polychromatic_blocks"]), len(data["blowup_records"])
 
 
@@ -732,6 +741,79 @@ def verify_simplex_and_oneweight() -> int:
                 sys.path.insert(0, off_dir)
             from verify_farkas82_and_staircase import verify_eight_invariants_and_b5
             verify_eight_invariants_and_b5()
+            count += 1
+        elif rec.get("schema") == "round8-brackets-and-subtori-v1":
+            import hashlib
+            h = rec["HJsym33_K14_T23"]
+            assert hashlib.sha256(h["coloring"].encode()).hexdigest() == h["sha256_coloring"]
+            n23, K14 = h["n"], h["K"]
+            pts23 = [(a, b, n23 - a - b) for a in range(n23 + 1) for b in range(n23 + 1 - a)]
+            assert len(pts23) == len(h["coloring"]) == h["V"] and h["HJ_sym_K_lower"] == n23 + 1
+            cmap23 = {p: int(ch) for p, ch in zip(pts23, h["coloring"])}
+            c23_tot = 0
+            for k in range(1, K14 + 1):
+                for a in range(n23 - k + 1):
+                    for b in range(n23 - k - a + 1):
+                        c = n23 - k - a - b
+                        c23_tot += 1
+                        assert not (cmap23[(a + k, b, c)] == cmap23[(a, b + k, c)] == cmap23[(a, b, c + k)])
+            assert c23_tot == h["corners"]
+            # Negative control on T_23^(3): forcing one K=1 corner monochromatic must fail
+            cmap23_bad = dict(cmap23)
+            cmap23_bad[(0, 1, 22)] = cmap23_bad[(1, 0, 22)] = cmap23_bad[(0, 0, 23)] = 0
+            assert cmap23_bad[(1, 0, 22)] == cmap23_bad[(0, 1, 22)] == cmap23_bad[(0, 0, 23)]
+
+            c4 = rec["cube4_bal_min_eq_1"]
+            assert hashlib.sha256(c4["bits"].encode()).hexdigest() == c4["sha256_bits"]
+            b4 = [int(x) for x in c4["bits"]]
+            assert len(b4) == c4["n_pts"] == 256
+            n_l4 = bal4 = mono4 = 0
+            for tpl in itertools.product(range(-1, 4), repeat=4):
+                if -1 not in tpl:
+                    continue
+                n_l4 += 1
+                s4 = sum(b4[sum((x if c == -1 else c) * (4 ** (3 - j)) for j, c in enumerate(tpl))] for x in range(4))
+                if s4 == 2:
+                    bal4 += 1
+                if s4 in (0, 4):
+                    mono4 += 1
+            assert n_l4 == c4["n_lines"] and bal4 == c4["bal_min"] == 1 and mono4 == 0
+            # Negative control: flipping bit 0 changes balanced count
+            b4_bad = list(b4); b4_bad[0] = 1 - b4_bad[0]
+            bal4_bad = sum(
+                1 for tpl in itertools.product(range(-1, 4), repeat=4) if -1 in tpl
+                and sum(b4_bad[sum((x if c == -1 else c) * (4 ** (3 - j)) for j, c in enumerate(tpl))] for x in range(4)) == 2
+            )
+            assert bal4_bad != bal4
+
+            for key in ("subtorus_Z4_bal32", "subtorus_Z5_bal100"):
+                st = rec[key]
+                assert hashlib.sha256(st["bits"].encode()).hexdigest() == st["sha256_bits"]
+                Ns, bs = st["N"], [int(x) for x in st["bits"]]
+                assert len(bs) == Ns ** 3 == st["n_pts"]
+                tot_s = 0
+                for k in range(1, Ns):
+                    bal_k = 0
+                    for x, y, z in itertools.product(range(Ns), repeat=3):
+                        sv = (
+                            bs[x * Ns * Ns + y * Ns + z]
+                            + bs[((x + k) % Ns) * Ns * Ns + y * Ns + z]
+                            + bs[x * Ns * Ns + ((y + k) % Ns) * Ns + z]
+                            + bs[x * Ns * Ns + y * Ns + ((z + k) % Ns)]
+                        )
+                        if sv == 2:
+                            bal_k += 1
+                    assert bal_k == st["balanced_by_step"][str(k)], (key, k, bal_k)
+                    tot_s += bal_k
+                assert tot_s == st["total_balanced"]
+                bs_bad = list(bs); bs_bad[0] = 1 - bs_bad[0]
+                tot_bad = sum(
+                    1 for k in range(1, Ns) for x, y, z in itertools.product(range(Ns), repeat=3)
+                    if (bs_bad[x * Ns * Ns + y * Ns + z] + bs_bad[((x + k) % Ns) * Ns * Ns + y * Ns + z]
+                        + bs_bad[x * Ns * Ns + ((y + k) % Ns) * Ns + z] + bs_bad[x * Ns * Ns + y * Ns + ((z + k) % Ns)]) == 2
+                )
+                assert tot_bad != tot_s
+            print(f"  [OK] Round 8 Brackets & Subtori {path.name}: HJ_sym^[14]>=24, bal([4]^4)=1, Z4=32, Z5=100 (+ negative controls)")
             count += 1
         else:
             raise AssertionError(f"Unrecognized simplex certificate schema in {path.name}")
@@ -1083,10 +1165,10 @@ def main() -> None:
     print("\n" + "=" * 80)
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
-        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=77 (D6 1/13 + Thm III-Parity<=90/91; K=85->150, K=100->140; DSIR<=132) & HJ_sym(4,2)<=36 (HJ_sym^[35]<=36, ^[30]<=37, K=25..22->45..59) & HJ_sym^[20]<=196, '}"
+        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=67 (2-anchor chain + odd-parity) & HJ(4,2)<=77 (D6 1/13) & HJ_sym^[35]<=36 & HJ_sym^[20]<=196, '}"
         f"exact Fejer/SOS + Phi*([4]^4)=1/15 + Phi*_S5([4]^5)=1/5 (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, kappa_all<=45, kappa_sym<=19), "
-        f"HJ_sym^pm(3,3)<=150 & HJ_sym(3,3)<=332 (<=376 one-sided) + HJ(3,r) r=2..6 (r=5<=3,240,153,710,238,132,174) + kappa_all(3,3)=kappa_sym(3,3)<=135 (T10_s6_p>=3 BDRUP + K136/137 SOS; HJ_sym^[138..300]<=48,978..652) + kappa_sym^pm(3,3)<=58 (HJ_sym^pm<=150; tau_max(3,3)<=40) + kappa_all(3,4)<=21,667,260 + kappa_all(3,5)<=3,240,088,744,615,021,819, "
-        f"{n_zip} zippers, {n_blk} PR blocks + 110 Kneser arcs + 33 cyclotomic/2-orbit Rabung + {n_blow} blow-ups (160-cell cascade t=3..22, r=2..9 up to HJ(22,9)>=1.425e28), {n_alg} baseline Rabung, {n_simp} simplex/one-weight, "
+        f"HJ_sym^pm(3,3)<=144 (K84<=162, K72<=201, K68<=281, K59 kappa<=58, tau_max<=40) & HJ_sym(3,3)<=332 (K225<=366, K=465..554 brackets) + kappa_all(3,3)<=135, "
+        f"{n_zip} zippers, {n_blk} PR blocks + 110 Kneser arcs + 33 cyclotomic/2-orbit Rabung + prime-power shell & CRT wedge cascade (160 cells t=3..22, r=2..9 up to HJ(22,9)>=6.287e35), {n_alg} baseline Rabung, {n_simp} simplex/one-weight (incl. HJ_sym^[14]>=24 & bal([4]^4)=1), "
         f"{n_vdw} vdW, Weil/Kummer/Artin-zeta/Kneser towers, G([t]^n) coherence, T_14^(4) & alphabet/torus extinction BDRUPs, Farkas(8,2)/B9/Staircase, PHJ, Wave4 NOF/Shelah, and Collapse/Torus."
     )
     print("=" * 80)

@@ -24,6 +24,7 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -98,9 +99,13 @@ def verify_onesided_hj33(cert_path: Path, skip_sat: bool = False) -> Fraction:
     cert = json.loads(cert_path.read_text(encoding="utf-8"))
     assert cert.get("schema") == "hjsym33-onesided-direct-slice-sdp-v1"
     n = int(cert["n"])
+    K_cap = int(cert["K_cap"]) if cert.get("K_cap") is not None else None
     SB = int(cert["scale_bits"])
     GB = int(cert["g_bits"])
-    npz = np.load(cert_path.parent / Path(cert["data_file"]).name)
+    npz_path = cert_path.parent / Path(cert["data_file"]).name
+    if cert.get("data_sha256"):
+        assert hashlib.sha256(npz_path.read_bytes()).hexdigest() == cert["data_sha256"]
+    npz = np.load(npz_path)
     print(f"=== ZERO-FLOAT AUDIT {cert_path.name}: ONE-SIDED HJ_sym(3, 3) <= {n} ===", flush=True)
 
     gad = build_verified_onesided_standalone()
@@ -189,6 +194,8 @@ def verify_onesided_hj33(cert_path: Path, skip_sat: bool = False) -> Fraction:
     for k in ks_up:
         Mk = n - k
         Wu[k] = qmin_grid(acc_u.get(k, {}), Mk) + slack_grid(f"Ru_{k}", Mk)
+        if K_cap is not None and int(Wu[k].max()) > 0:
+            assert k <= K_cap, f"Bracket violation in {cert_path.name}: k={k} > K_cap={K_cap}"
         for a in range(Mk + 1):
             for b in range(Mk + 1 - a):
                 c = Mk - a - b

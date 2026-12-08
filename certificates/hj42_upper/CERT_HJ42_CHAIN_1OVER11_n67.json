@@ -1,0 +1,16 @@
+{
+  "theorem": "Elementary 2-Anchor Square-Parity Chain Theorem: beta*(2k+2) >= k/(11k+4) -> 1/11 (ZERO SAT, ZERO DRAT; Lean 4.35 pure-kernel ChainParityTheorem.lean)",
+  "problem": "Unrestricted HJ(4, 2)",
+  "n": 67,
+  "n_active_embeddings": 57008,
+  "k_range": [
+    9,
+    32
+  ],
+  "tot_w_int": 100000000074,
+  "float_t_max": 11.3683103119,
+  "float_target_t": 11.4148148148,
+  "float_ratio": 0.9959259520496379,
+  "weights_file": "CERT_HJ42_CHAIN_1OVER11_n67_data.npz",
+  "weights_sha256": "2f9491fa1eef367fc78937bb8077ba6240913b94ba2ae73a0426121f59b1c663"
+}

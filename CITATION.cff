@@ -9,8 +9,8 @@ authors:
     email: "ysmouhib@gmail.com"
 repository-code: "https://github.com/ysmouhib/hj-vdw-reproducibility"
 doi: "10.5281/zenodo.24297573"
-version: "2.15.0"
-date-released: "2026-12-07"
+version: "2.16.0"
+date-released: "2026-12-08"
 license: MIT
 keywords:
   - Hales-Jewett theorem
@@ -30,42 +30,46 @@ keywords:
   - Lean 4
 abstract: >-
   Companion to arXiv:2612.00469 and arXiv:2611.22205 (plus arXiv:2606.22155 and arXiv:2607.02226).
-  Pure-kernel Lean 4.35.0 formal core (HJBounds, 20 Tier-1 modules, 366 source theorems [283 public,
-  83 helper] audited dynamically across all 833 kernel thmInfo declarations via Lean.collectAxioms with zero
-  sorry and zero native_decide, plus 79 Tier-2 declarations), 209 indexed certificate, DRUP, BDRUP, and CNF
-  files (604,346,531 bytes, including compacted NPZ data), standalone zero-float rational and integer Cholesky-Gershgorin
+  Pure-kernel Lean 4.35.0 formal core (HJBounds, 22 Tier-1 modules, 425 source theorems [336 public,
+  89 helper] audited dynamically across all 910 kernel thmInfo declarations via Lean.collectAxioms with zero
+  sorry and zero native_decide, plus 79 Tier-2 declarations), 223 indexed certificate, DRUP, BDRUP, and CNF
+  files (676,271,647 bytes, including compacted NPZ data), standalone zero-float rational and integer Cholesky-Gershgorin
   auditors, and C/C++/Python search algorithms for upper and lower bounds on Hales-Jewett and van der Waerden numbers,
-  including unrestricted HJ(4, 2) <= 77 ([4]^6 4-star multi-line RUP cap beta*(6) >= 1/13 + SDP-free odd-parity uniform
-  completion with +2.787e-5 margin; prior odd-parity zero-TV HJ(4, 2) <= HJ^[88](4, 2) <= 90, active sub-88 bracket
-  HJ^[85](4, 2) <= 150, and archived milestones 91, 92, 94, 132, 134, 136, 150, K=100->140, 276, 340, 6931, 10688),
+  including unrestricted HJ(4, 2) <= 67 (elementary 2-anchor square-parity chain theorem beta*(2k+2) >= k/(11k+4)
+  -> 1/11 + exact pure-int push across 57,008 embeddings + odd-parity uniform completion with +2.389e-4 exact Q margin,
+  zero SAT/DRAT; prior [4]^6 4-star RUP HJ(4, 2) <= 77, odd-parity zero-TV HJ(4, 2) <= HJ^[88](4, 2) <= 90,
+  and archived milestones 91, 92, 94, 132, 134, 136, 150, K=100->140, 276, 340, 6931, 10688),
   symmetric HJ_sym(4, 2) = HJ_ow(4, 2) <= 36 and tightened brackets HJ_sym^[35](4, 2) <= 36 (+3.448e-6) &
   HJ_sym^[30](4, 2) <= 37 (+1.019e-4) via 3D S_4-block 10-SYT Jucys-Murphy + signed odd-parity orbit Cholesky
   (plus K=25->45, K=22->59 and archived 37, 38, 40, 42, 44, 48), Theorems IV/IVb/V HJ_sym^[20](4, 2) <= 483, <= 448,
-  and <= 196, exact [4]^4 & S_5-[4]^5 minimax sharpness Phi*([4]^4) = 1/15 and Phi*_S5([4]^5) = 1/5 (Phi*([4]^5) <= 148/1575),
-  alphabet & 3D-torus extinction (37 BDRUP UNSATs / 769,012 RUP steps + F_4-trace no-go), zero-float Machin-pi 3D torus
-  ceiling tau_max(4, 2) <= 16 and (Z/13Z)^3 witness tau_max(4, 2) >= 13, exhaustive 105/105 rank-2 (Z/14Z)^2 UNSAT
-  at K = 13, pure-kernel zero-float HJ(4, 2) <= 10,688 and HJ_sym(4, 2) <= 1,266, HJ(3, 3) <= HJ^[554](3, 3) <= 571,
+  and <= 196, exact [4]^4 & S_5-[4]^5 minimax sharpness Phi*([4]^4) = 1/15 (bal_min([4]^4)=1) and Phi*_S5([4]^5) = 1/5
+  (Phi*([4]^5) <= 148/1575), alphabet & 3D-torus extinction (37 BDRUP UNSATs / 769,012 RUP steps + F_4-trace no-go +
+  sharp subtori Z_4=32, Z_5=100), zero-float Machin-pi 3D torus ceiling tau_max(4, 2) <= 16 and (Z/13Z)^3 witness
+  tau_max(4, 2) >= 13, exhaustive 105/105 rank-2 (Z/14Z)^2 UNSAT at K = 13, pure-kernel zero-float HJ(4, 2) <= 10,688
+  and HJ_sym(4, 2) <= 1,266, HJ(3, 3) <= HJ^[554](3, 3) <= 571 (Wave 5 Part 5C bracket curve K=465..554 -> 92,988..571 in Lean),
   Theorem 1 (unconditional kappa_all(3, r) = kappa_sym(3, r) via formalized finite hypergraph Ramsey), Theorem 2
   (Collapse => HJ_sym = HJ_sym^pm = tau_max = HJ), kappa_all(3, 3) = kappa_sym(3, 3) <= 135 (T10_s6_p >= 3 across 194
   corners via 57 S_3-orbit BDRUPs [990,167 RUP steps] + CERT_kappa33_PRUNED10_SOS_K136 [HJ_sym^[136] <= 494,286] & K137
   [<= 32,813]; zero-boundary curve HJ_sym^[138..300](3, 3) <= 48,978..652), 11-gadget direct slice Potts SDP
-  HJ_sym(3, 3) = HJ_ow(3, 3) <= 332 (+6.170e-5, sharpening <= 376), two-sided zero-TV slice Potts SDP HJ_sym^pm(3, 3)
-  <= 150 (+1.478e-4, sharpening <= 460) alongside kappa_sym^pm(3, 3) <= 58 (6,397,758-step BDRUP across 6 shards),
-  tau_max(3, 3) in [13, 40], tau_max(3, 5) >= 41 ((Z/41Z)^2), HJ_sym^[17](3, 3) >= 23, HJ_sym^pm(3, 3) >= 18,
-  T_37^(3) HJ_sym^pm(3, 4) >= 38 & tau_max(3, 4) >= 37, T_163^(4) HJ_sym^pm(4, 3) >= 164 & tau_max(4, 3) >= 163,
-  tightened HJ(3, 5) <= 3,240,153,710,238,132,174 & HJ(3, 6) < 6^64, exact N_4(L) kappa_all(3, 4) <= 21,667,260,
-  M = 12 Faulhaber kappa_all(3, 5) <= 3,240,088,744,615,021,819 & kappa_all(3, 6), Kummer-Serre ceilings & Artin-Weil /
-  Kneser towers, off-diagonal Farkas HJ_off(8, 2) <= 8 (+4,440 excess + T_7^(8) rev DRUP + B_5/B_7/B_9 97,906 steps),
+  HJ_sym(3, 3) = HJ_ow(3, 3) <= 332 (+6.170e-5) + HJ_sym^[225](3, 3) <= 366 (+3.041e-4, sharpening <= 376),
+  two-sided zero-TV slice Potts SDP HJ_sym^pm(3, 3) <= 144 (+1.783e-5, sharpening <= 150, <= 460; plus brackets
+  HJ_sym^[84],pm <= 162, K72 <= 201, K68 <= 281) alongside kappa_sym^pm(3, 3) <= 58 (6,397,758-step BDRUP across 6 shards),
+  tau_max(3, 3) in [13, 40], tau_max(3, 5) >= 41 ((Z/41Z)^2), HJ_sym^[17](3, 3) >= 23, HJ_sym^[14](3, 3) >= 24 (T_23^(3)),
+  HJ_sym^pm(3, 3) >= 18, T_37^(3) HJ_sym^pm(3, 4) >= 38 & tau_max(3, 4) >= 37, T_163^(4) HJ_sym^pm(4, 3) >= 164 &
+  tau_max(4, 3) >= 163, tightened HJ(3, 5) <= 3,240,153,710,238,132,174 & HJ(3, 6) < 6^64, exact N_4(L) kappa_all(3, 4)
+  <= 21,667,260, M = 12 Faulhaber kappa_all(3, 5) <= 3,240,088,744,615,021,819 & kappa_all(3, 6), Kummer-Serre ceilings &
+  Artin-Weil / Kneser towers, off-diagonal Farkas HJ_off(8, 2) <= 8 (+4,440 excess + T_7^(8) rev DRUP + B_5/B_7/B_9 97,906 steps),
   Prime-Staircase kappa_{sum,off}(k, 2) = p(k) - 1 (analytic k <= 1,351 + CEGAR k <= 1,360 + gap-72 k=31,468),
   HJ(10, 2) >= 8 > 7 = G(10, 2) refuting CFR Open Question D alongside HJ(9..12, 2), exact HJ(4, 2; 4)_off = 4,
   HJ(5, 2; 5)_off <= 5, exact HJ(6, 2; 6)_off = 6, HJ(4, 2, 2; 4) <= 7, HJ(3, 3, 2, 2; 4) >= 12, exact HJ_sym(4, 3) = 8,
   HJ(5..7, 3) >= 11..15, exact kappa_{all,off}(3, 2^s) = 2..9, Konig refutation HJ_{sym,off}(3, 2^6) = 12 < 13, coset
   Salem-Spencer 5q - 1, B_8 + B_9 UNSAT HJ_{1-comp,off}(3, 3, 2) = 9, 18 deterministic C99/Python DRUP proofs (950,734 steps),
   pure-kernel Universal Carry-Free r-Adic Torus Theorem, exact kappa_sym(3, 2) = kappa_all(3, 2) = 3, K_inf(4, 2) >= 10,
-  23 Condition-(G) m-fold cyclic zippers, 33 cyclotomic/2-orbit Rabung witnesses (785,500,545 translates, up to
-  HJ(22, 2) >= 127,034,712), 142 polychromatic blocks + 110 Kneser co-arc blocks + composite Z_74 + 2 round-robin palettes
-  (HJ(6, 7) >= 8,872,920) + 115 PR blow-ups, unified 160-cell cascade (3 <= t <= 22, 2 <= r <= 9, 35 bases) up to
-  HJ(18, 9) >= 1.1935e25 & HJ(22, 9) >= 14,256,872,478,608,598,491,390,288,712 (incl. 10 A. LaVerdi Rabung records),
+  prime-power shell & CRT wedge cascade (ZetaAndPrimePowerShells.lean) upgrading 106/160 cells (3 <= t <= 22, 2 <= r <= 9)
+  across 23 Condition-(G) m-fold cyclic zippers, 33 cyclotomic/2-orbit Rabung witnesses, 142 PR + 110 Kneser co-arc +
+  composite Z_74 + 2 round-robin palettes (HJ(6, 7) >= 8,872,920) up to HJ(10, 2) >= 41,750, HJ(11, 2) >= 253,010,
+  HJ(16, 2) >= 127,263,528, HJ(22, 2) >= 173,205,660,248, HJ(18, 9) >= 19,815,030,943,468,272,929,043,691,410 &
+  HJ(22, 9) >= 628,740,753,819,568,588,007,416,228,422,818,072 (incl. 10 A. LaVerdi Rabung records),
   RUP-verified T_14^(4) C_4-flip, T_13^(4) V_4-flip, Shelah base-(t-1) check, and NOF certificates.
 references:
   - type: article

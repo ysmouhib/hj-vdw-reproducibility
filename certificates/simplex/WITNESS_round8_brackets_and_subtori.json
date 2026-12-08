@@ -1,0 +1,54 @@
+{
+  "schema": "round8-brackets-and-subtori-v1",
+  "description": "Deterministic zero-solver finite witnesses certified in Round 8: HJ_sym^[14](3,3) >= 24, bal_min([4]^4) = 1 (with Lean lavrov_at_most_14_odd), and sharp T_2^(4) sub-torus extremizers Z4_bal32 & Z5_bal100.",
+  "HJsym33_K14_T23": {
+    "t": 3,
+    "r": 3,
+    "n": 23,
+    "K": 14,
+    "HJ_sym_K_lower": 24,
+    "V": 300,
+    "corners": 2135,
+    "coloring": "002121012102102110022100212121021021001021002120112021021021021022101121010210210210211020221002112100210221200221100202110111022210202101021020211021010202212121000021112210201002110221002100221221010100221111021202101020110201120222201002121112021211000210200212021021012022010011002102120101120220",
+    "sha256_coloring": "a2b1a03de4561ae402011db7f93610af9923039a6379ba1b58fc940f47904b6c"
+  },
+  "cube4_bal_min_eq_1": {
+    "t": 4,
+    "d": 4,
+    "n_pts": 256,
+    "n_lines": 369,
+    "bal_min": 1,
+    "lower_bound_proof": "LavrovParity.lean:lavrov_at_most_14_odd (Phi*([4]^4) = 1/15 > 0 forbids 0 balanced lines)",
+    "bits": "0001000101111000101101110111010001110010000110110010101111101000111000101101111010000001011100011101001001110111010011100010011101001110110110000100010011100001001001000010101111010001111011010100001010000001100011010001101101111011101110000100101111011101",
+    "sha256_bits": "d64294faff31842fa7ff3ae2b6add2c6bd0afcda4a10d6246d78f24a9c93ba7b"
+  },
+  "subtorus_Z4_bal32": {
+    "N": 4,
+    "dim": 3,
+    "n_pts": 64,
+    "bits": "0101000011000011010100111100111100111100010100000011111101011100",
+    "sha256_bits": "4897967fc37c6d5699c15572a5cb5c0c54c7c19e124934191f37645bab4f4f92",
+    "balanced_by_step": {
+      "1": 16,
+      "2": 0,
+      "3": 16
+    },
+    "total_balanced": 32,
+    "note": "Exact T_2^(4) wraparound sharpness on even torus (Z/4Z)^3: 2*B_odd + B_even = 2*(16+16) + 0 = 64 (= M^3), with total balanced density 32/192 = 1/6 (< 1/5) because 2k = 0 (mod 4) at k = 2."
+  },
+  "subtorus_Z5_bal100": {
+    "N": 5,
+    "dim": 3,
+    "n_pts": 125,
+    "bits": "11100010000111010101110011001111001100001110001011101100011110011000011100110011011010111000111000100010000111110101110001110",
+    "sha256_bits": "8d5ca733f4e4236e7a7e892407231ba25e9cf9eb1170dba4671fe2816f177ac0",
+    "balanced_by_step": {
+      "1": 25,
+      "2": 25,
+      "3": 25,
+      "4": 25
+    },
+    "total_balanced": 100,
+    "note": "Exact Lavrov 1/5 sharpness on odd torus (Z/5Z)^3: B_all = 100 / 500 = 1/5 (constant r(k) = -1/15)."
+  }
+}

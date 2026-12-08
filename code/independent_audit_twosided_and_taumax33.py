@@ -831,9 +831,13 @@ def audit_hjsym33_twosided_zerotv(path: Path, verified: dict[str, tuple]) -> Fra
     cert = json.loads(path.read_text(encoding="utf-8"))
     assert cert.get("schema") == "hjsym33-twosided-zerotv-slice-sdp-v1"
     n = int(cert["n"])
+    K_cap = int(cert["K_cap"]) if cert.get("K_cap") is not None else None
     SB = int(cert["scale_bits"])
     GB = int(cert["g_bits"])
-    npz = np.load(path.parent / Path(cert["data_file"]).name)
+    npz_path = path.parent / Path(cert["data_file"]).name
+    if cert.get("data_sha256"):
+        assert hashlib.sha256(npz_path.read_bytes()).hexdigest() == cert["data_sha256"]
+    npz = np.load(npz_path)
     pinned = str(cert["gadget_metadata_sha256"])
     assert hashlib.sha256(DRUP_2S_META.read_bytes()).hexdigest() == pinned
 
@@ -935,6 +939,8 @@ def audit_hjsym33_twosided_zerotv(path: Path, verified: dict[str, tuple]) -> Fra
     Wd = {k: qmin_grid(acc_d.get(k, {}), n - 2 * k) + slack_grid(f"Rd_{k}", n - 2 * k) for k in ks_dn}
     for dct, off in ((Wu, 1), (Wd, 2)):
         for k, Wg in dct.items():
+            if K_cap is not None and int(Wg.max()) > 0:
+                assert k <= K_cap, f"Bracket violation in {path.name}: k={k} > K_cap={K_cap}"
             Mk = n - off * k
             for a in range(Mk + 1):
                 for b in range(Mk + 1 - a):
@@ -1118,6 +1124,15 @@ def main() -> None:
     audit_kappa_sym_pm_2d_dual_barrier(CERT_3R / "CERT_kappa_sym_pm_33_PUSH6_2D_DUAL_BARRIER_K58.json", verified)
     audit_hjsym33_twosided_sub571(CERT_3R / "CERT_HJsym33_TWOSIDED_SUB571_n460_ZERO_FLOAT.json", verified)
     audit_hjsym33_twosided_zerotv(CERT_3R / "CERT_HJsym33_TWOSIDED_ZEROTV_n150.json", verified)
+    for cname in (
+        "CERT_HJsym33_TWOSIDED_ZEROTV_n144.json",
+        "CERT_HJsym33_TWOSIDED_BRACKET_K84_n162.json",
+        "CERT_HJsym33_TWOSIDED_BRACKET_K72_n201.json",
+        "CERT_HJsym33_TWOSIDED_BRACKET_K68_n281.json",
+    ):
+        cp = CERT_3R / cname
+        if cp.exists():
+            audit_hjsym33_twosided_zerotv(cp, verified)
     audit_taumax33(CERT_3R / "CERT_tau_max_33_PUSH6_le_40_ZERO_FLOAT.json", verified, kappa_1s_upper=137)
     print(f"[ALL TWO-SIDED & TAU_MAX(3,3) ZERO-FLOAT AUDITS PASSED in {time.perf_counter()-t0:.2f}s]", flush=True)
 
