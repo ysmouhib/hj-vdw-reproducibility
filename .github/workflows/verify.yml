@@ -125,10 +125,14 @@ jobs:
         run: |
           python code/independent_audit_simplex_hj42.py certificates/hj42_upper/CERT_HJ42_NONPARAM_n276.json
 
-      - name: Zero-Float Round-7 D6 / 3D Signed Audits (HJ(4,2)<=77 & HJ_sym^[35]<=36) & Round-8 Upper/Cascade Audits
+      - name: Zero-Float Round-7/8/9 Exact SOS, Bracket, Nested-Simplex & Asymptotic Audits
         run: |
           python -u code/independent_audit_hj42_d6_n77.py
           python -u code/independent_audit_hj42_chain_n67.py
           python -u code/independent_audit_hjsym42_3d_signed.py
           python -u code/independent_audit_hjsym33_directsdp.py certificates/hj3r_upper/CERT_HJsym33_ONESIDED_BRACKET_K225_n366.json
           python -u code/verify_zeta_prime_power_and_wedge.py --skip-lean
+          python -u code/independent_audit_kappa_all_42_le_34.py
+          python -u code/independent_audit_hj42_wave6_brackets.py
+          python -u code/independent_audit_hjsym33_nested_and_kappa132.py
+          python -u code/verify_asymptotics_exact.py

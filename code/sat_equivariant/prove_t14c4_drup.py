@@ -23,7 +23,10 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from pysat.solvers import Solver
+try:
+    from pysat.solvers import Solver
+except ImportError:
+    Solver = None
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_CERT_PATH = ROOT / "certificates" / "sat_unsat" / "T14_C4flip_drup_verified.json"
@@ -408,14 +411,23 @@ def build_t14c4_independent():
     return nvars, clauses
 
 
+def _can_exec_rup_checker(exe_path: Path) -> bool:
+    """Return True if exe_path can be launched under the host OS application policy."""
+    try:
+        subprocess.run([str(exe_path)], capture_output=True, text=True)
+        return True
+    except OSError:
+        return False
+
+
 def get_fast_rup_checker(cache_dir: Path) -> Path | None:
-    """Compile the fast native C# 2-watched-literal DRUP checker if csc.exe is available."""
+    """Compile the fast native C# 2-watched-literal DRUP checker if csc.exe is available and executable."""
     cache_dir.mkdir(parents=True, exist_ok=True)
     exe_path = cache_dir / "RupCheck.exe"
     cs_path = cache_dir / "RupCheck.cs"
     cs_bytes = CS_RUP_SOURCE.lstrip().encode("utf-8")
     if exe_path.exists() and cs_path.exists() and cs_path.read_bytes() == cs_bytes:
-        return exe_path
+        return exe_path if _can_exec_rup_checker(exe_path) else None
     csc = DEFAULT_CSC if DEFAULT_CSC.exists() else (shutil.which("csc") or shutil.which("csc.exe"))
     if csc:
         cs_path.write_bytes(cs_bytes)
@@ -425,7 +437,7 @@ def get_fast_rup_checker(cache_dir: Path) -> Path | None:
             capture_output=True,
             text=True,
         )
-        return exe_path
+        return exe_path if _can_exec_rup_checker(exe_path) else None
     return None
 
 

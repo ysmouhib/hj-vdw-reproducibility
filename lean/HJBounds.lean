@@ -20,11 +20,18 @@ import HJBounds.KummerAndParityTheorems
 import HJBounds.BreakthroughsFormal
 import HJBounds.ChainParityTheorem
 import HJBounds.ZetaAndPrimePowerShells
+import HJBounds.HJ42ExactAttack
+import HJBounds.AsymptoticDHJFocusing
+import HJBounds.AsymptoticSubspaceFocusing
+import HJBounds.AsymptoticHalfSpaceCylinder
+import HJBounds.AsymptoticTorusLift
+import HJBounds.AsymptoticExplicitRankin
+import HJBounds.AsymptoticSharpnessAndModular
 
 /-!
 # HJBounds (Pure Kernel Core Library)
 
-Root module importing all 22 pure-kernel Lean 4.35.0 modules:
+Root module importing all 29 pure-kernel Lean 4.35.0 modules:
   * ZERO `sorry`
   * ZERO `native_decide` (`Lean.ofReduceBool` absent from all `#print axioms` traces)
   * ZERO custom axioms (pure Lean 4 standard library, zero Mathlib dependency)

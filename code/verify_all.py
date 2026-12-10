@@ -5,7 +5,7 @@ verify_all.py -- Master One-Command Verification Suite for hj-vdw-reproducibilit
 Independently verifies EVERY mathematical certificate, theorem computation, and formal proof
 in the unified repository:
   0. Byte-for-byte sizes and SHA-256 digests of every file under `certificates/` (`manifest.json`).
-  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 22 Tier-1 modules
+  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 29 Tier-1 modules
      (zero `sorryAx`, zero `Lean.ofReduceBool` / `native_decide`) + Tier-2 `AlgebraicCertificates`
      (23 m-fold zippers, negative control, and 55 polychromatic blocks).
   2. Exact Zero-Float Rational Fejér (K=46 -> HJ^[46](4,2) <= 128,335; K=90 -> HJ(4,2) <= 10,688),
@@ -107,7 +107,7 @@ def power_character(p: int, r: int, g: int) -> list[int | None]:
 
 
 def verify_lean() -> None:
-    print("\n=== [1/12] Lean 4.35.0 Formal Build + Exhaustive CollectAxioms Audit (22 Tier-1 Modules) ===")
+    print("\n=== [1/12] Lean 4.35.0 Formal Build + Exhaustive CollectAxioms Audit (29 Tier-1 Modules) ===")
     auditor = ROOT / "code" / "audit_lean_axioms.py"
     if shutil.which("lake") is None:
         print("  [SKIP] `lake` not found on PATH; running static Tier-1 Lean lint only (`--static-only`).")
@@ -1160,6 +1160,96 @@ def main() -> None:
         print("\n=== [Extra] Collapse/Torus Rigidity & 6-Invariant Certificates ===", flush=True)
         subprocess.run([sys.executable, "-u", str(collapse_checker)], check=True)
     verify_collapse_symmetry_census()
+
+    wit_p = CERT_DIR / "witnesses" / "WITNESS_HJ42_T13_AND_ALL_T2_AMO.json"
+    if wit_p.exists():
+        print("\n=== [Extra] Round-9 (4,2) Witnesses (T13 C2d_inv, T13 2S C4_flip, T7..T9 ALL-T2-AMO) ===", flush=True)
+        wb = json.loads(wit_p.read_text(encoding="utf-8"))
+        # 1. T_13 C2d_inv (560v, 1820 lines, 0 mono, 438 bal, <(01)(23)> invariant)
+        w13 = wb["T13_C2d_inv_1S"]["bits"]
+        pts13 = [(a, b, c, 13 - a - b - c) for a in range(14) for b in range(14 - a) for c in range(14 - a - b)]
+        p2i13 = {p: i for i, p in enumerate(pts13)}
+        assert len(w13) == 560 and all(w13[i] == w13[p2i13[(b, a, d, c)]] for i, (a, b, c, d) in enumerate(pts13))
+        bal13 = 0
+        for d in range(1, 14):
+            rem = 13 - d
+            for b0 in range(rem + 1):
+                for b1 in range(rem + 1 - b0):
+                    for b2 in range(rem + 1 - b0 - b1):
+                        b3 = rem - b0 - b1 - b2
+                        sm = w13[p2i13[(b0 + d, b1, b2, b3)]] + w13[p2i13[(b0, b1 + d, b2, b3)]] + w13[p2i13[(b0, b1, b2 + d, b3)]] + w13[p2i13[(b0, b1, b2, b3 + d)]]
+                        assert sm in (1, 2, 3)
+                        if sm == 2:
+                            bal13 += 1
+        assert bal13 == wb["T13_C2d_inv_1S"]["balanced_lines"] == 438
+
+        # 2. T_13 2S C4_flip (560v, upward + downward corner-free, c(p1..3,p0) = 1 - c(p))
+        w13_2s = wb["T13_C4_flip_2S"]["bits"]
+        assert len(w13_2s) == 560 and all(w13_2s[i] == (w13_2s[p2i13[(b, c, d, a)]] ^ 1) for i, (a, b, c, d) in enumerate(pts13))
+        for d in range(1, 14):
+            rem = 13 - d
+            for b0 in range(rem + 1):
+                for b1 in range(rem + 1 - b0):
+                    for b2 in range(rem + 1 - b0 - b1):
+                        b3 = rem - b0 - b1 - b2
+                        assert sum(w13_2s[p2i13[(b0 + (d if r == 0 else 0), b1 + (d if r == 1 else 0), b2 + (d if r == 2 else 0), b3 + (d if r == 3 else 0))]] for r in range(4)) in (1, 2, 3)
+        for d in range(1, 13 // 3 + 1):
+            rem = 13 - 3 * d
+            for z0 in range(rem + 1):
+                for z1 in range(rem + 1 - z0):
+                    for z2 in range(rem + 1 - z0 - z1):
+                        z3 = rem - z0 - z1 - z2
+                        assert sum(w13_2s[p2i13[(z0 + (0 if r == 0 else d), z1 + (0 if r == 1 else d), z2 + (0 if r == 2 else d), z3 + (0 if r == 3 else d))]] for r in range(4)) in (1, 2, 3)
+
+        # 3. T7, T8, T9 ALL-T2-AMO witnesses (0 mono lines, E(S) == 1 on every embedded T_2^(4) star)
+        for tkey in ("T7", "T8", "T9"):
+            trec = wb["ALL_T2_AMO"][tkey]
+            m = int(trec["n"])
+            col = trec["bits"]
+            pts_m = [(a, b, c, m - a - b - c) for a in range(m + 1) for b in range(m + 1 - a) for c in range(m + 1 - a - b)]
+            p2im = {p: i for i, p in enumerate(pts_m)}
+            assert len(col) == len(pts_m)
+            for d in range(1, m + 1):
+                rem = m - d
+                for b0 in range(rem + 1):
+                    for b1 in range(rem + 1 - b0):
+                        for b2 in range(rem + 1 - b0 - b1):
+                            b3 = rem - b0 - b1 - b2
+                            assert sum(col[p2im[(b0 + (d if r == 0 else 0), b1 + (d if r == 1 else 0), b2 + (d if r == 2 else 0), b3 + (d if r == 3 else 0))]] for r in range(4)) in (1, 2, 3)
+            st_cnt = 0
+            for d in range(1, m // 2 + 1):
+                rem2 = m - 2 * d
+                for y0 in range(rem2 + 1):
+                    for y1 in range(rem2 + 1 - y0):
+                        for y2 in range(rem2 + 1 - y0 - y1):
+                            y3 = rem2 - y0 - y1 - y2
+                            st_cnt += 1
+                            es = 0
+                            for j in range(4):
+                                bv = [y0, y1, y2, y3]
+                                bv[j] += d
+                                if sum(col[p2im[(bv[0] + (d if r == 0 else 0), bv[1] + (d if r == 1 else 0), bv[2] + (d if r == 2 else 0), bv[3] + (d if r == 3 else 0))]] for r in range(4)) == 2:
+                                    es += 1
+                            if sum(col[p2im[(y0 + (2 * d if r == 0 else 0), y1 + (2 * d if r == 1 else 0), y2 + (2 * d if r == 2 else 0), y3 + (2 * d if r == 3 else 0))]] for r in range(4)) == 2:
+                                es += 1
+                            assert es == 1
+            assert st_cnt == int(trec["n_stars"])
+        print("  [OK] T13 C2d_inv (23rd orbit), T13 2S C4_flip, & T7/T8/T9 ALL-T2-AMO witnesses verified (0 mono, E=1 stars)")
+
+    z4_p = CERT_DIR / "asymptotics" / "z4_corner_witness_148.json"
+    if z4_p.exists():
+        z4 = json.loads(z4_p.read_text(encoding="utf-8"))
+        f_map = {tuple(it["pt"]): int(it["f"]) for it in z4["points_and_exact_int_potential"]}
+        assert len(f_map) == 148
+        cc = 0
+        for (a1, b1, a2, b2), fp in f_map.items():
+            for d1 in range(4):
+                for d2 in range(4):
+                    if (d1 or d2) and ((a1 + d1) % 4, b1, (a2 + d2) % 4, b2) in f_map and (a1, (b1 + d1) % 4, a2, (b2 + d2) % 4) in f_map:
+                        cc += 1
+                        assert f_map[((a1 + d1) % 4, b1, (a2 + d2) % 4, b2)] + f_map[(a1, (b1 + d1) % 4, a2, (b2 + d2) % 4)] - 2 * fp >= 2
+        assert cc == 708
+        print("  [OK] Z_4^4 2-copy witness W_148 (148/256 = 37/64 > 9/16, 708 corners, gap >= +2) verified")
 
     dt = time.perf_counter() - t0
     print("\n" + "=" * 80)

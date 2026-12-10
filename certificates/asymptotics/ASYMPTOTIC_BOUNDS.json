@@ -1,0 +1,178 @@
+{
+  "ledger_version": "2026-12-08-wave2",
+  "scope": "Wave-1 + Wave-2 asymptotic bounds, optimality/sharpness theorems, and exact finite-group witnesses for unrestricted HJ(t, r), symmetric HJ_sym(t, r), and infinite-dimension kappa_sym(t, r) / kappa_all(t, r)",
+  "lean_toolchain": "WSL 2 / Ubuntu Lean 4.35.0 (Init-only, zero Mathlib, zero sorry, zero native_decide, zero custom axioms; 6 asymptotic Lean modules under lean/HJBounds/)",
+  "theorems": [
+    {
+      "id": "Theorem_1_and_1_Prime",
+      "title": "5x Tower-Height Collapse (5r - 1 -> r + 3) for Unrestricted HJ(4, r) via In-Place Subspace-Supersaturation Focusing & Symmetric HJ_sym(5, r) Half-Height Shelah",
+      "formal_core_wave1": {
+        "tier": "[LEAN-KERNEL]",
+        "file": "lean/HJBounds/AsymptoticDHJFocusing.lean",
+        "theorems": [
+          "HJBounds.AsymptoticHJ.DHJFocusing.markov_block_avg",
+          "HJBounds.AsymptoticHJ.DHJFocusing.extract_fixed_line",
+          "HJBounds.AsymptoticHJ.DHJFocusing.dhj_implies_hj_upper"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "formal_core_wave2": {
+        "tier": "[LEAN-KERNEL]",
+        "file": "lean/HJBounds/AsymptoticSubspaceFocusing.lean",
+        "theorems": [
+          "HJBounds.AsymptoticHJ.SubspaceFocusing.evalFocus_last",
+          "HJBounds.AsymptoticHJ.SubspaceFocusing.compSubActive_nonDeg",
+          "HJBounds.AsymptoticHJ.SubspaceFocusing.evalFocus_compFocusActive",
+          "HJBounds.AsymptoticHJ.SubspaceFocusing.subspace_dhj_implies_hj_upper"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "analytic_corollary": {
+        "tier": "[ANALYTIC-VERIFIED] + [EXACT-Q]",
+        "external_oracle": "Bhangale-Khot-Liu-Minzer (2024, arXiv:2411.15137): Lemma 5.3 + Theorems 5-6 density-increment subspace termination (with exact chi^2-divergence conditioning d_TV < 4*eta on active set 1 <= |I| <= n'/2) for steps 1..r-1, and Theorem 1 at final base step rem = 1",
+        "wave1_bound": "HJ(4, r) <= Tower_2(5r - 1, O(r^{max(1, 1/c)})) in E^4",
+        "wave2_bound_parameterized": "kappa_all(4, r) < HJ(4, r) <= Tower_2(r + 3, O(r^16))",
+        "wave2_bound_unit_top": "HJ(4, r) <= Tower_2(r + log* r + O(1)) in E^4",
+        "universal_bridge_corollary": "If DHJ(3) achieves a quasipolynomial multiplicative density increment (stepNextDen(D) <= D^{O(log^C D)}), subspace_dhj_implies_hj_upper immediately collapses unrestricted HJ(4, r) to triple-exponential (E^3).",
+        "cascade_t5": "Drops unrestricted HJ(5, r) Wowzer depth from Tower_2(5r + o(r)) to Tower_2(r + log* r + O(1)); for symmetric HJ_sym(5, r), polynomial left-context weight-vector counting <= (N_left + 1)^4 cuts Shelah per-block tower growth in half (1 exponential per block instead of 2: tower height M + O(1) vs 2M + O(1), where M = HJ(4, r) <= Tower_2(r + 3, O(r^16))).",
+        "prior_best": "Shelah (1988/2026): E^5 (Wowzer); Paper I (HJ(3, r) < r^{2^r}) + Shelah cube lemma: Tower_2(Theta(r^{2^r})) in E^4",
+        "improvement": "5x asymptotic collapse in tower height (5r - 1 -> r + 3) over Wave-1 (e.g. r=3: 14 -> 6 vs 324; r=10: 49 -> 13 vs >= 2.39e1021), eliminating the 4^m root-pigeonhole loss by focusing in-place inside combinatorial subspaces.",
+        "cascade_t5_tier": "[ANALYTIC-VERIFIED] (unformalized analytic corollary of Theorem_1_Prime; polynomial-vs-exponential inequality checked in code/verify_asymptotics_exact.py)"
+      }
+    },
+    {
+      "id": "Theorem_2",
+      "title": "Linear-in-r Triple-Exponential Upper Bound for HJ_sym(4, r) & Halved Exponent 600 for HJ_sym(3, r)",
+      "formal_core": {
+        "tier": "[LEAN-KERNEL]",
+        "file": "lean/HJBounds/AsymptoticHalfSpaceCylinder.lean",
+        "theorems": [
+          "HJBounds.AsymptoticHJ.HalfSpaceCylinder.no_wrap_mod_3N",
+          "HJBounds.AsymptoticHJ.HalfSpaceCylinder.positive_corner_symmetrization",
+          "HJBounds.AsymptoticHJ.HalfSpaceCylinder.halfspace_cylinder_step",
+          "HJBounds.AsymptoticHJ.HalfSpaceCylinder.halfspace_cylinder_ramsey"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "analytic_corollary": {
+        "tier": "[ANALYTIC-VERIFIED]",
+        "external_oracle": "Jaber-Liu-Lovett-Ostuni-Sawhney (2025, arXiv:2504.07006v2, Theorem 7.9, abelian exponent 600)",
+        "bound_t3": "HJ_sym(3, r) <= exp(O((log r)^{600}))",
+        "bound_t4": "HJ_sym(4, r) <= exp((C log r)^{600^r}) = exp(exp(600^r (log log r + O(1)))) = 2^{2^{(600 + o(1))^r}}",
+        "prior_best": "Paper I (arXiv:2612.00469) reduction of JLLOS Cor. 1.2 to positive simplex corners (giving triple-exponential with exponent c^{64 r^2} or 1200^{r^2}); prior t=3 nonabelian exponent 1200 (whereas JLLOS 2025 Theorem 1.1 / 7.9 already gives exponent 600 for all finite abelian groups and JLLOS Cor. 1.2 gives exponent 600^r for two-sided G^3 corners)",
+        "improvement": "Halves t=3 exponent (1200 -> 600) for positive corners and eliminates all uncolored * slack, 64-box covers, and antipodal r -> r^2 squaring at t=4, yielding linear-in-r exponent 600^r inside the triple exponential (audited tight for r-step JLLOS cylinder iteration)."
+      }
+    },
+    {
+      "id": "Theorem_3",
+      "title": "Bi-Supermultiplicative Mixed-Radix Torus Lift, Periodic-Wrap Lemma & Complete 4-Regime (t, r) Phase Diagram",
+      "formal_core": {
+        "tier": "[LEAN-KERNEL]",
+        "file": "lean/HJBounds/AsymptoticTorusLift.lean",
+        "theorems": [
+          "HJBounds.AsymptoticHJ.mixed_radix_torus_lift",
+          "HJBounds.AsymptoticHJ.color_product_torus_lift",
+          "HJBounds.AsymptoticHJ.torus_to_bracket_free",
+          "HJBounds.AsymptoticHJ.periodic_wrap_lemma",
+          "HJBounds.AsymptoticHJ.interval_ap_to_torus"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "Proves without coprimality: F_r(t_1 + t_2 - 1) >= F_r(t_1) F_r(t_2), F_{r_1 r_2}(t) >= F_{r_1}(t) F_{r_2}(t), F_{2r}(t) >= 2(W(t, r) - 1), kappa_sym(t, r) >= F_r(t) - 1, and HJ_sym(t, r) >= F_r(t). Combining interval_ap_to_torus with OpenAI (Sept 23, 2026) W_{r'}(k) > k^{c k floor(log_2 r')} (for all r' >= 2) yields log_2 kappa_sym(t, r) >= c * t * (log_2 t) * floor(log_2(r/2)) for all r >= 4, t >= 3 (while coordinate-sum transfer gives superexponential finite HJ(t, 2) > t^{c t - 1} as t -> inf, distinct from infinite-dimension kappa_sym(t, 2) where ZetaAndPrimePowerShells base 503^{1/5} ~ 3.4699 remains the constructive bound)."
+    },
+    {
+      "id": "Theorem_4_4C_4D",
+      "title": "Direct Modular Explicit Rankin (Zero Wrap Loss + Unrounded Digits) & Information-Theoretic Sharpness of Radix 2^m",
+      "formal_core_wave1": {
+        "tier": "[LEAN-KERNEL]",
+        "file": "lean/HJBounds/AsymptoticExplicitRankin.lean",
+        "theorems": [
+          "HJBounds.AsymptoticHJ.ExplicitRankin.signed_base_q_unique",
+          "HJBounds.AsymptoticHJ.ExplicitRankin.fwdDiff_bound_lt",
+          "HJBounds.AsymptoticHJ.ExplicitRankin.fwdDiff_mul_vanish",
+          "HJBounds.AsymptoticHJ.ExplicitRankin.fwdDiff_mul_top",
+          "HJBounds.AsymptoticHJ.ExplicitRankin.rankin_stage_preserves_pp",
+          "HJBounds.AsymptoticHJ.ExplicitRankin.rankin_coloring_ap_free"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "formal_core_wave2": {
+        "tier": "[LEAN-KERNEL]",
+        "file": "lean/HJBounds/AsymptoticSharpnessAndModular.lean",
+        "theorems": [
+          "HJBounds.AsymptoticHJ.SharpnessAndModular.signed_base_q_unique_mod",
+          "HJBounds.AsymptoticHJ.SharpnessAndModular.mod_ap_second_diff_dvd",
+          "HJBounds.AsymptoticHJ.SharpnessAndModular.stage1_mod_ap_digitwise_exact",
+          "HJBounds.AsymptoticHJ.SharpnessAndModular.evalPoly_mulXSub1Pow",
+          "HJBounds.AsymptoticHJ.SharpnessAndModular.rankin_radix_sharpness"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "analytic_corollary": {
+        "tier": "[LEAN-KERNEL] + [EXACT-Q] + [ANALYTIC-VERIFIED]",
+        "bound_joint_and_diagonal": "For all t >= (log_2 r)/(4 log_2 log_2 r) + 1 (including t = r): log_2 HJ(t, r) >= log_2 HJ_sym(t, r) > log_2 kappa_sym(t, r) >= (t - 1) * 2^{(1/2)(log_2 log_2 r)^2 - (log_2 log_2 r)(log_2 log_2 log_2 r) - O(log_2 log_2 r)}",
+        "wave2_modular_upgrade_4D": "Theorem 4D proves rankinColor on Z_{N_1} (N_1 = (2 c_1)^{d_1}) is directly periodic k_0-AP-free modulo N_1, eliminating periodic_wrap_lemma's factor-of-2 colour doubling (F_{2^{sB}}(k_0) >= N_1 directly, saving 1 full bit). Combined with unrounded d_j = floor(R / (s * 2^{j-1})) + Stage-1 leftover top-up, strictly improves per-letter log_2 gain (log_2 N_1)/(k_0 - 1) by 1.12x to 2.32x across R = 32 .. 2^30.",
+        "wave2_sharpness_4C": "Theorem 4C proves that EVERY integer polynomial Q(X) = (X - 1)^{m+1} F(X) of ANY degree with ||Q||_1 < 2^{m+1} satisfies Q(-1) = 0 and sum_u Q_u (u mod 2) = 0. Hence NO integer spanning set of V_m^perp can beat positive-sum bound 2^m, proving Explicit Rankin's carry-free radix q_j = 2^{m_j} c_j is information-theoretically unimprovable."
+      }
+    },
+    {
+      "id": "Theorem_5_and_5D",
+      "title": "Sharp Prime-Torus Hunter Covering, Exact 1-Copy 3/4 Barrier & Certified 2-Copy Z_4^4 Witness Breaking (3/4)^2 = 9/16",
+      "formal_core_wave2": {
+        "tier": "[LEAN-KERNEL]",
+        "file": "lean/HJBounds/AsymptoticSharpnessAndModular.lean",
+        "theorems": [
+          "HJBounds.AsymptoticHJ.SharpnessAndModular.one_copy_halfshift_obstruction",
+          "HJBounds.AsymptoticHJ.SharpnessAndModular.W11_strict_potential",
+          "HJBounds.AsymptoticHJ.SharpnessAndModular.z2_2copy_corner_free_level_sets"
+        ],
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "z4_exact_witness": {
+        "tier": "[WITNESS-VERIFIED] + [EXACT-Q]",
+        "file": "z4_corner_witness_148.json",
+        "group": "Z_4^4 = (Z_4^2) x (Z_4^2)",
+        "density": "148 / 256 = 37 / 64 = 0.578125 > 9 / 16 = 0.5625",
+        "exact_integer_potential": "f : W_148 -> {0, ..., 51} with f(px) + f(py) - 2 f(p) >= +2 across all 708 nontrivial corners (all 9/9 wrap-around types (k1, k2) in {-1, 0, +1}^2 active)",
+        "consequence": "r_angle(Z_4^n) >= Omega((1/n) * (sqrt(148))^n) = Omega(12.165525^n / n), strictly beating Hunter's 1-copy product bound 12^n = (3/4)^n * 16^n despite the Z_2^4 half-shift obstruction subgroup. (Over F_2^n, W_11 gives sqrt(11)^n / n = 3.3166^n / n > 3^n; note Christandl-Fawzi-Ta-Zuiddam 2021 gives Omega(3.39^n / poly(n)) via combinatorial degenerations.)"
+      },
+      "analytic_result": {
+        "tier": "[ANALYTIC-VERIFIED]",
+        "bound_t3": "log_2 HJ_sym(3, r) > log_2 kappa_sym(3, r) >= (1 / (8 log_2(4/3))) * (log_2 r - (1/2) log_2 log_2 r - log_2 log_2 log_2 r - O(1))^2",
+        "bound_t4": "log_2 kappa_sym(4, r) >= (1 / (8 log_2(4/3))) * (log_2 r - (1/2) log_2 log_2 r - log_2 log_2 log_2 r - O(1))^2 + log_2 r",
+        "sharpness_1copy_5D": "Theorem 5D proves the 4-point half-shift cycle {(a,b), (a+h,b), (a,b+h), (a+h,b+h)} forces |S| <= (3/4)(2h)^2 (and mu(T) <= 3/4 on T^2) for every 1-copy strict corner potential, proving Hunter (2022)'s 3/4 is sharp in 1 copy and isolating continuous coupled 4D potentials on [0, 1)^4 with mu(T) > 9/16 as the exact open frontier to improve integer r_angle(N) and kappa_sym(3, r)."
+      }
+    }
+  ],
+  "verification_scripts": [
+    "code/verify_asymptotics_exact.py",
+    "code/audit_lean_axioms.py"
+  ]
+}

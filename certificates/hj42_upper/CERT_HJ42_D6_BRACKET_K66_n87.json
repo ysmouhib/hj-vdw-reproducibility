@@ -1,0 +1,14 @@
+{
+  "K": 66,
+  "certified_n": 87,
+  "n_active_cols": 624863,
+  "lam_exact_float": 1.0959996951486604,
+  "margin_float": 0.0017405436878331372,
+  "margin_frac": "724066174127/415999999993344",
+  "npz_prefix": "p6a_K66",
+  "schema": "hj42-d6-oddparity-bracket-v1",
+  "theorem": "Unrestricted HJ^[66](4, 2) <= 87 (D6 4-Star beta*(6) >= 1/13 RUP + Odd-Parity Uniform Completion)",
+  "weights_file": "CERT_HJ42_D6_BRACKET_K66_n87_data.npz",
+  "data_sha256": "4b3f2cf925714b2e8deeb9682484a1cf6f147349c7ceb880fbdcb8e96164f378",
+  "drat_cert_file": "cert_d6_4star_1_over_13_rup.json"
+}
