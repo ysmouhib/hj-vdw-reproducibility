@@ -1,0 +1,14 @@
+{
+  "schema": "hj42-chain-1over11-tail-bracket-v1",
+  "theorem": "Unrestricted Bracket HJ^[60](4, 2) <= 69 via Elementary 2-Anchor Square-Parity Chain (beta >= k/(11k+4) -> 1/11) + Exact Tail Correction 2*C(n-K+3,4)/C(n+3,4) (ZERO SAT, ZERO DRAT)",
+  "K": 60,
+  "certified_n": 69,
+  "n_embeddings": 191694,
+  "lb_float": 0.0578604433696245,
+  "ub_float": 0.05770857026215263,
+  "tail_frac": "11/11431",
+  "margin_frac": "75939721630765286639364417460849/500020858826696132158992118500312417",
+  "margin_float": 0.00015187310747187346,
+  "weights_file": "CERT_HJ42_CHAIN_BRACKET_K60_n69_data.npz",
+  "data_sha256": "a665c59e8468f1e559f23135c85d3511d5f863033c2c511465ebf9e1f616b057"
+}

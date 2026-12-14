@@ -1,7 +1,7 @@
 {
   "schema": "hj-vdw-manifest-v1",
-  "file_count": 244,
-  "total_bytes": 707779767,
+  "file_count": 264,
+  "total_bytes": 770417355,
   "files": [
     {
       "path": "algebraic.json",
@@ -409,6 +409,36 @@
       "sha256": "2f9491fa1eef367fc78937bb8077ba6240913b94ba2ae73a0426121f59b1c663"
     },
     {
+      "path": "hj42_upper/CERT_HJ42_CHAIN_BRACKET_K60_n69.json",
+      "size_bytes": 683,
+      "sha256": "f93c1978d8084d39819706b54afcd6e18919959c013430ca35a93cb07d1de22b"
+    },
+    {
+      "path": "hj42_upper/CERT_HJ42_CHAIN_BRACKET_K60_n69_data.npz",
+      "size_bytes": 970562,
+      "sha256": "a665c59e8468f1e559f23135c85d3511d5f863033c2c511465ebf9e1f616b057"
+    },
+    {
+      "path": "hj42_upper/CERT_HJ42_CHAIN_BRACKET_K62_n68.json",
+      "size_bytes": 685,
+      "sha256": "7d9f5c5bf018dd81339c2fd646430db191d83f3dc79950533106593bf90b21e8"
+    },
+    {
+      "path": "hj42_upper/CERT_HJ42_CHAIN_BRACKET_K62_n68_data.npz",
+      "size_bytes": 1111293,
+      "sha256": "b9188f5f086ba53e9255832e74223df8482ac828ea1734c60082916ba1fbac18"
+    },
+    {
+      "path": "hj42_upper/CERT_HJ42_CHAIN_BRACKET_K64_n68.json",
+      "size_bytes": 673,
+      "sha256": "0a76c540a7ceba3762c76f2900274899fe9043a2ff67b6659961be67fbad5c40"
+    },
+    {
+      "path": "hj42_upper/CERT_HJ42_CHAIN_BRACKET_K64_n68_data.npz",
+      "size_bytes": 1005891,
+      "sha256": "a0ac3a935a6bfd6b0f9de285e808e3b40c1896a580dd1aa787a2348cf3f1ee93"
+    },
+    {
       "path": "hj42_upper/CERT_HJ42_CHEV10_n340.json",
       "size_bytes": 17601,
       "sha256": "0a8ce9378473b117d8b39f4b342e061c482140ac1f52daaaad7674e035493141"
@@ -684,6 +714,26 @@
       "sha256": "a584823ff76bfe9b29c42127aef90d7bb5b4fee4a03c186a59dfa21d9f789007"
     },
     {
+      "path": "hj42_upper/CERT_HJsym42_BW20_2S_DP_K20_n192.json",
+      "size_bytes": 796,
+      "sha256": "a07ddef623703412a847fff86a190c74ce9f0291c72f7099048e6cbff4fb69ab"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_BW20_2S_DP_K20_n192_data.npz",
+      "size_bytes": 20511291,
+      "sha256": "fbd46ad262bf54cb4c7c9456f4f9635810b6bc1b8a3b4f082e7dbd8bf70863f4"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_BW20_DP_K20_n192.json",
+      "size_bytes": 797,
+      "sha256": "3ab22739305a8c81625b4563efbfb1ae9345e9566eaefe6df9cb8969b46ae49a"
+    },
+    {
+      "path": "hj42_upper/CERT_HJsym42_BW20_DP_K20_n192_data.npz",
+      "size_bytes": 13464612,
+      "sha256": "00ca67d78657356904335e95c0f38b0ef6f9837d998c85b0bc9c12de2817535e"
+    },
+    {
       "path": "hj42_upper/CERT_HJsym42_BW20_DP_K20_n194.json",
       "size_bytes": 608,
       "sha256": "9fcc3f90aa0e842f084a2fabd1e6b2f670a84d95716c87712f7f27e7cc236b02"
@@ -834,6 +884,26 @@
       "sha256": "312b838a60e3efae5701496fc2d9955479067af0d2243ab13a2724c8a6dc5a56"
     },
     {
+      "path": "hj42_upper/CERT_KAPPA_SYM_42_LE_18_1D_SOS.json",
+      "size_bytes": 8605,
+      "sha256": "9d2e276faa8dd144d3f7f50dca35c8ea52feef443e8d9aceee635e8af11f7690"
+    },
+    {
+      "path": "hj42_upper/CERT_T10_ALL_T2_AMO_8516CUBES.json",
+      "size_bytes": 3601394,
+      "sha256": "5c52660843f29c9e81f0cc89efdad36cbef87469995f709ce85c616747dc7c63"
+    },
+    {
+      "path": "hj42_upper/CERT_T6_K19_CENTRAL19_BDRUP.npz",
+      "size_bytes": 21609921,
+      "sha256": "7a9dc034e9bb83328fb64b66851b934761d816d26fa15f237927d621052edb15"
+    },
+    {
+      "path": "hj42_upper/CERT_T6_K19_STAR_EXCESS_GADGET.json",
+      "size_bytes": 2443,
+      "sha256": "cb0415ad3e90589fa39f65e00643bbaedfa6a483951fbaaa09e3220d3cacee08"
+    },
+    {
       "path": "hj42_upper/CERT_tau_max_42_le_16_ZERO_FLOAT.json",
       "size_bytes": 2969,
       "sha256": "8b16dbd84af3c539b9268d8166422504d509249bfdae554785e8f2fb5b5d794d"
@@ -862,6 +932,11 @@
       "path": "hj42_upper/HJsym42_n47_D23_joint_LP_pareto_audit.json",
       "size_bytes": 10316,
       "sha256": "a286a70a4bcc66450fafa55e8fbef0823fb8dce5cf6530f6a67c167865a5a399"
+    },
+    {
+      "path": "hj42_upper/UNSAT_CORE_S4_EXACT_LF_T10_K295.json",
+      "size_bytes": 5540,
+      "sha256": "90b03cfe6e2c3f1c7683d4af3293f2acc7ef61beded7aab82580857813964836"
     },
     {
       "path": "hj42_upper/cert_d6_4star_1_over_13_rup.json",
@@ -927,6 +1002,26 @@
       "path": "phj/phj_certificates.json",
       "size_bytes": 3199,
       "sha256": "efe2a3c02bda5b1c8e429860f74d3b1ce4f2b20cc29a1042e6cbd753432963b0"
+    },
+    {
+      "path": "sat_unsat/CERT_CNC_Wreath_C4_0001.json",
+      "size_bytes": 87406,
+      "sha256": "b8d83966cdefe6a7052676a55d0daa12a10c7969f09836c58488f9c37eb63ce8"
+    },
+    {
+      "path": "sat_unsat/CERT_CUBE14_DIRECT_PRODUCT_50_UNSAT.json",
+      "size_bytes": 7556,
+      "sha256": "865a2eafe5f61f9f5e4a599c9e92c468c6194b549a6764e014c0567aa838602c"
+    },
+    {
+      "path": "sat_unsat/CERT_CUBE14_WREATH_ISOMORPHISMS.json",
+      "size_bytes": 359,
+      "sha256": "8894f318b96325762748684238749e878602229fc22e91d25e758d77e9ccdbe5"
+    },
+    {
+      "path": "sat_unsat/CERT_T14_ONEWEIGHT_D14_TO_20_LRAT.json",
+      "size_bytes": 102854,
+      "sha256": "63a7ab8175c0220ae4d375cdad2b72cc21c6d2b2ba625916f05f4509b87ea24e"
     },
     {
       "path": "sat_unsat/T10_s6_p_ge3_drup.json",
@@ -1217,6 +1312,11 @@
       "path": "vdw/W_8_3_N522.json",
       "size_bytes": 817,
       "sha256": "50783db8a0e443770b6342214221c53b0ae91f7b8ab5f443f68d086c554d7e15"
+    },
+    {
+      "path": "witnesses/S13_CANONICAL_23_ORBITS.json",
+      "size_bytes": 144227,
+      "sha256": "607937ef9117b7fd61a13952816fe56a71ccd54bc8cc49607eb6accd8f948873"
     },
     {
       "path": "witnesses/WITNESS_HJ42_T13_AND_ALL_T2_AMO.json",

@@ -1,0 +1,21 @@
+{
+  "schema": "hjsym42-bw20-dp-88bit-v2",
+  "theorem": "Two-Sided HJ_sym^(pm,[20])(4, 2) <= 192 (Hybrid Exact int32/int64 BW-20 DP + 88-Bit 2-Limb Cholesky-Gershgorin)",
+  "label": "2S_BW20_K20",
+  "K": 20,
+  "certified_n": 192,
+  "two_sided": true,
+  "D_up": 10,
+  "D_dn": 10,
+  "K_dn": 20,
+  "sh_dp": 55,
+  "n_dp_slices": 293,
+  "tr_sdp_float": 0.13335837872614598,
+  "tr_hybrid_float": 0.13330931196672605,
+  "dp_saved_float": 4.9066759419915564e-05,
+  "tr_hybrid_frac": "20628616861649482630770693/154742504910672534362390528",
+  "margin_frac": "55756896602829263220661/9284550294640352061743431680",
+  "margin_float": 6.0053416518208515e-06,
+  "weights_file": "CERT_HJsym42_BW20_2S_DP_K20_n192_data.npz",
+  "data_sha256": "fbd46ad262bf54cb4c7c9456f4f9635810b6bc1b8a3b4f082e7dbd8bf70863f4"
+}

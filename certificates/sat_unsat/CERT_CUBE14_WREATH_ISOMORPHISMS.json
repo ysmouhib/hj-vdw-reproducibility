@@ -1,0 +1,19 @@
+{
+  "reps": [
+    "Wreath_V4_0011",
+    "Wreath_C4_0000",
+    "Wreath_C4_0101",
+    "Wreath_C4_0011",
+    "T13xT1_C4_flip"
+  ],
+  "isomorphisms": {
+    "Wreath_V4_0101": [
+      "Wreath_V4_0011",
+      "fiber0_aligned,perm=(0, 2, 1, 3),flip=1"
+    ],
+    "T13xT1_V4_flip": [
+      "Wreath_V4_0011",
+      "fiber0_aligned,perm=(0, 2, 1, 3),flip=1"
+    ]
+  }
+}
