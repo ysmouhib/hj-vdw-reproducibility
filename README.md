@@ -1,10 +1,10 @@
 # Hales–Jewett numbers: certificates, verifiers and Lean 4 proofs
 
-[![CI](https://github.com/ysmouhib/hj-vdw-reproducibility/actions/workflows/verify.yml/badge.svg)](https://github.com/ysmouhib/hj-vdw-reproducibility/actions/workflows/verify.yml)
+[![CI](https://github.com/ysmouhib/hj-vdw-reproducibility/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ysmouhib/hj-vdw-reproducibility/actions/workflows/verify.yml)
 [![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0%20%28Zero%20sorry%29-blue.svg)](lean/lean-toolchain)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B%20%28Stdlib%20%2B%20NumPy%29-3776ab.svg)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24297573.svg)](https://doi.org/10.5281/zenodo.24297573)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24297573-007ec6.svg)](https://doi.org/10.5281/zenodo.24297573)
 [![arXiv](https://img.shields.io/badge/arXiv-2612.00469-b31b1b.svg)](https://arxiv.org/abs/2612.00469)
 [![arXiv](https://img.shields.io/badge/arXiv-2611.22205-b31b1b.svg)](https://arxiv.org/abs/2611.22205)
 [![Live Explorer](https://img.shields.io/badge/Interactive%20Explorer-ysmouhib.github.io-1f6feb)](https://ysmouhib.github.io/hales-jewett-explorer/)
@@ -448,7 +448,7 @@ See [`lean/README.md`](lean/README.md) for `#print axioms` audit instructions.
 
 ## Citation & License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). Permanent Zenodo Concept DOI: [`10.5281/zenodo.24297573`](https://doi.org/10.5281/zenodo.24297573) (`v2.18.0`: [`10.5281/zenodo.25228615`](https://doi.org/10.5281/zenodo.25228615)).
 
 ```bibtex
 @misc{Mouhib2026Reproducibility,
