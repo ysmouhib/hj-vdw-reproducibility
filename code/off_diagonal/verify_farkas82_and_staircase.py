@@ -490,7 +490,7 @@ def verify_eight_invariants_and_b5() -> None:
             for k_s in range(1, 41):
                 assert not (grid[x][y] == grid[(x + k_s) % 41][y] == grid[x][(y + k_s) % 41])
 
-    # Part C: 4 clean rows (confirming erroneous HJ_off(4,3;2) row is absent) & 3 Gallai(3,3) witnesses
+    # Part C: 4 clean rows (confirming erroneous (4,3;2) row is absent) & 3 Gallai(3,3) witnesses
     rules = [r["rule"] for r in doc["part_c_eight_invariant_table"]]
     assert rules == ["HJ(3, 2, 2; 3)", "Gallai(3, 3)", "HJ(3, 3, 2; 3)", "HJ(4, 2, 2; 4)"]
 

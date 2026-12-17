@@ -130,6 +130,7 @@ jobs:
           python -u code/independent_audit_hj42_d6_n77.py
           python -u code/independent_audit_hj42_chain_n67.py
           python -u code/independent_audit_hjsym42_3d_signed.py
+          python -u code/independent_audit_hjsym33_directsdp.py --skip-sat certificates/hj3r_upper/CERT_HJsym33_ONESIDED_DIRECTSDP_n332.json
           python -u code/independent_audit_hjsym33_directsdp.py certificates/hj3r_upper/CERT_HJsym33_ONESIDED_BRACKET_K225_n366.json
           python -u code/verify_zeta_prime_power_and_wedge.py --skip-lean
           python -u code/independent_audit_kappa_all_42_le_34.py

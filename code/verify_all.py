@@ -24,21 +24,23 @@ in the unified repository:
      multi-scale Potts SOS & finite-N audits of kappa_all(3, 3) = kappa_sym(3, 3) <= 137 (with K=137
      2D dual barrier; pruned HJ_sym^[138..300] <= 48,978..652, unpruned <= 91,260..667), plus two-sided
      kappa_sym^pm(3,3) <= 58 (K=58 2D dual barrier), HJ_sym^pm(3,3) <= 460, and tau_max(3,3) <= 40.
-  5. All 16 Subgroup m-Fold Cyclic Zipper certificates (Condition (Z) + Condition (G), CRT lift,
+  5. All 23 Subgroup m-Fold Cyclic Zipper certificates (Condition (Z) + Condition (G), CRT lift,
      and direct palette checks up to mp <= 1600).
-  6. All 44 Higher Power-Residue Polychromatic Blocks (h = 3..9), Simplex Quotient Projection
-     Lemma, and all 50 Decoupled Simplex Blow-Up records + full 90-cell `blowup_chain.json`.
+  6. All 387 Polychromatic Blocks (142 Higher Power-Residue h = 3..9, 110 Kneser co-arc, composite Z_74,
+     2 round-robin palettes, prime-power shells & coprime CRT axial wedges), Simplex Quotient Projection
+     Lemma, and all Decoupled Simplex Blow-Up records + full 160-cell `blowup_chain.json` (t <= 22, r <= 9).
   7. All 46 Generalized Rabung algebraic certificates (arXiv:2611.22205, the lower-bounds
      preprint, and 10 contributed records by Alexander LaVerdi; translates checked for
-     p <= 100,000, all 61,445,656 by code/review/verify_rabung.py).
-  8. All 13 Simplex and One-Weight SAT lower-bound witnesses.
+     p <= 100,000, all 61,445,656 by code/review/verify_rabung.py) plus 33 cyclotomic/2-orbit Rabung
+     and Kummer-Serre / Artin-Weil / Kneser tower certificates.
+  8. All 15 Simplex, One-Weight, Subtori, and 8-Invariant SAT lower-bound witnesses.
   9. All 5 Van der Waerden certificates (W(3;8)>522, W(3;11)>1193, W(3;17)>3620).
  10. Sharpened Weil Greedy Recursion primes (t = 8..20) & corrected Fourier-L1 Optimality
      identity SNR(1_Omega) = 1 / ((M - 2) 2^(M - 1) + 1).
  11. Exact Non-Pencil Triangle Classification & Intrinsic 4-Clique-Coherence on G([t]^n).
- 12. S_4 x Z_2 fixed-cell parity obstructions on T_14^(4), 64-cube UNSAT metadata, exhaustive
-     109-tuple D=3..12 one-weight UNSAT scan on T_14^(4), PHJ certificates, and Number-On-Forehead
-     two-sided corner bijection & 24 SAT witnesses.
+ 12. S_4 x Z_2 fixed-cell parity obstructions on T_14^(4), RUP/LRAT digest metadata, exhaustive
+     109-tuple D=3..13 and 530-tuple D<=20 one-weight scans on T_14^(4), PHJ certificates,
+     off-diagonal HJ_off/Farkas/König certificates, and Number-On-Forehead two-sided witnesses.
 """
 from __future__ import annotations
 
