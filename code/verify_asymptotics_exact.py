@@ -3,7 +3,7 @@
 verify_asymptotics_exact.py --
   Zero-Float Exact Rational & Integer Verification Suite for the Wave-1 / Wave-2 Asymptotic
   HJ(t, r) Theorems, Rankin Modular & Unrounded Gains, Radix 2^m Sharpness, and 2-Copy Z_4^4
-  Corner-Free Witness W_148 (|W_148| = 148/256 = 37/64 > 9/16).
+  Strict-Potential Witness W_148 (|W_148| = 148, density 148/256 = 37/64 > 9/16; corner-free product level sets).
 
 Audits from scratch in pure Python stdlib (`int` / `fractions.Fraction`):
   1. Explicit Rankin concrete finite checks (3-AP & 5-AP freeness + zero-loss modular wrap Z_{N_1}).

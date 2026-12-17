@@ -217,6 +217,16 @@ def check_identities_bruteforce() -> None:
     print("  [ZERO-FLOAT OK] Embedding, Maximal-Chain & Product-Target identities verified on [4]^5 and T_7^(4)")
 
 
+def _round_to_pyint_matrix(arr_fl: np.ndarray, scale: int) -> np.ndarray:
+    """Convert a float64 matrix scaled by exact power-of-two `scale` to genuine Python `int`s."""
+    assert np.all(np.isfinite(arr_fl)), "Non-finite entry in Cholesky factor hint"
+    scaled = arr_fl * float(scale)
+    mat = np.empty(scaled.shape, dtype=object)
+    for i in range(scaled.shape[0]):
+        mat[i] = [int(round(float(x))) for x in scaled[i]]
+    return mat
+
+
 def verify_sym_t2_cert_exact(cert_path: Path, expected_K_cap: int | None = None) -> Fraction:
     t0 = time.perf_counter()
     cert = json.loads(cert_path.read_text(encoding="utf-8"))
@@ -361,8 +371,9 @@ def verify_sym_t2_cert_exact(cert_path: Path, expected_K_cap: int | None = None)
                 lam_try = lam_try * (1.0 + step) + step
                 step = min(0.5, step * 2.0)
 
-        L_int = np.rint(L_fl * L_SCALE).astype(object)
+        L_int = _round_to_pyint_matrix(L_fl, L_SCALE)
         LLT_int = L_int @ L_int.T
+        assert type(LLT_int[0, 0]) is int
         lam_frac = Fraction(int(round(lam_try * (1 << 40))), 1 << 40)
 
         eps_m = Fraction(0)
@@ -370,7 +381,7 @@ def verify_sym_t2_cert_exact(cert_path: Path, expected_K_cap: int | None = None)
             row_abs = Fraction(0)
             for j in range(N):
                 target_ij = (lam_frac * d_frac[i]) if i == j else Q_frac[i][j]
-                row_abs += abs(Fraction(int(LLT_int[i, j]), L_SQ) - target_ij)
+                row_abs += abs(Fraction(LLT_int[i, j], L_SQ) - target_ij)
             if row_abs > eps_m:
                 eps_m = row_abs
 
@@ -583,15 +594,16 @@ def verify_classic_hj42_exact(cert_path: Path | None = None, expected_n: int | N
             except np.linalg.LinAlgError:
                 lam_try = lam_try * 1.0005 + 1e-10
 
-        L_int45 = np.rint(L_fl * float(1 << 45)).astype(object)
+        L_int45 = _round_to_pyint_matrix(L_fl, 1 << 45)
         LLT_90 = L_int45 @ L_int45.T
+        assert type(LLT_90[0, 0]) is int
         lam_int60 = int(round(lam_try * float(1 << 60)))
         Target_90 = Q_int.copy()
         for i in range(N):
             Target_90[i, i] = lam_int60 * d_i[i]
 
         Res_90 = LLT_90 - Target_90
-        eps_90 = max(int(np.sum(np.abs(Res_90[i]))) for i in range(N))
+        eps_90 = max(sum(abs(v) for v in Res_90[i]) for i in range(N))
         eps_total_90 = eps_90 + (N - 1)
 
         slice_gain_num_4x90 = 2 * half_m_floor_90 - (lam_int60 * (1 << 30) + N * eps_total_90)

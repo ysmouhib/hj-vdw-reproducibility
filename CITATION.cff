@@ -75,9 +75,9 @@ abstract: >-
   2-copy Z_4^4 witness W_148 [148/256 > 9/16]), Kummer-Serre ceilings & Artin-Weil / Kneser towers,
   off-diagonal Farkas HJ_off(8, 2) <= 8 (+4,440 excess + T_7^(8) rev DRUP + B_5/B_7/B_9 97,906 steps),
   Prime-Staircase kappa_{sum,off}(k, 2) = p(k) - 1 (analytic k <= 1,351 + CEGAR k <= 1,360 + gap-72 k=31,468),
-  HJ(10, 2) >= 8 > 7 = G(10, 2) refuting CFR Open Question D alongside HJ(9..12, 2), exact HJ(4, 2; 4)_off = 4,
-  HJ(5, 2; 5)_off <= 5, exact HJ(6, 2; 6)_off = 6, HJ(4, 2, 2; 4) <= 7, HJ(3, 3, 2, 2; 4) >= 12, exact HJ_sym(4, 3) = 8,
-  HJ(5..7, 3) >= 11..15, exact kappa_{all,off}(3, 2^s) = 2..9, Konig refutation HJ_{sym,off}(3, 2^6) = 12 < 13, coset
+  HJ_off(10, 2) >= 8 > 7 = G(10, 2) refuting CFR Open Question D alongside HJ_off(9..12, 2), exact HJ_off(4, 2) = 4,
+  HJ_off(5, 2) <= 5, exact HJ_off(6, 2) = 6, HJ_off(4, 2, 2) <= 7, HJ_off(3, 3, 2, 2) >= 12, exact HJ_{sym,off}(4, 3) = 8,
+  HJ_off(5..7, 3) >= 11..15, exact kappa_{all,off}(3, 2^s) = 2..9, Konig refutation HJ_{sym,off}(3, 2^6) = 12 < 13, coset
   Salem-Spencer 5q - 1, B_8 + B_9 UNSAT HJ_{1-comp,off}(3, 3, 2) = 9, 18 deterministic C99/Python DRUP proofs (950,734 steps),
   pure-kernel Universal Carry-Free r-Adic Torus Theorem, exact kappa_sym(3, 2) = kappa_all(3, 2) = 3, K_inf(4, 2) >= 10,
   prime-power shell & CRT wedge cascade (ZetaAndPrimePowerShells.lean) upgrading 106/160 cells (3 <= t <= 22, 2 <= r <= 9)

@@ -2,7 +2,7 @@
 """
 solve_offdiag_hj_k2.py --
   Symmetry-Reduced Type-Simplex T_n^(k) SAT + C99 WalkSAT Solver for Off-Diagonal
-  Hales-Jewett Numbers HJ(k, 2) = HJ(k, 2; 2) (Conlon, Farnsworth & Robertson, arXiv:2607.18111).
+  Hales-Jewett Numbers HJ_off(k, 2) on [k]^n (written HJ(k, 2) in Conlon, Farnsworth & Robertson, arXiv:2607.18111).
 
 Theory (Type-Simplex Off-Diagonal Reduction):
   Under letter-count projection pi: [k]^n -> T_n^(k) = {u in N^k : sum u = n},
@@ -217,8 +217,8 @@ def save_records(records: list[dict]) -> None:
         "schema": "offdiag-hj-k2-simplex-v1",
         "description": (
             "Symmetry-reduced (type-simplex T_n^(k)) certificates for off-diagonal Hales-Jewett numbers "
-            "HJ(k, 2) = HJ(k, 2; 2), refuting Conlon-Farnsworth-Robertson (arXiv:2607.18111, 2026) Open Question D "
-            "via HJ(10, 2) >= HJ_sym(10, 2) >= 8 > 7 = G(10, 2)."
+            "HJ_off(k, 2) on [k]^n, refuting Conlon-Farnsworth-Robertson (arXiv:2607.18111, 2026) Open Question D "
+            "via HJ_off(10, 2) >= HJ_{sym,off}(10, 2) >= 8 > 7 = G(10, 2)."
         ),
         "reference": "Conlon, Farnsworth, Robertson, arXiv:2607.18111 (July 2026), Definitions 10-11 & Question D",
         "author": "Younes Mouhib (Independent Researcher, ysmouhib@gmail.com)",
@@ -247,14 +247,14 @@ def main() -> None:
             records.append(r10_9)
             save_records(records)
 
-    # 3. First Open Case of Conjecture A: k = 8 (CFR: HJ(8,2) >= 7, G(8,2) = 7)
+    # 3. First Open Case of Conjecture A: k = 8 (CFR: HJ_off(8,2) >= 7, G(8,2) = 7)
     records.append(solve_case(8, 6, timeout_s=20.0, solver_name="glucose42"))
     save_records(records)
     r8_7 = solve_case(8, 7, timeout_s=45.0, solver_name="glucose42", walksat_s=6.0)
     records.append(r8_7)
     save_records(records)
 
-    # 4. Probe k = 9 (CFR: HJ(9,2) >= 7, G(9,2) >= 9) & k = 12
+    # 4. Probe k = 9 (CFR: HJ_off(9,2) >= 7, G(9,2) >= 9) & k = 12
     records.append(solve_case(9, 6, timeout_s=20.0, solver_name="glucose42"))
     save_records(records)
     r9_7 = solve_case(9, 7, timeout_s=30.0, solver_name="glucose42", walksat_s=6.0)

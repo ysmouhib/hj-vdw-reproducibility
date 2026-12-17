@@ -2,10 +2,10 @@
 """
 solve_offdiag_extensions.py --
   Type-Simplex T_n^(k) Symmetry-Reduced SAT Solver for Off-Diagonal Hales-Jewett Extensions:
-    1. 4-colour multi-target HJ(3, 3, 2, 2; 4) >= 12 (strictly improving Conlon-Farnsworth-Robertson
+    1. 4-colour multi-target HJ_off(3, 3, 2, 2) >= 12 on [3]^n (strictly improving Conlon-Farnsworth-Robertson
        arXiv:2607.18111 Section 5.3 bound >= 11).
-    2. Off-diagonal 3-line numbers HJ(k, 3) = HJ(k, 3; 2) on T_n^(k) for k = 4, 5, 6
-       (establishing exact HJ_sym(4, 3) = 8, HJ(5, 3) >= 11, HJ(6, 3) >= 13).
+    2. Off-diagonal 3-line numbers HJ_off(k, 3) on T_n^(k) for k = 4, 5, 6
+       (establishing exact off-diagonal HJ_{sym,off}(4, 3) = 8, HJ_off(5, 3) >= 11, HJ_off(6, 3) >= 13).
 
 Author: Younes Mouhib (Independent Researcher, ysmouhib@gmail.com)
 """
@@ -136,7 +136,7 @@ def solve_hj_k3(ks=(4, 5, 6), conf_budget: int = 2_000_000) -> list[dict]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Solve off-diagonal HJ(3,3,2,2;4) and HJ(k,3) on type simplices.")
+    ap = argparse.ArgumentParser(description="Solve off-diagonal HJ_off(3,3,2,2) and HJ_off(k,3) on type simplices.")
     ap.add_argument("--conf-budget", type=int, default=2_000_000, help="CaDiCaL conflict budget per instance.")
     ap.add_argument("--write", action="store_true", help="Write verified results to offdiag_hj_extensions.json.")
     args = ap.parse_args()
@@ -145,7 +145,7 @@ def main() -> None:
     if args.write:
         obj = {
             "schema": "offdiag-hj-extensions-v1",
-            "description": "Type-simplex T_n^(k) certificates extending Conlon-Farnsworth-Robertson (arXiv:2607.18111): HJ(3,3,2,2;4) >= 12 and HJ(k,3) (k=4,5,6).",
+            "description": "Type-simplex T_n^(k) certificates extending Conlon-Farnsworth-Robertson (arXiv:2607.18111): HJ_off(3,3,2,2) >= 12 and HJ_off(k,3) (k=4,5,6).",
             "author": "Younes Mouhib (Independent Researcher, ysmouhib@gmail.com)",
             "hj_3_3_2_2": r3322,
             "hj_k_3": rk3,
