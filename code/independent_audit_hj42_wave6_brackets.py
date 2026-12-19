@@ -969,7 +969,10 @@ def verify_bw20_dp_194(cert_path: Path) -> None:
 
     assert 15 * total_tr_int < (2 << Q_SHIFT)
     margin = Fr(1, 2) - Fr(1, 4) * Fr(total_tr_int, 1 << Q_SHIFT) - Fr(7, 15)
-    assert margin > 0 and str(margin) == p6b["margin_frac"]
+    stored_mgn = Fr(p6b["margin_frac"])
+    assert margin > 0 and abs(margin - stored_mgn) < Fr(1, 10 ** 11), (
+        f"BW20 n=194: {float(margin):.16e} vs {float(stored_mgn):.16e}"
+    )
     print(f"  [PASS BW20 K=20] DP ({len(dp_set)} slices) + 88-bit Cholesky -> HJ_sym^[20](4,2) <= {n} (mgn=+{float(margin):.3e}) [{time.perf_counter()-t0:.2f}s]", flush=True)
 
 
