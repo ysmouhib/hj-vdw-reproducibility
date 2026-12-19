@@ -1,0 +1,31 @@
+{
+  "schema": "hj42-three-layer-forcing-taxonomy-v1",
+  "layer_1_T2_and_2anchor_chains": {
+    "cube_4_exact": "beta*([4]^4) == beta*_F2([4]^4) == 1/15 (verified via CERT_CUBE4_PHI_EXACT_1_15.json)",
+    "poset_collapse": "All 2-spin (P_vtx, P_edge) posets of height h collapse via Mirsky rank map to k/(11k+4) < 1/11 (Lean proved)"
+  },
+  "layer_2_higher_f2_cohomology": {
+    "definition": "ker_{F_2}(M_m^T) / span(T_2-stars), beginning at m = 4 (dim +1) and reaching 19-line & 27-line high-scale cycles at m = 17..20",
+    "breakthrough": "100% Zero-SAT proof of kappa_sym(4, 2) <= 17 and new world-record finite symmetric brackets HJ_sym^[18..20](4, 2)"
+  },
+  "layer_3_nonparity_monochromatic_trap": {
+    "m": 10,
+    "V": 286,
+    "L": 715,
+    "K_T2_stars": 295,
+    "f2_star_weighted_score": "295/1475",
+    "true_linefree_min_score": "297/1475",
+    "total_even_parity_corners": 169,
+    "balanced_2v2_corners": 126,
+    "monochromatic_4v0_corners": 43,
+    "monochromatic_by_scale": {
+      "1": 10,
+      "2": 8,
+      "3": 11,
+      "4": 4,
+      "5": 9,
+      "7": 1
+    },
+    "f2_witness_286bit": "0000111110100011011100111110110010100101001000100101010001100111100101010011101001001010100001110010111010101000110001100101101110110000101111111001110001100111011100101001000110010110001001011101100100011000100010111001010101011000001100100111101111011011011010000111110100001110011110"
+  }
+}

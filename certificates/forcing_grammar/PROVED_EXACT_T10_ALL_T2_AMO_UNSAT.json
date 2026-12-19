@@ -1,0 +1,12 @@
+{
+  "theorem": "Every line-free 2-coloring of T_10^(4) (286 vertices, 715 lines, 295 T_2 stars) has at least one embedded T_2^(4) star with >= 3 balanced lines, so sum_{S in T_2(T_10)} E(S) >= 297 (star-weighted balanced-line density >= 297/1475 = 0.20135593 > 1/5)!",
+  "m": 10,
+  "V": 286,
+  "L": 715,
+  "K_stars": 295,
+  "W_num": 297,
+  "W_den": 1475,
+  "density": 0.20135593220338982,
+  "total_unsat_leaves": 129235,
+  "wall_seconds": 8428.367935200105
+}

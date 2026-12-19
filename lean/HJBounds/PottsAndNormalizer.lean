@@ -109,6 +109,17 @@ theorem finSum_congr {N : Nat} (f g : Fin N → Int) (h : ∀ i, f i = g i) :
   have heq : f = g := funext h
   rw [heq]
 
+theorem finSum_le {N : Nat} (f g : Fin N → Int) (h : ∀ i, f i ≤ g i) :
+    finSum f ≤ finSum g := by
+  have hnonneg : 0 ≤ finSum (fun i => g i - f i) := by
+    apply finSum_nonneg
+    intro i; have hi := h i; omega
+  have hadd : finSum f + finSum (fun i => g i - f i) = finSum g := by
+    rw [← finSum_add]
+    apply finSum_congr
+    intro i; omega
+  omega
+
 theorem finSum_mul_right {N : Nat} (c : Int) (f : Fin N → Int) :
     finSum f * c = finSum (fun i => f i * c) := by
   rw [Int.mul_comm, ← finSum_mul_left]

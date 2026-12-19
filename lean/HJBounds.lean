@@ -12,6 +12,8 @@ import HJBounds.ExactFejerKappaAll
 import HJBounds.HarmonicGapFrame
 import HJBounds.NOFCommunication
 import HJBounds.PottsAndNormalizer
+import HJBounds.TwoSidedBlowUp
+import HJBounds.CyclicArcBlowUp
 import HJBounds.OffDiagonalHJ
 import HJBounds.CollapseAndBracketTheory
 import HJBounds.HypergraphRamseyAndSlicePotts
@@ -28,11 +30,17 @@ import HJBounds.AsymptoticTorusLift
 import HJBounds.AsymptoticExplicitRankin
 import HJBounds.AsymptoticSharpnessAndModular
 import HJBounds.Round10Breakthroughs
+import HJBounds.HJ42ForcingRules
+import HJBounds.HJ42StructureAndRankTheorems
+import HJBounds.HJ42ZeroSatKappaSym17
+import HJBounds.HJGeneralForcingAndAnalogues
+import HJBounds.HJDeepForcingFronts
+import HJBounds.ForcingGrammarTheorems
 
 /-!
 # HJBounds (Pure Kernel Core Library)
 
-Root module importing all 30 pure-kernel Lean 4.35.0 modules:
+Root module importing all 38 pure-kernel Lean 4.35.0 modules:
   * ZERO `sorry`
   * ZERO `native_decide` (`Lean.ofReduceBool` absent from all `#print axioms` traces)
   * ZERO custom axioms (pure Lean 4 standard library, zero Mathlib dependency)

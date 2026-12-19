@@ -138,3 +138,7 @@ jobs:
           python -u code/independent_audit_hjsym33_nested_and_kappa132.py
           python -u code/verify_asymptotics_exact.py
           python -u code/independent_audit_round10_hj42.py
+          python -B -u code/verify_kappa_all_42_le_33_standalone.py
+          python -B -u code/verify_f2_parity_barrier_4d_standalone.py
+          python -B -u code/verify_shells_wedges_and_asymptotics.py
+          python -B -u code/verify_forcing_grammar_all.py

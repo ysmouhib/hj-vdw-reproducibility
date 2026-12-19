@@ -9,8 +9,8 @@ authors:
     email: "ysmouhib@gmail.com"
 repository-code: "https://github.com/ysmouhib/hj-vdw-reproducibility"
 doi: "10.5281/zenodo.24297573"
-version: "2.18.0"
-date-released: "2026-12-14"
+version: "3.0.0"
+date-released: "2026-12-19"
 license: MIT
 keywords:
   - Hales-Jewett theorem
@@ -30,23 +30,23 @@ keywords:
   - Lean 4
 abstract: >-
   Companion to arXiv:2612.00469 and arXiv:2611.22205 (plus arXiv:2606.22155 and arXiv:2607.02226).
-  Pure-kernel Lean 4.35.0 formal core (HJBounds, 30 Tier-1 modules, 621 source theorems [456 public,
-  165 helper] audited dynamically across all 1,440 compiled kernel thmInfo declarations [376 constructive [],
-  1,064 standard 3 axioms] via Lean.collectAxioms with zero sorry and zero native_decide, plus 79 Tier-2
-  declarations), 264 indexed certificate, DRUP, BDRUP, and CNF files (770,417,355 bytes, including compacted
+  Pure-kernel Lean 4.35.0 formal core (HJBounds, 38 Tier-1 modules, 986 source theorems [638 public,
+  348 helper] audited dynamically across all 2,413 compiled kernel thmInfo declarations [688 constructive [],
+  1,725 standard 3 axioms] via Lean.collectAxioms with zero sorry and zero native_decide, plus 79 Tier-2
+  declarations), 274 indexed certificate, DRUP, BDRUP, and CNF files (770,891,686 bytes, including compacted
   NPZ data), standalone zero-float rational and integer Cholesky-Gershgorin auditors, and C/C++/Python
   search tools for upper and lower bounds on Hales-Jewett and van der Waerden numbers,
   including unrestricted HJ(4, 2) <= 67 (elementary 2-anchor square-parity chain theorem beta*(2k+2) >= k/(11k+4)
   -> 1/11 + exact pure-int push across 57,008 embeddings + odd-parity uniform completion with +2.389e-4 exact Q margin,
   zero SAT/DRAT), Wave-7 chain-tail brackets HJ^[64](4, 2) <= 68 (=> HJ^[66..65] <= 68, +2.223e-4),
   HJ^[62](4, 2) <= 68 (=> HJ^[63] <= 68, +1.860e-4), and HJ^[60](4, 2) <= 69 (=> HJ^[61] <= 69, +1.519e-4;
-  sharpening Wave-6 87 and 99), exact non-uniform Riesz-Fejer + 2-anchor chain SOS kappa_all(4, 2) <= 34
-  (HJ^[35..52](4, 2) <= 4,174; 2,003; 1,020; 698; 544; 395; 303, zero SAT/DRAT/Cholesky; superseding uniform Fejer
+  sharpening Wave-6 87 and 99), exact general integer odd-sum Fejer + 2-anchor chain SOS kappa_all(4, 2) <= 33
+  (HJ^[34](4, 2) <= 4,452, HJ^[35] <= 3,997, HJ^[36..52] <= 1,380..303, zero SAT/DRAT/Cholesky; superseding kappa_all <= 34 and superseding uniform Fejer
   kappa_all <= 45 / HJ^[46] <= 128,335; prior [4]^6 4-star RUP HJ(4, 2) <= 77, odd-parity zero-TV HJ(4, 2) <=
   HJ^[88](4, 2) <= 90, and archived milestones 91, 92, 94, 132, 134, 136, 150, K=100->140, 276, 340, 6931, 10688),
-  kappa_sym(4, 2) <= 18 (HJ_sym^[19](4, 2) <= 15,123, HJ_sym^[21](4, 2) <= 405, beta*_sym(T_10^(4)) >= 297/1475 > 1/5
-  via Exact 1D Fejer-Riesz SOS + 19-orbit C99 2WL BDRUP T6_k19 + T10_allamo 8,516-cube UNSAT, alongside standalone
-  Lean-kernel Fejer baseline kappa_sym(4, 2) <= 19), symmetric HJ_sym(4, 2) = HJ_ow(4, 2) <= 36 and tightened brackets
+  pure-kernel Zero-SAT F_2-cohomology + odd-window Fejer-Riesz kappa_sym(4, 2) <= 17
+  (HJ_sym^[18..20](4, 2) <= 2,033 / 1,190 / 284 in HJ42ZeroSatKappaSym17.lean; hybrid 1,626 / 1,187 / 284; exact CHJ_sym(3, 3) = 8,
+  3-layer forcing grammar, and rk_{F_2}([4]^d) = 4^d - 3*2^d + d + 2; superseding SAT-split kappa_sym <= 18 and Lean baseline <= 19), symmetric HJ_sym(4, 2) = HJ_ow(4, 2) <= 36 and tightened brackets
   HJ_sym^[35](4, 2) <= 36 (+3.448e-6), HJ_sym^[30](4, 2) <= 37 (+1.019e-4), HJ_sym^[25](4, 2) <= 44 (+6.669e-6), and
   HJ_sym^[22](4, 2) <= 58 (+1.851e-5) via 3D S_4-block 10-SYT Jucys-Murphy + signed odd-parity / C_4 / LineC5 Cholesky
   (and archived 37, 38, 40, 42, 44, 48), Wave-7 hybrid BW-20 DP + 88-bit Cholesky HJ_sym^[20](4, 2) <= 192

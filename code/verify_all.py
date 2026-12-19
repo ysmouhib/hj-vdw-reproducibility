@@ -5,7 +5,7 @@ verify_all.py -- Master One-Command Verification Suite for hj-vdw-reproducibilit
 Independently verifies EVERY mathematical certificate, theorem computation, and formal proof
 in the unified repository:
   0. Byte-for-byte sizes and SHA-256 digests of every file under `certificates/` (`manifest.json`).
-  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 30 Tier-1 modules
+  1. Lean 4.35.0 formal build (`lake build HJBounds`) + Axiom Audit across all 38 Tier-1 modules
      (zero `sorryAx`, zero `Lean.ofReduceBool` / `native_decide`) + Tier-2 `AlgebraicCertificates`
      (23 m-fold zippers, negative control, and 55 polychromatic blocks).
   2. Exact Zero-Float Rational Fejér (K=46 -> HJ^[46](4,2) <= 128,335; K=90 -> HJ(4,2) <= 10,688),
@@ -109,7 +109,7 @@ def power_character(p: int, r: int, g: int) -> list[int | None]:
 
 
 def verify_lean() -> None:
-    print("\n=== [1/12] Lean 4.35.0 Formal Build + Exhaustive CollectAxioms Audit (30 Tier-1 Modules) ===")
+    print("\n=== [1/12] Lean 4.35.0 Formal Build + Exhaustive CollectAxioms Audit (38 Tier-1 Modules) ===")
     auditor = ROOT / "code" / "audit_lean_axioms.py"
     if shutil.which("lake") is None:
         print("  [SKIP] `lake` not found on PATH; running static Tier-1 Lean lint only (`--static-only`).")
@@ -1256,11 +1256,20 @@ def main() -> None:
         assert cc == 708
         print("  [OK] Z_4^4 2-copy witness W_148 (148/256 = 37/64 > 9/16, 708 corners, gap >= +2) verified")
 
+    print("\n=== [Extra] v3.0.0 Zero-Float Standalone Audits (kappa_all<=33, 4D F_2 Parity, Shells/Wedges, Forcing Grammar kappa_sym<=17 & CHJ_sym(3,3)=8) ===", flush=True)
+    for v3_script in (
+        "verify_kappa_all_42_le_33_standalone.py",
+        "verify_f2_parity_barrier_4d_standalone.py",
+        "verify_shells_wedges_and_asymptotics.py",
+        "verify_forcing_grammar_all.py",
+    ):
+        subprocess.run([sys.executable, "-B", "-u", str(ROOT / "code" / v3_script)], check=True)
+
     dt = time.perf_counter() - t0
     print("\n" + "=" * 80)
     print(
         f"ALL VERIFICATIONS PASSED 100% ({dt:.1f}s): manifest ({n_man} files), "
-        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=67 (2-anchor chain + odd-parity) & HJ^[66..62]<=68, HJ^[60]<=69 & kappa_all<=34 & kappa_sym<=18 (1D SOS + T6_k19/T10_allamo) & HJ_sym^[35]<=36 & HJ_sym^[20]<=192, '}"
+        f"{'HJ(4,2) upper audits skipped (--skip-upper), ' if args.skip_upper else 'HJ(4,2)<=67 (2-anchor chain + odd-parity) & HJ^[66..62]<=68, HJ^[60]<=69 & kappa_all<=33 (HJ^[34]<=4,452) & Zero-SAT Lean kappa_sym<=17 (HJ_sym^[18..20]<=2,033/1,190/284; hybrid 1,626/1,187/284) & CHJ_sym(3,3)=8 & HJ_sym^[35]<=36 & HJ_sym^[20]<=192, '}"
         f"exact Fejer/SOS + Phi*([4]^4)=1/15 + Phi*_S5([4]^5)=1/5 (HJ(4,2)<=10,688, HJ_sym(4,2)<=1,266, Lean kappa_all<=45 & kappa_sym<=19), "
         f"HJ_sym^pm(3,3)<=144 (K84<=162, K72<=201, K68<=281, K59 kappa<=58, tau_max<=40) & HJ_sym(3,3)<=332 (K225<=366, K=465..554 brackets) + kappa_all(3,3)<=135, "
         f"{n_zip} zippers, {n_blk} PR blocks + 110 Kneser arcs + 33 cyclotomic/2-orbit Rabung + prime-power shell & CRT wedge cascade (160 cells t=3..22, r=2..9 up to HJ(22,9)>=6.287e35), {n_alg} baseline Rabung, {n_simp} simplex/one-weight (incl. HJ_sym^[14]>=24 & bal([4]^4)=1), "

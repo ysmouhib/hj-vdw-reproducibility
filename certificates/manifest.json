@@ -1,7 +1,7 @@
 {
   "schema": "hj-vdw-manifest-v1",
-  "file_count": 264,
-  "total_bytes": 770417355,
+  "file_count": 274,
+  "total_bytes": 770891686,
   "files": [
     {
       "path": "algebraic.json",
@@ -57,6 +57,46 @@
       "path": "asymptotics/z4_corner_witness_148.json",
       "size_bytes": 14422,
       "sha256": "d710c953932fdf9fd0a4263a3b0558f689ac55711e39bd14cca1020e55eea501"
+    },
+    {
+      "path": "forcing_grammar/CERT_CHJ_SYM_33_EQ_8_AND_DYADIC_T8.json",
+      "size_bytes": 44591,
+      "sha256": "7d1d0093784b2a8a7289b8c48228a956d7dc2f7979eceaa0d770f49a5f119b9b"
+    },
+    {
+      "path": "forcing_grammar/CERT_DEEP_FORCING_FRONTS.json",
+      "size_bytes": 21013,
+      "sha256": "74bc1a13fcb38561c12cfc9f778694a9d2a9e9fe922c6b855c71689f081fb2b0"
+    },
+    {
+      "path": "forcing_grammar/CERT_HYBRID_LAYER2_LAYER3_KAPPA_SYM_42_LE_17.json",
+      "size_bytes": 99036,
+      "sha256": "a17b9416f72f2c63e583616ae45fb5cd797fb0fc7a88c60877355526991c0ccb"
+    },
+    {
+      "path": "forcing_grammar/CERT_THREE_LAYER_FORCING_TAXONOMY.json",
+      "size_bytes": 1407,
+      "sha256": "f724b9017d58a07ac8c49fcdeb8f6c2408834c1a65dda54bf5bbb16c86d75157"
+    },
+    {
+      "path": "forcing_grammar/CERT_ZERO_SAT_F2_COHOMOLOGY_KAPPA_SYM_42_LE_17.json",
+      "size_bytes": 98758,
+      "sha256": "5fd8f9e65126cc1520224ebc5098a24d2759a0f32259b86006332319c5ab676c"
+    },
+    {
+      "path": "forcing_grammar/PROVED_EXACT_T10_ALL_T2_AMO_UNSAT.json",
+      "size_bytes": 458,
+      "sha256": "a09a81b20f9123d189d7d006f119af65aa3786dbc1d8dda9938f5c9a95779e18"
+    },
+    {
+      "path": "forcing_grammar/PROVED_EXACT_T6_K18_G1_UNSAT.json",
+      "size_bytes": 2022,
+      "sha256": "0e97a5db49855ddb1e9ecab657751ead6403e0da9d7a7c5c0755742aa36a0ca2"
+    },
+    {
+      "path": "forcing_grammar/PROVED_EXACT_T6_K19_GADGET_UNSAT.json",
+      "size_bytes": 2204,
+      "sha256": "9b905a376b802391d0c30586b72934ac14dbe03be45c31f8db629a42a5b9111a"
     },
     {
       "path": "hj3r_upper/CERT_HJsym33_NESTED_n241.json",
@@ -387,6 +427,11 @@
       "path": "hj42_upper/CERT_CUBE5_PHI_BOUNDS.json",
       "size_bytes": 52682,
       "sha256": "6736b9c69a3570bf7205f06431fc9f6f049c51d12d723c0dcce3588be2237df7"
+    },
+    {
+      "path": "hj42_upper/CERT_F2_PARITY_BARRIER_4D_EXACT.json",
+      "size_bytes": 20270,
+      "sha256": "4bc90e141268e291f44cbc2bc2a54cc6fddc4db4cd77de10e3b1ad10b1f166ce"
     },
     {
       "path": "hj42_upper/CERT_HJ42_7000_KR135_cd8.json",
@@ -872,6 +917,11 @@
       "path": "hj42_upper/CERT_HJsym42_ZEROTV3D_n44_weights.npz",
       "size_bytes": 62471,
       "sha256": "4a32e898ea88417c191733ff6f9f2fba14d8fb174c03e8732f62bbc87a87d6c2"
+    },
+    {
+      "path": "hj42_upper/CERT_KAPPA_ALL_42_LE_33_CHAIN_ODDFEJER.json",
+      "size_bytes": 184572,
+      "sha256": "ad1d09af70385cae5d83239134b5a2005f51dc293dbe7aa93ca8209da3ef6e5b"
     },
     {
       "path": "hj42_upper/CERT_KAPPA_ALL_42_LE_34_CHAIN_FEJER.json",

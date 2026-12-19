@@ -34,7 +34,7 @@ TIER1_FORBIDDEN = [
     ("@[extern]", re.compile(r"@\[[^\]]*\bextern\b")),
     ("@[csimp]", re.compile(r"@\[[^\]]*\bcsimp\b")),
     ("unsafe", re.compile(r"\bunsafe\b")),
-    ("axiom", re.compile(r"(?m)^\s*(?:private\s+|protected\s+)?axiom\b")),
+    ("axiom", re.compile(r"(?m)^[ \t]*(?:private[ \t]+|protected[ \t]+)?axiom\b")),
 ]
 
 TIER2_FORBIDDEN = [p for p in TIER1_FORBIDDEN if p[0] != "native_decide"]
@@ -199,7 +199,7 @@ open Lean in
   let mut bad : List String := []
   for (name, cinfo) in env.constants.toList do
     let s := name.toString
-    let inCore := s.startsWith "HJBounds." || s.startsWith "_private.HJBounds."
+    let inCore := s.startsWith "HJBounds." || s.startsWith "_private.HJBounds." || s.startsWith "HJ42."
     let inTier2 :=
       s.startsWith "HJBounds.AlgebraicCertificates." ||
       s.startsWith "_private.HJBounds.AlgebraicCertificates."

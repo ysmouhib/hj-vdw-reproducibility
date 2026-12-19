@@ -1,6 +1,6 @@
 # Historical Milestones & Superseded Intermediate Certificates
 
-All certificates listed below remain archived in [`certificates/`](../certificates/) and indexed in [`certificates/manifest.json`](../certificates/manifest.json) to preserve reproducibility and SHA-256 reference integrity for published preprint [`arXiv:2612.00469v1`](https://arxiv.org/abs/2612.00469) (`v2.7`–`v2.18` progression, Zenodo [`10.5281/zenodo.24297573`](https://doi.org/10.5281/zenodo.24297573)). For active headline bounds, see [`README.md`](../README.md) and [`docs/RESULTS_AND_TABLES.md`](RESULTS_AND_TABLES.md).
+All certificates listed below remain archived in [`certificates/`](../certificates/) and indexed in [`certificates/manifest.json`](../certificates/manifest.json) to preserve reproducibility and SHA-256 reference integrity for published preprint [`arXiv:2612.00469v1`](https://arxiv.org/abs/2612.00469) (`v2.7`–`v3.0` progression, Zenodo [`10.5281/zenodo.24297573`](https://doi.org/10.5281/zenodo.24297573)). For active headline bounds, see [`README.md`](../README.md) and [`docs/RESULTS_AND_TABLES.md`](RESULTS_AND_TABLES.md).
 
 ---
 
