@@ -1,58 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330">
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 445" width="1120" height="445">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b111a"/>
+      <stop offset="100%" stop-color="#0f1724"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#162235"/>
+      <stop offset="100%" stop-color="#101927"/>
+    </linearGradient>
+  </defs>
   <style>
-    .bg { fill: #0d131c; }
-    .card { fill: #141d2b; stroke: #2a3a52; stroke-width: 1.5; rx: 10; }
-    .card-gold { fill: #171f2c; stroke: #f0a52b; stroke-width: 1.8; rx: 10; }
-    .card-cyan { fill: #131e2d; stroke: #56b4e9; stroke-width: 1.8; rx: 10; }
-    .card-green { fill: #122123; stroke: #3dd697; stroke-width: 1.8; rx: 10; }
-    .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 18.5px; font-weight: 700; fill: #f4f1e8; }
-    .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #9bb0c9; }
-    .h2 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #f0a52b; }
-    .h2-cyan { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #56b4e9; }
-    .h2-green { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #3dd697; }
-    .body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #dce4ef; }
-    .mono { font-family: 'Consolas', monospace; font-size: 11.5px; fill: #f4f1e8; }
-    .math { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 14px; font-style: italic; fill: #f7d969; }
+    .bg { fill: url(#bgGrad); stroke: #22324a; stroke-width: 1.5; }
+    .hdr { fill: url(#hdrGrad); stroke: #24354e; stroke-width: 1; }
+    .card { fill: #121c2b; stroke: #24344d; stroke-width: 1.3; }
+    .subcard { fill: #0c1420; stroke: #23344e; stroke-width: 1.1; }
+    .kpi { fill: #131f30; stroke: #293c59; stroke-width: 1.2; }
+    .title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #f8fafc; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 11.8px; fill: #94a9c4; }
+    .kpi-num { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 15.5px; font-weight: 700; }
+    .kpi-lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 10.6px; fill: #9fb3cd; }
+    .h2-gold { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f5b041; }
+    .h2-cyan { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #38bdf8; }
+    .h2-green { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #34d399; }
+    .h2-purple { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #c084fc; }
+    .body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 11.6px; fill: #d8e2ef; }
+    .muted { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 10.8px; fill: #8fa5c2; }
+    .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 11.0px; fill: #f1f5f9; }
+    .mono-sm { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 10.2px; fill: #cbd5e1; }
+    .math { font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif; font-size: 13.2px; font-style: italic; fill: #fde68a; }
+    .badge-txt { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 10.2px; font-weight: 700; }
   </style>
+  <rect class="bg" x="1" y="1" width="1118" height="443" rx="14"/>
+  <rect class="hdr" x="18" y="14" width="1084" height="62" rx="10"/>
+  <text x="36" y="40" class="title">Hales–Jewett &amp; Ramsey Verification Suite — Architecture &amp; v3.0.0 Frontier</text>
+  <text x="36" y="61" class="subtitle">arXiv:2612.00469 · 2611.22205 · 2606.22155  |  Zenodo 10.5281/zenodo.24297573  |  Zero-float Python/C99 auditors &amp; pure-kernel Lean 4.35.0</text>
 
-  <rect class="bg" width="960" height="330" rx="14"/>
+  <!-- Top KPI Strip (4 x 262px) -->
+  <rect class="kpi" x="18" y="88" width="262" height="54" rx="8"/>
+  <text x="34" y="111" class="kpi-num" fill="#f5b041">274 SHA-256 Files</text>
+  <text x="34" y="130" class="kpi-lbl">770.9 MB · certificates/manifest.json</text>
 
-  <text x="32" y="38" class="title">Hales–Jewett &amp; Van der Waerden Bounds — Repository Architecture (v2.15.0)</text>
-  <text x="32" y="60" class="subtitle">arXiv:2612.00469 &amp; 2611.22205 · 209 indexed cert/DRUP/BDRUP files · 20 Tier-1 Lean 4.35.0 modules (365 thms) · zero-float &amp; C99/Python tools</text>
+  <rect class="kpi" x="292" y="88" width="262" height="54" rx="8"/>
+  <text x="308" y="111" class="kpi-num" fill="#38bdf8">38 + 1 Lean Modules</text>
+  <text x="308" y="130" class="kpi-lbl">986 Tier-1 thms · 2,413 .thmInfo</text>
 
-  <rect x="28" y="80" width="290" height="230" class="card-gold"/>
-  <text x="44" y="108" class="h2">1. Upper Bounds &amp; Bracket Ceilings</text>
-  <text x="44" y="132" class="mono">• HJ(4, 2) ≤ 77 ([4]⁶ RUP + Odd-Parity)</text>
-  <text x="44" y="151" class="mono">• HJ_sym(4,2) ≤ 36 (^[35]≤36, ^[30]≤37)</text>
-  <text x="44" y="170" class="mono">• HJ_sym^[20](4,2) ≤ 196 · Φ*([4]⁴)=1/15</text>
-  <text x="44" y="189" class="mono">• HJ_sym ≤ 332 · HJ_sym^±(3,3) ≤ 150</text>
-  <text x="44" y="208" class="mono">• HJ(3,3) ≤ 571, κ(3,3) ≤ 135, κ^± ≤ 58</text>
-  <text x="44" y="227" class="mono">• κ(3,4) ≤ 21,667,260 · HJ_sym^[136..300]</text>
-  <text x="44" y="252" class="body" fill="#9bb0c9">Auditors: d6_n77, 3d_signed, directsdp,</text>
-  <text x="44" y="268" class="body" fill="#9bb0c9">oddparity, twosided, kappa_sym33 &amp; conv</text>
-  <text x="44" y="290" class="h2-green">certificates/hj42_upper/, hj3r_upper/</text>
+  <rect class="kpi" x="566" y="88" width="262" height="54" rx="8"/>
+  <text x="582" y="111" class="kpi-num" fill="#34d399">Zero Unproved Axioms</text>
+  <text x="582" y="130" class="kpi-lbl">0 sorry · 0 native_decide in Tier 1</text>
 
-  <rect x="335" y="80" width="290" height="230" class="card-cyan"/>
-  <text x="351" y="108" class="h2-cyan">2. Lower Bounds, SAT &amp; NOF</text>
-  <text x="351" y="132" class="mono">• 23 m-Fold Zippers + 33 Cyc/2-Orb Rabung</text>
-  <text x="351" y="151" class="mono">• 142 PR + 110 Arcs → HJ(22,9)≥1.426×10²⁸</text>
-  <text x="351" y="170" class="mono">• Off-diag: Farkas(8,2)≤8, HJ(10,2)≥8</text>
-  <text x="351" y="189" class="mono">• 37 Extinction BDRUP + C₄/V₄-flip</text>
-  <text x="351" y="208" class="mono">• HJ_sym^±(3,4)≥38, (4,3)≥164 + NOF</text>
-  <text x="351" y="227" class="mono">• Kummer-Weil-Kneser + Shelah + vdW/PHJ</text>
-  <text x="351" y="254" class="body" fill="#9bb0c9">Code: algebraic_search/, sat_equivariant/, nof/</text>
-  <text x="351" y="290" class="h2-green">certificates/algebraic/, off_diagonal/, nof/</text>
+  <rect class="kpi" x="840" y="88" width="262" height="54" rx="8"/>
+  <text x="856" y="111" class="kpi-num" fill="#c084fc">7 Zenodo Archives</text>
+  <text x="856" y="130" class="kpi-lbl">Flagship + Explorer + 5 Ramsey suites</text>
 
-  <rect x="642" y="80" width="290" height="230" class="card-green"/>
-  <text x="658" y="108" class="h2-green">3. Lean 4.35.0 Kernel (20 Modules)</text>
-  <text x="658" y="132" class="mono">• BreakthroughsFormal, KummerAndParity</text>
-  <text x="658" y="151" class="mono">• Basic, LavrovParity, SimplexReweight</text>
-  <text x="658" y="170" class="mono">• SymmetricT2Parity, ExactFejerKappaAll</text>
-  <text x="658" y="189" class="mono">• HarmonicGapFrame (r=3, 4, 5 κ_all)</text>
-  <text x="658" y="208" class="mono">• HypergraphRamsey &amp; BoundaryDichotomy</text>
-  <text x="658" y="227" class="mono">• Witnesses, NOF, Potts, Radix, OffDiag</text>
-  <text x="658" y="256" class="body" fill="#9bb0c9">Zero Mathlib · Zero sorry · Zero native_decide</text>
-  <text x="658" y="290" class="h2">Check: python code/verify_all.py</text>
+  <!-- Pillar 1: Upper Bounds (w=352) -->
+  <rect class="card" x="18" y="156" width="352" height="273" rx="10"/>
+  <rect x="18" y="156" width="352" height="4" rx="2" fill="#f5b041"/>
+  <text x="34" y="182" class="h2-gold">1. Upper Bounds &amp; Bracket Ceilings</text>
+  <text x="34" y="206" class="mono">• HJ(4, 2) ≤ 67   (^[64..62]≤68, ^[60]≤69)</text>
+  <text x="34" y="226" class="mono">• κ_all(4, 2) ≤ 33   (^[34]≤4,452..^[52]≤298)</text>
+  <text x="34" y="246" class="mono">• HJ_sym(4, 2) ≤ 36  (^[35]≤36, ^[20]≤192)</text>
+  <text x="34" y="266" class="mono">• κ_sym(4, 2) ≤ 17   (Zero-SAT Lean · T1)</text>
+  <text x="34" y="286" class="mono">• CHJ_sym(3, 3) = 8  · Φ*([4]⁴) = 1/15</text>
+  <text x="34" y="306" class="mono">• HJ(3, 3) ≤ 571     · HJ(3, r) &lt; r^(2^r)</text>
+  <text x="34" y="326" class="mono">• HJ_sym^±(3,3) ≤ 144 · κ_sym^±(3,3) ≤ 58</text>
+  <text x="34" y="346" class="mono">• HJ_sym(3,3) ≤ 332 (T3) / ≤ 229* (T4 SAT)</text>
+  <text x="34" y="366" class="mono">• κ(3,3) ≤ 135 (T3) / ≤ 132* (T4) / 137 (T1)</text>
+  <rect class="subcard" x="32" y="382" width="324" height="34" rx="6"/>
+  <text x="44" y="403" class="mono-sm" fill="#f5b041">hj42_upper/ · hj3r_upper/ · forcing_grammar/</text>
 
+  <!-- Pillar 2: Constructive, Algebraic & Off-Diagonal (w=352) -->
+  <rect class="card" x="384" y="156" width="352" height="273" rx="10"/>
+  <rect x="384" y="156" width="352" height="4" rx="2" fill="#38bdf8"/>
+  <text x="400" y="182" class="h2-cyan">2. Constructive &amp; Off-Diagonal Bounds</text>
+  <text x="400" y="206" class="mono">• 387-Block / 160-Cell Shell &amp; Wedge Cascade:</text>
+  <text x="400" y="226" class="mono">  HJ(22, 2) ≥ 173,205,660,248  (173.21B)</text>
+  <text x="400" y="246" class="mono">  HJ(22, 9) ≥ 6.2874 × 10³⁵   (106/160 upg.)</text>
+  <text x="400" y="266" class="mono">• 23 m-Fold Zippers: HJ(4, 9) ≥ 22,468</text>
+  <text x="400" y="286" class="mono">• 33 2-Orbit Rabung + Kummer Prime Ceilings</text>
+  <text x="400" y="306" class="mono">• Strict-Potential W_148 ⊆ ℤ₄⁴ (37/64 &gt; 9/16)</text>
+  <text x="400" y="326" class="mono">• Question D Refuted: HJ_off(10,2) ≥ 8 &gt; G=7</text>
+  <text x="400" y="346" class="mono">• Farkas HJ_off(8,2) ≤ 8 · HJ_sym,off(4,3)=8</text>
+  <text x="400" y="366" class="mono">• König HJ_sym,off(3, 2⁶) = 12 &lt; 13 (18 DRUP)</text>
+  <rect class="subcard" x="398" y="382" width="324" height="34" rx="6"/>
+  <text x="410" y="403" class="mono-sm" fill="#38bdf8">algebraic/ · off_diagonal/ · asymptotics/ · nof/</text>
+
+  <!-- Pillar 3: 5-Tier Verification Architecture (w=352) -->
+  <rect class="card" x="750" y="156" width="352" height="273" rx="10"/>
+  <rect x="750" y="156" width="352" height="4" rx="2" fill="#34d399"/>
+  <text x="766" y="182" class="h2-green">3. Explicit 5-Tier Trust Architecture</text>
+
+  <rect class="subcard" x="766" y="195" width="320" height="35" rx="6" stroke="#34d399"/>
+  <text x="776" y="211" class="badge-txt" fill="#34d399">TIER 1 · Lean 4.35.0 Init-Only Kernel</text>
+  <text x="776" y="224" class="muted">38 modules · κ_sym(4,2)≤17, κ_all(3,r)=κ_sym</text>
+
+  <rect class="subcard" x="766" y="235" width="320" height="35" rx="6" stroke="#38bdf8"/>
+  <text x="776" y="251" class="badge-txt" fill="#38bdf8">TIER 2 · Isolated Lean native_decide</text>
+  <text x="776" y="264" class="muted">AlgebraicCertificates.lean (79 zippers &amp; PR)</text>
+
+  <rect class="subcard" x="766" y="275" width="320" height="35" rx="6" stroke="#f5b041"/>
+  <text x="776" y="291" class="badge-txt" fill="#f5b041">TIER 3 · Zero-Float Int/ℚ + 2WL DRUP</text>
+  <text x="776" y="304" class="muted">HJ(4,2)≤67, κ_all≤33, HJ_sym≤36, HJ_sym^±≤144</text>
+
+  <rect class="subcard" x="766" y="315" width="320" height="35" rx="6" stroke="#c084fc"/>
+  <text x="776" y="331" class="badge-txt" fill="#c084fc">TIER 4 · Exact Duals + CaDiCaL Splits (*)</text>
+  <text x="776" y="344" class="muted">HJ_sym(3,3)≤229, κ(3,3)≤132, ^[18]≤1,626</text>
+
+  <rect class="subcard" x="766" y="355" width="320" height="35" rx="6" stroke="#64748b"/>
+  <text x="776" y="371" class="badge-txt" fill="#cbd5e1">TIER 5 · Offline LRAT/RUP Ledgers</text>
+  <text x="776" y="384" class="muted">530/530 T₁₄⁽⁴⁾ D≤20 (16.84B LRAT) &amp; C₄-flip</text>
+
+  <text x="766" y="413" class="mono-sm" fill="#34d399">Check: python code/audit_lean_axioms.py</text>
 </svg>

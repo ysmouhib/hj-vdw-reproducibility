@@ -1,55 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380">
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b111a"/>
+      <stop offset="100%" stop-color="#0f1724"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#162235"/>
+      <stop offset="100%" stop-color="#101927"/>
+    </linearGradient>
+  </defs>
   <style>
-    .bg { fill: #0d131c; }
-    .card { fill: #141d2b; stroke: #2a3a52; stroke-width: 1.5; rx: 10; }
-    .card-gold { fill: #171f2c; stroke: #f0a52b; stroke-width: 1.8; rx: 10; }
-    .card-cyan { fill: #131e2d; stroke: #56b4e9; stroke-width: 1.8; rx: 10; }
-    .card-green { fill: #122123; stroke: #3dd697; stroke-width: 1.8; rx: 10; }
-    .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 18.5px; font-weight: 700; fill: #f4f1e8; }
-    .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #9bb0c9; }
-    .h2 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #f0a52b; }
-    .h2-cyan { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #56b4e9; }
-    .h2-green { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #3dd697; }
-    .body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #dce4ef; }
-    .mono { font-family: 'Consolas', monospace; font-size: 11.5px; fill: #f4f1e8; }
-    .math { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 14px; font-style: italic; fill: #f7d969; }
+    .bg { fill: url(#bgGrad); stroke: #22324a; stroke-width: 1.5; }
+    .hdr { fill: url(#hdrGrad); stroke: #24354e; stroke-width: 1; }
+    .card { fill: #121c2b; stroke: #24344d; stroke-width: 1.3; }
+    .subcard { fill: #0c1420; stroke: #23344e; stroke-width: 1.1; }
+    .kpi { fill: #131f30; stroke: #293c59; stroke-width: 1.2; }
+    .title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #f8fafc; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 11.8px; fill: #94a9c4; }
+    .kpi-num { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 15.5px; font-weight: 700; }
+    .kpi-lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 10.6px; fill: #9fb3cd; }
+    .h2-gold { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f5b041; }
+    .h2-cyan { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #38bdf8; }
+    .h2-green { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #34d399; }
+    .h2-purple { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #c084fc; }
+    .body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 11.6px; fill: #d8e2ef; }
+    .muted { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 10.8px; fill: #8fa5c2; }
+    .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 11.0px; fill: #f1f5f9; }
+    .mono-sm { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 10.2px; fill: #cbd5e1; }
+    .math { font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif; font-size: 13.2px; font-style: italic; fill: #fde68a; }
+    .badge-txt { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 10.2px; font-weight: 700; }
   </style>
+  <rect class="bg" x="1" y="1" width="1118" height="418" rx="14"/>
+  <rect class="hdr" x="18" y="14" width="1084" height="58" rx="10"/>
+  <text x="36" y="38" class="title">3. Three-Letter Multicolor Hierarchy: HJ(3, 3) ≤ 571, HJ(3, r) &lt; r^(2^r) &amp; Slice Potts SDPs</text>
+  <text x="36" y="58" class="subtitle">Balanced-pair frame disjointness across r blocks + 120° Potts Gram SOS, BDRUP rainbow gadgets, and hypergraph Ramsey symmetrization.</text>
 
-  <rect class="bg" width="960" height="380" rx="14"/>
+  <!-- Left Panel (w=534) -->
+  <rect class="card" x="18" y="84" width="534" height="320" rx="10"/>
+  <rect x="18" y="84" width="534" height="4" rx="2" fill="#38bdf8"/>
+  <text x="36" y="110" class="h2-cyan">Balanced-Pair Frame Recursion: N = 446 + 85 + 40 = 571</text>
 
-  <text x="32" y="38" class="title">3. Frame Valid-Pair Disjointness for HJ(3, r): HJ(3, 3) ≤ 571</text>
-  <text x="32" y="60" class="subtitle">Counting valid frames across r blocks; improves the 3³⁶ + 732 bound obtained from Conlon's one-sided scheme.</text>
+  <rect x="36" y="124" width="236" height="44" rx="6" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="154" y="143" text-anchor="middle" class="mono">Block 1: n₁ = 446</text>
+  <text x="154" y="160" text-anchor="middle" class="muted">447 × 40,240 &gt; 17,982,600</text>
 
-  <rect x="28" y="80" width="440" height="275" class="card-cyan"/>
-  <text x="48" y="108" class="h2-cyan">3-Block Frame Partition: N = 446 + 85 + 40 = 571</text>
-  <rect x="48" y="124" width="190" height="44" rx="6" fill="#56b4e9" fill-opacity="0.22" stroke="#56b4e9" stroke-width="1.8"/>
-  <text x="143" y="145" text-anchor="middle" class="mono">Block 1: n₁ = 446</text>
-  <text x="143" y="161" text-anchor="middle" class="subtitle" font-size="11">447 × 40,240 &gt; 17,982,600</text>
-  <rect x="248" y="124" width="110" height="44" rx="6" fill="#f0a52b" fill-opacity="0.22" stroke="#f0a52b" stroke-width="1.8"/>
-  <text x="303" y="145" text-anchor="middle" class="mono">Block 2: n₂ = 85</text>
-  <text x="303" y="161" text-anchor="middle" class="subtitle" font-size="11">s₂ = 40,240</text>
-  <rect x="368" y="124" width="82" height="44" rx="6" fill="#3dd697" fill-opacity="0.22" stroke="#3dd697" stroke-width="1.8"/>
-  <text x="409" y="145" text-anchor="middle" class="mono">n₃ = 40</text>
-  <text x="409" y="161" text-anchor="middle" class="subtitle" font-size="11">s₁ = 260</text>
+  <rect x="282" y="124" width="138" height="44" rx="6" fill="#f5b041" fill-opacity="0.18" stroke="#f5b041" stroke-width="1.6"/>
+  <text x="351" y="143" text-anchor="middle" class="mono">Block 2: n₂ = 85</text>
+  <text x="351" y="160" text-anchor="middle" class="muted">s₂ = 40,240</text>
 
-  <text x="48" y="196" class="body">• Line-free configuration lemma: distinct colours D₀,…,D_r forbid</text>
-  <text x="64" y="216" class="body">all r + 1 colours if two top rows share a level-(r-1) valid frame.</text>
-  <text x="48" y="242" class="body">• Global minimum across ℤ≥₁² is 571 (46 triples; checked in Python);</text>
-  <text x="64" y="262" class="body">representative (446, 85, 40) is verified by Lean decide.</text>
-  <text x="48" y="288" class="body">• Diagonal witnesses (diagActive_disjoint) relax valid pairs using</text>
-  <text x="64" y="308" class="body">two corners of the square, though without improving below 571.</text>
-  <text x="48" y="338" class="h2-green">Verified in Lean 4: hj32_level_bound .. hj36_level_bound</text>
+  <rect x="430" y="124" width="104" height="44" rx="6" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-width="1.6"/>
+  <text x="482" y="143" text-anchor="middle" class="mono">n₃ = 40</text>
+  <text x="482" y="160" text-anchor="middle" class="muted">s₁ = 260</text>
 
-  <rect x="486" y="80" width="446" height="275" class="card-gold"/>
-  <text x="506" y="108" class="h2">Verified HJ(3, r) Upper Bounds (r = 2..6)</text>
-  <text x="506" y="140" class="mono">r = 2 : HJ(3, 2) ≤ 8          (exact HJ(3, 2) = 4)</text>
-  <text x="506" y="168" class="mono">r = 3 : HJ(3, 3) ≤ 571        (Conlon scheme: 3³⁶ + 732)</text>
-  <text x="506" y="196" class="mono">r = 4 : HJ(3, 4) ≤ 21,985,372 (21607805, 316101, 45296, 16170)</text>
-  <text x="506" y="224" class="mono">r = 5 : HJ(3, 5) ≤ 3,240,153,710,264,187,520</text>
-  <text x="506" y="252" class="mono">r = 6 : HJ(3, 6) ≤ 2.578606... × 10⁴³ (44-digit integer in JSON)</text>
-  <rect x="506" y="274" width="406" height="62" fill="#0d131c" rx="6" stroke="#f0a52b" stroke-width="1.3"/>
-  <text x="709" y="298" text-anchor="middle" class="math">(HJ(3, r))^(2^-r) ≤ r − 1 − 1/r − 3/r² − 14/r³ + O(r⁻⁴)</text>
-  <text x="709" y="322" text-anchor="middle" class="subtitle" font-size="11">λ = r²·2ʳ gives HJ(3, r) ≤ (1 + r⁻²)·Π_r for r ≥ 4 (exact checks for r ≤ 14)</text>
+  <text x="36" y="194" class="mono">• r = 3 : HJ(3, 3) ≤ HJ^[554](3,3) ≤ 571   (prev. 3³⁶ + 732)</text>
+  <text x="36" y="216" class="mono">• r = 4 : HJ(3, 4) ≤ 21,985,372   | κ_all(3, 4) ≤ 21,667,260</text>
+  <text x="36" y="238" class="mono">• r = 5 : HJ(3, 5) ≤ 3,240,153,710,238,132,174</text>
+  <text x="36" y="260" class="mono">          κ_all(3, 5) ≤ 3,240,088,744,615,021,819  (M=12 Faulhaber)</text>
+  <text x="36" y="282" class="mono">• r = 6 : HJ(3, 6) ≤ 2.578606 × 10⁴³  (exact 44-digit integer)</text>
 
+  <rect class="subcard" x="36" y="302" width="498" height="86" rx="6"/>
+  <text x="285" y="327" text-anchor="middle" class="math">HJ(3, r) ≤ (1 + r⁻²) · Π_r &lt; r^(2^r)   for all r ≥ 4</text>
+  <text x="285" y="349" text-anchor="middle" class="body">(HJ(3, r))^(2^(−r)) ≤ r − 1 − 1/r − 3/r² − 14/r³ + O(r⁻⁴)</text>
+  <text x="285" y="372" text-anchor="middle" class="mono-sm" fill="#34d399">Lean 4: HJ3rRecursion.lean · HarmonicGapFrame.lean (K=465..554)</text>
+
+  <!-- Right Panel (w=534) -->
+  <rect class="card" x="568" y="84" width="534" height="320" rx="10"/>
+  <rect x="568" y="84" width="534" height="4" rx="2" fill="#34d399"/>
+  <text x="586" y="110" class="h2-green">Symmetric &amp; Two-Sided (3, 3) Hierarchy by Trust Tier</text>
+
+  <rect class="subcard" x="586" y="124" width="498" height="58" rx="6"/>
+  <text x="598" y="143" class="badge-txt" fill="#34d399">TIER 1 · Pure Lean 4.35.0 Kernel (HypergraphRamseyAndSlicePotts)</text>
+  <text x="598" y="163" class="mono-sm">κ_all(3,r) = κ_sym(3,r) ∀r≥2 | κ_all(3,3) ≤ 137 | ^[138..300] ≤ 48,978..652</text>
+
+  <rect class="subcard" x="586" y="192" width="498" height="76" rx="6"/>
+  <text x="598" y="211" class="badge-txt" fill="#f5b041">TIER 3 · Zero-Float 84-Bit Slice Potts SDP + 2WL BDRUP Shards</text>
+  <text x="598" y="231" class="mono-sm">Two-sided: HJ_sym^±(3,3) ≤ 144 (^[84]≤162, ^[72]≤201) · κ_sym^±(3,3) ≤ 58</text>
+  <text x="598" y="251" class="mono-sm">Torus &amp; 1S: τ_max(3,3) ∈ [13, 40] · HJ_sym(3,3) ≤ 332* · κ(3,3) ≤ 135*</text>
+
+  <rect class="subcard" x="586" y="278" width="498" height="62" rx="6"/>
+  <text x="598" y="297" class="badge-txt" fill="#c084fc">TIER 4 · Zero-Cholesky Nested-Simplex + CaDiCaL 7-Venn Splits</text>
+  <text x="598" y="317" class="mono-sm">One-sided: HJ_sym(3,3) ≤ 229 (n=229, 241) · κ_all(3,3) = κ_sym(3,3) ≤ 132</text>
+
+  <rect class="subcard" x="586" y="350" width="498" height="38" rx="6"/>
+  <text x="598" y="373" class="mono-sm" fill="#38bdf8">Exact rainbow/mono threshold (Tier 3): CHJ_sym(3, 3) = 8 (T₇ SAT, T₈ BDT)</text>
 </svg>

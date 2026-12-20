@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b111a"/>
+      <stop offset="100%" stop-color="#0f1724"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#162235"/>
+      <stop offset="100%" stop-color="#101927"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bg { fill: url(#bgGrad); stroke: #22324a; stroke-width: 1.5; }
+    .hdr { fill: url(#hdrGrad); stroke: #24354e; stroke-width: 1; }
+    .card { fill: #121c2b; stroke: #24344d; stroke-width: 1.3; }
+    .subcard { fill: #0c1420; stroke: #23344e; stroke-width: 1.1; }
+    .kpi { fill: #131f30; stroke: #293c59; stroke-width: 1.2; }
+    .title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #f8fafc; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 11.8px; fill: #94a9c4; }
+    .kpi-num { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 15.5px; font-weight: 700; }
+    .kpi-lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 10.6px; fill: #9fb3cd; }
+    .h2-gold { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f5b041; }
+    .h2-cyan { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #38bdf8; }
+    .h2-green { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #34d399; }
+    .h2-purple { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #c084fc; }
+    .body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 11.6px; fill: #d8e2ef; }
+    .muted { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 10.8px; fill: #8fa5c2; }
+    .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 11.0px; fill: #f1f5f9; }
+    .mono-sm { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 10.2px; fill: #cbd5e1; }
+    .math { font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif; font-size: 13.2px; font-style: italic; fill: #fde68a; }
+    .badge-txt { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 10.2px; font-weight: 700; }
+  </style>
+  <rect class="bg" x="1" y="1" width="1118" height="418" rx="14"/>
+  <rect class="hdr" x="18" y="14" width="1084" height="58" rx="10"/>
+  <text x="36" y="38" class="title">6. Three-Layer Forcing Grammar, Zero-SAT F₂ Cohomology &amp; Structural Separations</text>
+  <text x="36" y="58" class="subtitle">Six new v3.0.0 Lean 4.35.0 modules stratifying Boolean line-forcing ideals alongside off-diagonal &amp; strict-potential separations.</text>
+
+  <!-- Left Panel (w=542) -->
+  <rect class="card" x="18" y="84" width="542" height="320" rx="10"/>
+  <rect x="18" y="84" width="542" height="4" rx="2" fill="#c084fc"/>
+  <text x="36" y="110" class="h2-purple">Three-Layer Boolean Forcing Hierarchy (6 New Lean Modules)</text>
+
+  <rect class="subcard" x="36" y="124" width="506" height="68" rx="6" stroke="#38bdf8"/>
+  <text x="48" y="143" class="badge-txt" fill="#38bdf8">LAYER 1 · Exact F₂ Parity &amp; (2m−1)!! Perfect-Matching Kernel</text>
+  <text x="48" y="162" class="mono-sm">rk_F₂([4]^d) = 4^d − 3·2^d + d + 2   |   nullity(T_N⁽⁴⁾) = 3N</text>
+  <text x="48" y="179" class="mono-sm">4D sharpness: Φ*([4]³) = 0, Φ*([4]⁴) = Φ*_F₂([4]⁴) = 1/15 (min b̄ = 1/369)</text>
+
+  <rect class="subcard" x="36" y="202" width="506" height="72" rx="6" stroke="#34d399"/>
+  <text x="48" y="221" class="badge-txt" fill="#34d399">LAYER 2 · Odd F₂-Cohomology Cycles &amp; AG(r, 2) Simplex-Code Gap</text>
+  <text x="48" y="240" class="mono-sm">15 odd even-degree corner cycles + Extended Odd-Window Lemma (0 SAT):</text>
+  <text x="48" y="258" class="mono-sm" fill="#fde68a">Tier-1 Zero-SAT Lean: κ_sym(4, 2) ≤ 17 (HJ_sym^[18..20] ≤ 2,033/1,190/284)</text>
+
+  <rect class="subcard" x="36" y="284" width="506" height="74" rx="6" stroke="#c084fc"/>
+  <text x="48" y="303" class="badge-txt" fill="#c084fc">LAYER 3 · Strictly Non-Parity Catalysts &amp; Odd-Newton Intersections</text>
+  <text x="48" y="322" class="mono-sm">Atomic K₅ catalyst · 18-corner dyadic {2,4,8} T₈ core · Mod-5 T₆ trap</text>
+  <text x="48" y="340" class="mono-sm">Odd-Newton I_2m → FC_6,s (69 edges) · Exact rainbow/mono CHJ_sym(3,3) = 8</text>
+
+  <text x="36" y="384" class="mono-sm" fill="#34d399">Verifier: python code/verify_forcing_grammar_all.py  (4 suites, ~2.3s)</text>
+
+  <!-- Right Panel (w=526) -->
+  <rect class="card" x="576" y="84" width="526" height="320" rx="10"/>
+  <rect x="576" y="84" width="526" height="4" rx="2" fill="#34d399"/>
+  <text x="594" y="110" class="h2-green">Off-Diagonal Separations &amp; Asymptotic Modules</text>
+
+  <text x="594" y="138" class="body">• <tspan font-weight="700" fill="#fde68a">CFR Open Question D Refuted</tspan> (<tspan class="mono-sm" fill="#34d399">OffDiagonalHJ.lean</tspan>):</text>
+  <text x="610" y="158" class="mono">HJ_off(10, 2) ≥ 8 &gt; 7 = G(10, 2)  (T₇⁽¹⁰⁾ 11,440-cell witness)</text>
+  <text x="610" y="177" class="mono-sm">Also HJ_off(11,2) ≥ 9, HJ_off(3,3,2,2) ≥ 12, HJ_off(7,3) ≥ 15</text>
+
+  <text x="594" y="205" class="body">• <tspan font-weight="700" fill="#f8fafc">Farkas, König &amp; Prime-Staircase Exact Laws</tspan>:</text>
+  <text x="610" y="224" class="mono-sm">Farkas HJ_off(8, 2) ≤ 8 (+4,440 excess) · HJ_sym,off(4, 3) = 8</text>
+  <text x="610" y="242" class="mono-sm">König refutation: HJ_sym,off(3, 2⁶) = 12 &lt; 13 (18 C99 2WL DRUPs)</text>
+  <text x="610" y="260" class="mono-sm">Prime-Staircase: κ_sum,off(k, 2) = p(k) − 1  (k ≤ 1,360 + 31,468)</text>
+
+  <text x="594" y="288" class="body">• <tspan font-weight="700" fill="#f8fafc">2-Copy Strict-Potential Set &amp; 6 Asymptotic Lean Modules</tspan>:</text>
+  <text x="610" y="307" class="mono-sm">W_148 ⊆ ℤ₄⁴ (|W_148| = 148, density 37/64 &gt; 9/16, corner-free fibers)</text>
+  <text x="610" y="325" class="mono-sm">DHJ &amp; Subspace focusing · JLLOS 600^r · TorusLift · ExplicitRankin</text>
+
+  <rect class="subcard" x="594" y="346" width="490" height="42" rx="6"/>
+  <text x="606" y="364" class="badge-txt" fill="#38bdf8">6 Linked Companion Archives (All Zenodo-DOI Indexed)</text>
+  <text x="606" y="379" class="mono-sm">Explorer · PolyVdW · GR-Bridge · UpperBounds · VdW-Exact · Ramsey</text>
+</svg>

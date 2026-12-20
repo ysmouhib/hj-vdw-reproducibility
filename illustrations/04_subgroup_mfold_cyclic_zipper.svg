@@ -1,47 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380">
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" width="1120" height="400">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b111a"/>
+      <stop offset="100%" stop-color="#0f1724"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#162235"/>
+      <stop offset="100%" stop-color="#101927"/>
+    </linearGradient>
+  </defs>
   <style>
-    .bg { fill: #0d131c; }
-    .card { fill: #141d2b; stroke: #2a3a52; stroke-width: 1.5; rx: 10; }
-    .card-gold { fill: #171f2c; stroke: #f0a52b; stroke-width: 1.8; rx: 10; }
-    .card-cyan { fill: #131e2d; stroke: #56b4e9; stroke-width: 1.8; rx: 10; }
-    .card-green { fill: #122123; stroke: #3dd697; stroke-width: 1.8; rx: 10; }
-    .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 18.5px; font-weight: 700; fill: #f4f1e8; }
-    .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #9bb0c9; }
-    .h2 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #f0a52b; }
-    .h2-cyan { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #56b4e9; }
-    .h2-green { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #3dd697; }
-    .body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #dce4ef; }
-    .mono { font-family: 'Consolas', monospace; font-size: 11.5px; fill: #f4f1e8; }
-    .math { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 14px; font-style: italic; fill: #f7d969; }
+    .bg { fill: url(#bgGrad); stroke: #22324a; stroke-width: 1.5; }
+    .hdr { fill: url(#hdrGrad); stroke: #24354e; stroke-width: 1; }
+    .card { fill: #121c2b; stroke: #24344d; stroke-width: 1.3; }
+    .subcard { fill: #0c1420; stroke: #23344e; stroke-width: 1.1; }
+    .kpi { fill: #131f30; stroke: #293c59; stroke-width: 1.2; }
+    .title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #f8fafc; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 11.8px; fill: #94a9c4; }
+    .kpi-num { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 15.5px; font-weight: 700; }
+    .kpi-lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 10.6px; fill: #9fb3cd; }
+    .h2-gold { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f5b041; }
+    .h2-cyan { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #38bdf8; }
+    .h2-green { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #34d399; }
+    .h2-purple { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #c084fc; }
+    .body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 11.6px; fill: #d8e2ef; }
+    .muted { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; font-size: 10.8px; fill: #8fa5c2; }
+    .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 11.0px; fill: #f1f5f9; }
+    .mono-sm { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 10.2px; fill: #cbd5e1; }
+    .math { font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif; font-size: 13.2px; font-style: italic; fill: #fde68a; }
+    .badge-txt { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace; font-size: 10.2px; font-weight: 700; }
   </style>
+  <rect class="bg" x="1" y="1" width="1118" height="398" rx="14"/>
+  <rect class="hdr" x="18" y="14" width="1084" height="58" rx="10"/>
+  <text x="36" y="38" class="title">4. Subgroup m-Fold Cyclic Zippers (23 Records), 2-Orbit Rabung &amp; Kummer Ceilings</text>
+  <text x="36" y="58" class="subtitle">Coupling power-residue logarithms χ mod p with subgroup modes (r/m)qεₐ mod r via CRT + Hasse–Weil Kummer prime finiteness.</text>
 
-  <rect class="bg" width="960" height="380" rx="14"/>
+  <!-- Left Panel (w=534) -->
+  <rect class="card" x="18" y="84" width="534" height="300" rx="10"/>
+  <rect x="18" y="84" width="534" height="4" rx="2" fill="#f5b041"/>
+  <text x="36" y="110" class="h2-gold">CRT Zipper Lift &amp; Central-Symmetry Folding (m | r, p ≡ 1 mod r)</text>
 
-  <text x="32" y="38" class="title">4. Subgroup m-Fold Cyclic Zippers (m | r) &amp; Central-Symmetry Folding</text>
-  <text x="32" y="60" class="subtitle">Coupling power-residue logarithms χ mod p with subgroup modes (r/m) q εₐ mod r via the Chinese Remainder Theorem.</text>
+  <rect class="subcard" x="36" y="124" width="498" height="40" rx="6"/>
+  <text x="285" y="149" text-anchor="middle" class="math">f(pᵛ u) = (χ(u mod p) + (r/m)(u mod m)) mod r  (p ∤ u),  f(0) = 0</text>
 
-  <rect x="28" y="80" width="450" height="275" class="card-gold"/>
-  <text x="48" y="108" class="h2">Subgroup m-Fold Cyclic Zipper (m | r, p ≡ 1 mod r)</text>
-  <rect x="48" y="122" width="410" height="40" fill="#0d131c" rx="6" stroke="#f0a52b" stroke-width="1.3"/>
-  <text x="253" y="147" text-anchor="middle" class="math">f(pᵛu) = χ(u mod p) + (r/m)(u mod m)  (p ∤ u),  f(0) = 0</text>
-  <text x="48" y="186" class="body">• CRT Weight Lift (Lean 4: crt_lift_mod_p, crt_lift_mod_m):</text>
-  <text x="64" y="208" class="mono">w̃ₐ = sₐ + p · ((εₐ - sₐ) mod m) ∈ ℤ_{mp}   (gcd(εₐ - ε₁, m) = 1)</text>
-  <text x="48" y="236" class="body">• Condition (Z_{p,r}⁽ᵐ⁾): For all (y, q) ∈ 𝔽_p × ℤ_m, the colour set</text>
-  <text x="64" y="256" class="mono">{ (χ(y + sₐ) + (r/m) q εₐ) mod r : y + sₐ ≠ 0 }</text>
-  <text x="64" y="276" class="body">has size ≥ 2, certifying HJ_ow(t, r) ≥ mp + 1 and κ_ow ≥ mp - 1.</text>
-  <text x="48" y="308" class="h2-green">Central-Symmetry Folding (c - S = S): halves shifts p → (p+1)/2</text>
-  <text x="48" y="332" class="body">Canonical 4-tuple Sₐ⁽⁴⁾ = {0, 1, a, 1-a} reduces search O(p³) → O(p).</text>
+  <text x="36" y="188" class="body">• <tspan font-weight="700" fill="#f8fafc">CRT Weight Lift</tspan> (<tspan class="mono-sm" fill="#34d399">crt_lift_mod_p, crt_lift_mod_m</tspan>):</text>
+  <text x="52" y="208" class="mono-sm">w̃ₐ = sₐ + p · ((εₐ − sₐ) mod m) ∈ ℤ_mp,   gcd(εₐ − ε₁, m) = 1</text>
+  <text x="52" y="228" class="body">Conditions (Z) + (G) on 𝔽_p × ℤ_m certify <tspan class="mono" fill="#fde68a">HJ_ow ≥ mp + 1</tspan>, <tspan class="mono" fill="#fde68a">κ_ow ≥ mp − 1</tspan>.</text>
 
-  <rect x="496" y="80" width="436" height="275" class="card-green"/>
-  <text x="514" y="108" class="h2-green">Verified m-Fold Zipper Lower Bounds</text>
-  <text x="514" y="140" class="mono">• HJ(4, 5) ≥ 1,556 (m=5, p=311; prev. 1,302)</text>
-  <text x="514" y="166" class="mono">• HJ(4, 6) ≥ 3,838 (m=3, p=1,279; prev. 3,548)</text>
-  <text x="514" y="192" class="mono">• (5, 5): 15,512 &amp; 11,906, below the known 24,686</text>
-  <text x="514" y="218" class="mono">• HJ_ow(5, 6) ≥ 39,015 (m=2), superseded by 107,236</text>
-  <text x="514" y="246" class="body" fill="#9bb0c9">m = 1 (Rabung) certificates, algebraic.json (46 records):</text>
-  <text x="514" y="270" class="mono">• HJ(4, 3) ≥ 164, …, HJ(18, 2) ≥ 23,646,674</text>
-  <text x="514" y="296" class="body" fill="#9bb0c9">(incl. 10 new primes by A. LaVerdi for (6,3) &amp; t=10..18)</text>
-  <text x="514" y="332" class="subtitle">(Z), gcd &amp; (G) checked in Python &amp; Lean Tier 2; f, Ψ in C.</text>
+  <text x="36" y="256" class="body">• <tspan font-weight="700" fill="#f8fafc">Central-Symmetry Folding &amp; 2-Orbit Quotient</tspan> (<tspan class="mono-sm" fill="#34d399">twoOrbitQuotient_condR_iff</tspan>):</text>
+  <text x="52" y="276" class="body">Canonical Sₐ⁽⁴⁾ = {0, 1, a, 1−a} cuts O(p³) → O(p) (33 2-orbit certs).</text>
 
+  <text x="36" y="304" class="body">• <tspan font-weight="700" fill="#f8fafc">Hasse–Weil / Serre Kummer Prime Finiteness</tspan> (<tspan class="mono-sm" fill="#34d399">hasse_rabung_42_prime_le_13</tspan>):</text>
+  <text x="52" y="324" class="mono-sm">Complete P_Rab: (4,2)={5,7,11,13}, (3,3)={7,13}, (3,4)≤37, (5,2)≤83, (4,3)≤163</text>
+
+  <rect class="subcard" x="36" y="340" width="498" height="30" rx="5"/>
+  <text x="48" y="359" class="mono-sm" fill="#34d399">Tier-1 Lean + Tier-2 AlgebraicCertificates (23 zippers) + Python/C</text>
+
+  <!-- Right Panel (w=534) -->
+  <rect class="card" x="568" y="84" width="534" height="300" rx="10"/>
+  <rect x="568" y="84" width="534" height="4" rx="2" fill="#34d399"/>
+  <text x="586" y="110" class="h2-green">Selected Zipper, 2-Orbit Rabung &amp; Artin–Weil Lower Bounds</text>
+
+  <text x="586" y="138" class="mono">• HJ(3,4) ≥    27  (m=2, p=13)   | HJ(4,3) ≥      164 (Rabung p=163)</text>
+  <text x="586" y="160" class="mono">• HJ(4,4) ≥   483  (m=2, p=241)  | HJ(4,5) ≥    1,556 (m=5, p=311)</text>
+  <text x="586" y="182" class="mono">• HJ(4,6) ≥ 3,838  (m=3, p=1279) | HJ(4,7) ≥    4,908 (m=7, p=701)</text>
+  <text x="586" y="204" class="mono">• HJ(4,8) ≥ 14,373 (m=4, p=3593) | HJ(4,9) ≥   22,468 (m=3, p=7489)</text>
+  <text x="586" y="226" class="mono">• HJ(5,2) ≥    84  (p=83)        | HJ(5,6) ≥   39,015 (m=2, p=19507)</text>
+  <text x="586" y="248" class="mono">• HJ(5,7) ≥ 16,374 (m=7, p=2339) | HJ(5,8) ≥   14,217 (m=8, p=1777)</text>
+  <text x="586" y="274" class="muted">2-Orbit / Cyclotomic Rabung &amp; Artin NH_ζ Recursion Bases (r = 2):</text>
+  <text x="586" y="296" class="mono">• HJ(18,2) ≥ 23,646,674 (LaVerdi) | HJ(20,2) ≥ 81,347,822 (2-orbit)</text>
+  <text x="586" y="318" class="mono">• HJ(22,2) ≥ 127,034,712 (base)   | HJ(64,2) ≥ 2.352×10²⁰ (Weil rec.)</text>
+
+  <rect class="subcard" x="586" y="340" width="498" height="30" rx="5"/>
+  <text x="598" y="359" class="mono-sm" fill="#38bdf8">785.5M Z_p translates certified · Artin NH_ζ: HJ_ow(20,2) ≥ 3,502,022</text>
 </svg>
