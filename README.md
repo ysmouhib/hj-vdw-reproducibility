@@ -134,7 +134,7 @@ Every bound in the archive is tagged by the exact verification mechanism closing
 ## 5. Visual Methods Gallery
 
 ### 5.1 Type-Simplex Symmetry Compression & Base-`(n+1)` Radix Equivalence
-Under $S_n$ coordinate symmetry, words $x \in [t]^n$ project onto multiplicity counts $a \in T_n^{(t)}$, injective under carry-free base-$(n+1)$ radix weights $\omega^{\mathrm{rad}}$ (`HJ_ow(t, r) = HJ_sym(t, r)`).
+Under $`S_n`$ coordinate symmetry, words $`x \in [t]^n`$ project onto multiplicity counts $`a \in T_n^{(t)}`$, injective under carry-free base-$`(n+1)`$ radix weights $`\omega^{\mathrm{rad}}`$ (`HJ_ow(t, r) = HJ_sym(t, r)`).
 <p align="center"><img src="illustrations/01_type_simplex_and_radix.svg" width="940" alt="Type simplex compression, two-sided corners, and radix equivalence"></p>
 
 ### 5.2 Four-Letter Binary Collapse (`HJ(4, 2) ≤ 67`, `κ_all ≤ 33`, Zero-SAT `κ_sym ≤ 17`, `HJ_sym ≤ 36`)
@@ -146,7 +146,7 @@ Balanced-pair frame disjointness across $r$ blocks establishes `HJ(3, 3) ≤ 571
 <p align="center"><img src="illustrations/03_frame_and_sunflower_hj33_571.svg" width="940" alt="Balanced-pair frame recursion and 3-color slice Potts SDPs"></p>
 
 ### 5.4 Subgroup `m`-Fold Cyclic Zippers (`23` Records), 2-Orbit Rabung & Kummer Ceilings
-Chinese Remainder lifts on $\mathbb{F}_p \times \mathbb{Z}_m$ (`m ∣ r`) paired with central-symmetry folding ($O(p^3) \to O(p)$) yield `23` `m`-fold zipper records (`HJ(4, 9) ≥ 22,468`) alongside `33` 2-orbit Rabung certificates and Serre/Hasse–Weil Kummer prime ceilings.
+Chinese Remainder lifts on $`\mathbb{F}_p \times \mathbb{Z}_m`$ (`m ∣ r`) paired with central-symmetry folding ($`O(p^3) \to O(p)`$) yield `23` `m`-fold zipper records (`HJ(4, 9) ≥ 22,468`) alongside `33` 2-orbit Rabung certificates and Serre/Hasse–Weil Kummer prime ceilings.
 <p align="center"><img src="illustrations/04_subgroup_mfold_cyclic_zipper.svg" width="940" alt="Subgroup m-fold cyclic zippers and Kummer prime ceilings"></p>
 
 ### 5.5 Decoupled Blow-Ups, Prime-Power Shells & Coprime CRT Axial Wedges (`160`-Cell Cascade)
